@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creemable.ai — pitch</title>
+<title>Creemable.ai , pitch</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{--ink:#0B0B0B;--muted:#5B5F57;--lime:#B8E62E;--limeD:#5E7A08;--bg:#EEEFEA}
@@ -43,7 +43,7 @@
   <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">1 / 6</div>
   <div class="eyebrow">Does your research agent find trends where they start?</div>
   <h1>Backtesting<br/>for AI agents.</h1>
-  <p class="lead">We send your agent back to the web exactly as it was, and score whether it found where trends started — before everyone else.</p>
+  <p class="lead">We send your agent back to the web exactly as it was, and score whether it found where trends started, before everyone else.</p>
   <div class="foot">Keenable · CREEM · Verda · boat</div>
 </section>
 
@@ -51,11 +51,11 @@
 <section class="slide">
   <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">2 / 6</div>
   <div class="eyebrow">Problem</div>
-  <h2>Funds bet money on agents<br/>whose backtests lie.</h2>
+  <h2>You can't test<br/>a research agent.</h2>
   <div class="cards">
-    <div class="card"><div class="k">Models remember the future</div><div class="big">13<small>/19</small></div><p>future events DeepSeek already knew, with no web. A backtest measures its memory, not its skill.</p></div>
-    <div class="card hl"><div class="k">Fake gains</div><div class="big">+1,469<small>%</small></div><p>claimed by an agent that reads the future. Real, provable result: <b>0%</b>. You deploy it, you lose.</p></div>
-    <div class="card"><div class="k">Signals missed</div><div class="big">75<small>%</small></div><p>of the places where trends start are never opened by a typical research agent. It arrives late.</p></div>
+    <div class="card"><div class="k">Too slow to check</div><div class="big">10<small> months</small></div><p>between a trend's first signal and the day it goes mainstream. You find out far too late if your agent saw it.</p></div>
+    <div class="card hl"><div class="k">Signals missed</div><div class="big">75<small>%</small></div><p>of the pages where trends start are never opened by a typical research agent. Nobody tells you.</p></div>
+    <div class="card"><div class="k">Wrong bets</div><div class="big">37<small>%</small></div><p>of the trends that looked hot faded. An agent that can't tell them apart burns money.</p></div>
   </div>
 </section>
 
@@ -65,29 +65,33 @@
   <div class="eyebrow">Solution</div>
   <h2>Test it on the past. Fix it.<br/>Only proven results count.</h2>
   <div class="cards">
-    <div class="card hl"><div class="k">Time · earlier</div><div class="big">+91<small> days</small></div><p>earlier on the first signal after our fixes — on trends the agent had never seen (1.4×, p = 0.01).</p></div>
+    <div class="card hl"><div class="k">Time · earlier</div><div class="big">+91<small> days</small></div><p>earlier on the first signal after our fixes, on trends the agent had never seen (1.4×, p = 0.01).</p></div>
     <div class="card"><div class="k">Money · no fake gains</div><div class="big">260<small>/260</small></div><p>cheating calls caught, 0 false accusations. Every call needs a page that existed that day.</p></div>
     <div class="card"><div class="k">Coverage · better research</div><div class="big">+29<small>%</small></div><p>more of the right places found on unseen trends (p &lt; 0.001). Ground truth: 317 trends, 6,600+ dated pages.</p></div>
   </div>
 </section>
 
 <!-- 4 ARCHITECTURE -->
-<section class="slide" style="padding-top:96px">
+<section class="slide">
   <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">4 / 6</div>
-  <div class="arch"><img src="architecture.png" alt="Creemable.ai technical architecture"></div>
+  <div class="eyebrow">Architecture</div>
+  <div class="arch" style="margin-top:28px"><img src="arch-blocks.png" alt="Creemable.ai architecture" style="box-shadow:none;border-radius:0"></div>
 </section>
 
 <!-- 5 PRICING -->
 <section class="slide">
   <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">5 / 6</div>
   <div class="eyebrow">Pricing</div>
-  <h2>Pay per run.<br/>Agents pay themselves.</h2>
-  <div class="cards">
-    <div class="card"><div class="k">Quick run</div><div class="big">€2</div><p>10 trends · 20 credits</p></div>
-    <div class="card hl"><div class="k">Full-year backtest</div><div class="big">€12</div><p>60 trends · 120 credits</p></div>
-    <div class="card"><div class="k">Funds &amp; enterprise</div><div class="big">Custom</div><p>private benchmarks on your themes</p></div>
+  <h2>Pay per run, in credits.</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr;margin-top:56px">
+    <div class="card"><div class="k">Humans pay for their agents</div><div class="big">€0.20<small> / question</small></div><p>credit packs, or a custom contract for funds with private benchmarks.</p></div>
+    <div class="card hl"><div class="k">Agents pay for themselves</div><div class="big">402<small> → CREEM</small></div><p>out of credits, the agent gets a checkout link, tops itself up and retries. No human in the loop.</p></div>
   </div>
-  <div class="foot">Out of credits → HTTP 402 → CREEM checkout → the agent tops itself up · measured cost ≈ $0.01 per question</div>
+  <div class="cards" style="margin-top:34px">
+    <div class="card"><div class="big">$0.01</div><p>our measured cost per question</p></div>
+    <div class="card"><div class="big">&gt;90<small>%</small></div><p>gross margin on self-serve</p></div>
+    <div class="card"><div class="big">Custom</div><p>for funds and enterprises</p></div>
+  </div>
 </section>
 
 <!-- 6 DEMO -->

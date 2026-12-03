@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Creemable.ai architecture (blocks)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0B0B0B;--muted:#4E5249;--lime:#B8E62E;--limeD:#5E7A08}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:transparent;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+  #c{position:relative;width:1640px;height:760px}
+  svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  #wires{z-index:1}#labels{z-index:5}
+  .zone{position:absolute;border-radius:26px;border:1.5px solid rgba(11,11,11,.12);background:rgba(255,255,255,.35)}
+  .zone.prov{background:rgba(184,230,46,.18);border-color:rgba(94,122,8,.35)}
+  .zl{position:absolute;top:14px;left:20px;font:600 17px "Geist Mono",monospace;letter-spacing:.12em;color:var(--muted)}
+  .b{position:absolute;z-index:3;border-radius:20px;background:rgba(255,255,255,.82);border:1.5px solid rgba(11,11,11,.14);
+     padding:18px 22px;box-shadow:0 10px 28px rgba(11,11,11,.07)}
+  .b h3{margin:0;font-size:30px;font-weight:800;letter-spacing:-.01em}
+  .b p{margin:8px 0 0;font:500 17px "Geist Mono",monospace;color:var(--muted);line-height:1.45}
+  .b.sp{background:rgba(255,255,255,.9);border:2px solid rgba(94,122,8,.6)}
+  .b.sp h3::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--lime);border:2px solid var(--limeD);margin-right:12px;vertical-align:2px}
+  .b.data{border-radius:20px 20px 30px 30px}
+  .lbl{font:600 16px "Geist Mono",monospace;fill:#1F2A0A}
+</style></head><body>
+<div id="c">
+  <svg id="wires"></svg><svg id="labels"></svg>
+  <div class="zone" style="left:0;top:0;width:330px;height:760px"><span class="zl">CLIENTS</span></div>
+  <div class="zone" style="left:400px;top:0;width:820px;height:760px"><span class="zl">CREEMABLE.AI</span></div>
+  <div class="zone prov" style="left:1290px;top:0;width:350px;height:760px"><span class="zl">SPONSORS</span></div>
+
+  <div class="b" id="ag" style="left:22px;top:110px;width:286px"><h3>AI agent</h3><p>MCP · REST<br/>pays for itself</p></div>
+  <div class="b" id="hu" style="left:22px;top:330px;width:286px"><h3>Analyst</h3><p>web app<br/>pays for its agents</p></div>
+
+  <div class="b" id="gw" style="left:424px;top:60px;width:370px"><h3>API gateway</h3><p>REST · MCP · SSE<br/>HTTP 402 · webhooks</p></div>
+  <div class="b" id="bi" style="left:826px;top:60px;width:370px"><h3>Billing + autopilot</h3><p>credits · reserve · settle · refund<br/>agent pays to improve itself</p></div>
+  <div class="b" id="ru" style="left:826px;top:290px;width:370px"><h3>Run engine</h3><p>simulated clock · day D<br/>time-locked sandbox · agent</p></div>
+  <div class="b" id="ev" style="left:424px;top:290px;width:370px"><h3>Evaluation</h3><p>proof check (Keenable dates,<br/>Verda judge) · score · 3 fixes</p></div>
+  <div class="b data" id="da" style="left:424px;top:560px;width:772px"><h3>Ground truth + run store</h3><p>317 trends · 6,600+ dated early pages · SQLite · replayable runs</p></div>
+
+  <div class="b sp" id="cr" style="left:1310px;top:60px;width:310px"><h3>CREEM</h3><p>checkout · credits<br/>signed webhooks</p></div>
+  <div class="b sp" id="bo" style="left:1310px;top:235px;width:310px"><h3>boat</h3><p>1 isolated VM<br/>per run · forks</p></div>
+  <div class="b sp" id="ke" style="left:1310px;top:410px;width:310px"><h3>Keenable</h3><p>Time Machine as_of D<br/>capture dates</p></div>
+  <div class="b sp" id="ve" style="left:1310px;top:585px;width:310px"><h3>Verda</h3><p>DeepSeek · GLM · Kimi<br/>agent + judges</p></div>
+</div>
+<script>
+const G="#7FA312",K="#0B0B0B",I="rgba(11,11,11,.35)";
+const E=[["ag","gw","MCP · HTTPS",K],["hu","gw","HTTPS",K],["gw","bi","",K],["gw","ru","",K],["ru","ev","",K],["da","ev","",I],
+ ["bi","cr","402 → checkout",G],["cr","bi","",G],["ru","bo","",G],["ru","ke","as_of D",G],["ru","ve","",G],["ev","gw","3 fixes → next paid run",K]];
+const PORT={"gw>ru":[["r",.78],["t",.5]],"ev>gw":[["t",.5],["b",.5]],"da>ev":[["t",.25],["b",.5]],"ru>ev":[["l",.5],["r",.5]],"gw>bi":[["r",.3],["l",.3]]};
+const side=(r,s,f)=>s==="r"?{x:r.x+r.w,y:r.y+r.h*f,d:'h'}:s==="l"?{x:r.x,y:r.y+r.h*f,d:'h'}:s==="t"?{x:r.x+r.w*f,y:r.y,d:'v'}:{x:r.x+r.w*f,y:r.y+r.h,d:'v'};
+const cv=document.getElementById('c'),W=document.getElementById('wires'),L=document.getElementById('labels'),ns='http://www.w3.org/2000/svg';
+const defs=document.createElementNS(ns,'defs');W.appendChild(defs);
+const R=id=>{const e=document.getElementById(id),c=cv.getBoundingClientRect(),r=e.getBoundingClientRect();return{x:r.left-c.left,y:r.top-c.top,w:r.width,h:r.height}};
+const P=(r,dx,dy)=>Math.abs(dx)>Math.abs(dy)*0.5?(dx>0?{x:r.x+r.w,y:r.y+r.h/2,d:'h'}:{x:r.x,y:r.y+r.h/2,d:'h'}):(dy>0?{x:r.x+r.w/2,y:r.y+r.h,d:'v'}:{x:r.x+r.w/2,y:r.y,d:'v'});
+E.forEach(([a,b,t,col],i)=>{const A=R(a),B=R(b),ca={x:A.x+A.w/2,y:A.y+A.h/2},cb={x:B.x+B.w/2,y:B.y+B.h/2};
+ let p=P(A,cb.x-ca.x,cb.y-ca.y),q=P(B,ca.x-cb.x,ca.y-cb.y);
+ const pp=PORT[a+'>'+b];if(pp){p=side(A,pp[0][0],pp[0][1]);q=side(B,pp[1][0],pp[1][1])}
+ if(a==="cr"&&b==="bi"){p={x:A.x,y:A.y+A.h*0.75,d:'h'};q={x:B.x+B.w,y:B.y+B.h*0.75,d:'h'}}
+ if(a==="bi"&&b==="cr"){p={x:A.x+A.w,y:A.y+A.h*0.3,d:'h'};q={x:B.x,y:B.y+B.h*0.3,d:'h'}}
+ const k=.45,c1=p.d==='h'?{x:p.x+(q.x-p.x)*k,y:p.y}:{x:p.x,y:p.y+(q.y-p.y)*k},c2=q.d==='h'?{x:q.x-(q.x-p.x)*k,y:q.y}:{x:q.x,y:q.y-(q.y-p.y)*k};
+ const m=document.createElementNS(ns,'marker');m.id='m'+i;m.setAttribute('viewBox','0 0 10 10');m.setAttribute('refX','9');m.setAttribute('refY','5');m.setAttribute('markerWidth','6');m.setAttribute('markerHeight','6');m.setAttribute('orient','auto');
+ const mp=document.createElementNS(ns,'path');mp.setAttribute('d','M0,0L10,5L0,10z');mp.setAttribute('fill',col);m.appendChild(mp);defs.appendChild(m);
+ const pa=document.createElementNS(ns,'path');pa.setAttribute('d',`M${p.x},${p.y}C${c1.x},${c1.y} ${c2.x},${c2.y} ${q.x},${q.y}`);pa.setAttribute('fill','none');pa.setAttribute('stroke',col);pa.setAttribute('stroke-width',col===I?'2':'3');pa.setAttribute('marker-end',`url(#m${i})`);W.appendChild(pa);
+ if(t){const pt=pa.getPointAtLength(pa.getTotalLength()*.5),tx=document.createElementNS(ns,'text');tx.setAttribute('class','lbl');tx.setAttribute('x',pt.x);tx.setAttribute('y',pt.y+5);tx.setAttribute('text-anchor','middle');tx.textContent=t;L.appendChild(tx);
+  const bb=tx.getBBox(),bg=document.createElementNS(ns,'rect');bg.setAttribute('x',bb.x-7);bg.setAttribute('y',bb.y-3);bg.setAttribute('width',bb.width+14);bg.setAttribute('height',bb.height+6);bg.setAttribute('rx',7);bg.setAttribute('fill',col===G?'#EEF8CC':'#fff');bg.setAttribute('stroke',col);L.insertBefore(bg,tx);}
+});
+</script></body></html>
