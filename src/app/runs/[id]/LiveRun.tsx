@@ -108,8 +108,8 @@ export function LiveRun({ id }: { id: string }) {
 
   const stepsPlayed = equity.length;
   const usedCredits = stepsPlayed * items * price;
-  const charged = report?.creditsCharged ?? run?.creditsCharged ?? 0;
-  const reserved = run?.creditsReserved ?? 0;
+  const charged = report?.creditsCharged || state.billing.charged || run?.creditsCharged || 0;
+  const reserved = state.billing.reserved ?? run?.creditsReserved ?? 0;
 
   // clock tick animation
   const [tickKey, setTickKey] = useState(0);

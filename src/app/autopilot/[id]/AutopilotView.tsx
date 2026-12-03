@@ -78,6 +78,16 @@ function useAutopilot(id: string) {
           if (!cancelled && x.ok) setSession(x.data);
         });
       };
+      es.addEventListener("session", ((m: MessageEvent) => {
+        const o = parse(String(m.data));
+        const sess = (o?.data && typeof o.data === "object" ? o.data : o) as AutopilotSession | null;
+        if (sess && Array.isArray(sess.iterations)) setSession(sess);
+      }) as EventListener);
+      es.addEventListener("end", () => {
+        es?.close();
+        es = null;
+        onStatus();
+      });
       es.addEventListener("iteration", onIteration as EventListener);
       es.addEventListener("status", onStatus);
       es.onmessage = (m) => {
@@ -165,7 +175,12 @@ export function AutopilotView({ id }: { id: string }) {
   const benchmark = SAMPLE_BENCHMARKS.find((b) => b.id === session.benchmarkId);
   const start = benchmark?.startingCapitalUsd || session.baselineHoldout?.equity[0]?.provenUsd || 100000;
   const maxScore = Math.max(100, ...its.map((x) => x.devScore));
-  const pendingSlots = status === "running" ? Math.max(0, Math.min(session.maxIterations, session.iterations.length) - its.length) : 0;
+  const pendingSlots =
+    status !== "running"
+      ? 0
+      : source === "sample"
+        ? session.iterations.length - its.length
+        : Math.max(0, session.maxIterations - its.length);
   const b = session.baselineHoldout;
   const f = session.finalHoldout;
 

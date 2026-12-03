@@ -58,11 +58,17 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 export const getBenchmarks = () => apiFetch<Benchmark[]>("/api/v1/benchmarks");
 
 export const getRun = (id: string) =>
-  apiFetch<{ run: Run; report?: Report }>(`/api/v1/runs/${encodeURIComponent(id)}`);
+  apiFetch<{ run: Run; report?: Report | null; sample?: boolean }>(`/api/v1/runs/${encodeURIComponent(id)}`);
 
 export const runStreamUrl = (id: string) => `/api/v1/runs/${encodeURIComponent(id)}/stream`;
 
-export const getAutopilot = (id: string) => apiFetch<AutopilotSession>(`/api/v1/autopilot/${encodeURIComponent(id)}`);
+/** Accepts `{ session }` (current MONEY route) or a bare AutopilotSession. */
+export async function getAutopilot(id: string): Promise<ApiResult<AutopilotSession>> {
+  const r = await apiFetch<AutopilotSession | { session: AutopilotSession }>(`/api/v1/autopilot/${encodeURIComponent(id)}`);
+  if (!r.ok) return r;
+  const s = r.data && "session" in r.data ? r.data.session : (r.data as AutopilotSession);
+  return { ok: true, data: s, status: r.status };
+}
 
 export const autopilotStreamUrl = (id: string) => `/api/v1/autopilot/${encodeURIComponent(id)}/stream`;
 

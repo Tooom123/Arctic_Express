@@ -8,7 +8,8 @@ import type { Decision, EquityPoint, ProofCheck, Report, Run, RunStatus, ToolCal
 import { getRun, runStreamUrl } from "./api";
 import { sampleRun, type RunEvent } from "../_fixtures/run";
 
-export type DataSource = "loading" | "live" | "sample";
+/** live-sample = the API answered, but its runner is a placeholder (`sample: true`). */
+export type DataSource = "loading" | "live" | "live-sample" | "sample";
 
 export interface RunState {
   run: Run | null;
@@ -20,9 +21,10 @@ export interface RunState {
   checks: Record<string, ProofCheck[]>; // by decisionId
   equity: EquityPoint[];
   report: Report | null;
+  billing: { reserved?: number; charged?: number; balance?: number };
 }
 
-const EVENT_TYPES = ["tool_call", "decision", "proof_check", "equity", "status", "report"] as const;
+const EVENT_TYPES = ["tool_call", "decision", "proof_check", "equity", "status", "report", "billing"] as const;
 
 const initial: RunState = {
   run: null,
@@ -34,9 +36,15 @@ const initial: RunState = {
   checks: {},
   equity: [],
   report: null,
+  billing: {},
 };
 
-type Action = { kind: "reset"; run: Run | null } | { kind: "event"; ev: RunEvent } | { kind: "final"; run: Run; report: Report };
+type BillingEvent = { type: "billing"; data: { reserved?: number; charged?: number; refunded?: number; balance?: number } };
+type StreamEvent = RunEvent | BillingEvent;
+type Action =
+  | { kind: "reset"; run: Run | null }
+  | { kind: "event"; ev: StreamEvent }
+  | { kind: "final"; run: Run; report: Report };
 
 function reducer(s: RunState, a: Action): RunState {
   switch (a.kind) {
@@ -55,8 +63,25 @@ function reducer(s: RunState, a: Action): RunState {
     case "event": {
       const ev = a.ev;
       switch (ev.type) {
-        case "status":
-          return { ...s, status: ev.data.status, currentStep: ev.data.currentStep, simDate: ev.data.simDate };
+        case "status": {
+          const simDate = ev.data.simDate ?? s.simDate;
+          const idx = simDate && s.run?.steps ? s.run.steps.indexOf(simDate) : -1;
+          return {
+            ...s,
+            status: ev.data.status,
+            currentStep: idx >= 0 ? idx : (ev.data.currentStep ?? s.currentStep),
+            simDate,
+          };
+        }
+        case "billing":
+          return {
+            ...s,
+            billing: {
+              reserved: ev.data.reserved ?? s.billing.reserved,
+              charged: ev.data.charged ?? s.billing.charged,
+              balance: ev.data.balance ?? s.billing.balance,
+            },
+          };
         case "tool_call":
           if (s.toolCalls.some((t) => t.id === ev.data.id)) return s;
           return { ...s, toolCalls: [...s.toolCalls, ev.data], simDate: s.simDate ?? ev.data.simDate };
@@ -79,7 +104,7 @@ function reducer(s: RunState, a: Action): RunState {
 }
 
 /** Normalizes an SSE message into a RunEvent. Accepts `{type, data}`, `{type, ...fields}`, or a named event. */
-function toEvent(name: string | null, raw: string): RunEvent | null {
+function toEvent(name: string | null, raw: string): StreamEvent | null {
   let obj: unknown;
   try {
     obj = JSON.parse(raw);
@@ -88,10 +113,10 @@ function toEvent(name: string | null, raw: string): RunEvent | null {
   }
   if (!obj || typeof obj !== "object") return null;
   const o = obj as Record<string, unknown>;
-  const type = (typeof o.type === "string" ? o.type : name) as RunEvent["type"] | null;
+  const type = (typeof o.type === "string" ? o.type : name) as StreamEvent["type"] | null;
   if (!type || !(EVENT_TYPES as readonly string[]).includes(type)) return null;
   const data = o.data && typeof o.data === "object" ? o.data : o;
-  return { type, data } as RunEvent;
+  return { type, data } as StreamEvent;
 }
 
 export const SPEEDS = [1, 2, 4, 8] as const;
@@ -132,9 +157,9 @@ export function useRunStream(runId: string) {
         startReplay();
         return;
       }
-      setSource("live");
       const { run, report } = r.data;
-      if (run.status === "done" && report) {
+      setSource((r.data as { sample?: boolean }).sample ? "live-sample" : "live");
+      if ((run.status === "done" || run.status === "failed") && report) {
         dispatch({ kind: "reset", run });
         dispatch({ kind: "final", run, report });
         return;
@@ -154,6 +179,10 @@ export function useRunStream(runId: string) {
         };
         es.onmessage = handle(null);
         for (const t of EVENT_TYPES) es.addEventListener(t, handle(t) as EventListener);
+        es.addEventListener("end", () => {
+          es?.close();
+          es = null;
+        });
         es.onerror = () => {
           if (es && es.readyState === EventSource.CLOSED) es = null;
         };

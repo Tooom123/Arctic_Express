@@ -9,6 +9,12 @@ export function SourceBadge({ source, what }: { source: DataSource; what?: strin
         <span className="dot pulse" /> LIVE API
       </span>
     );
+  if (source === "live-sample")
+    return (
+      <span className="sample-badge" title="Served by the API, but by its placeholder runner: not a recorded run yet.">
+        SAMPLE DATA · API
+      </span>
+    );
   return (
     <span
       className="sample-badge"

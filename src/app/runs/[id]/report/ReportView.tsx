@@ -99,6 +99,7 @@ export function Certificate({ report, live }: { report: Report; live: boolean })
 export function ReportView({ id }: { id: string }) {
   const [source, setSource] = useState<DataSource>("loading");
   const [data, setData] = useState<{ run: Run; report: Report } | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -106,7 +107,9 @@ export function ReportView({ id }: { id: string }) {
       if (cancelled) return;
       if (r.ok && r.data?.report && r.data.run) {
         setData({ run: r.data.run, report: r.data.report });
-        setSource("live");
+        setSource(r.data.sample ? "live-sample" : "live");
+      } else if (r.ok && r.data?.run) {
+        setPending(r.data.run.status);
       } else {
         const s = sampleRun(id);
         setData({ run: s.run, report: s.report });
@@ -118,6 +121,21 @@ export function ReportView({ id }: { id: string }) {
     };
   }, [id]);
 
+  if (!data && pending) {
+    return (
+      <main className="page">
+        <div className="card" style={{ maxWidth: 640 }}>
+          <div className="card-title">Report not ready</div>
+          <p className="muted">
+            This run is <b>{pending}</b>. The report is published when scoring ends.
+          </p>
+          <Link className="btn primary" href={`/runs/${encodeURIComponent(id)}`}>
+            Watch it live →
+          </Link>
+        </div>
+      </main>
+    );
+  }
   if (!data) {
     return (
       <main className="page">
