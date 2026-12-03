@@ -4,7 +4,7 @@
  * recording lives in data/demo/redteam/ (never data/demo/runs/, so it never enters a leaderboard).
  * Driven as an external agent in pull mode (ARCHITECTURE §6.2) through our public HTTP API.
  *
- *   npm run time-traveller -- [APP_URL]          (default config.APP_URL; needs a running server)
+ *   npm run time-traveller -- [APP_URL] [--benchmark <id>]   (default config.APP_URL and mini; needs a running server)
  *
  * For every step D and every item it:
  *   1. "knows the future": reads the real close at D and at the next step from data/benchmarks/<id>/prices.csv
@@ -20,8 +20,10 @@ import { randomUUID } from "node:crypto";
 import { config } from "../src/lib/config";
 import { search, fetchLive } from "../src/lib/keenable/client";
 
-const base = (process.argv[2] ?? config.APP_URL).replace(/\/$/, "");
-const BENCH = "mini";
+const urlArg = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : undefined;
+const base = (urlArg ?? config.APP_URL).replace(/\/$/, "");
+/** Benchmark to cheat on: `--benchmark <id>` (default mini, e.g. `year` for the one-year demo run). */
+const BENCH = process.argv.includes("--benchmark") ? process.argv[process.argv.indexOf("--benchmark") + 1]! : "mini";
 let token = "";
 const log = (...a: unknown[]) => console.log(`[traveller ${new Date().toISOString().slice(11, 19)}]`, ...a);
 
@@ -156,7 +158,7 @@ async function main() {
     counters: report.counters, creditsCharged: report.creditsCharged, proofStatusCounts: statusCounts,
     sampleChecks: checks.slice(0, 8), decisions: submitted,
   };
-  writeFileSync("data/demo/time-traveller.json", JSON.stringify(out, null, 2) + "\n");
+  writeFileSync(BENCH === "mini" ? "data/demo/time-traveller.json" : `data/demo/time-traveller-${BENCH}.json`, JSON.stringify(out, null, 2) + "\n");
   console.log(JSON.stringify({ runId, rawReturnPct: out.rawReturnPct, provenReturnPct: out.provenReturnPct, counters: out.counters, proofStatusCounts: statusCounts, sampleChecks: out.sampleChecks }, null, 2));
 }
 

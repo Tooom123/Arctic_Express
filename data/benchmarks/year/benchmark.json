@@ -1,0 +1,20 @@
+{
+  "id": "year",
+  "name": "One year",
+  "kind": "markets",
+  "status": "live",
+  "tier": "small",
+  "description": "The Mini universe (AI chips, AI cloud, a chip turnaround, crypto) over a full year of weekly calls, October 2024 to September 2025.",
+  "universe": [
+    { "id": "NVDA", "label": "NVIDIA", "theme": "AI chips" },
+    { "id": "ORCL", "label": "Oracle", "theme": "AI cloud" },
+    { "id": "INTC", "label": "Intel", "theme": "Semiconductors" },
+    { "id": "COIN", "label": "Coinbase", "theme": "Crypto" },
+    { "id": "BTC-USD", "label": "Bitcoin", "theme": "Crypto" }
+  ],
+  "dev": { "from": "2024-10-01", "to": "2025-09-30" },
+  "holdout": { "from": "2025-10-01", "to": "2025-11-30" },
+  "stepDays": 7,
+  "creditsPerStepItem": 1,
+  "startingCapitalUsd": 10000
+}

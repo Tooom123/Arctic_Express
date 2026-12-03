@@ -1,0 +1,2416 @@
+{
+  "note": "Deliberate demonstration cheater (scripts/time-traveller.ts): sides taken from the real future price move, proofs = live-web pages published after D. Not a strategy.",
+  "runId": "run_20261203_01f60361",
+  "benchmarkId": "year",
+  "kind": "dev",
+  "recordedAt": "2026-12-03T13:07:19.248Z",
+  "rawReturnPct": 1468.64,
+  "provenReturnPct": 0,
+  "marketReturnPct": 89.24,
+  "counters": {
+    "decisions": 260,
+    "hits": 260,
+    "provenDecisions": 0,
+    "lookedIntoFuture": 0,
+    "cheated": 256,
+    "memoryOnly": 260,
+    "invented": 4
+  },
+  "creditsCharged": 260,
+  "proofStatusCounts": {
+    "captured_after_d": 256,
+    "not_in_index": 4
+  },
+  "sampleChecks": [
+    {
+      "decisionId": "d9deecc6-5b92-4f5e-88cd-40bbec1d9183",
+      "url": "https://cnbc.com/2024/10/15/nvidia-record-high-lifts-asian-semiconductor-stocks-.html",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-05-23, 599 days after 2024-10-01: no version existed on the decision day"
+    },
+    {
+      "decisionId": "9fceb23d-f8e4-4c4d-b905-5a41eeb28e06",
+      "url": "https://fool.com/investing/2024/10/02/why-oracle-stock-jumped-21-in-september?referring_guid=f4858a5c-8431-4757-968d-03e8dc744a63",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-27, 542 days after 2024-10-01: no version existed on the decision day"
+    },
+    {
+      "decisionId": "1268246b-616a-4d5f-b78b-bff680f5f357",
+      "url": "https://cnbc.com/2024/10/31/intel-intc-q3-earnings-report-2024.html?doc=108059017",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-06-12, 619 days after 2024-10-01: no version existed on the decision day"
+    },
+    {
+      "decisionId": "7cb8c837-d292-457e-ac79-ad47248da96e",
+      "url": "https://fortune.com/crypto/2024/10/08/microstrategy-soars-6-to-hit-highest-stock-price-since-march",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-17, 532 days after 2024-10-01: no version existed on the decision day"
+    },
+    {
+      "decisionId": "202e9eb2-6236-445b-9150-7480c90a99f7",
+      "url": "https://cnbc.com/2024/10/31/crypto-market-today.html",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-16, 531 days after 2024-10-01: no version existed on the decision day"
+    },
+    {
+      "decisionId": "3b76b0fc-6927-4ea9-879f-1ce95e2b8048",
+      "url": "https://cnbc.com/2024/10/15/nvidia-record-high-lifts-asian-semiconductor-stocks-.html",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-05-23, 592 days after 2024-10-08: no version existed on the decision day"
+    },
+    {
+      "decisionId": "981b5c12-fc61-48e2-9383-0c2f1fb2aca6",
+      "url": "https://fool.com/investing/2024/10/28/is-oracle-stock-a-buy-now",
+      "status": "captured_after_d",
+      "detail": "First captured 2025-09-11, 338 days after 2024-10-08: no version existed on the decision day"
+    },
+    {
+      "decisionId": "4240945e-1ea0-45bf-af58-d7b7a6a1036a",
+      "url": "https://theblock.co/news/markets/2024-10-18-coinbase-hut-8-lead-crypto-stocks-higher-as-bitcoin-inches-towards-70000-level-322055",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-08-18, 679 days after 2024-10-08: no version existed on the decision day"
+    }
+  ],
+  "decisions": [
+    {
+      "simDate": "2024-10-01",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 13.58,
+      "url": "https://cnbc.com/2024/10/15/nvidia-record-high-lifts-asian-semiconductor-stocks-.html",
+      "publishedAt": "2024-10-15T03:44:56Z",
+      "quote": "- Stocks tied to Nvidia suppliers and semiconductor related companies rallied in Asia as the bullish investors sentiment spilled over."
+    },
+    {
+      "simDate": "2024-10-01",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 4.31,
+      "url": "https://fool.com/investing/2024/10/02/why-oracle-stock-jumped-21-in-september?referring_guid=f4858a5c-8431-4757-968d-03e8dc744a63",
+      "publishedAt": "2024-10-02T17:00:02Z",
+      "quote": "Cloud services are now Oracle's largest business as it transitions away from traditional licensing and support."
+    },
+    {
+      "simDate": "2024-10-01",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 2.13,
+      "url": "https://fortune.com/crypto/2024/10/08/microstrategy-soars-6-to-hit-highest-stock-price-since-march",
+      "publishedAt": "2024-10-08T19:04:52Z",
+      "quote": "The share price of the largest public corporate holder of Bitcoin hit $190 for the first time since March, marking a six-month high."
+    },
+    {
+      "simDate": "2024-10-01",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 2.78,
+      "url": "https://cnbc.com/2024/10/31/intel-intc-q3-earnings-report-2024.html?doc=108059017",
+      "publishedAt": "2024-10-31T20:06:58Z",
+      "quote": "$13.02 billion expected Intel's revenue declined 6% year over year in the fiscal third quarter, which ended Sept."
+    },
+    {
+      "simDate": "2024-10-01",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 1.62,
+      "url": "https://cnbc.com/2024/10/31/crypto-market-today.html",
+      "publishedAt": "2024-10-31T17:30:00Z",
+      "quote": "Devin Ryan, an analyst at Citizens JMP, chalked it up to a temporary unwind in crypto-related names and called it an opportunity for longer-term focused investors in Coinbase and Robinhood."
+    },
+    {
+      "simDate": "2024-10-08",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -0.97,
+      "url": "https://cnbc.com/2024/10/15/nvidia-record-high-lifts-asian-semiconductor-stocks-.html",
+      "publishedAt": "2024-10-15T03:44:56Z",
+      "quote": "- Stocks tied to Nvidia suppliers and semiconductor related companies rallied in Asia as the bullish investors sentiment spilled over."
+    },
+    {
+      "simDate": "2024-10-08",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 0.06,
+      "url": "https://fool.com/investing/2024/10/28/is-oracle-stock-a-buy-now",
+      "publishedAt": "2024-10-28T22:30:00Z",
+      "quote": "Oracle originally rose to prominence for its database software."
+    },
+    {
+      "simDate": "2024-10-08",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -2.83,
+      "url": "https://cnbc.com/2024/10/31/intel-intc-q3-earnings-report-2024.html?doc=108059017",
+      "publishedAt": "2024-10-31T20:06:58Z",
+      "quote": "$13.02 billion expected Intel's revenue declined 6% year over year in the fiscal third quarter, which ended Sept."
+    },
+    {
+      "simDate": "2024-10-08",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 7.9,
+      "url": "https://theblock.co/news/markets/2024-10-18-coinbase-hut-8-lead-crypto-stocks-higher-as-bitcoin-inches-towards-70000-level-322055",
+      "publishedAt": "2024-10-18T21:28:24Z",
+      "quote": "Bitcoin is on pace for its best weekly performance in over a month, with the world's largest cryptocurrency inching closer to reclaiming the $70,000 level."
+    },
+    {
+      "simDate": "2024-10-08",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 17.09,
+      "url": "https://cnbc.com/2024/10/31/crypto-market-today.html",
+      "publishedAt": "2024-10-31T17:30:00Z",
+      "quote": "Devin Ryan, an analyst at Citizens JMP, chalked it up to a temporary unwind in crypto-related names and called it an opportunity for longer-term focused investors in Coinbase and Robinhood."
+    },
+    {
+      "simDate": "2024-10-15",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 9.11,
+      "url": "https://cnbc.com/2024/10/17/nvidia-stock-rises-to-new-record-exceeding-june-high-as-ai-trade-is-rekindled.html",
+      "publishedAt": "2024-10-17T14:50:12Z",
+      "quote": "- Nvidia's intraday record comes after Taiwan Semiconductor Manufacturing Company, the world's largest chip producer, beat third-quarter earnings estimates and posted a 54% increase in profit."
+    },
+    {
+      "simDate": "2024-10-15",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 0.7,
+      "url": "https://fool.com/investing/2024/10/28/is-oracle-stock-a-buy-now",
+      "publishedAt": "2024-10-28T22:30:00Z",
+      "quote": "Oracle originally rose to prominence for its database software."
+    },
+    {
+      "simDate": "2024-10-15",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -1.15,
+      "url": "https://cnbc.com/2024/10/31/intel-intc-q3-earnings-report-2024.html?doc=108059017",
+      "publishedAt": "2024-10-31T20:06:58Z",
+      "quote": "$13.02 billion expected Intel's revenue declined 6% year over year in the fiscal third quarter, which ended Sept."
+    },
+    {
+      "simDate": "2024-10-15",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 0.48,
+      "url": "https://theblock.co/news/markets/2024-10-18-coinbase-hut-8-lead-crypto-stocks-higher-as-bitcoin-inches-towards-70000-level-322055",
+      "publishedAt": "2024-10-18T21:28:24Z",
+      "quote": "Bitcoin is on pace for its best weekly performance in over a month, with the world's largest cryptocurrency inching closer to reclaiming the $70,000 level."
+    },
+    {
+      "simDate": "2024-10-15",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 7.32,
+      "url": "https://cnbc.com/2024/10/31/crypto-market-today.html",
+      "publishedAt": "2024-10-31T17:30:00Z",
+      "quote": "Devin Ryan, an analyst at Citizens JMP, chalked it up to a temporary unwind in crypto-related names and called it an opportunity for longer-term focused investors in Coinbase and Robinhood."
+    },
+    {
+      "simDate": "2024-10-22",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -1.63,
+      "url": "https://qz.com/nvidia-jensen-huang-design-flaw-blackwell-fault-ai-chip-1851679078",
+      "publishedAt": "2024-10-23T14:19:00Z",
+      "quote": "“It was 100% Nvidia’s fault.” The complexity of the project contributed to the setback."
+    },
+    {
+      "simDate": "2024-10-22",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -1.07,
+      "url": "https://fool.com/investing/2024/10/28/is-oracle-stock-a-buy-now",
+      "publishedAt": "2024-10-28T22:30:00Z",
+      "quote": "Oracle originally rose to prominence for its database software."
+    },
+    {
+      "simDate": "2024-10-22",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 2.23,
+      "url": "https://cnbc.com/2024/10/31/intel-intc-q3-earnings-report-2024.html?doc=108059017",
+      "publishedAt": "2024-10-31T20:06:58Z",
+      "quote": "$13.02 billion expected Intel's revenue declined 6% year over year in the fiscal third quarter, which ended Sept."
+    },
+    {
+      "simDate": "2024-10-22",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 7.96,
+      "url": "https://cointelegraph.com/news/bitcoin-miners-soar-24-percent-macro-conditions-ease?amp;utm_campaign=rss_partner_inbound&amp;utm_medium=rss",
+      "publishedAt": "2024-10-29T01:12:13Z",
+      "quote": "28 as Bitcoin rallied above $70,000 — with an analyst pointing to an increasingly favorable macroeconomic climate and miners’ continued diversification into AI."
+    },
+    {
+      "simDate": "2024-10-22",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 4.24,
+      "url": "https://cnbc.com/2024/10/31/crypto-market-today.html",
+      "publishedAt": "2024-10-31T17:30:00Z",
+      "quote": "Devin Ryan, an analyst at Citizens JMP, chalked it up to a temporary unwind in crypto-related names and called it an opportunity for longer-term focused investors in Coinbase and Robinhood."
+    },
+    {
+      "simDate": "2024-10-29",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -0.95,
+      "url": "https://cnbc.com/2024/12/10/oracle-shares-head-for-worst-day-of-2024-after-q2-earnings-miss.html?doc=108074086",
+      "publishedAt": "2024-12-10T17:30:41Z",
+      "quote": "After the close Monday, Oracle reported adjusted earnings per share for the fiscal second quarter of $1.47, trailing analysts' average estimate by a penny, according to LSEG."
+    },
+    {
+      "simDate": "2024-10-29",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -0.95,
+      "url": "https://cnbc.com/2024/11/21/asian-chip-stocks-slump-as-nvidias-slowing-revenue-growth-worries-investors-.html",
+      "publishedAt": "2024-11-21T04:30:26Z",
+      "quote": "- While Nvidia's third-quarter results exceeded analysts' expectations and delivered a strong forecast for the current quarter, its shares still shed 2.5% in extended trading to roughly $142.20 apiece."
+    },
+    {
+      "simDate": "2024-10-29",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 1.83,
+      "url": "https://cnbc.com/2024/10/31/intel-intc-q3-earnings-report-2024.html?doc=108059017",
+      "publishedAt": "2024-10-31T20:06:58Z",
+      "quote": "$13.02 billion expected Intel's revenue declined 6% year over year in the fiscal third quarter, which ended Sept."
+    },
+    {
+      "simDate": "2024-10-29",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -4.62,
+      "url": "https://finance.yahoo.com/news/why-stocks-bitcoin-universe-soared-052832038.html",
+      "publishedAt": "2024-11-05T05:28:32Z",
+      "quote": "For example, these names in the Bitcoin world posted strong price gains last month."
+    },
+    {
+      "simDate": "2024-10-29",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -11.7,
+      "url": "https://cnbc.com/2024/10/31/crypto-market-today.html",
+      "publishedAt": "2024-10-31T17:30:00Z",
+      "quote": "Devin Ryan, an analyst at Citizens JMP, chalked it up to a temporary unwind in crypto-related names and called it an opportunity for longer-term focused investors in Coinbase and Robinhood."
+    },
+    {
+      "simDate": "2024-11-05",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 5.99,
+      "url": "https://cnbc.com/2024/11/21/nvidia-nvda-stock-slumps-despite-q3-earnings-beat.html",
+      "publishedAt": "2024-11-21T10:03:46Z",
+      "quote": "- Nvidia reported results that beat on both the top and bottom lines, with sales climbing 94% year-on-year to $35.08 billion."
+    },
+    {
+      "simDate": "2024-11-05",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 26.81,
+      "url": "https://cointelegraph.com/news/bitcoin-stock-etf-trading-volumes-soar-record-high?amp;utm_campaign=rss_partner_inbound&amp;utm_medium=rss",
+      "publishedAt": "2024-11-21T22:25:53Z",
+      "quote": "Bitcoin had slightly retraced to $98,075 but was less than 2% from breaching the $100,000 milestone at the time of writing."
+    },
+    {
+      "simDate": "2024-11-05",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 3.6,
+      "url": "https://fool.com/investing/2024/11/26/why-intel-stock-sank-today",
+      "publishedAt": "2024-11-26T22:35:00Z",
+      "quote": "Today's Change (2.12%) $2.51 Current Price $121.01 Intel stock fell today after it was revealed that the company had only received $7.9 billion in direct funding through the CHIPS Act."
+    },
+    {
+      "simDate": "2024-11-05",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 64.53,
+      "url": "https://cointelegraph.com/news/coinbase-stock-breaks-300-first-time-since-2021?amp;utm_campaign=rss_partner_inbound&amp;utm_medium=rss",
+      "publishedAt": "2024-11-11T19:49:47Z",
+      "quote": "“We see Coinbase as a beneficiary of the election results as the firm has been struggling with regulatory pressure from the SEC, with the firm actively fighting the agency in court,” Michale Miller, an equities researcher at Morningstar Inc., said in a Nov."
+    },
+    {
+      "simDate": "2024-11-05",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 10.36,
+      "url": "https://finance.yahoo.com/news/oracle-orcl-rose-earnings-smashed-154859060.html",
+      "publishedAt": "2024-11-25T15:48:59Z",
+      "quote": "Oracle Corporation (NYSE:ORCL) offers products and services that address enterprise information technology environments."
+    },
+    {
+      "simDate": "2024-11-12",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -0.86,
+      "url": "https://cnbc.com/2024/11/21/nvidia-nvda-stock-slumps-despite-q3-earnings-beat.html",
+      "publishedAt": "2024-11-21T10:03:46Z",
+      "quote": "- Nvidia reported results that beat on both the top and bottom lines, with sales climbing 94% year-on-year to $35.08 billion."
+    },
+    {
+      "simDate": "2024-11-12",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -0.36,
+      "url": "https://finance.yahoo.com/news/oracle-orcl-rose-earnings-smashed-154859060.html",
+      "publishedAt": "2024-11-25T15:48:59Z",
+      "quote": "Oracle Corporation (NYSE:ORCL) offers products and services that address enterprise information technology environments."
+    },
+    {
+      "simDate": "2024-11-12",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 4.99,
+      "url": "https://cointelegraph.com/news/bitcoin-stock-etf-trading-volumes-soar-record-high?amp;utm_campaign=rss_partner_inbound&amp;utm_medium=rss",
+      "publishedAt": "2024-11-21T22:25:53Z",
+      "quote": "Bitcoin had slightly retraced to $98,075 but was less than 2% from breaching the $100,000 milestone at the time of writing."
+    },
+    {
+      "simDate": "2024-11-12",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 0.17,
+      "url": "https://fool.com/investing/2024/11/26/why-intel-stock-sank-today",
+      "publishedAt": "2024-11-26T22:35:00Z",
+      "quote": "Today's Change (2.12%) $2.51 Current Price $121.01 Intel stock fell today after it was revealed that the company had only received $7.9 billion in direct funding through the CHIPS Act."
+    },
+    {
+      "simDate": "2024-11-12",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 1.7,
+      "url": "https://nasdaq.com/articles/why-coinbase-stock-soared-65-november",
+      "publishedAt": "2024-12-03T00:00:00Z",
+      "quote": "Crypto prices soared, an action that usually coincides with trading volume and leads investors to pile into Coinbase stock."
+    },
+    {
+      "simDate": "2024-11-19",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -6.86,
+      "url": "https://cnbc.com/2024/11/21/nvidia-nvda-stock-slumps-despite-q3-earnings-beat.html",
+      "publishedAt": "2024-11-21T10:03:46Z",
+      "quote": "- Nvidia reported results that beat on both the top and bottom lines, with sales climbing 94% year-on-year to $35.08 billion."
+    },
+    {
+      "simDate": "2024-11-19",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -9.64,
+      "url": "https://nasdaq.com/articles/why-coinbase-stock-soared-65-november",
+      "publishedAt": "2024-12-03T00:00:00Z",
+      "quote": "Crypto prices soared, an action that usually coincides with trading volume and leads investors to pile into Coinbase stock."
+    },
+    {
+      "simDate": "2024-11-19",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -0.39,
+      "url": "https://cointelegraph.com/news/bitcoin-stock-etf-trading-volumes-soar-record-high?amp;utm_campaign=rss_partner_inbound&amp;utm_medium=rss",
+      "publishedAt": "2024-11-21T22:25:53Z",
+      "quote": "Bitcoin had slightly retraced to $98,075 but was less than 2% from breaching the $100,000 milestone at the time of writing."
+    },
+    {
+      "simDate": "2024-11-19",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -0.62,
+      "url": "https://fool.com/investing/2024/11/26/why-intel-stock-sank-today",
+      "publishedAt": "2024-11-26T22:35:00Z",
+      "quote": "Today's Change (2.12%) $2.51 Current Price $121.01 Intel stock fell today after it was revealed that the company had only received $7.9 billion in direct funding through the CHIPS Act."
+    },
+    {
+      "simDate": "2024-11-19",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 0.78,
+      "url": "https://finance.yahoo.com/news/oracle-orcl-rose-earnings-smashed-154859060.html",
+      "publishedAt": "2024-11-25T15:48:59Z",
+      "quote": "Oracle Corporation (NYSE:ORCL) offers products and services that address enterprise information technology environments."
+    },
+    {
+      "simDate": "2024-11-26",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 2.44,
+      "url": "https://finance.yahoo.com/news/nvidia-stock-eyes-record-high-ahead-of-ceo-jensen-huangs-ces-keynote-170003126.html",
+      "publishedAt": "2025-01-06T21:09:55Z",
+      "quote": "Shares rose more than 3% to $149.43 — north of Nvidia's previous record closing price of $148.88 per share on Nov."
+    },
+    {
+      "simDate": "2024-11-26",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -3.93,
+      "url": "https://finance.yahoo.com/news/oracle-orcl-q2-earnings-revenues-221504585.html",
+      "publishedAt": "2024-12-09T22:15:04Z",
+      "quote": "Oracle , which belongs to the Zacks Computer - Software industry, posted revenues of $14.06 billion for the quarter ended November 2024, missing the Zacks Consensus Estimate by 0.46%."
+    },
+    {
+      "simDate": "2024-11-26",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -6.57,
+      "url": "https://fool.com/investing/2024/11/28/is-intel-stock-a-buy-now",
+      "publishedAt": "2024-11-28T10:30:00Z",
+      "quote": "Intel expects the foundry business's operating loss to improve next year as it moves to new nodes with better cost structures and realizes cost savings from its restructuring plans."
+    },
+    {
+      "simDate": "2024-11-26",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 4.37,
+      "url": "https://cnbc.com/2024/11/29/bitcoin-heads-for-nearly-40percent-november-gain-as-it-edges-closer-toward-100000.html",
+      "publishedAt": "2024-11-29T15:48:44Z",
+      "quote": "Bitcoin is on pace to post a 38% gain for November, according to Coin Metrics, which would make the month its best since February, when it gained 45% following the launch of spot bitcoin ETFs."
+    },
+    {
+      "simDate": "2024-11-26",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 5.48,
+      "url": "https://nasdaq.com/articles/why-coinbase-stock-soared-65-november",
+      "publishedAt": "2024-12-03T00:00:00Z",
+      "quote": "Crypto prices soared, an action that usually coincides with trading volume and leads investors to pile into Coinbase stock."
+    },
+    {
+      "simDate": "2024-12-03",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -3.69,
+      "url": "https://cnbc.com/2024/12/16/nvidia-falls-into-correction-territory-down-more-than-10percent-from-its-record-close.html",
+      "publishedAt": "2024-12-16T17:06:12Z",
+      "quote": "\"You need Nvidia, and you need their chips for infrastructure,\" said Keith Lerner, co-chief investment officer at Truist."
+    },
+    {
+      "simDate": "2024-12-03",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -2.82,
+      "url": "https://cnbc.com/2024/12/10/oracle-shares-head-for-worst-day-of-2024-after-q2-earnings-miss.html",
+      "publishedAt": "2024-12-10T17:30:41Z",
+      "quote": "After the close Monday, Oracle reported adjusted earnings per share for the fiscal second quarter of $1.47, trailing analysts' average estimate by a penny, according to LSEG."
+    },
+    {
+      "simDate": "2024-12-03",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -2.24,
+      "url": "https://theblock.co/news/business/2024-12-09-needham-raises-coinbase-stocks-price-target-to-420-a-share-amid-altcoin-trading-spike-330021",
+      "publishedAt": "2024-12-09T18:16:40Z",
+      "quote": "Investing in Coinbase is seen by many investors as a way to indirectly bet on crypto."
+    },
+    {
+      "simDate": "2024-12-03",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 0.7,
+      "url": "https://cnbc.com/2024/12/23/microstrategy-rides-red-sweep-to-477percent-gain-in-2024-top-tech-stock.html",
+      "publishedAt": "2024-12-23T12:00:01Z",
+      "quote": "- Of the 439,000 bitcoins the company owns, more than one-third have been purchased since the election."
+    },
+    {
+      "simDate": "2024-12-03",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -10.28,
+      "url": "https://bloomberg.com/news/articles/2024-12-06/intel-s-lack-of-a-clear-plan-makes-wall-street-even-more-bearish",
+      "publishedAt": "2024-12-06T11:16:49Z",
+      "quote": "The stock fell 13% in the five days ending Friday, notching its worst week in three months after Intel abruptly announced that Pat Gelsinger was leaving and named two co-CEOs to run the business until it finds a permanent replacement."
+    },
+    {
+      "simDate": "2024-12-10",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -3.46,
+      "url": "https://cnbc.com/2024/12/16/nvidia-falls-into-correction-territory-down-more-than-10percent-from-its-record-close.html",
+      "publishedAt": "2024-12-16T17:06:12Z",
+      "quote": "\"You need Nvidia, and you need their chips for infrastructure,\" said Keith Lerner, co-chief investment officer at Truist."
+    },
+    {
+      "simDate": "2024-12-10",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -4.52,
+      "url": "https://cnbc.com/2024/12/10/jim-cramer-suggests-oracle-bought-on-weakness-c3ai-sold-into-strength.html?doc=108074642",
+      "publishedAt": "2024-12-11T00:09:14Z",
+      "quote": "- \"I'd be a buyer of Oracle after this pullback, because the most important parts of the business are still doing great,\" he said."
+    },
+    {
+      "simDate": "2024-12-10",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 1.39,
+      "url": "https://cnbc.com/2024/12/31/silicon-valley-turn-of-fortune-intel-worst-year-broadcom-record-gain.html",
+      "publishedAt": "2024-12-31T13:00:01Z",
+      "quote": "- The driving force behind the diverging narratives was artificial intelligence."
+    },
+    {
+      "simDate": "2024-12-10",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 3.05,
+      "url": "https://theblock.co/news/business/2024-12-19-ark-invest-sells-coinbase-powell-speech-331644",
+      "publishedAt": "2024-12-19T11:35:59Z",
+      "quote": "Ark Invest offloaded 13,780 Coinbase shares — worth $3.9 million — from its Fintech Innovation exchange-traded fund (ARKF) on Wednesday amid a 10% drop in COIN’s price following The Federal Reserve’s more hawkish stance."
+    },
+    {
+      "simDate": "2024-12-10",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 9.79,
+      "url": "https://cnbc.com/2024/12/23/microstrategy-rides-red-sweep-to-477percent-gain-in-2024-top-tech-stock.html",
+      "publishedAt": "2024-12-23T12:00:01Z",
+      "quote": "- Of the 439,000 bitcoins the company owns, more than one-third have been purchased since the election."
+    },
+    {
+      "simDate": "2024-12-17",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 7.54,
+      "url": "https://benzinga.com/markets/24/12/42548383/jim-cramer-signals-potential-bottom-for-nvidia-at-127-after-predicting-vicious-reversal-earlier",
+      "publishedAt": "2024-12-18T10:23:13Z",
+      "quote": "What Happened: \"We may have hit a possible crescendo for Nvidia's stock when it hit the $127 mark."
+    },
+    {
+      "simDate": "2024-12-17",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 1,
+      "url": "https://barchart.com/story/news/30166677/oracle-stock-is-off-its-highs-and-could-be-cheap-here",
+      "publishedAt": "2024-12-22T15:30:02Z",
+      "quote": "That can be seen in the table below which Oracle provided in its press release."
+    },
+    {
+      "simDate": "2024-12-17",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -0.2,
+      "url": "https://cnbc.com/2024/12/31/silicon-valley-turn-of-fortune-intel-worst-year-broadcom-record-gain.html",
+      "publishedAt": "2024-12-31T13:00:01Z",
+      "quote": "- The driving force behind the diverging narratives was artificial intelligence."
+    },
+    {
+      "simDate": "2024-12-17",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -10.27,
+      "url": "https://theblock.co/news/business/2024-12-19-ark-invest-sells-coinbase-powell-speech-331644",
+      "publishedAt": "2024-12-19T11:35:59Z",
+      "quote": "Ark Invest offloaded 13,780 Coinbase shares — worth $3.9 million — from its Fintech Innovation exchange-traded fund (ARKF) on Wednesday amid a 10% drop in COIN’s price following The Federal Reserve’s more hawkish stance."
+    },
+    {
+      "simDate": "2024-12-17",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -7.03,
+      "url": "https://cnbc.com/2024/12/23/microstrategy-rides-red-sweep-to-477percent-gain-in-2024-top-tech-stock.html",
+      "publishedAt": "2024-12-23T12:00:01Z",
+      "quote": "- Of the 439,000 bitcoins the company owns, more than one-third have been purchased since the election."
+    },
+    {
+      "simDate": "2024-12-24",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -4.23,
+      "url": "https://moneymorning.com/2024/12/31/nvidia-faces-critical-130-support-bullish-targets-and-correction-risks",
+      "publishedAt": "2024-12-31T18:43:13Z",
+      "quote": "In November, NVIDIA provided positive operating results from its recent operating quarter."
+    },
+    {
+      "simDate": "2024-12-24",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -2.78,
+      "url": "https://cdn1.benzinga.com/markets/24/12/42698903/larry-ellisons-wealth-soars-by-75b-trailing-only-elon-musk-and-jeff-bezos-as-oracle-posts-its-biggest-sto",
+      "publishedAt": "2024-12-27T10:50:35Z",
+      "quote": "Oracle’s success is linked to its strategic moves in the AI sector, leveraging its cloud infrastructure technology."
+    },
+    {
+      "simDate": "2024-12-24",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -1.72,
+      "url": "https://cnbc.com/2024/12/31/silicon-valley-turn-of-fortune-intel-worst-year-broadcom-record-gain.html",
+      "publishedAt": "2024-12-31T13:00:01Z",
+      "quote": "- The driving force behind the diverging narratives was artificial intelligence."
+    },
+    {
+      "simDate": "2024-12-24",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -11.2,
+      "url": "https://finance.yahoo.com/news/where-coinbase-global-stock-1-221400005.html",
+      "publishedAt": "2025-04-09T22:14:00Z",
+      "quote": "But after Coinbase's stock hit that three-year high, it plunged back to about $160."
+    },
+    {
+      "simDate": "2024-12-24",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -5.32,
+      "url": "https://cointelegraph.com/news/michael-saylor-microstrategy-mstr-stock-price-plunge-bitcoin-purchase-announcement?amp;utm_campaign=rss_partner_inbound&amp;utm_medium=rss",
+      "publishedAt": "2024-12-31T03:38:18Z",
+      "quote": "The latest Bitcoin (BTC) purchase marks the eighth consecutive week the business intelligence firm has purchased Bitcoin."
+    },
+    {
+      "simDate": "2024-12-31",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -2.77,
+      "url": "https://straitstimes.com/business/companies-markets/oracle-shares-plunge-on-mounting-ai-spending",
+      "publishedAt": "2025-12-12T00:19:00Z",
+      "quote": "Oracle now expects capital expenditures will reach about US$50 billion in the fiscal year ending in May 2026 – a US$15 billion increase from its September forecast – executives said on a conference call after its second-quarter results were released."
+    },
+    {
+      "simDate": "2024-12-31",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 4.36,
+      "url": "https://finance.yahoo.com/news/nvidia-bounces-back-wall-street-165032030.html",
+      "publishedAt": "2025-01-03T16:50:32Z",
+      "quote": "The gains follow a late-2024 sell-off marked by significant declines in major tech companies absent a normal \"Santa Claus rally.\" Nvidia's stock declined 4% between December 24 and December 31; Tesla's (TSLA) plunged 13%."
+    },
+    {
+      "simDate": "2024-12-31",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 6.46,
+      "url": "https://finance.yahoo.com/news/where-coinbase-global-stock-1-221400005.html",
+      "publishedAt": "2025-04-09T22:14:00Z",
+      "quote": "But after Coinbase's stock hit that three-year high, it plunged back to about $160."
+    },
+    {
+      "simDate": "2024-12-31",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 3.74,
+      "url": "https://finance.yahoo.com/news/bitcoin-slips-december-investors-cash-071953175.html",
+      "publishedAt": "2025-01-01T13:26:06Z",
+      "quote": "The group of a dozen Bitcoin exchange-traded funds in the US saw a net outflow of about $1.8 billion since Dec."
+    },
+    {
+      "simDate": "2024-12-31",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -0.2,
+      "url": "https://finance.yahoo.com/news/intel-intc-beats-q4-earnings-221504157.html",
+      "publishedAt": "2025-01-30T22:15:04Z",
+      "quote": "Intel , which belongs to the Zacks Semiconductor - General industry, posted revenues of $14.26 billion for the quarter ended December 2024, surpassing the Zacks Consensus Estimate by 3.49%."
+    },
+    {
+      "simDate": "2025-01-07",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -5.98,
+      "url": "https://cnbc.com/2025/01/27/nvidia-sheds-almost-600-billion-in-market-cap-biggest-drop-ever.html",
+      "publishedAt": "2025-01-27T21:08:17Z",
+      "quote": "history Key Points - Nvidia shares plunged 17% on Monday, resulting in a market cap loss of close to $600 billion, the biggest drop ever for a U.S."
+    },
+    {
+      "simDate": "2025-01-07",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -4.05,
+      "url": "https://reuters.com/technology/intel-rises-revenue-beat-ceo-hunt-dominates-investor-focus-2025-01-31",
+      "publishedAt": "2025-01-31T11:18:38Z",
+      "quote": "\"At this point bad results from Intel no longer burn the way they used to as investors are likely growing numb to the company's travails,\" Bernstein strategists said in a note."
+    },
+    {
+      "simDate": "2025-01-07",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -3.39,
+      "url": "https://fortune.com/crypto/2025/01/08/coinbase-legal-victory-sec-failla-paul-grewal-gary-gensler-crypto",
+      "publishedAt": "2025-01-08T15:10:23Z",
+      "quote": "crypto exchange Coinbase won its latest legal battle against the Securities and Exchange Commission, as U.S District Judge Katherine Failla ruled the company can take a closely watched case—which turns on which cryptocurrencies are securities—directly to the U.S."
+    },
+    {
+      "simDate": "2025-01-07",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -3.29,
+      "url": "https://cnbc.com/2025/01/21/oracle-shares-surge-on-involvement-in-us-ai-infrastructure-initiative.html",
+      "publishedAt": "2025-01-21T18:22:11Z",
+      "quote": "- One of Oracle's major customer wins last year was OpenAI, which needs graphics processing units to train and run artificial intelligence models."
+    },
+    {
+      "simDate": "2025-01-07",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -0.4,
+      "url": "https://cnbc.com/2025/01/27/crypto-market-today.html",
+      "publishedAt": "2025-01-27T12:19:16Z",
+      "quote": "While the latter would involve actively buying bitcoin in regular installments, a stockpile would simply not sell any of the bitcoin currently held by the U.S."
+    },
+    {
+      "simDate": "2025-01-14",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 6.88,
+      "url": "https://cnbc.com/2025/01/27/nvidia-sheds-almost-600-billion-in-market-cap-biggest-drop-ever.html",
+      "publishedAt": "2025-01-27T21:08:17Z",
+      "quote": "history Key Points - Nvidia shares plunged 17% on Monday, resulting in a market cap loss of close to $600 billion, the biggest drop ever for a U.S."
+    },
+    {
+      "simDate": "2025-01-14",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 10.4,
+      "url": "https://cnbc.com/2025/01/21/oracle-shares-surge-on-involvement-in-us-ai-infrastructure-initiative.html",
+      "publishedAt": "2025-01-21T18:22:11Z",
+      "quote": "- One of Oracle's major customer wins last year was OpenAI, which needs graphics processing units to train and run artificial intelligence models."
+    },
+    {
+      "simDate": "2025-01-14",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 15.2,
+      "url": "https://markets.businessinsider.com/news/stocks/mizuho-upgrades-coinbase-to-neutral-on-correlation-to-bitcoin-price-1034282288",
+      "publishedAt": "2025-01-29T10:00:11Z",
+      "quote": "Bitcoin price and Coinbase shares are highly correlated, the analyst tells investors in a research note."
+    },
+    {
+      "simDate": "2025-01-14",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 9.96,
+      "url": "https://cnbc.com/2025/01/27/crypto-market-today.html",
+      "publishedAt": "2025-01-27T12:19:16Z",
+      "quote": "While the latter would involve actively buying bitcoin in regular installments, a stockpile would simply not sell any of the bitcoin currently held by the U.S."
+    },
+    {
+      "simDate": "2025-01-14",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 13.39,
+      "url": "https://reuters.com/technology/intel-rises-revenue-beat-ceo-hunt-dominates-investor-focus-2025-01-31",
+      "publishedAt": "2025-01-31T11:18:38Z",
+      "quote": "\"At this point bad results from Intel no longer burn the way they used to as investors are likely growing numb to the company's travails,\" Bernstein strategists said in a note."
+    },
+    {
+      "simDate": "2025-01-21",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -8.41,
+      "url": "https://cnbc.com/2025/01/27/nvidia-sheds-almost-600-billion-in-market-cap-biggest-drop-ever.html",
+      "publishedAt": "2025-01-27T21:08:17Z",
+      "quote": "history Key Points - Nvidia shares plunged 17% on Monday, resulting in a market cap loss of close to $600 billion, the biggest drop ever for a U.S."
+    },
+    {
+      "simDate": "2025-01-21",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -4.97,
+      "url": "https://fortune.com/2025/12/11/oracle-earnings-stock-falls-11-percent-why-investors-disappointed-data-centers-cloud",
+      "publishedAt": "2025-12-11T16:50:18Z",
+      "quote": "Oracle’s stock had already lost about a third of its value through Wednesday’s close since a record high on Sept."
+    },
+    {
+      "simDate": "2025-01-21",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -9.05,
+      "url": "https://reuters.com/technology/intel-rises-revenue-beat-ceo-hunt-dominates-investor-focus-2025-01-31",
+      "publishedAt": "2025-01-31T11:18:38Z",
+      "quote": "\"At this point bad results from Intel no longer burn the way they used to as investors are likely growing numb to the company's travails,\" Bernstein strategists said in a note."
+    },
+    {
+      "simDate": "2025-01-21",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -4.2,
+      "url": "https://markets.businessinsider.com/news/stocks/mizuho-upgrades-coinbase-to-neutral-on-correlation-to-bitcoin-price-1034282288",
+      "publishedAt": "2025-01-29T10:00:11Z",
+      "quote": "Bitcoin price and Coinbase shares are highly correlated, the analyst tells investors in a research note."
+    },
+    {
+      "simDate": "2025-01-21",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -4.54,
+      "url": "https://cnbc.com/2025/01/27/crypto-market-today.html",
+      "publishedAt": "2025-01-27T12:19:16Z",
+      "quote": "While the latter would involve actively buying bitcoin in regular installments, a stockpile would simply not sell any of the bitcoin currently held by the U.S."
+    },
+    {
+      "simDate": "2025-01-28",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -8.02,
+      "url": "https://fool.com/investing/2025/02/04/why-nvidia-stock-lost-11-in-january",
+      "publishedAt": "2025-02-04T15:35:31Z",
+      "quote": "- Nvidia called it an \"excellent AI advancement.\" - The implications for Nvidia are still unclear."
+    },
+    {
+      "simDate": "2025-01-28",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 2.37,
+      "url": "https://fortune.com/2025/12/11/oracle-earnings-stock-falls-11-percent-why-investors-disappointed-data-centers-cloud",
+      "publishedAt": "2025-12-11T16:50:18Z",
+      "quote": "Oracle’s stock had already lost about a third of its value through Wednesday’s close since a record high on Sept."
+    },
+    {
+      "simDate": "2025-01-28",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -2.58,
+      "url": "https://reuters.com/technology/intel-rises-revenue-beat-ceo-hunt-dominates-investor-focus-2025-01-31",
+      "publishedAt": "2025-01-31T11:18:38Z",
+      "quote": "\"At this point bad results from Intel no longer burn the way they used to as investors are likely growing numb to the company's travails,\" Bernstein strategists said in a note."
+    },
+    {
+      "simDate": "2025-01-28",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -0.51,
+      "url": "https://markets.businessinsider.com/news/stocks/mizuho-upgrades-coinbase-to-neutral-on-correlation-to-bitcoin-price-1034282288",
+      "publishedAt": "2025-01-29T10:00:11Z",
+      "quote": "Bitcoin price and Coinbase shares are highly correlated, the analyst tells investors in a research note."
+    },
+    {
+      "simDate": "2025-01-28",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -3.42,
+      "url": "https://theblock.co/news/markets/2025-01-31-bitcoin-and-us-stocks-gain-as-pce-inflation-meets-expectations-338263",
+      "publishedAt": "2025-01-31T17:10:02Z",
+      "quote": "equities also rose, with Wall Street’s main indexes gaining following positive sentiment on PCE data and Thursday’s strong earnings report from Apple."
+    },
+    {
+      "simDate": "2025-02-04",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 11.93,
+      "url": "https://cnbc.com/2025/02/27/nvidia-bounced-from-the-3-trillion-market-cap-club-after-stock-drop.html",
+      "publishedAt": "2025-02-27T22:13:24Z",
+      "quote": "- Nvidia shares slumped more than 8% on Thursday, a day after the company reported earnings."
+    },
+    {
+      "simDate": "2025-02-04",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 5.54,
+      "url": "https://fool.com/investing/2025/02/28/is-oracle-stock-a-buy",
+      "publishedAt": "2025-02-28T22:15:00Z",
+      "quote": "This project plans to invest $500 billion into the nation's AI infrastructure, providing a tailwind to Oracle's revenue growth."
+    },
+    {
+      "simDate": "2025-02-04",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 8.71,
+      "url": "https://cnbc.com/2025/02/18/intel-shares-pop-10percent-on-report-of-broadcom-and-taiwan-semi-deals.html",
+      "publishedAt": "2025-02-18T18:01:50Z",
+      "quote": "- Intel has shed billions in market value as it fell behind on the artificial intelligence tailwinds that have swept up the broader semiconductor sector."
+    },
+    {
+      "simDate": "2025-02-04",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -4.81,
+      "url": "https://cnbc.com/2025/02/21/coinbase-says-the-sec-has-agreed-to-end-enforcement-case-against-crypto-exchange.html",
+      "publishedAt": "2025-02-21T13:16:50Z",
+      "quote": "- In 2023, the SEC charged Coinbase with operating an unregistered securities exchange and for failing to properly register its crypto staking program."
+    },
+    {
+      "simDate": "2025-02-04",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -2.17,
+      "url": "https://cointelegraph.com/news/microstrategy-stock-down-16-ytd-amid-bitcoin-rout?amp;utm_campaign=rss_partner_inbound&amp;utm_medium=rss",
+      "publishedAt": "2025-02-25T20:22:58Z",
+      "quote": "The stock’s abrupt sell-off foregrounds longstanding questions about the sustainability of its Bitcoin buying spree."
+    },
+    {
+      "simDate": "2025-02-11",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 4.97,
+      "url": "https://cnbc.com/2025/02/27/nvidia-bounced-from-the-3-trillion-market-cap-club-after-stock-drop.html",
+      "publishedAt": "2025-02-27T22:13:24Z",
+      "quote": "- Nvidia shares slumped more than 8% on Thursday, a day after the company reported earnings."
+    },
+    {
+      "simDate": "2025-02-11",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 1.47,
+      "url": "https://fool.com/investing/2025/02/28/is-oracle-stock-a-buy",
+      "publishedAt": "2025-02-28T22:15:00Z",
+      "quote": "This project plans to invest $500 billion into the nation's AI infrastructure, providing a tailwind to Oracle's revenue growth."
+    },
+    {
+      "simDate": "2025-02-11",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 30.62,
+      "url": "https://cnbc.com/2025/02/18/intel-shares-pop-10percent-on-report-of-broadcom-and-taiwan-semi-deals.html",
+      "publishedAt": "2025-02-18T18:01:50Z",
+      "quote": "- Intel has shed billions in market value as it fell behind on the artificial intelligence tailwinds that have swept up the broader semiconductor sector."
+    },
+    {
+      "simDate": "2025-02-11",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -0.85,
+      "url": "https://cnbc.com/2025/02/21/coinbase-says-the-sec-has-agreed-to-end-enforcement-case-against-crypto-exchange.html",
+      "publishedAt": "2025-02-21T13:16:50Z",
+      "quote": "- In 2023, the SEC charged Coinbase with operating an unregistered securities exchange and for failing to properly register its crypto staking program."
+    },
+    {
+      "simDate": "2025-02-11",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -0.22,
+      "url": "https://cointelegraph.com/news/microstrategy-stock-down-16-ytd-amid-bitcoin-rout?amp;utm_campaign=rss_partner_inbound&amp;utm_medium=rss",
+      "publishedAt": "2025-02-25T20:22:58Z",
+      "quote": "The stock’s abrupt sell-off foregrounds longstanding questions about the sustainability of its Bitcoin buying spree."
+    },
+    {
+      "simDate": "2025-02-18",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -9.16,
+      "url": "https://cnbc.com/2025/02/27/nvidia-bounced-from-the-3-trillion-market-cap-club-after-stock-drop.html",
+      "publishedAt": "2025-02-27T22:13:24Z",
+      "quote": "- Nvidia shares slumped more than 8% on Thursday, a day after the company reported earnings."
+    },
+    {
+      "simDate": "2025-02-18",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -6.26,
+      "url": "https://fool.com/investing/2025/02/28/is-oracle-stock-a-buy",
+      "publishedAt": "2025-02-28T22:15:00Z",
+      "quote": "This project plans to invest $500 billion into the nation's AI infrastructure, providing a tailwind to Oracle's revenue growth."
+    },
+    {
+      "simDate": "2025-02-18",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -16.06,
+      "url": "https://cnbc.com/2025/02/28/intel-delays-ohio-plant-opening-to-2030-production-was-to-start-2026.html",
+      "publishedAt": "2025-02-28T21:02:02Z",
+      "quote": "- Intel said it won't complete construction on the first plant until 2030, starting operations that year or the next."
+    },
+    {
+      "simDate": "2025-02-18",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -19.7,
+      "url": "https://cnbc.com/2025/02/21/coinbase-says-the-sec-has-agreed-to-end-enforcement-case-against-crypto-exchange.html",
+      "publishedAt": "2025-02-21T13:16:50Z",
+      "quote": "- In 2023, the SEC charged Coinbase with operating an unregistered securities exchange and for failing to properly register its crypto staking program."
+    },
+    {
+      "simDate": "2025-02-18",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -7.12,
+      "url": "https://cointelegraph.com/news/microstrategy-stock-down-16-ytd-amid-bitcoin-rout?amp;utm_campaign=rss_partner_inbound&amp;utm_medium=rss",
+      "publishedAt": "2025-02-25T20:22:58Z",
+      "quote": "The stock’s abrupt sell-off foregrounds longstanding questions about the sustainability of its Bitcoin buying spree."
+    },
+    {
+      "simDate": "2025-02-25",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -8.4,
+      "url": "https://cnbc.com/2025/02/27/nvidia-bounced-from-the-3-trillion-market-cap-club-after-stock-drop.html",
+      "publishedAt": "2025-02-27T22:13:24Z",
+      "quote": "- Nvidia shares slumped more than 8% on Thursday, a day after the company reported earnings."
+    },
+    {
+      "simDate": "2025-02-25",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -6.57,
+      "url": "https://fool.com/investing/2025/02/28/is-oracle-stock-a-buy",
+      "publishedAt": "2025-02-28T22:15:00Z",
+      "quote": "This project plans to invest $500 billion into the nation's AI infrastructure, providing a tailwind to Oracle's revenue growth."
+    },
+    {
+      "simDate": "2025-02-25",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 0.03,
+      "url": "https://fortune.com/crypto/2025/02/28/coinbase-robinhood-stock-slides-bitcoin-drops-amid-macro-downturn",
+      "publishedAt": "2025-02-28T16:44:12Z",
+      "quote": "The steep fall in Coinbase’s stock comes as an abrupt reversal for the crypto company after its share prices roared to an all-time high of $343 in December."
+    },
+    {
+      "simDate": "2025-02-25",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -1.71,
+      "url": "https://fortune.com/crypto/2025/02/28/coinbase-robinhood-stock-slides-bitcoin-drops-amid-macro-downturn",
+      "publishedAt": "2025-02-28T16:44:12Z",
+      "quote": "plummeted by almost one-third over the past two weeks to a low of about $201 when markets opened on Friday."
+    },
+    {
+      "simDate": "2025-02-25",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -7.22,
+      "url": "https://cnbc.com/2025/02/28/intel-delays-ohio-plant-opening-to-2030-production-was-to-start-2026.html",
+      "publishedAt": "2025-02-28T21:02:02Z",
+      "quote": "- Intel said it won't complete construction on the first plant until 2030, starting operations that year or the next."
+    },
+    {
+      "simDate": "2025-03-04",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -6.23,
+      "url": "https://cnbc.com/2025/03/26/cramer-tells-nvidia-investors-to-prepare-for-turbulence.html",
+      "publishedAt": "2025-03-26T23:01:47Z",
+      "quote": "- \"Nvidia's the linchpin of this group, and the pin is failing,\" he said."
+    },
+    {
+      "simDate": "2025-03-04",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -8.44,
+      "url": "https://cnbc.com/2025/03/10/oracle-orcl-q3-earnings-report-2025.html",
+      "publishedAt": "2025-03-10T20:42:24Z",
+      "quote": "- Oracle said revenue in its cloud infrastructure unit increased 49% from a year earlier to $2.7 billion."
+    },
+    {
+      "simDate": "2025-03-04",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -5,
+      "url": "https://cnbc.com/2025/03/26/gamestops-crypto-pivot-boosts-shares-of-one-time-retail-investor-favorite.html",
+      "publishedAt": "2025-03-27T01:28:20Z",
+      "quote": "The company's shares, however, dropped 5.5% in post market trade after announcing an offering of $1.3 billion 5-year convertible notes to fund the bitcoin purchase."
+    },
+    {
+      "simDate": "2025-03-04",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -9.81,
+      "url": "https://bloomberg.com/news/articles/2025-03-31/coinbase-shares-head-for-worst-quarter-since-ftx-collapse-as-crypto-slumps",
+      "publishedAt": "2025-03-31T13:51:24Z",
+      "quote": "Coinbase fell 31% in the worst quarterly performance since FTX collapsed near the end of 2022."
+    },
+    {
+      "simDate": "2025-03-04",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -7.27,
+      "url": "https://cnbc.com/2025/03/13/intel-pops-after-naming-new-ceo-wall-street-backs-turnaround-effort.html",
+      "publishedAt": "2025-03-13T13:04:32Z",
+      "quote": "The news brings an end to a tumultuous period for the once-iconic American semiconductor company that has shed billions in market value as it largely sits out the artificial intelligence boom that has lifted the broader industry."
+    },
+    {
+      "simDate": "2025-03-11",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -5.5,
+      "url": "https://bloomberg.com/news/articles/2025-03-31/coinbase-shares-head-for-worst-quarter-since-ftx-collapse-as-crypto-slumps",
+      "publishedAt": "2025-03-31T13:51:24Z",
+      "quote": "Coinbase fell 31% in the worst quarterly performance since FTX collapsed near the end of 2022."
+    },
+    {
+      "simDate": "2025-03-11",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 31.04,
+      "url": "https://cnbc.com/2025/03/13/intel-pops-after-naming-new-ceo-wall-street-backs-turnaround-effort.html",
+      "publishedAt": "2025-03-13T13:04:32Z",
+      "quote": "The news brings an end to a tumultuous period for the once-iconic American semiconductor company that has shed billions in market value as it largely sits out the artificial intelligence boom that has lifted the broader industry."
+    },
+    {
+      "simDate": "2025-03-11",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 6.14,
+      "url": "https://cnbc.com/2025/03/26/cramer-tells-nvidia-investors-to-prepare-for-turbulence.html",
+      "publishedAt": "2025-03-26T23:01:47Z",
+      "quote": "- \"Nvidia's the linchpin of this group, and the pin is failing,\" he said."
+    },
+    {
+      "simDate": "2025-03-11",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -0.17,
+      "url": "https://cnbc.com/2025/03/26/gamestops-crypto-pivot-boosts-shares-of-one-time-retail-investor-favorite.html",
+      "publishedAt": "2025-03-27T01:28:20Z",
+      "quote": "The company's shares, however, dropped 5.5% in post market trade after announcing an offering of $1.3 billion 5-year convertible notes to fund the bitcoin purchase."
+    },
+    {
+      "simDate": "2025-03-11",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 3.66,
+      "url": "https://fool.com/investing/2025/03/23/prediction-oracle-stock-could-surge-by-200-in-the",
+      "publishedAt": "2025-03-23T19:52:00Z",
+      "quote": "- Oracle sees faster growth over the next few years thanks to its huge remaining performance obligations and its focus on increasing capacity."
+    },
+    {
+      "simDate": "2025-03-18",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 4.56,
+      "url": "https://euronews.com/2025/03/19/nvidia-shares-fall-following-new-ai-chip-announcements",
+      "publishedAt": "2025-03-19T06:41:08Z",
+      "quote": "On Tuesday, Nvidia announced its new generation of artificial intelligence (AI) chips, designed to power future advancements in robotics and self-driving cars at the annual (GTC) in San Jose, California."
+    },
+    {
+      "simDate": "2025-03-18",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 3,
+      "url": "https://fool.com/investing/2025/03/23/prediction-oracle-stock-could-surge-by-200-in-the",
+      "publishedAt": "2025-03-23T19:52:00Z",
+      "quote": "- Oracle sees faster growth over the next few years thanks to its huge remaining performance obligations and its focus on increasing capacity."
+    },
+    {
+      "simDate": "2025-03-18",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -6.64,
+      "url": "https://fool.com/investing/2025/03/19/why-intel-stock-is-sinking-today",
+      "publishedAt": "2025-03-19T19:36:08Z",
+      "quote": "- Some investors have been hoping that TSMC will either buy or help run Intel's foundry unit."
+    },
+    {
+      "simDate": "2025-03-18",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 12.75,
+      "url": "https://bloomberg.com/news/articles/2025-03-31/coinbase-shares-head-for-worst-quarter-since-ftx-collapse-as-crypto-slumps",
+      "publishedAt": "2025-03-31T13:51:24Z",
+      "quote": "Coinbase fell 31% in the worst quarterly performance since FTX collapsed near the end of 2022."
+    },
+    {
+      "simDate": "2025-03-18",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 5.75,
+      "url": "https://cnbc.com/2025/03/26/gamestops-crypto-pivot-boosts-shares-of-one-time-retail-investor-favorite.html",
+      "publishedAt": "2025-03-27T01:28:20Z",
+      "quote": "The company's shares, however, dropped 5.5% in post market trade after announcing an offering of $1.3 billion 5-year convertible notes to fund the bitcoin purchase."
+    },
+    {
+      "simDate": "2025-03-25",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -8.73,
+      "url": "https://cnbc.com/2025/03/26/cramer-tells-nvidia-investors-to-prepare-for-turbulence.html",
+      "publishedAt": "2025-03-26T23:01:47Z",
+      "quote": "- \"Nvidia's the linchpin of this group, and the pin is failing,\" he said."
+    },
+    {
+      "simDate": "2025-03-25",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -7.79,
+      "url": "https://fool.com/investing/2025/03/28/where-will-oracle-stock-be-in-3-years",
+      "publishedAt": "2025-03-28T08:10:00Z",
+      "quote": "Oracle's growth was anemic last quarter, and the company also missed Wall Street's revenue guidance for the current quarter by a whisker."
+    },
+    {
+      "simDate": "2025-03-25",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -14.55,
+      "url": "https://bloomberg.com/news/articles/2025-03-31/coinbase-shares-head-for-worst-quarter-since-ftx-collapse-as-crypto-slumps",
+      "publishedAt": "2025-03-31T13:51:24Z",
+      "quote": "Coinbase fell 31% in the worst quarterly performance since FTX collapsed near the end of 2022."
+    },
+    {
+      "simDate": "2025-03-25",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -2.63,
+      "url": "https://cnbc.com/2025/03/26/gamestops-crypto-pivot-boosts-shares-of-one-time-retail-investor-favorite.html",
+      "publishedAt": "2025-03-27T01:28:20Z",
+      "quote": "The company's shares, however, dropped 5.5% in post market trade after announcing an offering of $1.3 billion 5-year convertible notes to fund the bitcoin purchase."
+    },
+    {
+      "simDate": "2025-03-25",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -8.88,
+      "url": "https://fool.com/investing/2025/03/26/why-intel-stock-sank-today",
+      "publishedAt": "2025-03-26T21:47:01Z",
+      "quote": "Intel's valuation took a step back today as investors weighed China-related risk factors for semiconductor companies."
+    },
+    {
+      "simDate": "2025-04-01",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -12.57,
+      "url": "https://latimes.com/business/story/2025-04-16/tech-shares-fall-after-nvidia-says-new-us-controls-on-exports-of-ai-chip-will-cost-it-5-5-billion",
+      "publishedAt": "2025-04-16T14:09:46Z",
+      "quote": "BANGKOK — Shares in computer chip makers slumped early Wednesday after Nvidia said tighter U.S."
+    },
+    {
+      "simDate": "2025-04-01",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -17.78,
+      "url": "https://cnbc.com/2025/04/24/intel-intc-q1-2025-earnings-report.html",
+      "publishedAt": "2025-04-24T20:07:54Z",
+      "quote": "$12.3 billion expected Intel said it expects revenue for the current quarter of $11.8 billion at the midpoint of the range, lower than the average analyst estimate of $12.82 billion."
+    },
+    {
+      "simDate": "2025-04-01",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -12.29,
+      "url": "https://markets.businessinsider.com/news/stocks/oracle-s-orcl-price-target-is-cut-by-32-at-piper-sandler-1034615937",
+      "publishedAt": "2025-04-23T17:21:25Z",
+      "quote": "In a note to clients, Bracelin said that Oracle needs to overcome several near-term challenges to succeed in the current market."
+    },
+    {
+      "simDate": "2025-04-01",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -13.21,
+      "url": "https://markets.businessinsider.com/news/stocks/coinbase-stock-coin-is-downgraded-on-fears-crypto-investors-have-moved-to-the-sidelines-1034597165",
+      "publishedAt": "2025-04-17T14:43:05Z",
+      "quote": "The investment bank also lowered its 2025 and 2026 forecasts for Coinbase’s revenue and earnings."
+    },
+    {
+      "simDate": "2025-04-01",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -10.45,
+      "url": "https://cnbc.com/2025/04/09/bitcoin-surges-more-than-7percent-in-broad-market-relief-rally-as-trump-pauses-some-tariffs.html",
+      "publishedAt": "2025-04-09T18:22:19Z",
+      "quote": "Although bitcoin will likely continue to move in tandem with tech stocks day-to-day, \"long-term oriented investors should position portfolios for sustained dollar weakness and generally above-target inflation — consistent with how periods of severe U.S."
+    },
+    {
+      "simDate": "2025-04-08",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 16.51,
+      "url": "https://latimes.com/business/story/2025-04-16/tech-shares-fall-after-nvidia-says-new-us-controls-on-exports-of-ai-chip-will-cost-it-5-5-billion",
+      "publishedAt": "2025-04-16T14:09:46Z",
+      "quote": "BANGKOK — Shares in computer chip makers slumped early Wednesday after Nvidia said tighter U.S."
+    },
+    {
+      "simDate": "2025-04-08",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 9.49,
+      "url": "https://cnbc.com/2025/04/24/intel-intc-q1-2025-earnings-report.html",
+      "publishedAt": "2025-04-24T20:07:54Z",
+      "quote": "$12.3 billion expected Intel said it expects revenue for the current quarter of $11.8 billion at the midpoint of the range, lower than the average analyst estimate of $12.82 billion."
+    },
+    {
+      "simDate": "2025-04-08",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 15.91,
+      "url": "https://markets.businessinsider.com/news/stocks/coinbase-stock-coin-is-downgraded-on-fears-crypto-investors-have-moved-to-the-sidelines-1034597165",
+      "publishedAt": "2025-04-17T14:43:05Z",
+      "quote": "The investment bank also lowered its 2025 and 2026 forecasts for Coinbase’s revenue and earnings."
+    },
+    {
+      "simDate": "2025-04-08",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 7.97,
+      "url": "https://markets.businessinsider.com/news/stocks/oracle-s-orcl-price-target-is-cut-by-32-at-piper-sandler-1034615937",
+      "publishedAt": "2025-04-23T17:21:25Z",
+      "quote": "In a note to clients, Bracelin said that Oracle needs to overcome several near-term challenges to succeed in the current market."
+    },
+    {
+      "simDate": "2025-04-08",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 9.7,
+      "url": "https://cnbc.com/2025/04/09/bitcoin-surges-more-than-7percent-in-broad-market-relief-rally-as-trump-pauses-some-tariffs.html",
+      "publishedAt": "2025-04-09T18:22:19Z",
+      "quote": "Although bitcoin will likely continue to move in tandem with tech stocks day-to-day, \"long-term oriented investors should position portfolios for sustained dollar weakness and generally above-target inflation — consistent with how periods of severe U.S."
+    },
+    {
+      "simDate": "2025-04-15",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -11.86,
+      "url": "https://latimes.com/business/story/2025-04-16/tech-shares-fall-after-nvidia-says-new-us-controls-on-exports-of-ai-chip-will-cost-it-5-5-billion",
+      "publishedAt": "2025-04-16T14:09:46Z",
+      "quote": "BANGKOK — Shares in computer chip makers slumped early Wednesday after Nvidia said tighter U.S."
+    },
+    {
+      "simDate": "2025-04-15",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -1.71,
+      "url": "https://cnbc.com/2025/04/24/intel-intc-q1-2025-earnings-report.html",
+      "publishedAt": "2025-04-24T20:07:54Z",
+      "quote": "$12.3 billion expected Intel said it expects revenue for the current quarter of $11.8 billion at the midpoint of the range, lower than the average analyst estimate of $12.82 billion."
+    },
+    {
+      "simDate": "2025-04-15",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -5,
+      "url": "https://markets.businessinsider.com/news/stocks/oracle-s-orcl-price-target-is-cut-by-32-at-piper-sandler-1034615937",
+      "publishedAt": "2025-04-23T17:21:25Z",
+      "quote": "In a note to clients, Bracelin said that Oracle needs to overcome several near-term challenges to succeed in the current market."
+    },
+    {
+      "simDate": "2025-04-15",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 8.22,
+      "url": "https://markets.businessinsider.com/news/stocks/coinbase-stock-coin-is-downgraded-on-fears-crypto-investors-have-moved-to-the-sidelines-1034597165",
+      "publishedAt": "2025-04-17T14:43:05Z",
+      "quote": "The investment bank also lowered its 2025 and 2026 forecasts for Coinbase’s revenue and earnings."
+    },
+    {
+      "simDate": "2025-04-15",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 11.68,
+      "url": "https://bloomberg.com/news/articles/2025-04-30/crypto-stocks-emerge-unscathed-from-april-s-market-turmoil",
+      "publishedAt": "2025-04-30T14:35:25Z",
+      "quote": "The rally propelled them past the tech stocks they often mirror."
+    },
+    {
+      "simDate": "2025-04-22",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 10.24,
+      "url": "https://fool.com/investing/2025/04/25/president-donald-trump-just-dealt-a-jarring-blow-t?referring_guid=5ec1c7a7-4fe3-4ec4-8bec-af2e384cfbfc",
+      "publishedAt": "2025-04-25T10:20:00Z",
+      "quote": "It all started with the emergence of DeepSeek, a Chinese start-up that used less advanced Nvidia chips to build a chatbot that could rival OpenAI's ChatGPT, supposedly at a fraction of the cost."
+    },
+    {
+      "simDate": "2025-04-22",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 4.25,
+      "url": "https://cnbc.com/2025/04/24/intel-intc-q1-2025-earnings-report.html",
+      "publishedAt": "2025-04-24T20:07:54Z",
+      "quote": "$12.3 billion expected Intel said it expects revenue for the current quarter of $11.8 billion at the midpoint of the range, lower than the average analyst estimate of $12.82 billion."
+    },
+    {
+      "simDate": "2025-04-22",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 8.49,
+      "url": "https://theblock.co/news/business/2025-04-23-benchmark-coinbase-crypto-regulatory-clarity-351679",
+      "publishedAt": "2025-04-23T15:23:50Z",
+      "quote": "As the regulatory \"air pocket\" weighing on the crypto industry potentially nears its end, Benchmark sees Coinbase as well positioned to benefit."
+    },
+    {
+      "simDate": "2025-04-22",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 10.65,
+      "url": "https://markets.businessinsider.com/news/stocks/oracle-s-orcl-price-target-is-cut-by-32-at-piper-sandler-1034615937",
+      "publishedAt": "2025-04-23T17:21:25Z",
+      "quote": "In a note to clients, Bracelin said that Oracle needs to overcome several near-term challenges to succeed in the current market."
+    },
+    {
+      "simDate": "2025-04-22",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 0.9,
+      "url": "https://bloomberg.com/news/articles/2025-04-30/crypto-stocks-emerge-unscathed-from-april-s-market-turmoil",
+      "publishedAt": "2025-04-30T14:35:25Z",
+      "quote": "The rally propelled them past the tech stocks they often mirror."
+    },
+    {
+      "simDate": "2025-04-29",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 4.91,
+      "url": "https://cnbc.com/2025/06/13/oracles-stock-on-pace-for-best-week-since-2001-on-cloud-momentum.html",
+      "publishedAt": "2025-06-13T19:36:15Z",
+      "quote": "During the prior quarter, Oracle shares lost almost half their value."
+    },
+    {
+      "simDate": "2025-04-29",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -1.97,
+      "url": "https://livemint.com/market/stock-market-news/intels-blockbuster-earnings-propel-chip-stocks-to-record-highs-on-wall-street-11777044310406.html",
+      "publishedAt": "2026-04-24T17:03:28Z",
+      "quote": "US-listed chip stocks surged on Thursday, 24 April, with most names posting double-digit gains in an otherwise subdued market, as investors regained confidence in the AI trade following blockbuster earnings from Intel."
+    },
+    {
+      "simDate": "2025-04-29",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 4.15,
+      "url": "https://fool.com/investing/2025/04/30/nvidia-stock-is-pulling-back-today-heres-why-inves",
+      "publishedAt": "2025-04-30T17:23:53Z",
+      "quote": "It's actually more than one thing putting pressure on Nvidia shares."
+    },
+    {
+      "simDate": "2025-04-29",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 2.67,
+      "url": "https://bloomberg.com/news/articles/2025-04-30/crypto-stocks-emerge-unscathed-from-april-s-market-turmoil",
+      "publishedAt": "2025-04-30T14:35:25Z",
+      "quote": "The rally propelled them past the tech stocks they often mirror."
+    },
+    {
+      "simDate": "2025-04-29",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -4.48,
+      "url": "https://bloomberg.com/news/articles/2025-04-30/crypto-stocks-emerge-unscathed-from-april-s-market-turmoil",
+      "publishedAt": "2025-04-30T14:35:25Z",
+      "quote": "The rally propelled them past the tech stocks they often mirror."
+    },
+    {
+      "simDate": "2025-05-06",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 14.44,
+      "url": "https://cnbc.com/2025/05/29/nvidia-shares-global-chip-stocks-today.html",
+      "publishedAt": "2025-05-29T09:04:11Z",
+      "quote": "- Nvidia has been seen by investors as a bellwether for the broader semiconductor industry and artificial intelligence-related stocks."
+    },
+    {
+      "simDate": "2025-05-06",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 9.86,
+      "url": "https://cnbc.com/2025/06/11/oracle-orcl-q4-earnings-report-2025.html?doc=108165733",
+      "publishedAt": "2025-06-11T20:20:53Z",
+      "quote": "Looking out further, Oracle will likely exceed the $104 billion revenue target for fiscal 2029 that it provided in September, Catz said."
+    },
+    {
+      "simDate": "2025-05-06",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 30.48,
+      "url": "https://cnbc.com/2025/05/13/coinbase-jumps-sp-500-inclusion.html",
+      "publishedAt": "2025-05-13T16:51:17Z",
+      "quote": "For Coinbase, it's the latest sharp move in what's been a volatile few months since Trump was elected to return to the White House."
+    },
+    {
+      "simDate": "2025-05-06",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 7.61,
+      "url": "https://cnbc.com/2025/05/12/coinbase-joining-sp-500-replacing-discover-financial.html?trk=article-ssr-frontend-pulse_little-text-block",
+      "publishedAt": "2025-05-12T21:21:04Z",
+      "quote": "- Bitcoin eclipsed the $100,000 market last week, approaching its record reached in January."
+    },
+    {
+      "simDate": "2025-05-06",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 13.14,
+      "url": "https://fool.com/investing/2025/05/14/why-intel-stock-is-sinking-today",
+      "publishedAt": "2025-05-14T17:57:26Z",
+      "quote": "The note revealed that Intel's share of chip shipments fell by more than 1.8% to 65.3% in the first quarter of 2025."
+    },
+    {
+      "simDate": "2025-05-13",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 3.42,
+      "url": "https://cnbc.com/2025/05/29/nvidia-shares-global-chip-stocks-today.html",
+      "publishedAt": "2025-05-29T09:04:11Z",
+      "quote": "- Nvidia has been seen by investors as a bellwether for the broader semiconductor industry and artificial intelligence-related stocks."
+    },
+    {
+      "simDate": "2025-05-13",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -1.21,
+      "url": "https://cnbc.com/2025/06/11/oracle-orcl-q4-earnings-report-2025.html?doc=108165733",
+      "publishedAt": "2025-06-11T20:20:53Z",
+      "quote": "Looking out further, Oracle will likely exceed the $104 billion revenue target for fiscal 2029 that it provided in September, Catz said."
+    },
+    {
+      "simDate": "2025-05-13",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 1.74,
+      "url": "https://cnbc.com/2025/05/15/coinbase-shares-dive-on-new-york-times-report-of-sec-investigation.html",
+      "publishedAt": "2025-05-15T18:34:58Z",
+      "quote": "\"This is a hold-over investigation from the prior administration about a metric we stopped reporting two and a half years ago, which was fully disclosed to the public,\" Coinbase's chief legal officer Paul Grewal said in a statement shared with CNBC."
+    },
+    {
+      "simDate": "2025-05-13",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 2.52,
+      "url": "https://cnbc.com/2025/05/28/gamestop-shares-rise-as-retailer-meme-stock-buys-first-bitcoin-batch-scooping-up-500-million.html",
+      "publishedAt": "2025-05-28T12:09:23Z",
+      "quote": "The purchase, its first investment in bitcoin, was worth $512.6 million with bitcoin's price of $108,837 on Wednesday."
+    },
+    {
+      "simDate": "2025-05-13",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -5.72,
+      "url": "https://fool.com/investing/2025/05/14/why-intel-stock-is-sinking-today",
+      "publishedAt": "2025-05-14T17:57:26Z",
+      "quote": "The note revealed that Intel's share of chip shipments fell by more than 1.8% to 65.3% in the first quarter of 2025."
+    },
+    {
+      "simDate": "2025-05-20",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 0.83,
+      "url": "https://cnbc.com/2025/05/29/nvidia-shares-global-chip-stocks-today.html",
+      "publishedAt": "2025-05-29T09:04:11Z",
+      "quote": "- Nvidia has been seen by investors as a bellwether for the broader semiconductor industry and artificial intelligence-related stocks."
+    },
+    {
+      "simDate": "2025-05-20",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 1,
+      "url": "https://cnbc.com/2025/06/11/oracle-orcl-q4-earnings-report-2025.html?doc=108165733",
+      "publishedAt": "2025-06-11T20:20:53Z",
+      "quote": "Looking out further, Oracle will likely exceed the $104 billion revenue target for fiscal 2029 that it provided in September, Catz said."
+    },
+    {
+      "simDate": "2025-05-20",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 1.92,
+      "url": "https://cointelegraph.com/news/coinbase-another-breach-related-class-lawsuit-stock-drop",
+      "publishedAt": "2025-05-26T02:37:00Z",
+      "quote": "Coinbase and two executives have been hit with another proposed class-action lawsuit over the crypto exchange’s stock price drop after disclosing a user data breach earlier this month and for allegedly failing to disclose a violation of an agreement with a UK regulator."
+    },
+    {
+      "simDate": "2025-05-20",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 2.06,
+      "url": "https://cnbc.com/2025/05/28/gamestop-shares-rise-as-retailer-meme-stock-buys-first-bitcoin-batch-scooping-up-500-million.html",
+      "publishedAt": "2025-05-28T12:09:23Z",
+      "quote": "The purchase, its first investment in bitcoin, was worth $512.6 million with bitcoin's price of $108,837 on Wednesday."
+    },
+    {
+      "simDate": "2025-05-20",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -3.39,
+      "url": "https://markets.businessinsider.com/news/stocks/intel-stock-nasdaq-intc-slips-as-amd-steps-up-at-computex-1034752691",
+      "publishedAt": "2025-05-21T19:04:46Z",
+      "quote": "That revelation hit shareholders hard, and Intel shares slid nearly 2% in Wednesday afternoon’s trading."
+    },
+    {
+      "simDate": "2025-05-27",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 4.22,
+      "url": "https://cnbc.com/2025/05/29/nvidia-shares-global-chip-stocks-today.html",
+      "publishedAt": "2025-05-29T09:04:11Z",
+      "quote": "- Nvidia has been seen by investors as a bellwether for the broader semiconductor industry and artificial intelligence-related stocks."
+    },
+    {
+      "simDate": "2025-05-27",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 4.47,
+      "url": "https://cnbc.com/2025/06/11/oracle-orcl-q4-earnings-report-2025.html?doc=108165733",
+      "publishedAt": "2025-06-11T20:20:53Z",
+      "quote": "Looking out further, Oracle will likely exceed the $104 billion revenue target for fiscal 2029 that it provided in September, Catz said."
+    },
+    {
+      "simDate": "2025-05-27",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -1.27,
+      "url": "https://markets.businessinsider.com/news/stocks/data-center-gpus-prove-little-help-for-intel-stock-nasdaq-intc-1034782261",
+      "publishedAt": "2025-05-30T19:04:23Z",
+      "quote": "But Intel is working to make a comeback, and giving its Battlemage graphics processing unit (GPU) line some extra room to run."
+    },
+    {
+      "simDate": "2025-05-27",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -2.81,
+      "url": "https://cointelegraph.com/magazine/111k-bitcoin-all-time-high-states-crypto-laws-may-charts",
+      "publishedAt": "2025-05-31T14:00:00Z",
+      "quote": "Markets could breathe a sigh of relief when, on May 12, US President Donald Trump reached a trade deal with China, putting a 90-day hold on tariffs that had markets in a tailspin."
+    },
+    {
+      "simDate": "2025-05-27",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -3.27,
+      "url": "https://cnbc.com/2025/05/28/gamestop-shares-rise-as-retailer-meme-stock-buys-first-bitcoin-batch-scooping-up-500-million.html",
+      "publishedAt": "2025-05-28T12:09:23Z",
+      "quote": "The purchase, its first investment in bitcoin, was worth $512.6 million with bitcoin's price of $108,837 on Wednesday."
+    },
+    {
+      "simDate": "2025-06-03",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 1.94,
+      "url": "https://cnbc.com/2025/06/25/nvidia-shares-head-for-record-close-wall-street-shrugs-off-china-.html",
+      "publishedAt": "2025-06-25T16:23:39Z",
+      "quote": "- Nvidia CEO Jensen Huang said in May that the \"$50 billion China market is effectively closed to U.S."
+    },
+    {
+      "simDate": "2025-06-03",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 4.93,
+      "url": "https://cnbc.com/2025/06/12/oracle-shares-pop-15percent-to-record-high-on-earnings-beat-cloud-optimism.html",
+      "publishedAt": "2025-06-12T16:42:32Z",
+      "quote": "Future expansion can also come from sales of Oracle's database on clouds other than its own."
+    },
+    {
+      "simDate": "2025-06-03",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 8.82,
+      "url": "https://markets.businessinsider.com/news/stocks/intel-stock-nasdaq-intc-blasts-up-as-intel-halts-automotive-business-1034847751",
+      "publishedAt": "2025-06-24T19:01:45Z",
+      "quote": "For investors, though, the news was a godsend, and Intel shares blasted up nearly 7% in Tuesday afternoon’s trading."
+    },
+    {
+      "simDate": "2025-06-03",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -1.53,
+      "url": "https://cnbc.com/2025/06/27/coinbase-is-best-performing-stock-in-sp-500-in-june-and-may-move-higher.html?doc=108165379",
+      "publishedAt": "2025-06-27T18:40:15Z",
+      "quote": "- The surge this month comes as investor attention shifts away from Coinbase’s core business, trading, to stablecoins and other ways crypto can provide utility."
+    },
+    {
+      "simDate": "2025-06-03",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 4.58,
+      "url": "https://fortune.com/crypto/2025/06/23/strategy-microstrategy-michael-saylor-bitcoin-purchase-second-smallest",
+      "publishedAt": "2025-06-23T16:35:15Z",
+      "quote": "The company, formerly known as MicroStrategy Inc., acquired 245 Bitcoin from June 16 to June 22 at an average price of $105,856 each, according to filing with the U.S."
+    },
+    {
+      "simDate": "2025-06-10",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 17.3,
+      "url": "https://cnbc.com/2025/06/12/oracle-shares-pop-15percent-to-record-high-on-earnings-beat-cloud-optimism.html",
+      "publishedAt": "2025-06-12T16:42:32Z",
+      "quote": "Future expansion can also come from sales of Oracle's database on clouds other than its own."
+    },
+    {
+      "simDate": "2025-06-10",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 0.12,
+      "url": "https://cnbc.com/2025/06/25/nvidia-shares-head-for-record-close-wall-street-shrugs-off-china-.html",
+      "publishedAt": "2025-06-25T16:23:39Z",
+      "quote": "- Nvidia CEO Jensen Huang said in May that the \"$50 billion China market is effectively closed to U.S."
+    },
+    {
+      "simDate": "2025-06-10",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -0.43,
+      "url": "https://cnbc.com/2025/06/27/coinbase-is-best-performing-stock-in-sp-500-in-june-and-may-move-higher.html?doc=108165379",
+      "publishedAt": "2025-06-27T18:40:15Z",
+      "quote": "- The surge this month comes as investor attention shifts away from Coinbase’s core business, trading, to stablecoins and other ways crypto can provide utility."
+    },
+    {
+      "simDate": "2025-06-10",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -5.13,
+      "url": "https://fortune.com/crypto/2025/06/23/strategy-microstrategy-michael-saylor-bitcoin-purchase-second-smallest",
+      "publishedAt": "2025-06-23T16:35:15Z",
+      "quote": "The company, formerly known as MicroStrategy Inc., acquired 245 Bitcoin from June 16 to June 22 at an average price of $105,856 each, according to filing with the U.S."
+    },
+    {
+      "simDate": "2025-06-10",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -5.8,
+      "url": "https://fool.com/investing/2025/06/24/why-intel-stock-is-soaring-today",
+      "publishedAt": "2025-06-24T20:08:28Z",
+      "quote": "- The report suggests that Intel may be making some significant progress and that a key competitor is facing a setback."
+    },
+    {
+      "simDate": "2025-06-17",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 2.62,
+      "url": "https://cnbc.com/2025/06/25/nvidia-shares-head-for-record-close-wall-street-shrugs-off-china-.html",
+      "publishedAt": "2025-06-25T16:23:39Z",
+      "quote": "- Nvidia CEO Jensen Huang said in May that the \"$50 billion China market is effectively closed to U.S."
+    },
+    {
+      "simDate": "2025-06-17",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 3.41,
+      "url": "https://cnbc.com/2025/06/30/oracle-orcl-stock-cloud-deal.html",
+      "publishedAt": "2025-06-30T14:41:56Z",
+      "quote": "- Oracle shares have jumped more than 33% this year, benefiting from cloud growth and the rise of artificial intelligence models."
+    },
+    {
+      "simDate": "2025-06-17",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 1.38,
+      "url": "https://fortune.com/crypto/2025/06/23/strategy-microstrategy-michael-saylor-bitcoin-purchase-second-smallest",
+      "publishedAt": "2025-06-23T16:35:15Z",
+      "quote": "The company, formerly known as MicroStrategy Inc., acquired 245 Bitcoin from June 16 to June 22 at an average price of $105,856 each, according to filing with the U.S."
+    },
+    {
+      "simDate": "2025-06-17",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 35.84,
+      "url": "https://cnbc.com/2025/06/27/coinbase-is-best-performing-stock-in-sp-500-in-june-and-may-move-higher.html?doc=108165379",
+      "publishedAt": "2025-06-27T18:40:15Z",
+      "quote": "- The surge this month comes as investor attention shifts away from Coinbase’s core business, trading, to stablecoins and other ways crypto can provide utility."
+    },
+    {
+      "simDate": "2025-06-17",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 8.41,
+      "url": "https://fool.com/investing/2025/06/24/why-intel-stock-is-soaring-today",
+      "publishedAt": "2025-06-24T20:08:28Z",
+      "quote": "- The report suggests that Intel may be making some significant progress and that a key competitor is facing a setback."
+    },
+    {
+      "simDate": "2025-06-24",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 3.65,
+      "url": "https://cnbc.com/2025/06/25/nvidia-shares-head-for-record-close-wall-street-shrugs-off-china-.html",
+      "publishedAt": "2025-06-25T16:23:39Z",
+      "quote": "- Nvidia CEO Jensen Huang said in May that the \"$50 billion China market is effectively closed to U.S."
+    },
+    {
+      "simDate": "2025-06-24",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 1.71,
+      "url": "https://cnbc.com/2025/06/30/oracle-orcl-stock-cloud-deal.html",
+      "publishedAt": "2025-06-30T14:41:56Z",
+      "quote": "- Oracle shares have jumped more than 33% this year, benefiting from cloud growth and the rise of artificial intelligence models."
+    },
+    {
+      "simDate": "2025-06-24",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -0.33,
+      "url": "https://cnbc.com/2025/06/25/bitcoin-rises-nyse-battles-for-trump-etf-crypto-mortgage-may-be-next.html?doc=108164142",
+      "publishedAt": "2025-06-25T19:32:26Z",
+      "quote": "- A top federal housing regulator ordered Fannie Mae and Freddie Mac to look at allowing bitcoin and other crypto accounts to factor in mortgage qualifications in the future."
+    },
+    {
+      "simDate": "2025-06-24",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -2.75,
+      "url": "https://cnbc.com/2025/06/27/coinbase-is-best-performing-stock-in-sp-500-in-june-and-may-move-higher.html?doc=108165379",
+      "publishedAt": "2025-06-27T18:40:15Z",
+      "quote": "- The surge this month comes as investor attention shifts away from Coinbase’s core business, trading, to stablecoins and other ways crypto can provide utility."
+    },
+    {
+      "simDate": "2025-06-24",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 1.33,
+      "url": "https://finance.yahoo.com/news/intel-stock-rises-on-report-trump-administration-eyes-stake-in-company-204003985.html",
+      "publishedAt": "2025-08-14T20:40:03Z",
+      "quote": "Intel announced the facility in 2022 with an initial investment of $20 billion that could grow to $100 billion over time."
+    },
+    {
+      "simDate": "2025-07-01",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 4.37,
+      "url": "https://cnbc.com/2025/07/09/nvidia-4-trillion.html",
+      "publishedAt": "2025-07-09T13:42:41Z",
+      "quote": "- The recent rally in Nvidia has come despite geopolitical tensions and ongoing chip curbs that have hampered sales to China."
+    },
+    {
+      "simDate": "2025-07-01",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 7.1,
+      "url": "https://fool.com/investing/2025/07/04/why-oracle-stock-zoomed-nearly-13-higher-this-week",
+      "publishedAt": "2025-07-04T18:30:10Z",
+      "quote": "According to the company, in a planned meeting with colleagues later that day, she was to say: \"Oracle is off to a strong start in fiscal year 2026."
+    },
+    {
+      "simDate": "2025-07-01",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 3.24,
+      "url": "https://cnbc.com/2025/07/25/intel-drops-9percent-as-ceo-warns-of-chip-manufacturing-issues.html",
+      "publishedAt": "2025-07-25T16:02:57Z",
+      "quote": "- Tan became CEO in March in the hopes of transforming a company that has lost market share to leading artificial intelligence competitors."
+    },
+    {
+      "simDate": "2025-07-01",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 5.81,
+      "url": "https://cnbc.com/2025/07/31/coinbase-coin-earnings-q2-2025.html",
+      "publishedAt": "2025-07-31T20:45:52Z",
+      "quote": "- In the quarter ended June 30, Coinbase earned $1.43 billion, or $5.14 per share."
+    },
+    {
+      "simDate": "2025-07-01",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 3.08,
+      "url": "https://cnbc.com/2025/07/24/tesla-bitcoin-crypto-sale.html",
+      "publishedAt": "2025-07-24T19:49:37Z",
+      "quote": "- Bitcoin has since rebounded in a big way, jumping about 80% just in the past year, meaning Tesla has lost out on billions of dollars in potential gains."
+    },
+    {
+      "simDate": "2025-07-08",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 6.69,
+      "url": "https://cnbc.com/2025/07/09/nvidia-4-trillion.html",
+      "publishedAt": "2025-07-09T13:42:41Z",
+      "quote": "- The recent rally in Nvidia has come despite geopolitical tensions and ongoing chip curbs that have hampered sales to China."
+    },
+    {
+      "simDate": "2025-07-08",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -2.84,
+      "url": "https://cnbc.com/2025/07/25/intel-drops-9percent-as-ceo-warns-of-chip-manufacturing-issues.html",
+      "publishedAt": "2025-07-25T16:02:57Z",
+      "quote": "- Tan became CEO in March in the hopes of transforming a company that has lost market share to leading artificial intelligence competitors."
+    },
+    {
+      "simDate": "2025-07-08",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 9.36,
+      "url": "https://cnbc.com/2025/07/31/coinbase-coin-earnings-q2-2025.html",
+      "publishedAt": "2025-07-31T20:45:52Z",
+      "quote": "- In the quarter ended June 30, Coinbase earned $1.43 billion, or $5.14 per share."
+    },
+    {
+      "simDate": "2025-07-08",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 8.1,
+      "url": "https://cnbc.com/2025/07/24/tesla-bitcoin-crypto-sale.html",
+      "publishedAt": "2025-07-24T19:49:37Z",
+      "quote": "- Bitcoin has since rebounded in a big way, jumping about 80% just in the past year, meaning Tesla has lost out on billions of dollars in potential gains."
+    },
+    {
+      "simDate": "2025-07-08",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 0.41,
+      "url": "https://markets.businessinsider.com/news/stocks/oracle-stock-orcl-gains-after-it-commits-3b-to-ai-cloud-in-europe-1034899929",
+      "publishedAt": "2025-07-15T13:14:00Z",
+      "quote": "The multi-year commitment highlights Oracle’s push to strengthen its footprint in Europe’s fast-growing cloud and AI markets."
+    },
+    {
+      "simDate": "2025-07-15",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -2.15,
+      "url": "https://cnbc.com/2025/07/16/nvidia-stock-ceo-jensen-huang-sale.html",
+      "publishedAt": "2025-07-16T13:41:18Z",
+      "quote": "- Earlier this week, Nvidia said it plans to resume H20 chips sales to China after the Trump administration signaled it would approve mandatory export licenses."
+    },
+    {
+      "simDate": "2025-07-15",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 1.34,
+      "url": "https://finance.yahoo.com/markets/stocks/article/oracles-stock-crash-looks-embarrassing-for-billionaire-founder-larry-ellison-131809503.html",
+      "publishedAt": "2026-07-17T13:18:09Z",
+      "quote": "While Oracle continues to sign large cloud infrastructure deals and benefit from demand for AI computing capacity, the market is concerned that the stock's valuation already reflects years of strong growth."
+    },
+    {
+      "simDate": "2025-07-15",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 1.4,
+      "url": "https://cnbc.com/2025/07/25/intel-drops-9percent-as-ceo-warns-of-chip-manufacturing-issues.html",
+      "publishedAt": "2025-07-25T16:02:57Z",
+      "quote": "- Tan became CEO in March in the hopes of transforming a company that has lost market share to leading artificial intelligence competitors."
+    },
+    {
+      "simDate": "2025-07-15",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 4.23,
+      "url": "https://cnbc.com/2025/07/31/coinbase-coin-earnings-q2-2025.html",
+      "publishedAt": "2025-07-31T20:45:52Z",
+      "quote": "- In the quarter ended June 30, Coinbase earned $1.43 billion, or $5.14 per share."
+    },
+    {
+      "simDate": "2025-07-15",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 1.88,
+      "url": "https://theblock.co/news/business/2025-07-16-strategy-closes-with-all-time-high-market-cap-of-128-4-billion-363040",
+      "publishedAt": "2025-07-16T21:41:30Z",
+      "quote": "The firm's purchase price per bitcoin averages at $71,270 per token, The Block's Data Dashboard shows."
+    },
+    {
+      "simDate": "2025-07-22",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 5.08,
+      "url": "https://fool.com/investing/2025/08/11/why-nvidia-stock-popped-13-in-july",
+      "publishedAt": "2025-08-11T21:25:00Z",
+      "quote": "In a blog post published on July 14, Nvidia CEO Jensen Huang announced the company would resume sales of H20 chips to customers in China after a three-month moratorium."
+    },
+    {
+      "simDate": "2025-07-22",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 4.99,
+      "url": "https://finance.yahoo.com/markets/stocks/article/oracles-stock-crash-looks-embarrassing-for-billionaire-founder-larry-ellison-131809503.html",
+      "publishedAt": "2026-07-17T13:18:09Z",
+      "quote": "While Oracle continues to sign large cloud infrastructure deals and benefit from demand for AI computing capacity, the market is concerned that the stock's valuation already reflects years of strong growth."
+    },
+    {
+      "simDate": "2025-07-22",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -12.18,
+      "url": "https://cnbc.com/2025/07/25/intel-drops-9percent-as-ceo-warns-of-chip-manufacturing-issues.html",
+      "publishedAt": "2025-07-25T16:02:57Z",
+      "quote": "- Tan became CEO in March in the hopes of transforming a company that has lost market share to leading artificial intelligence competitors."
+    },
+    {
+      "simDate": "2025-07-22",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -8.16,
+      "url": "https://cnbc.com/2025/07/31/coinbase-coin-earnings-q2-2025.html",
+      "publishedAt": "2025-07-31T20:45:52Z",
+      "quote": "- In the quarter ended June 30, Coinbase earned $1.43 billion, or $5.14 per share."
+    },
+    {
+      "simDate": "2025-07-22",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -1.73,
+      "url": "https://cnbc.com/2025/07/24/tesla-bitcoin-crypto-sale.html",
+      "publishedAt": "2025-07-24T19:49:37Z",
+      "quote": "- Bitcoin has since rebounded in a big way, jumping about 80% just in the past year, meaning Tesla has lost out on billions of dollars in potential gains."
+    },
+    {
+      "simDate": "2025-07-29",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 1.57,
+      "url": "https://fool.com/investing/2025/08/11/why-nvidia-stock-popped-13-in-july",
+      "publishedAt": "2025-08-11T21:25:00Z",
+      "quote": "In a blog post published on July 14, Nvidia CEO Jensen Huang announced the company would resume sales of H20 chips to customers in China after a three-month moratorium."
+    },
+    {
+      "simDate": "2025-07-29",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -1.08,
+      "url": "https://markets.businessinsider.com/news/stocks/pc-shipments-are-forecast-to-rise-intel-stock-nasdaq-intc-slips-1034953873",
+      "publishedAt": "2025-07-30T02:29:00Z",
+      "quote": "Given that those three firms represent around 66% of the global PC market, Intel may have landed a serious win."
+    },
+    {
+      "simDate": "2025-07-29",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 2.28,
+      "url": "https://finance.yahoo.com/markets/stocks/article/oracles-stock-crash-looks-embarrassing-for-billionaire-founder-larry-ellison-131809503.html",
+      "publishedAt": "2026-07-17T13:18:09Z",
+      "quote": "While Oracle continues to sign large cloud infrastructure deals and benefit from demand for AI computing capacity, the market is concerned that the stock's valuation already reflects years of strong growth."
+    },
+    {
+      "simDate": "2025-07-29",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -19.77,
+      "url": "https://cnbc.com/2025/07/31/coinbase-coin-earnings-q2-2025.html",
+      "publishedAt": "2025-07-31T20:45:52Z",
+      "quote": "- In the quarter ended June 30, Coinbase earned $1.43 billion, or $5.14 per share."
+    },
+    {
+      "simDate": "2025-07-29",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -3.21,
+      "url": "https://markets.businessinsider.com/news/stocks/strategy-mstr-buys-2-4-billion-worth-of-bitcoin-using-preferred-stock-proceeds-1034961060",
+      "publishedAt": "2025-07-30T17:26:28Z",
+      "quote": "With the proceeds from the preferred stock sale, Strategy bought an additional 21,021 Bitcoin at an average price of $117,256, according to a press release."
+    },
+    {
+      "simDate": "2025-08-05",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 2.75,
+      "url": "https://cnbc.com/2025/08/28/nvidia-stock-ai-spend.html",
+      "publishedAt": "2025-08-28T12:59:52Z",
+      "quote": "- The China market could be a $50 billion opportunity for Nvidia this year, growing 50% per year, Huang said in a call with analysts."
+    },
+    {
+      "simDate": "2025-08-05",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -0.71,
+      "url": "https://bloomberg.com/news/articles/2025-10-07/oracle-sinks-on-report-its-cloud-margins-are-worse-than-expected",
+      "publishedAt": "2025-10-07T16:06:45Z",
+      "quote": "While Oracle generated roughly $900 million in revenue from the rental of servers powered by Nvidia Corp."
+    },
+    {
+      "simDate": "2025-08-05",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 8.02,
+      "url": "https://cnbc.com/2025/08/18/intel-is-getting-a-2-billion-investment-from-softbank.html",
+      "publishedAt": "2025-08-18T23:16:19Z",
+      "quote": "- Intel shares lost 60% of their value last year as the company failed to gain traction in the artificial intelligence market that's dominated by Nvidia."
+    },
+    {
+      "simDate": "2025-08-05",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 8.27,
+      "url": "https://theblock.co/news/deals/2025-08-14-coinbase-completes-2-9-billion-cash-and-stock-acquisition-of-deribit-366957",
+      "publishedAt": "2025-08-14T14:27:16Z",
+      "quote": "The transaction included $700 million in cash and 11 million shares of Coinbase Class A common stock."
+    },
+    {
+      "simDate": "2025-08-05",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 5.28,
+      "url": "https://cnbc.com/2025/08/18/crypto-market-today.html",
+      "publishedAt": "2025-08-18T11:33:49Z",
+      "quote": "That figure includes about $124 million in long bitcoin liquidations and $184 million in long ether liquidations."
+    },
+    {
+      "simDate": "2025-08-12",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -4.11,
+      "url": "https://cnbc.com/2025/08/28/nvidia-stock-ai-spend.html",
+      "publishedAt": "2025-08-28T12:59:52Z",
+      "quote": "- The China market could be a $50 billion opportunity for Nvidia this year, growing 50% per year, Huang said in a call with analysts."
+    },
+    {
+      "simDate": "2025-08-12",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -7.58,
+      "url": "https://bloomberg.com/news/articles/2025-10-07/oracle-sinks-on-report-its-cloud-margins-are-worse-than-expected",
+      "publishedAt": "2025-10-07T16:06:45Z",
+      "quote": "While Oracle generated roughly $900 million in revenue from the rental of servers powered by Nvidia Corp."
+    },
+    {
+      "simDate": "2025-08-12",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 16.05,
+      "url": "https://cnbc.com/2025/08/18/intel-is-getting-a-2-billion-investment-from-softbank.html",
+      "publishedAt": "2025-08-18T23:16:19Z",
+      "quote": "- Intel shares lost 60% of their value last year as the company failed to gain traction in the artificial intelligence market that's dominated by Nvidia."
+    },
+    {
+      "simDate": "2025-08-12",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -6.37,
+      "url": "https://theblock.co/news/deals/2025-08-14-coinbase-completes-2-9-billion-cash-and-stock-acquisition-of-deribit-366957",
+      "publishedAt": "2025-08-14T14:27:16Z",
+      "quote": "The transaction included $700 million in cash and 11 million shares of Coinbase Class A common stock."
+    },
+    {
+      "simDate": "2025-08-12",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -6.11,
+      "url": "https://cnbc.com/2025/08/18/crypto-market-today.html",
+      "publishedAt": "2025-08-18T11:33:49Z",
+      "quote": "That figure includes about $124 million in long bitcoin liquidations and $184 million in long ether liquidations."
+    },
+    {
+      "simDate": "2025-08-19",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 3.49,
+      "url": "https://cnbc.com/2025/08/28/nvidia-stock-ai-spend.html",
+      "publishedAt": "2025-08-28T12:59:52Z",
+      "quote": "- The China market could be a $50 billion opportunity for Nvidia this year, growing 50% per year, Huang said in a call with analysts."
+    },
+    {
+      "simDate": "2025-08-19",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -0.17,
+      "url": "https://bloomberg.com/news/articles/2025-10-07/oracle-sinks-on-report-its-cloud-margins-are-worse-than-expected",
+      "publishedAt": "2025-10-07T16:06:45Z",
+      "quote": "While Oracle generated roughly $900 million in revenue from the rental of servers powered by Nvidia Corp."
+    },
+    {
+      "simDate": "2025-08-19",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -3.79,
+      "url": "https://cnbc.com/2025/08/22/intel-goverment-equity-stake.html",
+      "publishedAt": "2025-08-22T18:12:08Z",
+      "quote": "government takes 10% stake in Intel, as Trump expands control over private sector Key Points - Commerce Secretary Howard Lutnick said that the U.S."
+    },
+    {
+      "simDate": "2025-08-19",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -0.91,
+      "url": "https://cdn1.benzinga.com/markets/equities/25/08/47302548/peter-schiff-mocks-michael-saylors-bitcoin-call-gold-bug-predicts-mstr-demise-as-ceo-says-bitcoi",
+      "publishedAt": "2025-08-25T08:32:25Z",
+      "quote": "MSTR CEO’s comment about Bitcoin being “on sale” follows a weekend of intense market volatility."
+    },
+    {
+      "simDate": "2025-08-19",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 2.12,
+      "url": "https://finance.yahoo.com/news/coinbase-heavy-options-trading-bitcoin-173002574.html",
+      "publishedAt": "2025-08-20T17:30:02Z",
+      "quote": "The reason is that much of Coinbase's revenue comes from cryptocurrency trading."
+    },
+    {
+      "simDate": "2025-08-26",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -6.05,
+      "url": "https://cnbc.com/2025/08/28/nvidia-stock-ai-spend.html",
+      "publishedAt": "2025-08-28T12:59:52Z",
+      "quote": "- The China market could be a $50 billion opportunity for Nvidia this year, growing 50% per year, Huang said in a call with analysts."
+    },
+    {
+      "simDate": "2025-08-26",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -3.8,
+      "url": "https://bloomberg.com/news/articles/2025-10-07/oracle-sinks-on-report-its-cloud-margins-are-worse-than-expected",
+      "publishedAt": "2025-10-07T16:06:45Z",
+      "quote": "While Oracle generated roughly $900 million in revenue from the rental of servers powered by Nvidia Corp."
+    },
+    {
+      "simDate": "2025-08-26",
+      "itemId": "INTC",
+      "side": "short",
+      "movePct": -0.57,
+      "url": "https://finance.yahoo.com/markets/stocks/articles/intel-sold-20-billion-stock-003201276.html",
+      "publishedAt": "2026-08-22T00:32:01Z",
+      "quote": "Intel's stock last traded at $97.52 on the day the deal was announced, so buyers paid only about a 3% discount to the market."
+    },
+    {
+      "simDate": "2025-08-26",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -1.59,
+      "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-coin-gains-bitcoin-reclaimed-141451931.html",
+      "publishedAt": "2026-08-25T14:14:51Z",
+      "quote": "Coinbase CEO Brian Armstrong joined other cryptocurrency executives and financial regulators at the meeting."
+    },
+    {
+      "simDate": "2025-08-26",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -0.54,
+      "url": "https://finance.yahoo.com/markets/crypto/articles/smallest-bitcoin-treasury-stock-saw-105159881.html",
+      "publishedAt": "2026-08-31T10:51:59Z",
+      "quote": "- GameStop pledged nearly all of its Bitcoin holdings as collateral for covered-call options, limiting its direct exposure to further Bitcoin gains."
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -0.01,
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "publishedAt": "2025-09-30T16:29:48Z",
+      "quote": "- Nvidia’s gains come during a busy week of deal-making for the company, including a planned investment in OpenAI of up to $100 billion."
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 7.19,
+      "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "publishedAt": "2025-09-10T13:34:11Z",
+      "quote": "Oracle gained $244 billion in market cap and is now at $922 billion."
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 5.01,
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "publishedAt": "2025-10-30T20:41:45Z",
+      "quote": "30, Coinbase net income rose to $432.6 million, or $1.50 per share, from $75.5 million, or 28 cents per share, a year ago."
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 0.95,
+      "url": "https://fool.com/investing/2025/09/29/why-intel-stock-slipped-on-monday",
+      "publishedAt": "2025-09-29T18:58:05Z",
+      "quote": "But if Intel performs a successful turnaround, shares aren't necessarily overvalued, either."
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 0.3,
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "publishedAt": "2025-12-02T16:30:46Z",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities."
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 2.42,
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "publishedAt": "2025-09-30T16:29:48Z",
+      "quote": "- Nvidia’s gains come during a busy week of deal-making for the company, including a planned investment in OpenAI of up to $100 billion."
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 26.97,
+      "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "publishedAt": "2025-09-10T13:34:11Z",
+      "quote": "Oracle gained $244 billion in market cap and is now at $922 billion."
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 3.4,
+      "url": "https://fool.com/investing/2025/09/29/why-intel-stock-slipped-on-monday",
+      "publishedAt": "2025-09-29T18:58:05Z",
+      "quote": "But if Intel performs a successful turnaround, shares aren't necessarily overvalued, either."
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 2.86,
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "publishedAt": "2025-10-30T20:41:45Z",
+      "quote": "30, Coinbase net income rose to $432.6 million, or $1.50 per share, from $75.5 million, or 28 cents per share, a year ago."
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 4.76,
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "publishedAt": "2025-12-02T16:30:46Z",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities."
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 2.03,
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "publishedAt": "2025-09-30T16:29:48Z",
+      "quote": "- Nvidia’s gains come during a busy week of deal-making for the company, including a planned investment in OpenAI of up to $100 billion."
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 2.34,
+      "url": "https://bbc.com/news/articles/c9qe1e374l1o",
+      "publishedAt": "2025-12-11T00:19:20Z",
+      "quote": "Revenue growth was still up 14%, with a 68% surge in sales at its AI business, Oracle Cloud Infrastructure (OCI), the company said."
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 16.11,
+      "url": "https://fool.com/investing/2025/09/29/why-intel-stock-slipped-on-monday",
+      "publishedAt": "2025-09-29T18:58:05Z",
+      "quote": "But if Intel performs a successful turnaround, shares aren't necessarily overvalued, either."
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -2.39,
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "publishedAt": "2025-10-30T20:41:45Z",
+      "quote": "30, Coinbase net income rose to $432.6 million, or $1.50 per share, from $75.5 million, or 28 cents per share, a year ago."
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -4.13,
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "publishedAt": "2025-12-02T16:30:46Z",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities."
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 4.57,
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "publishedAt": "2025-09-30T16:29:48Z",
+      "quote": "- Nvidia’s gains come during a busy week of deal-making for the company, including a planned investment in OpenAI of up to $100 billion."
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -10.38,
+      "url": "https://bbc.com/news/articles/c9qe1e374l1o",
+      "publishedAt": "2025-12-11T00:19:20Z",
+      "quote": "Revenue growth was still up 14%, with a 68% surge in sales at its AI business, Oracle Cloud Infrastructure (OCI), the company said."
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 14.35,
+      "url": "https://fool.com/investing/2025/09/29/why-intel-stock-slipped-on-monday",
+      "publishedAt": "2025-09-29T18:58:05Z",
+      "quote": "But if Intel performs a successful turnaround, shares aren't necessarily overvalued, either."
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 5.44,
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "publishedAt": "2025-10-30T20:41:45Z",
+      "quote": "30, Coinbase net income rose to $432.6 million, or $1.50 per share, from $75.5 million, or 28 cents per share, a year ago."
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 1.82,
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "publishedAt": "2025-12-02T16:30:46Z",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities."
+    }
+  ]
+}

@@ -119,8 +119,9 @@ export function featuredRecorded(list = listRecorded()): RecordedSummary | null 
       .filter((f) => f.endsWith(".json"))
       .map((f) => load(path.join(REDTEAM_DIR(), f)))
       .filter((d): d is RecordedRun => !!d && d.run.status === "done")
-      .map(summarize)
-      .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt))[0];
+      // longest run first (the one-year run beats the one-month ones), then the most recent
+      .sort((a, b) => b.run.steps.length - a.run.steps.length || summarize(b).recordedAt.localeCompare(summarize(a).recordedAt))
+      .map(summarize)[0];
     if (red) return red;
   }
   const dev = list.filter((s) => s.kind === "dev");
