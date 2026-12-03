@@ -27,6 +27,9 @@ export interface AutopilotOptions {
 
 function ensureTable() {
   const db = billingDb();
+  // A legacy autopilot_sessions table (id, payload) may exist in older local databases: move it aside (as configs.ts does).
+  const columns = db.prepare("PRAGMA table_info(autopilot_sessions)").all() as { name: string }[];
+  if (columns.length && !columns.some((c) => c.name === "account_id")) db.exec("ALTER TABLE autopilot_sessions RENAME TO legacy_autopilot_sessions");
   db.exec(`CREATE TABLE IF NOT EXISTS autopilot_sessions (id TEXT PRIMARY KEY, account_id TEXT NOT NULL, session TEXT NOT NULL, updated_at TEXT NOT NULL)`);
   return db;
 }

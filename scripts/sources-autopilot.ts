@@ -57,36 +57,28 @@ async function main() {
   for (let i = 0; i < 20 && (await balance()) <= acc.balance; i++) await new Promise((r) => setTimeout(r, 1500));
   await mark(`bought ${pack} (CREEM test mode)`);
 
-  const { session } = await api<{ session: AutopilotSession }>("POST", "/autopilot", {
-    agentId: acc.agentId,
-    benchmarkId,
-    maxIterations: Number(opt("iterations", "4")),
-    maxCredits: Number(opt("credits", "120")),
-    parallelBranches: 1,
-  });
+  // The autopilot loop (MONEY, src/agents/autopilot) runs in this process and pays through the public HTTP API of the
+  // server, exactly like a customer; the session is stored in the same database (GET /api/v1/autopilot/:id, /autopilot page).
+  const { startAutopilot, getSession } = await import("@/agents/autopilot");
+  const session = await startAutopilot({ accountId: acc.accountId, apiKey: key, agentId: acc.agentId, benchmarkId, maxIterations: Number(opt("iterations", "4")), maxCredits: Number(opt("credits", "120")), parallelBranches: 1, baseUrl: base });
   console.log(`autopilot ${session.id} on ${benchmarkId}`);
-
-  const res = await fetch(`${base}/api/v1/autopilot/${session.id}/stream`);
-  if (!res.body) throw new Error("no stream");
-  const reader = res.body.getReader();
-  const dec = new TextDecoder();
-  let buf = "";
   let final: AutopilotSession | null = null;
+  let seenIts = 0;
+  let lastStatus = "";
   for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
-    let idx;
-    while ((idx = buf.indexOf("\n\n")) >= 0) {
-      const chunk = buf.slice(0, idx);
-      buf = buf.slice(idx + 2);
-      const ev = /^event: (.+)$/m.exec(chunk)?.[1];
-      const rawData = /^data: (.+)$/m.exec(chunk)?.[1];
-      if (!ev || !rawData) continue;
-      const d = JSON.parse(rawData).data;
-      if (ev === "iteration") await mark(`v${d.configVersion} dev run ${d.runId}: source score ${d.devScore}, ${d.creditsSpent} credits${d.appliedRecommendation ? ` ← ${d.appliedRecommendation}` : ""}`);
-      else if (ev === "status") await mark(`${d.status}${d.message ? `: ${d.message}` : ""}`);
-      else if (ev === "session") final = d as AutopilotSession;
+    await new Promise((r) => setTimeout(r, 4000));
+    const cur = getSession(session.id)?.session;
+    if (!cur) continue;
+    for (const it of cur.iterations.slice(seenIts)) await mark(`v${it.configVersion} dev run ${it.runId}: source score ${it.devScore}, ${it.creditsSpent} credits${it.appliedRecommendation ? ` ← ${it.appliedRecommendation}` : ""}`);
+    seenIts = cur.iterations.length;
+    const st = `${cur.status}|${!!cur.baselineHoldout}|${!!cur.finalHoldout}`;
+    if (st !== lastStatus) {
+      lastStatus = st;
+      await mark(`status ${cur.status}${cur.baselineHoldout ? `, hidden v1 ${cur.baselineHoldout.score}` : ""}${cur.finalHoldout ? `, hidden best ${cur.finalHoldout.score}` : ""}`);
+    }
+    if (cur.status !== "running") {
+      final = cur;
+      break;
     }
   }
   final ??= (await api<{ session: AutopilotSession }>("GET", `/autopilot/${session.id}`)).session;
