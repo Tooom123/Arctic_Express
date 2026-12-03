@@ -765,10 +765,10 @@ export async function endStep(runId: string): Promise<{ ok: true; closedStep: st
   return { ok: true, closedStep: simDate, done };
 }
 
-/** Tests only. */
-export function __resetForTests() {
+/** Tests only. `reload` = forget memory and reload persisted runs from disk (simulates a process restart). */
+export function __resetForTests(reload = false) {
   mem.runs.clear();
   mem.idem.clear();
-  mem.loaded = true;
+  mem.loaded = !reload;
   emittedEquity = new Map();
 }

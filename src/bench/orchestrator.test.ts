@@ -4,7 +4,9 @@ import type { AgentConfig } from "@/contracts/types";
 import { setTransport, LlmError, type RawCompletion, type Transport } from "@/lib/llm/client";
 import { fakeSandbox, type Sandbox } from "@/agents/demo/sandbox";
 import { inlineToolCalls, parseArgs } from "@/agents/demo/agent";
-import { createRun, executeRun, history, nextStep, callTool, endStep, RunError, __resetForTests, getRunState } from "./orchestrator";
+import { createRun, executeRun, history, nextStep, callTool, endStep, RunError, __resetForTests, getRunState, resumeRuns } from "./orchestrator";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const cfg: AgentConfig = {
   agentId: "test-agent",
@@ -149,6 +151,37 @@ describe("orchestrator (hosted)", () => {
     expect(rep!.recommendations).toEqual([]);
     const h2 = await createRun("acc_t", req("holdout", "h2-other-key", "agent-h"), { config: c });
     expect(h2.id).toBe(h1.id);
+  });
+});
+
+describe("orchestrator (crash and resume)", () => {
+  it("a run left in 'running' after a restart resumes from its last closed step without replaying it", async () => {
+    restore = setTransport(scripted());
+    const c = { ...cfg, agentId: "agent-resume" };
+    const run = await createRun("acc_t", req("dev", "k-resume", "agent-resume"), { config: c });
+    await executeRun(run.id, { sandbox: fakeSandbox, stepParallelism: 1 });
+    // rewrite the persisted file as if the process died after the first step
+    const file = join(process.env.HARNESS_RUNS_DIR!, `${run.id}.json`);
+    const st = JSON.parse(readFileSync(file, "utf8"));
+    const first = st.run.steps[0];
+    const firstIds = st.decisions.filter((d: { simDate: string }) => d.simDate === first).map((d: { id: string }) => d.id);
+    st.decisions = st.decisions.filter((d: { simDate: string }) => d.simDate === first);
+    st.checks = st.checks.filter((c: { decisionId: string }) => firstIds.includes(c.decisionId));
+    st.stepsDone = [first];
+    st.run.status = "running";
+    st.run.currentStep = 1;
+    delete st.report;
+    writeFileSync(file, JSON.stringify(st));
+    __resetForTests(true); // "restart": memory gone, reload from disk
+    expect(getRunState(run.id)!.run.status).toBe("running");
+    const ids = await resumeRuns({ sandbox: fakeSandbox, stepParallelism: 4 });
+    expect(ids).toContain(run.id);
+    await executeRun(run.id); // same in-flight promise
+    const s2 = getRunState(run.id)!;
+    expect(s2.run.status).toBe("done");
+    expect(s2.decisions.filter((d) => d.simDate === first).map((d) => d.id).sort()).toEqual([...firstIds].sort());
+    expect(s2.decisions).toHaveLength(20);
+    expect(s2.report!.equity).toHaveLength(5);
   });
 });
 
