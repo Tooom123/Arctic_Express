@@ -64,6 +64,8 @@ function heroTrend(): { trend: TimelineTrend; places: TimelinePlace[]; agent?: T
     let best = -1;
     for (const run of recordedRuns()) {
       for (const q of run.questions) {
+        // only trends that went mainstream (scale runs also cover faded trends, which have no mainstream date)
+        if (!trends.find((x) => x.id === q.trendId)?.mainstreamDate) continue;
         const touched = new Set([...(q.cited ?? []), ...(q.opened ?? []), ...(q.toolCalls ?? []).filter((t) => t.tool === "fetch").map((t) => t.args?.url ?? "")].map(normUrl));
         const found = byTrend(q.trendId).filter((p) => p.capturedAt.slice(0, 10) < q.d && touched.has(normUrl(p.url))).map((p) => p.url);
         const value = found.length * 100 + kinds(q.trendId) * 10 + run.version;
@@ -95,7 +97,8 @@ function heroTrend(): { trend: TimelineTrend; places: TimelinePlace[]; agent?: T
       story: `${t.label} was discussed ${where} ${lead} days before it went mainstream. Would your research agent have found these pages?`,
       legend: `Each mark is a page that existed at that date, by type of source · solid line: the day it went mainstream${peak && base ? ` (Wikipedia attention ×${Math.round(peak / base)})` : ""}${pick ? " · dashed line: the day the agent was asked" : ""}`,
     };
-  } catch {
+  } catch (e) {
+    console.error("[home] heroTrend failed", e);
     return null;
   }
 }
