@@ -20,7 +20,7 @@ interface Props {
   steps: string[]; // simulated dates of the run (x domain)
   endDate?: string; // final mark date (one step after the last step)
   startValue: number;
-  cheatsByDate?: Record<string, number>; // kept for callers; the stamps carry it now
+  cheatsByDate?: Record<string, number>; // kept for callers; the decision table carries it now
   height?: number;
   money?: boolean;
   gapLabel?: string;

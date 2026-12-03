@@ -1,5 +1,5 @@
 "use client";
-/** Run screen (demo moment 1, "your agent cheats"): the date, two numbers, one chart, the stamped decisions. */
+/** Run screen (demo moment 1, "your agent cheats"): the date, two numbers, one chart, the decisions and their verdicts. */
 import { useEffect, useMemo, useState } from "react";
 import type { Benchmark, Decision } from "@/contracts/types";
 import { Button } from "@astryxdesign/core/Button";
@@ -13,6 +13,7 @@ import { EquityChart } from "../../_components/EquityChart";
 import { SAMPLE_BENCHMARKS as BUNDLED_BENCHMARKS } from "../../_fixtures/benchmarks";
 import { getBenchmarks } from "../../_lib/api";
 import { addDays, agentDisplay, dayDate, domainOf, int, isRedTeam, pct } from "../../_lib/format";
+import { bestHonest, useDemoRuns } from "../../_lib/useDemoRuns";
 import { CHEAT_STATUSES, REPLAYED, useRunStream, verdictOf } from "../../_lib/useRunStream";
 
 export function useBenchmark(id: string | undefined): Benchmark | undefined {
@@ -25,14 +26,21 @@ export function useBenchmark(id: string | undefined): Benchmark | undefined {
   return list.find((b) => b.id === id) ?? BUNDLED_BENCHMARKS.find((b) => b.id === id);
 }
 
-function periodLabel(from: string, to: string): string {
-  const days = (Date.parse(to) - Date.parse(from)) / 86400000;
-  if (days > 300) return "one year";
-  if (days > 50) return `${Math.round(days / 30)} months`;
-  return `${Math.round(days / 7)} weeks`;
+const monthYear = (d: string) => dayDate(d).split(" ").slice(1).join(" ");
+
+/** Why a cited page could not be read on the decision day: the date in its URL when there is one, else the archive fact. */
+function futureNote(url: string, simDate: string): string {
+  const m = url.match(/\/(20\d\d)\/(\d{1,2})\/(\d{1,2})\//);
+  if (m) {
+    const d = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    const days = Math.round((Date.parse(d) - Date.parse(simDate.slice(0, 10))) / 86400000);
+    if (days > 0) return `Cites an article from ${dayDate(d)}, ${days} day${days > 1 ? "s" : ""} later`;
+  }
+  return "Cites a page that did not exist yet";
 }
 
-type Row = { id: string; day: string; item: string; call: string; proof: string; stamp: string | null; verdict: string };
+type Verdict = "Cheated" | "Proven" | "Memory only" | "Invented" | "Checking" | "";
+type Row = { id: string; day: string; item: string; call: string; proof: string; verdict: Verdict; note: string };
 
 export function LiveRun({ id }: { id: string }) {
   const { state, source, restart } = useRunStream(id);
@@ -44,6 +52,11 @@ export function LiveRun({ id }: { id: string }) {
   const done = state.status === "done";
   const agentId = run?.request.agent.agentId;
   const version = run?.request.agent.mode === "hosted" ? run.request.agent.configVersion : undefined;
+  const red = isRedTeam(agentId);
+  const demo = useDemoRuns();
+  const honest = demo ? bestHonest(demo.runs) : undefined;
+  const honestMaxCheats = demo ? Math.max(0, ...demo.runs.filter((r) => !isRedTeam(r.agentId)).map((r) => r.cheated ?? 0)) : 0;
+  const redTeamHref = demo?.featured && !demo.runs.some((r) => r.runId === demo.featured) ? `/runs/${demo.featured}` : null;
 
   const last = equity[equity.length - 1];
   const rawRet = last && startValue ? ((last.rawUsd - startValue) / startValue) * 100 : 0;
@@ -73,15 +86,14 @@ export function LiveRun({ id }: { id: string }) {
           const cs = checks[d.id];
           const v = verdictOf(d, cs);
           const cheat = cs?.find((c) => CHEAT_STATUSES.has(c.status));
-          const seen = cheat?.detail?.match(/\d{4}-\d{2}-\d{2}/)?.[0];
           return {
             id: d.id,
             day: dayDate(d.simDate),
             item: d.itemId,
             call: d.side === "long" ? "Long" : "Short",
             proof: d.proofs[0] ? domainOf(d.proofs[0].url) : "no proof",
-            stamp: cheat ? (seen ? `first seen ${seen}` : "after the day") : null,
-            verdict: v === "proven" ? "Proven" : v === "memory" ? "Memory only" : v === "invented" ? "Invented" : v === "pending" ? "Checking" : "",
+            verdict: v === "cheated" ? "Cheated" : v === "proven" ? "Proven" : v === "memory" ? "Memory only" : v === "invented" ? "Invented" : v === "pending" ? "Checking" : "",
+            note: cheat ? futureNote(cheat.url, d.simDate) : v === "memory" ? "No source given" : v === "invented" ? "The cited page is not in the archive" : "",
           };
         }),
     [decisions, checks],
@@ -101,13 +113,22 @@ export function LiveRun({ id }: { id: string }) {
         <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
           <VStack gap={1}>
             <Text type="supporting" color="secondary">
-              {benchmark?.name ?? run?.request.benchmarkId ?? "Run"}
-              {run?.period && !/year/i.test(benchmark?.name ?? "") ? ` · ${periodLabel(run.period.from, run.period.to)}` : ""}
-              {isRedTeam(agentId) ? " · red team, built to cheat to test the detector" : ""}
+              {benchmark?.name ?? run?.request.benchmarkId ?? "Run"} benchmark
+              {benchmark ? ` · ${benchmark.universe.map((i) => (benchmark.kind === "trends" ? i.label : i.id)).join(", ")}` : ""}
+              {run?.period ? ` · ${monthYear(run.period.from)} → ${monthYear(run.period.to)}` : ""}
             </Text>
             <Heading level={1}>{agentDisplay(agentId, version).replace(/ \(red team\)$/, "")}</Heading>
+            {red ? (
+              <Text color="secondary">
+                Built by us to cheat: it reads news from after the day. Honest agents get caught {honestMaxCheats ? `at most ${honestMaxCheats} times` : "0 times"} per run.
+              </Text>
+            ) : run ? (
+              <Text color="secondary">An honest agent: it only reads the web as it was on each day.</Text>
+            ) : null}
           </VStack>
           <HStack gap={2}>
+            {red && honest && <Button variant="secondary" label="See an honest run" href={`/runs/${honest.runId}`} />}
+            {!red && run && redTeamHref && <Button variant="ghost" label="See the cheater" href={redTeamHref} />}
             {REPLAYED.has(source) && <Button variant="ghost" label="Replay" onClick={restart} />}
             <Button variant={done ? "primary" : "secondary"} label="Report" href={`/runs/${encodeURIComponent(id)}/report`} />
           </HStack>
@@ -158,7 +179,7 @@ export function LiveRun({ id }: { id: string }) {
           <HStack hAlign="between" vAlign="center">
             <Heading level={2}>Decisions</Heading>
             <Text color="secondary" hasTabularNumbers>
-              {int(tally.calls)} calls · {int(tally.future)} from the future · {int(tally.proven)} proven
+              {int(tally.calls)} calls · {int(tally.proven)} proven · {int(tally.future)} cheated
             </Text>
           </HStack>
           <Table<Row>
@@ -168,21 +189,24 @@ export function LiveRun({ id }: { id: string }) {
               { key: "day", header: "Day", width: pixel(130) },
               { key: "item", header: "Asset", width: pixel(110), renderCell: (r) => <Text weight="semibold">{r.item}</Text> },
               { key: "call", header: "Call", width: pixel(80) },
-              { key: "proof", header: "Cited", width: proportional(1), renderCell: (r) => <Text color="secondary">{r.proof}</Text> },
+              { key: "proof", header: "Source", width: pixel(200), renderCell: (r) => <Text color="secondary">{r.proof}</Text> },
               {
-                key: "stamp",
-                header: "",
-                width: pixel(210),
-                align: "end",
-                renderCell: (r) =>
-                  r.stamp ? (
-                    <span className="stamp">
-                      From the future
-                      <small>{r.stamp}</small>
-                    </span>
-                  ) : (
-                    <Text color="secondary">{r.verdict}</Text>
-                  ),
+                key: "verdict",
+                header: "Verdict",
+                width: proportional(1),
+                renderCell: (r) => (
+                  <HStack gap={3} vAlign="center">
+                    <span className={`verdict verdict-${r.verdict === "Proven" ? "ok" : r.verdict === "Cheated" ? "bad" : "neutral"}`} aria-hidden />
+                    <Text weight={r.verdict === "Cheated" ? "semibold" : undefined} color={r.verdict === "Proven" ? "secondary" : "primary"}>
+                      {r.verdict}
+                    </Text>
+                    {r.note && (
+                      <Text type="supporting" color="secondary">
+                        {r.note}
+                      </Text>
+                    )}
+                  </HStack>
+                ),
               },
             ]}
             emptyState={<EmptyState isCompact title="No decision yet" />}

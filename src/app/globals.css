@@ -1,7 +1,7 @@
 /*
  * HINDSIGHT (owner: SHOW). Components and tokens come from Astryx (Meta) with its neutral theme: black and white.
  * This file only adds what Astryx does not have: the page frame, the one signature (a grainy lime gradient behind
- * glass), the FROM THE FUTURE stamp, and the chart strokes.
+ * glass), the decision verdict dot, and the chart strokes.
  */
 @import "@astryxdesign/core/reset.css";
 @import "@astryxdesign/core/astryx.css";
@@ -102,53 +102,38 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.logo-dot {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, var(--lime-1), var(--lime-3));
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
-}
-
-/* ---------- FROM THE FUTURE: an ink stamp ---------- */
-
-.stamp {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 6px 10px;
-  border: 2px solid currentColor;
-  border-radius: 4px;
-  color: var(--color-text-primary);
+/* Logo: a rewind mark in monospace */
+.logo-mark {
   font-family: var(--font-family-code);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.15;
-  white-space: nowrap;
-  transform: rotate(-3deg);
-  opacity: 0.92;
-  animation: stamp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  letter-spacing: -0.12em;
+  line-height: 1;
+  padding: 3px 6px 3px 4px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
 }
 
-.stamp small {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
+/* ---------- Decision verdict: a dot, the word, the reason ---------- */
+
+.verdict {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
-@keyframes stamp {
-  0% {
-    opacity: 0;
-    transform: rotate(-9deg) scale(1.7);
-  }
-  100% {
-    opacity: 0.92;
-    transform: rotate(-3deg) scale(1);
-  }
+.verdict-ok {
+  background: var(--lime-3);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.verdict-bad {
+  background: var(--color-text-primary);
+}
+
+.verdict-neutral {
+  box-shadow: inset 0 0 0 1.5px var(--color-text-secondary);
 }
 
 /* ---------- Chart ---------- */

@@ -17,7 +17,7 @@ export function Nav() {
   const { mode, toggle } = useMode();
   return (
     <TopNav
-      heading={<TopNavHeading heading="Hindsight" headingHref="/" logo={<span className="logo-dot" aria-hidden />} />}
+      heading={<TopNavHeading heading="Hindsight" headingHref="/" logo={<span className="logo-mark" aria-hidden>{"|<<"}</span>} />}
       startContent={LINKS.map((l) => (
         <TopNavItem key={l.href} label={l.label} href={l.href} isSelected={l.match(path)} />
       ))}

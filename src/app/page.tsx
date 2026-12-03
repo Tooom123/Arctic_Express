@@ -1,9 +1,10 @@
-/** Home (owner: SHOW): one sentence, one button, the recorded runs. */
+/** Home (owner: SHOW): one sentence, one button, the benchmarks, the recorded runs. */
 import { Button } from "@astryxdesign/core/Button";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { ArchiveAscii } from "./_components/ArchiveAscii";
+import { Benchmarks } from "./_components/Benchmarks";
 import { RecordedRuns } from "./_components/RecordedRuns";
 
 export default function Home() {
@@ -26,6 +27,7 @@ export default function Home() {
             <ArchiveAscii />
           </div>
         </section>
+        <Benchmarks />
         <RecordedRuns />
         <Text type="supporting" color="secondary">
           Keenable Time Machine · CREEM · Verda · boat
