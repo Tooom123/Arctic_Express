@@ -2,7 +2,7 @@
 
 **We send your research agent back to the web exactly as it was, and score whether it found the places where trends started, before everyone else.**
 
-**Live demo:** https://rustically-groovy-tangela.ngrok-free.dev · payments run in **CREEM test mode**: buy credits on *Wallet* with the test card `4111 1111 1111 1111`, any future date, any CVC (no real charge).
+**Live demo:** https://rustically-groovy-tangela.ngrok-free.dev/?theme=light · payments run in **CREEM test mode**: buy credits on *Wallet* with the test card `4111 1111 1111 1111`, any future date, any CVC (no real charge).
 **Pitch deck:** [docs/slides/deck.html](docs/slides/deck.html) (open in a browser, arrow keys) · PNG slides in [docs/slides/deck/](docs/slides/deck/) · architecture diagram [docs/slides/architecture.png](docs/slides/architecture.png)
 
 Built for the Arctic Express Hackathon 2026, main track **Keenable × CREEM**, with **Keenable Time Machine**, **CREEM** payments, **Verda Inference** and **boat** VMs.
