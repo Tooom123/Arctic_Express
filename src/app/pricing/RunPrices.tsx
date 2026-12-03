@@ -17,6 +17,13 @@ export type PriceRow = {
 
 const n = (x: number) => x.toLocaleString("en-US");
 
+/** 0.1666… → "1/6": simple fractions read better than float noise. */
+function rate(x: number): string {
+  if (Number.isInteger(x)) return String(x);
+  for (let d = 2; d <= 12; d++) if (Math.abs(x * d - Math.round(x * d)) < 1e-9) return `${Math.round(x * d)}/${d}`;
+  return x.toFixed(2);
+}
+
 export function RunPrices({ rows }: { rows: PriceRow[] }) {
   return (
     <Table<PriceRow>
@@ -32,7 +39,7 @@ export function RunPrices({ rows }: { rows: PriceRow[] }) {
           renderCell: (r) => (
             <Text color="secondary" hasTabularNumbers>
               {r.items} × {r.devSteps}
-              {` × ${r.perStepItem}`}
+              {` × ${rate(r.perStepItem)}`}
             </Text>
           ),
         },

@@ -95,10 +95,34 @@ function heroTrend(): { trend: TimelineTrend; places: TimelinePlace[]; agent?: T
   }
 }
 
+/** The scale, read from the data: ground truth (loader: core set + shards) and the proof checker's labelled eval. */
+function scale(): { value: string; label: string }[] {
+  const out: { value: string; label: string }[] = [];
+  const n = (x: number) => x.toLocaleString("en-US");
+  try {
+    const { trends, places } = loadTrendSources();
+    const up = trends.filter((t) => t.outcome === "exploded").length;
+    out.push({ value: n(trends.length), label: "past trends" });
+    out.push({ value: `${n(up)} · ${n(trends.length - up)}`, label: "took off · faded" });
+    out.push({ value: n(places.length), label: "dated early places" });
+  } catch {
+    /* no ground truth on this server */
+  }
+  try {
+    const ev = JSON.parse(readFileSync(join(process.cwd(), "data/demo/time-eval.json"), "utf8")) as { metrics?: { falseAccusationRate?: { k: number; n: number } } };
+    const f = ev.metrics?.falseAccusationRate;
+    if (f) out.push({ value: n(f.k), label: `false accusations on ${n(f.n)} honest cases` });
+  } catch {
+    /* eval not recorded */
+  }
+  return out;
+}
+
 const rule = { borderTop: "1px solid var(--color-border)", paddingTop: 20 } as const;
 
 export default function Home() {
   const hero = heroTrend();
+  const stats = scale();
   return (
     <main className="shell">
       <VStack gap={10} style={{ rowGap: 96 }}>
@@ -136,6 +160,19 @@ export default function Home() {
             </div>
           </VStack>
         </section>
+
+        {stats.length > 0 && (
+          <Grid columns={stats.length} gap={8}>
+            {stats.map((x) => (
+              <VStack key={x.label} gap={1} style={rule}>
+                <Text type="display-2" hasTabularNumbers>
+                  {x.value}
+                </Text>
+                <Text color="secondary">{x.label}</Text>
+              </VStack>
+            ))}
+          </Grid>
+        )}
 
         <Text type="large" textWrap="balance" style={{ maxWidth: 860 }}>
           A backtesting environment for research agents: a time-locked web, an automatic reward against ground truth, and protection against reward hacking.

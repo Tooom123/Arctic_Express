@@ -11,6 +11,7 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { listRecorded } from "@/api/recorded";
 import { estimateCredits } from "@/bench/catalog";
 import { loadTrendSources } from "@/bench/trend-sources-data";
+import trendSourcesBenchmark from "../../../data/benchmarks/trend-sources/benchmark.json";
 import { PRODUCTS } from "@/billing/products";
 import { SAMPLE_BENCHMARKS, AUDIENCE } from "../_fixtures/benchmarks";
 import { isRedTeam } from "../_lib/format";
@@ -51,7 +52,7 @@ function eurPerCredit(): number | null {
   return Math.max(...packs.map((p) => p.product.priceCents / 100 / p.credits));
 }
 
-function trendSourcesCard(): CardData | null {
+function trendSourcesCard(perCredit: number | null): CardData | null {
   try {
     const { trends, places } = loadTrendSources();
     if (!trends.length) return null;
@@ -64,7 +65,12 @@ function trendSourcesCard(): CardData | null {
         "How many of the known early places your agent finds (seen, opened, cited), weighted by how early they are, and how many days before the mainstream its first good source is.",
       audience: "Funds, VCs, brands, research-agent builders",
       facts: `${n(trends.length)} past trends (${n(exploded)} took off, ${n(trends.length - exploded)} faded) · ${n(places.length)} dated early places`,
-      price: "Not in the price list yet: see Pricing",
+      price: (() => {
+        const b = trendSourcesBenchmark as unknown as Benchmark;
+        const credits = Math.round(estimateCredits(b, "dev"));
+        const questions = b.universe.length;
+        return `${n(credits)} credits per run of ${n(questions)} questions${perCredit ? ` (about €${Math.round(credits * perCredit)})` : ""}`;
+      })(),
       href: "/sources/demo",
       cta: "Watch a run",
     };
@@ -82,7 +88,7 @@ export function Benchmarks() {
     }
   })();
   const perCredit = eurPerCredit();
-  const live = SAMPLE_BENCHMARKS.filter((b) => b.status === "live" && b.universe.length);
+  const live = SAMPLE_BENCHMARKS.filter((b) => b.status === "live" && b.universe.length && b.id !== "trend-sources");
   const next = SAMPLE_BENCHMARKS.filter((b) => b.status !== "live" || !b.universe.length);
 
   const cards: CardData[] = live.map((b) => {
@@ -103,7 +109,7 @@ export function Benchmarks() {
     };
   });
 
-  const flagship = trendSourcesCard();
+  const flagship = trendSourcesCard(perCredit);
 
   return (
     <VStack gap={6}>
