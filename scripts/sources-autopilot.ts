@@ -22,6 +22,17 @@ const benchmarkId = opt("benchmark", "trend-sources-quick")!;
 let key = "";
 
 async function api<T>(method: string, path: string, body?: unknown): Promise<T> {
+  // GETs retried: the dev server recompiles when files change and drops requests for a few seconds
+  for (let i = 0; ; i++) {
+    try {
+      return await apiOnce<T>(method, path, body);
+    } catch (e) {
+      if (method !== "GET" || i >= 4 || !/fetch failed|ECONNRESET|5\d\d/.test(String((e as Error).message))) throw e;
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+}
+async function apiOnce<T>(method: string, path: string, body?: unknown): Promise<T> {
   const res = await fetch(`${base}/api/v1${path}`, {
     method,
     headers: { "Content-Type": "application/json", ...(key ? { Authorization: `Bearer ${key}` } : {}) },

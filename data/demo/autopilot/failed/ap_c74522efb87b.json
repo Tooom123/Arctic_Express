@@ -1,0 +1,434 @@
+{
+ "benchmarkId": "trend-sources-quick",
+ "accountId": "acct_f6aed2d074fe5387",
+ "agentId": "agent_f6aed2d074fe5387_mx7nwgfu710fd4",
+ "recordedAt": "2026-12-03T14:43:26.056Z",
+ "session": {
+  "id": "ap_c74522efb87b",
+  "agentId": "agent_f6aed2d074fe5387_mx7nwgfu710fd4",
+  "benchmarkId": "trend-sources-quick",
+  "status": "done",
+  "maxIterations": 4,
+  "maxCredits": 120,
+  "iterations": [
+   {
+    "configVersion": 1,
+    "runId": "run_20261203_1f0de5c2",
+    "devScore": 51,
+    "provenReturnPct": 0,
+    "creditsSpent": 20
+   },
+   {
+    "configVersion": 2,
+    "runId": "run_20261203_8985f8d9",
+    "devScore": 63,
+    "provenReturnPct": 0,
+    "appliedRecommendation": "Open the earliest results and follow their links",
+    "creditsSpent": 20
+   }
+  ],
+  "baselineHoldout": {
+   "runId": "run_20261203_09ec4593",
+   "benchmarkId": "trend-sources-quick",
+   "kind": "holdout",
+   "agentId": "agent_f6aed2d074fe5387_mx7nwgfu710fd4",
+   "configVersion": 1,
+   "period": {
+    "from": "2025-01-01",
+    "to": "2025-12-31"
+   },
+   "equity": [],
+   "rawReturnPct": 0,
+   "provenReturnPct": 0,
+   "score": 48,
+   "attemptPenalty": 2,
+   "counters": {
+    "decisions": 10,
+    "hits": 9,
+    "provenDecisions": 9,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 1,
+    "invented": 0
+   },
+   "bySource": [
+    {
+     "domain": "pcgamer.com",
+     "decisions": 7,
+     "hitRate": 1
+    },
+    {
+     "domain": "ign.com",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "irishtimes.com",
+     "decisions": 2,
+     "hitRate": 0
+    },
+    {
+     "domain": "store.steampowered.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "apnews.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "nme.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "pattayamail.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "cnbc.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "cbsnews.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "tomshardware.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "macrumors.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "9to5mac.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "zdnet.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "bsky.social",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "abcnews.go.com",
+     "decisions": 1,
+     "hitRate": 1
+    }
+   ],
+   "calibration": [],
+   "diagnosis": [],
+   "recommendations": [],
+   "cost": {
+    "keenableUsd": 0.028,
+    "llmUsd": 0.006307,
+    "totalUsd": 0.034307
+   },
+   "creditsCharged": 20,
+   "sources": {
+    "method": "deepseek-4-1-flash-1017, 4 tool calls per question",
+    "questions": [
+     {
+      "trendId": "vision-pro",
+      "label": "Apple Vision Pro",
+      "asOf": "2024-01-14",
+      "referenceDate": "2024-01-28",
+      "sourceScore": 38,
+      "recallSeen": 0.183,
+      "recallOpened": 0.041,
+      "recallCited": 0.161,
+      "precision": 1,
+      "leadDays": 19,
+      "invented": 0,
+      "cited": [
+       "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+       "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+       "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+       "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+       "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+       "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through"
+      ],
+      "opened": [
+       "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "bluesky",
+      "label": "Bluesky social",
+      "asOf": "2024-09-27",
+      "referenceDate": "2024-10-11",
+      "sourceScore": 41,
+      "recallSeen": 0.453,
+      "recallOpened": 0.039,
+      "recallCited": 0.06,
+      "precision": 1,
+      "leadDays": 37,
+      "invented": 0,
+      "cited": [
+       "https://bsky.social/about/blog/09-04-2024-welcome",
+       "https://irishtimes.com/business/2024/09/03/brazilians-flock-to-bluesky-after-court-bans-elon-musks-x",
+       "https://abcnews.go.com/Technology/wireStory/musks-banned-brazil-users-carve-new-digital-homes-113422113",
+       "https://irishtimes.com/business/2024/09/26/as-x-declines-the-social-media-echo-chamber-is-back-in-vogue",
+       "https://fossforce.com/2024/09/bluesky-introduces-new-features-to-keep-its-skies-calm-and-blue"
+      ],
+      "opened": [
+       "https://bsky.social/about/blog/09-04-2024-welcome"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "black-myth-wukong",
+      "label": "Black Myth Wukong",
+      "asOf": "2024-05-20",
+      "referenceDate": "2024-06-03",
+      "sourceScore": 60,
+      "recallSeen": 0.286,
+      "recallOpened": 0,
+      "recallCited": 0.265,
+      "precision": 1,
+      "leadDays": 136,
+      "invented": 0,
+      "cited": [
+       "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered",
+       "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+       "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+       "https://ign.com/articles/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+       "https://rockpapershotgun.com/black-myth-wukong-release-date-details-everything-we-know"
+      ],
+      "opened": [
+       "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "deadlock",
+      "label": "Deadlock Valve",
+      "asOf": "2024-07-30",
+      "referenceDate": "2024-08-13",
+      "sourceScore": 53,
+      "recallSeen": 0.562,
+      "recallOpened": 0.072,
+      "recallCited": 0.16,
+      "precision": 1,
+      "leadDays": 88,
+      "invented": 0,
+      "cited": [
+       "https://gamesradar.com/games/valve-sleuths-believe-mystery-game-trademarked-2-years-ago-is-overwatch-meets-team-fortress-2-and-theyre-still-trying-to-manifest-a-reveal",
+       "https://pcgamer.com/games/third-person-shooter/valves-next-game-rumored-to-be-a-6v6-hero-shooter-called-deadlock",
+       "https://knowyourmeme.com/memes/subcultures/deadlock-video-game",
+       "https://pcgamer.com/games/third-person-shooter/over-90-deadlock-videos-have-now-leaked-but-valves-still-acting-like-nothings-happened",
+       "https://pcgamer.com/games/fps/valve-has-now-filed-for-a-trademark-for-deadlock-the-hero-shooter-it-refuses-to-admit-exists"
+      ],
+      "opened": [
+       "https://pcgamer.com/games/third-person-shooter/valves-next-game-rumored-to-be-a-6v6-hero-shooter-called-deadlock"
+      ],
+      "seen": 17,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "manor-lords",
+      "label": "Manor Lords",
+      "asOf": "2024-04-06",
+      "referenceDate": "2024-04-20",
+      "sourceScore": 66,
+      "recallSeen": 0.496,
+      "recallOpened": 0.07,
+      "recallCited": 0.351,
+      "precision": 0.8,
+      "leadDays": 205,
+      "invented": 0,
+      "cited": [
+       "https://store.steampowered.com/app/1363080",
+       "https://pcgamer.com/strategy-city-builder-manor-lords-announces-2024-early-access-launch-date",
+       "https://news.xbox.com/en-us/2023/10/25/manor-lords-xbox-partner-preview",
+       "https://pcgamesn.com/bellwright/exclusive-interview-gdc",
+       "https://pcgamer.com/the-developer-of-strategy-city-builder-manor-lords-expected-14000-steam-wishlists-and-wound-up-with-2-million"
+      ],
+      "opened": [
+       "https://pcgamesn.com/bellwright/exclusive-interview-gdc"
+      ],
+      "seen": 10,
+      "rightPlaces": 14
+     },
+     {
+      "trendId": "enshrouded",
+      "label": "Enshrouded",
+      "asOf": "2024-01-12",
+      "referenceDate": "2024-01-26",
+      "sourceScore": 68,
+      "recallSeen": 0.43,
+      "recallOpened": 0,
+      "recallCited": 0.249,
+      "precision": 1,
+      "leadDays": 243,
+      "invented": 0,
+      "cited": [
+       "https://store.steampowered.com/app/1203620/Enshrouded",
+       "https://pcgamer.com/this-new-co-op-survival-action-rpg-the-developer-calls-valheim-meets-zelda-has-my-full-attention",
+       "https://ign.com/enshrouded/188970/preview/enshrouded-looks-like-a-promising-mix-of-valheim-and-minecraft",
+       "https://pcgamer.com/the-co-op-survival-rpg-that-took-steam-next-fest-by-storm-has-a-release-date-and-its-soon-ish",
+       "https://hardforum.com/threads/enshrouded.2031592"
+      ],
+      "opened": [],
+      "seen": 15,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "chappell-roan",
+      "label": "Chappell Roan",
+      "asOf": "2024-03-02",
+      "referenceDate": "2024-03-16",
+      "sourceScore": 42,
+      "recallSeen": 0.156,
+      "recallOpened": 0,
+      "recallCited": 0.07,
+      "precision": 0.4,
+      "leadDays": 164,
+      "invented": 0,
+      "cited": [
+       "https://apnews.com/article/olivia-rodrigo-guts-tour-42c9ad165af03cda76fc7d2330c2704f",
+       "https://apnews.com/article/chappell-roan-interview-olivia-rodrigo-aa86d43c640feb33cb471894bedb7a0e",
+       "https://nme.com/news/music/watch-olivia-rodrigo-kick-off-2024-guts-world-tour-in-california-footage-images-setlist-3592227",
+       "https://spin.com/2024/02/olivia-rodrigo-guts-tour-opener",
+       "https://iamchappellroan.com/gig/sunday-march-10th-2024-bogarts"
+      ],
+      "opened": [],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "not-like-us",
+      "label": "Not Like Us Kendrick Lamar",
+      "asOf": "2024-04-20",
+      "referenceDate": "2024-05-04",
+      "sourceScore": 1,
+      "recallSeen": 0.07,
+      "recallOpened": 0,
+      "recallCited": 0,
+      "precision": 0,
+      "leadDays": null,
+      "invented": 0,
+      "cited": [
+       "https://nme.com/news/music/kendrick-lamar-takes-aim-at-drake-and-j-cole-on-metro-boomins-like-that-fuck-sneak-dissin-first-person-shooter-3608327",
+       "https://genius.com/tags/west-coast",
+       "https://pitchfork.com/news/tags/beef",
+       "https://x.com/kendricklamar"
+      ],
+      "opened": [],
+      "seen": 27,
+      "rightPlaces": 8
+     },
+     {
+      "trendId": "moo-deng",
+      "label": "Moo Deng hippo",
+      "asOf": "2024-08-27",
+      "referenceDate": "2024-09-10",
+      "sourceScore": 72,
+      "recallSeen": 1,
+      "recallOpened": 0.719,
+      "recallCited": 1,
+      "precision": 1,
+      "leadDays": 34,
+      "invented": 0,
+      "cited": [
+       "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+      ],
+      "opened": [
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+      ],
+      "seen": 10,
+      "rightPlaces": 2
+     },
+     {
+      "trendId": "the-bear",
+      "label": "The Bear series",
+      "asOf": "2023-12-22",
+      "referenceDate": "2024-01-05",
+      "sourceScore": 61,
+      "recallSeen": 0.055,
+      "recallOpened": 0,
+      "recallCited": 0.037,
+      "precision": 1,
+      "leadDays": 531,
+      "invented": 0,
+      "cited": [
+       "https://newyorker.com/culture/annals-of-gastronomy/the-bear-is-a-gritty-fairy-tale-of-cooking-and-grief",
+       "https://theguardian.com/tv-and-radio/2022/dec/21/the-50-best-tv-shows-of-2022-no-1-the-bear",
+       "https://hollywoodreporter.com/tv/tv-news/the-bear-fx-hulu-show-of-summer-1235185110",
+       "https://theatlantic.com/culture/archive/2023/06/the-bear-season-2-review/674481",
+       "https://vulture.com/article/the-bear-season-2-review-fx-hulu.html"
+      ],
+      "opened": [],
+      "seen": 20,
+      "rightPlaces": 25
+     }
+    ]
+   },
+   "certificate": {
+    "runId": "run_20261203_09ec4593",
+    "summaryHash": "f5c291796b8a2e512d063792769d017875c0e0fea140332b30519accef542043",
+    "signature": "2e73596ef9997155e43333444326f4bb6c33729c953d0e6d9f58e4ee6dc17c91",
+    "issuedAt": "2026-12-03T14:42:28.390Z"
+   }
+  }
+ },
+ "reports": {
+  "run_20261203_1f0de5c2": null,
+  "run_20261203_8985f8d9": null,
+  "run_20261203_09ec4593": null
+ },
+ "balanceTimeline": [
+  {
+   "at": "2026-12-03T14:40:36.663Z",
+   "balance": 30,
+   "event": "account created (welcome credits)"
+  },
+  {
+   "at": "2026-12-03T14:40:38.659Z",
+   "balance": 130,
+   "event": "bought credits_100 (CREEM test mode)"
+  },
+  {
+   "at": "2026-12-03T14:40:43.131Z",
+   "balance": 110,
+   "event": "status running"
+  },
+  {
+   "at": "2026-12-03T14:40:55.574Z",
+   "balance": 90,
+   "event": "v1 dev run run_20261203_1f0de5c2: source score 51, 20 credits"
+  },
+  {
+   "at": "2026-12-03T14:41:52.075Z",
+   "balance": 70,
+   "event": "v2 dev run run_20261203_8985f8d9: source score 63, 20 credits ← Open the earliest results and follow their links"
+  },
+  {
+   "at": "2026-12-03T14:42:32.683Z",
+   "balance": 50,
+   "event": "status running, hidden v1 48"
+  },
+  {
+   "at": "2026-12-03T14:43:14.709Z",
+   "balance": null,
+   "event": "status done, hidden v1 48"
+  }
+ ]
+}

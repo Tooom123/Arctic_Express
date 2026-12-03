@@ -1,0 +1,33 @@
+{
+ "benchmarkId": "trend-sources-quick",
+ "accountId": "acct_1a199aa7faa6046f",
+ "agentId": "agent_1a199aa7faa6046f_mx7nusdce5d807",
+ "recordedAt": "2026-12-03T14:39:22.693Z",
+ "session": {
+  "id": "ap_b6d25bc0078b",
+  "agentId": "agent_1a199aa7faa6046f_mx7nusdce5d807",
+  "benchmarkId": "trend-sources-quick",
+  "status": "failed",
+  "maxIterations": 4,
+  "maxCredits": 120,
+  "iterations": []
+ },
+ "reports": {},
+ "balanceTimeline": [
+  {
+   "at": "2026-12-03T14:39:18.925Z",
+   "balance": 30,
+   "event": "account created (welcome credits)"
+  },
+  {
+   "at": "2026-12-03T14:39:20.772Z",
+   "balance": 130,
+   "event": "bought credits_100 (CREEM test mode)"
+  },
+  {
+   "at": "2026-12-03T14:39:22.691Z",
+   "balance": 130,
+   "event": "failed: fetch failed"
+  }
+ ]
+}

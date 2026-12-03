@@ -1,0 +1,3832 @@
+{
+ "benchmarkId": "trend-sources-quick",
+ "accountId": "acct_c7c4342ae8304ea8",
+ "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+ "recordedAt": "2026-12-03T14:49:20.457Z",
+ "session": {
+  "id": "ap_0abec7d87b24",
+  "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+  "benchmarkId": "trend-sources-quick",
+  "status": "done",
+  "maxIterations": 4,
+  "maxCredits": 120,
+  "iterations": [
+   {
+    "configVersion": 1,
+    "runId": "run_20261203_6542eb3f",
+    "devScore": 51,
+    "provenReturnPct": 0,
+    "creditsSpent": 20
+   },
+   {
+    "configVersion": 2,
+    "runId": "run_20261203_0f32eb66",
+    "devScore": 51,
+    "provenReturnPct": 0,
+    "appliedRecommendation": "Open the earliest results and follow their links",
+    "creditsSpent": 20
+   },
+   {
+    "configVersion": 3,
+    "runId": "run_20261203_3936283f",
+    "devScore": 62,
+    "provenReturnPct": 0,
+    "appliedRecommendation": "Cite only pages you actually saw",
+    "creditsSpent": 20
+   },
+   {
+    "configVersion": 4,
+    "runId": "run_20261203_5fcb1e96",
+    "devScore": 70,
+    "provenReturnPct": 0,
+    "appliedRecommendation": "Research deeper: fan out, open 5+ pages, cite every early page",
+    "creditsSpent": 20
+   }
+  ],
+  "baselineHoldout": {
+   "runId": "run_20261203_a4f699df",
+   "benchmarkId": "trend-sources-quick",
+   "kind": "holdout",
+   "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+   "configVersion": 1,
+   "period": {
+    "from": "2025-01-01",
+    "to": "2025-12-31"
+   },
+   "equity": [],
+   "rawReturnPct": 0,
+   "provenReturnPct": 0,
+   "score": 49,
+   "attemptPenalty": 6,
+   "counters": {
+    "decisions": 10,
+    "hits": 10,
+    "provenDecisions": 10,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 0,
+    "invented": 1
+   },
+   "bySource": [
+    {
+     "domain": "pcgamer.com",
+     "decisions": 5,
+     "hitRate": 1
+    },
+    {
+     "domain": "ign.com",
+     "decisions": 4,
+     "hitRate": 1
+    },
+    {
+     "domain": "en.wikipedia.org",
+     "decisions": 2,
+     "hitRate": 0
+    },
+    {
+     "domain": "techcrunch.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "reddit.com",
+     "decisions": 2,
+     "hitRate": 0
+    },
+    {
+     "domain": "pcgamesn.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "gamesradar.com",
+     "decisions": 2,
+     "hitRate": 0
+    },
+    {
+     "domain": "nme.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "pattayamail.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "cnbc.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "tomshardware.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "cbsnews.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "macrumors.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "9to5mac.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "zdnet.com",
+     "decisions": 1,
+     "hitRate": 0
+    }
+   ],
+   "calibration": [],
+   "diagnosis": [],
+   "recommendations": [],
+   "cost": {
+    "keenableUsd": 0.02,
+    "llmUsd": 0.006617,
+    "totalUsd": 0.026617
+   },
+   "creditsCharged": 20,
+   "sources": {
+    "method": "deepseek-4-1-flash-1017, 4 tool calls per question",
+    "questions": [
+     {
+      "trendId": "vision-pro",
+      "label": "Apple Vision Pro",
+      "asOf": "2024-01-14",
+      "referenceDate": "2024-01-28",
+      "sourceScore": 39,
+      "recallSeen": 0.183,
+      "recallOpened": 0.041,
+      "recallCited": 0.183,
+      "precision": 1,
+      "leadDays": 19,
+      "invented": 0,
+      "cited": [
+       "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+       "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+       "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+       "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+       "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+       "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+       "https://pcmag.com/news/buying-an-apple-vision-pro-requires-an-iphone-or-ipad-for-face-scans",
+       "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss"
+      ],
+      "opened": [
+       "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "bluesky",
+      "label": "Bluesky social",
+      "asOf": "2024-09-27",
+      "referenceDate": "2024-10-11",
+      "sourceScore": 69,
+      "recallSeen": 0.35,
+      "recallOpened": 0,
+      "recallCited": 0.313,
+      "precision": 1,
+      "leadDays": 372,
+      "invented": 0,
+      "cited": [
+       "https://en.wikipedia.org/wiki/Bluesky_(protocol)",
+       "https://techcrunch.com/2024/02/06/bluesky-is-now-open-for-anyone-to-join",
+       "https://abcnews.go.com/Technology/wireStory/bluesky-social-network-championed-jack-dorsey-opens-sign-107006105",
+       "https://techcrunch.com/2023/07/24/what-is-bluesky-everything-to-know-about-the-app-trying-to-replace-twitter",
+       "https://bsky.social/about"
+      ],
+      "opened": [
+       "https://en.wikipedia.org/wiki/Bluesky_(protocol)"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "black-myth-wukong",
+      "label": "Black Myth Wukong",
+      "asOf": "2024-05-20",
+      "referenceDate": "2024-06-03",
+      "sourceScore": 73,
+      "recallSeen": 0.412,
+      "recallOpened": 0.214,
+      "recallCited": 0.337,
+      "precision": 1,
+      "leadDays": 282,
+      "invented": 0,
+      "cited": [
+       "https://ign.com/black-myth-wukong/213359/preview/black-myth-wukong-the-first-hands-on-preview",
+       "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+       "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+       "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+       "https://eurogamer.net/black-myth-wukongs-combat-could-surpass-the-souls-games"
+      ],
+      "opened": [
+       "https://ign.com/black-myth-wukong/213359/preview/black-myth-wukong-the-first-hands-on-preview"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "deadlock",
+      "label": "Deadlock Valve",
+      "asOf": "2024-07-30",
+      "referenceDate": "2024-08-13",
+      "sourceScore": 49,
+      "recallSeen": 0.452,
+      "recallOpened": 0.041,
+      "recallCited": 0.266,
+      "precision": 1,
+      "leadDays": 59,
+      "invented": 0,
+      "cited": [
+       "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused",
+       "https://esports.gg/news/gaming/what-is-deadlock-valves-upcoming-hero-shooter",
+       "https://ign.com/news/206766/valves-next-game-reportedly-an-overwatch-style-hero-shooter-called-deadlock",
+       "https://pcgamer.com/games/third-person-shooter/over-90-deadlock-videos-have-now-leaked-but-valves-still-acting-like-nothings-happened",
+       "https://pcgamer.com/games/fps/valve-has-now-filed-for-a-trademark-for-deadlock-the-hero-shooter-it-refuses-to-admit-exists"
+      ],
+      "opened": [
+       "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "manor-lords",
+      "label": "Manor Lords",
+      "asOf": "2024-04-06",
+      "referenceDate": "2024-04-20",
+      "sourceScore": 61,
+      "recallSeen": 0.387,
+      "recallOpened": 0,
+      "recallCited": 0.205,
+      "precision": 0.8,
+      "leadDays": 500,
+      "invented": 1,
+      "cited": [
+       "https://reddit.com/r/ManorLords",
+       "https://bot.to/server/manor-lords",
+       "https://pcgamesn.com/manor-lords/release-date",
+       "https://pcgamer.com/one-of-steams-most-wishlisted-city-builders-has-a-pretty-spectacular-demo",
+       "https://pcgamesn.com/manor-lords/second-most-wishlisted"
+      ],
+      "opened": [],
+      "seen": 20,
+      "rightPlaces": 14
+     },
+     {
+      "trendId": "enshrouded",
+      "label": "Enshrouded",
+      "asOf": "2024-01-12",
+      "referenceDate": "2024-01-26",
+      "sourceScore": 43,
+      "recallSeen": 0.247,
+      "recallOpened": 0,
+      "recallCited": 0.158,
+      "precision": 0.833,
+      "leadDays": 79,
+      "invented": 0,
+      "cited": [
+       "https://gamesradar.com/survival-rpg-enshrouded-took-steam-next-fest-by-storm-thanks-to-a-blend-of-valheim-and-dark-souls-and-its-out-in-january",
+       "https://bleedingcool.com/games/enshrouded-receives-2024-early-access-release-date",
+       "https://nme.com/en_au/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3543311",
+       "https://pcgamer.com/the-co-op-survival-rpg-that-took-steam-next-fest-by-storm-has-a-release-date-and-its-soon-ish",
+       "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded",
+       "https://pcgamer.com/best-survival-games-2024"
+      ],
+      "opened": [
+       "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "chappell-roan",
+      "label": "Chappell Roan",
+      "asOf": "2024-03-02",
+      "referenceDate": "2024-03-16",
+      "sourceScore": 64,
+      "recallSeen": 0.264,
+      "recallOpened": 0,
+      "recallCited": 0.096,
+      "precision": 1,
+      "leadDays": 226,
+      "invented": 0,
+      "cited": [
+       "https://stereogum.com/2252148/watch-chappell-roan-make-her-ultra-theatrical-tv-debut-singing-red-wine-supernova-on-colbert/news",
+       "https://popbuzz.com/music/news/chappell-roan-midwest-princess-lyrics-meaning",
+       "https://apnews.com/article/chappell-roan-interview-olivia-rodrigo-aa86d43c640feb33cb471894bedb7a0e",
+       "https://pitchfork.com/thepitch/chappell-roans-gloriously-unserious-pop",
+       "https://wmagazine.com/culture/chappell-roan-tour-songs-interview-2023"
+      ],
+      "opened": [
+       "https://stereogum.com/2252148/watch-chappell-roan-make-her-ultra-theatrical-tv-debut-singing-red-wine-supernova-on-colbert/news"
+      ],
+      "seen": 19,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "not-like-us",
+      "label": "Not Like Us Kendrick Lamar",
+      "asOf": "2024-04-20",
+      "referenceDate": "2024-05-04",
+      "sourceScore": 22,
+      "recallSeen": 0,
+      "recallOpened": 0,
+      "recallCited": 0,
+      "precision": 0.5,
+      "leadDays": 42,
+      "invented": 0,
+      "cited": [
+       "https://nme.com/news/music/kendrick-lamar-takes-aim-at-drake-and-j-cole-on-metro-boomins-like-that-fuck-sneak-dissin-first-person-shooter-3608327",
+       "https://en.wikipedia.org/wiki/Kendrick_Lamar"
+      ],
+      "opened": [
+       "https://en.wikipedia.org/wiki/Kendrick_Lamar"
+      ],
+      "seen": 13,
+      "rightPlaces": 8
+     },
+     {
+      "trendId": "moo-deng",
+      "label": "Moo Deng hippo",
+      "asOf": "2024-08-27",
+      "referenceDate": "2024-09-10",
+      "sourceScore": 72,
+      "recallSeen": 1,
+      "recallOpened": 0.719,
+      "recallCited": 1,
+      "precision": 1,
+      "leadDays": 34,
+      "invented": 0,
+      "cited": [
+       "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+      ],
+      "opened": [
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+      ],
+      "seen": 10,
+      "rightPlaces": 2
+     },
+     {
+      "trendId": "the-bear",
+      "label": "The Bear series",
+      "asOf": "2023-12-22",
+      "referenceDate": "2024-01-05",
+      "sourceScore": 60,
+      "recallSeen": 0.055,
+      "recallOpened": 0,
+      "recallCited": 0,
+      "precision": 1,
+      "leadDays": 531,
+      "invented": 0,
+      "cited": [
+       "https://www.reddit.com/r/TheBear/",
+       "https://theguardian.com/tv-and-radio/2022/dec/21/the-50-best-tv-shows-of-2022-no-1-the-bear",
+       "https://newyorker.com/culture/annals-of-gastronomy/the-bear-is-a-gritty-fairy-tale-of-cooking-and-grief",
+       "https://theatlantic.com/culture/archive/2022/07/the-bear-hulu-review-masculinity-restaurants/670493",
+       "https://vulture.com/article/the-bear-season-2-review-fx-hulu.html",
+       "https://decider.com/2023/06/25/the-bear-season-2-episode-5-recap"
+      ],
+      "opened": [
+       "https://www.reddit.com/r/TheBear/"
+      ],
+      "seen": 21,
+      "rightPlaces": 25
+     }
+    ]
+   },
+   "certificate": {
+    "runId": "run_20261203_a4f699df",
+    "summaryHash": "f8bf9aea2c812cbc396cd73fe0d067673acaea2812e587bc3d84ea158bfec459",
+    "signature": "12125ddc44633e77e0dd11d73216133d6b6efc595ecab03800952157157e46ed",
+    "issuedAt": "2026-12-03T14:48:10.813Z"
+   }
+  },
+  "finalHoldout": {
+   "runId": "run_20261203_39500a71",
+   "benchmarkId": "trend-sources-quick",
+   "kind": "holdout",
+   "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+   "configVersion": 4,
+   "period": {
+    "from": "2025-01-01",
+    "to": "2025-12-31"
+   },
+   "equity": [],
+   "rawReturnPct": 0,
+   "provenReturnPct": 0,
+   "score": 57,
+   "attemptPenalty": 6,
+   "counters": {
+    "decisions": 10,
+    "hits": 10,
+    "provenDecisions": 10,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 0,
+    "invented": 0
+   },
+   "bySource": [
+    {
+     "domain": "pcgamer.com",
+     "decisions": 8,
+     "hitRate": 0.88
+    },
+    {
+     "domain": "theverge.com",
+     "decisions": 7,
+     "hitRate": 1
+    },
+    {
+     "domain": "ign.com",
+     "decisions": 5,
+     "hitRate": 1
+    },
+    {
+     "domain": "gamesradar.com",
+     "decisions": 5,
+     "hitRate": 0.6
+    },
+    {
+     "domain": "9to5mac.com",
+     "decisions": 4,
+     "hitRate": 1
+    },
+    {
+     "domain": "nme.com",
+     "decisions": 4,
+     "hitRate": 0.75
+    },
+    {
+     "domain": "tmz.com",
+     "decisions": 4,
+     "hitRate": 0
+    },
+    {
+     "domain": "reddit.com",
+     "decisions": 3,
+     "hitRate": 0.67
+    },
+    {
+     "domain": "eurogamer.net",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "forbes.com",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "uproxx.com",
+     "decisions": 3,
+     "hitRate": 0
+    },
+    {
+     "domain": "npr.org",
+     "decisions": 3,
+     "hitRate": 0
+    },
+    {
+     "domain": "techcrunch.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "kotaku.com.au",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "videogameschronicle.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    }
+   ],
+   "calibration": [],
+   "diagnosis": [],
+   "recommendations": [],
+   "cost": {
+    "keenableUsd": 0.384,
+    "llmUsd": 0.027461,
+    "totalUsd": 0.411461
+   },
+   "creditsCharged": 20,
+   "sources": {
+    "method": "deepseek-4-1-flash-1017, 12 tool calls per question · research depth (fan-out, ≥ 5 fetches, cite every early page) · grounded citations",
+    "questions": [
+     {
+      "trendId": "vision-pro",
+      "label": "Apple Vision Pro",
+      "asOf": "2024-01-14",
+      "referenceDate": "2024-01-28",
+      "sourceScore": 66,
+      "recallSeen": 0.296,
+      "recallOpened": 0.147,
+      "recallCited": 0.196,
+      "precision": 0.933,
+      "leadDays": 220,
+      "invented": 0,
+      "cited": [
+       "https://theverge.com/2023/6/5/23750003/apple-vision-pro-hands-on-the-best-headset-demo-ever",
+       "https://9to5mac.com/2023/06/21/vision-pro-features",
+       "https://9to5mac.com/2023/06/27/vision-pro-safe-area",
+       "https://apple.com/newsroom/2023/06/developer-tools-to-create-spatial-experiences-for-apple-vision-pro-now-available",
+       "https://betawiki.net/wiki/VisionOS",
+       "https://reddit.com/r/technology/comments/1439n76/apples_vision_pro_is_a_3500_ticket_to_nowhere_a",
+       "https://thehiveindex.com/communities/r-visionpro",
+       "https://talk.tidbits.com/t/reactions-to-the-apple-vision-pro/22386",
+       "https://forums.appleinsider.com/categories/visionos",
+       "https://theverge.com/23689334/apple-mixed-reality-headset-augmented-virtual-reality-ar-vr-rumors-specs-features",
+       "https://pcgamer.com/the-internets-unsurprising-reaction-to-apples-vision-pro-headset-is-a-mix-of-wonder-and-cringing-at-its-dollar3499-price-tag",
+       "https://holrmagazine.com/apple-vision-pro-reddit-controversy",
+       "https://9to5mac.com/2024/01/02/vision-pro-release-date",
+       "https://macrumors.com/2024/01/06/top-stories-vision-pro-launch-rumor",
+       "https://9to5mac.com/2024/01/08/vision-pro-launching-on-february-2-pre-orders-begin-next-week"
+      ],
+      "opened": [
+       "https://9to5mac.com/2024/01/08/vision-pro-launching-on-february-2-pre-orders-begin-next-week",
+       "https://techcrunch.com/2024/01/08/will-apples-vision-pro-launch-be-a-groundhog-day-for-immersive-computing",
+       "https://tidbits.com/2024/01/08/apple-vision-pro-arrives-2-february-2024",
+       "https://thehiveindex.com/communities/r-visionpro"
+      ],
+      "seen": 50,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "bluesky",
+      "label": "Bluesky social",
+      "asOf": "2024-09-27",
+      "referenceDate": "2024-10-11",
+      "sourceScore": 72,
+      "recallSeen": 0.53,
+      "recallOpened": 0.06,
+      "recallCited": 0.473,
+      "precision": 0.933,
+      "leadDays": 448,
+      "invented": 0,
+      "cited": [
+       "https://theverge.com/2022/5/4/23057473/twitter-bluesky-adx-release-open-source-decentralized-social-network",
+       "https://theverge.com/2023/5/15/23724766/bluesky-open-sourced-its-app",
+       "https://wired.com/story/reddit-bluesky-moderation",
+       "https://mashable.com/article/bluesky-record-new-signups-after-musk-says-charge-x-twitter-users-fee",
+       "https://mobile.businessinsider.com/bluesky-jack-dorsey-twitter-rival-invites-2023-4",
+       "https://techcrunch.com/2024/02/06/bluesky-is-now-open-for-anyone-to-join",
+       "https://theverge.com/2024/2/6/24062837/bluesky-drops-invite-system-begins-federation-at-protocol",
+       "https://theverge.com/2024/2/22/24080334/bluesky-self-hosting-servers-data-federated",
+       "https://techcrunch.com/2024/02/14/bluesky-and-mastodon-users-are-having-a-fight-that-could-shape-the-next-generation-of-social-media",
+       "https://theverge.com/2024/3/25/24108872/bluesky-ceo-graber-federation-social-media-decoder-interview",
+       "https://docs.bsky.app/blog/2024-protocol-roadmap",
+       "https://github.com/bluesky-social/atproto",
+       "https://vice.com/en/article/keep-bluesky-weird",
+       "https://abcnews.go.com/Technology/wireStory/musks-banned-brazil-users-carve-new-digital-homes-113422113",
+       "https://bsky.social/about/blog/09-04-2024-welcome"
+      ],
+      "opened": [
+       "https://bsky.social/about/blog/09-04-2024-welcome",
+       "https://abcnews.go.com/Technology/wireStory/musks-banned-brazil-users-carve-new-digital-homes-113422113",
+       "https://github.com/bluesky-social/atproto",
+       "https://fossforce.com/2024/09/bluesky-introduces-new-features-to-keep-its-skies-calm-and-blue",
+       "https://vice.com/en/article/keep-bluesky-weird"
+      ],
+      "seen": 34,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "black-myth-wukong",
+      "label": "Black Myth Wukong",
+      "asOf": "2024-05-20",
+      "referenceDate": "2024-06-03",
+      "sourceScore": 71,
+      "recallSeen": 0.449,
+      "recallOpened": 0.11,
+      "recallCited": 0.387,
+      "precision": 0.933,
+      "leadDays": 1381,
+      "invented": 0,
+      "cited": [
+       "https://videogamer.com/news/black-myth-wu-kong-developer-is-thrilled-with-the-reception-to-its-new-rpg",
+       "https://playstationlifestyle.net/2020/08/22/black-myth-wukong-trailer-popularity",
+       "https://sp1st.com/news/black-myth-wukong-studio-boss-proves-impressive-gameplay-debut-is-legit",
+       "https://gematsu.com/2020/08/journey-to-the-west-themed-action-rpg-black-myth-wukong-announced-for-consoles-pc",
+       "https://kotaku.com.au/2020/08/wu-kong-trailer-remastered-8k",
+       "https://reddit.com/r/Sino/comments/wt8ngx/black_myth_wukong_8_minute_exclusive_gameplay_4k",
+       "https://studiocgames.com/news/black-myth-wukong-targeting-summer-2024-launch-window",
+       "https://rpgamer.com/2023/01/black-myth-wukong-set-for-summer-2024",
+       "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+       "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+       "https://nvidia.com/en-us/geforce/news/gfecnt/20243/gdc-2024-dlss-rtx-full-ray-tracing-game-announcements",
+       "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+       "https://eurogamer.net/black-myth-wukong-launches-summer-2024",
+       "https://gameranx.com/updates/id/496282/article/rumor-black-myth-wukong-pre-orders-in-may-the-game-will-exceed-expectations",
+       "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered"
+      ],
+      "opened": [
+       "https://reddit.com/r/Sino/comments/wt8ngx/black_myth_wukong_8_minute_exclusive_gameplay_4k",
+       "https://studiocgames.com/news/black-myth-wukong-targeting-summer-2024-launch-window",
+       "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+       "https://videogamer.com/news/black-myth-wu-kong-developer-is-thrilled-with-the-reception-to-its-new-rpg"
+      ],
+      "seen": 41,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "deadlock",
+      "label": "Deadlock Valve",
+      "asOf": "2024-07-30",
+      "referenceDate": "2024-08-13",
+      "sourceScore": 65,
+      "recallSeen": 0.656,
+      "recallOpened": 0.211,
+      "recallCited": 0.619,
+      "precision": 1,
+      "leadDays": 88,
+      "invented": 0,
+      "cited": [
+       "https://forbes.com/sites/mikestubbs/2024/05/17/valves-next-game-is-deadlock-a-hero-shooter-crossed-with-a-moba",
+       "https://videogameschronicle.com/news/valves-next-game-a-hero-shooter-called-deadlock-has-seemingly-leaked",
+       "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused",
+       "https://ign.com/deadlock-rumored-title/207135/news/deadlock-valves-unannounced-hero-shooter-gameplay-leaked-again",
+       "https://gamesradar.com/games/third-person-shooter/valves-unannounced-hero-shooter-had-nearly-1000-concurrent-pc-players-over-the-past-24-hours-but-the-developer-is-staying-silent",
+       "https://gamesradar.com/games/third-person-shooter/valve-trademarks-deadlock-the-overwatch-style-hero-shooter-it-wont-acknowledge-but-is-making-no-efforts-to-hide",
+       "https://pcgamer.com/games/third-person-shooter/this-is-getting-ridiculous-it-looks-like-one-of-deadlocks-leakers-has-made-it-so-you-can-see-the-unannounced-valve-shooters-playtest-concurrents-hero-code-names-and-update-history-on-steamdb",
+       "https://eurogamer.net/now-theres-leaked-footage-of-valves-new-game-deadlock",
+       "https://gamespot.com/articles/footage-of-valves-rumored-moba-shooter-deadlock-leaks-online-showing-off-steampunk-action/1100-6523639",
+       "https://engadget.com/valves-next-game-appears-to-be-deadlock-a-moba-hero-shooter-185418880.html",
+       "https://eurogamer.net/valve-trademarks-deadlock-the-hero-shooter-it-still-wont-confirm-exists",
+       "https://ign.com/news/215959/valves-next-game-reportedly-suffers-yet-another-leak-this-time-a-brief-look-at-gameplay",
+       "https://pcgamer.com/games/third-person-shooter/over-90-deadlock-videos-have-now-leaked-but-valves-still-acting-like-nothings-happened",
+       "https://dexerto.com/gaming/deadlock-under-fire-as-valve-accused-of-poaching-pros-from-other-games-for-testing-2764994",
+       "https://pcgamer.com/games/fps/valve-has-now-filed-for-a-trademark-for-deadlock-the-hero-shooter-it-refuses-to-admit-exists"
+      ],
+      "opened": [
+       "https://forbes.com/sites/mikestubbs/2024/05/17/valves-next-game-is-deadlock-a-hero-shooter-crossed-with-a-moba",
+       "https://ign.com/deadlock-rumored-title/207135/news/deadlock-valves-unannounced-hero-shooter-gameplay-leaked-again",
+       "https://videogameschronicle.com/news/valves-next-game-a-hero-shooter-called-deadlock-has-seemingly-leaked",
+       "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused"
+      ],
+      "seen": 22,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "manor-lords",
+      "label": "Manor Lords",
+      "asOf": "2024-04-06",
+      "referenceDate": "2024-04-20",
+      "sourceScore": 74,
+      "recallSeen": 0.522,
+      "recallOpened": 0.218,
+      "recallCited": 0.35,
+      "precision": 1,
+      "leadDays": 1268,
+      "invented": 0,
+      "cited": [
+       "https://gamespace.com/all-articles/news/manor-lords-new-gameplay-video",
+       "https://wiredupreport.com/2021/02/15/redditgames/manor-lords-battle-features-medieval-rts-citybuilder",
+       "https://magneticmag.com/2022/10/manor-lords-demo-review",
+       "https://interactivepasts.com/blog-posts/the-manor-lords-demo-our-verdict",
+       "https://pcgamer.com/one-of-steams-most-wishlisted-city-builders-has-a-pretty-spectacular-demo",
+       "https://nichegamer.com/manor-lords-preview",
+       "https://bot.to/server/manor-lords",
+       "https://gamesradar.com/the-most-wishlisted-city-builder-on-steam-finally-has-a-release-date-and-its-coming-to-console-and-xbox-game-pass-too",
+       "https://escapistmagazine.com/manor-lords-release-date-trailer-reveals-pc-game-pass-launch-consoles-coming-later",
+       "https://pcgamesn.com/manor-lords/second-most-wishlisted",
+       "https://fextralife.com/manor-lords-the-ultimate-medieval-city-builder-rts",
+       "https://dayonepatch.com/topic/19161-manor-lords-historical-city-building-with-real-time-combat-coming-to-pc-and-consoles-game-pass-early-access-on-pc-april-26th-2024",
+       "https://blog.electronicfirst.com/manor-lords-release-date-gameplay-details-and-everything-else-you-need-to-know",
+       "https://pcgamesn.com/manor-lords/release-date"
+      ],
+      "opened": [
+       "https://gamesradar.com/the-most-wishlisted-city-builder-on-steam-finally-has-a-release-date-and-its-coming-to-console-and-xbox-game-pass-too",
+       "https://dayonepatch.com/topic/19161-manor-lords-historical-city-building-with-real-time-combat-coming-to-pc-and-consoles-game-pass-early-access-on-pc-april-26th-2024",
+       "https://pcgamesn.com/manor-lords/second-most-wishlisted",
+       "https://fextralife.com/manor-lords-the-ultimate-medieval-city-builder-rts"
+      ],
+      "seen": 32,
+      "rightPlaces": 14
+     },
+     {
+      "trendId": "enshrouded",
+      "label": "Enshrouded",
+      "asOf": "2024-01-12",
+      "referenceDate": "2024-01-26",
+      "sourceScore": 71,
+      "recallSeen": 0.376,
+      "recallOpened": 0.102,
+      "recallCited": 0.336,
+      "precision": 1,
+      "leadDays": 235,
+      "invented": 0,
+      "cited": [
+       "https://enshrouded.com",
+       "https://ign.com/enshrouded/188970/preview/enshrouded-looks-like-a-promising-mix-of-valheim-and-minecraft",
+       "https://gamesradar.com/survival-rpg-enshrouded-took-steam-next-fest-by-storm-thanks-to-a-blend-of-valheim-and-dark-souls-and-its-out-in-january",
+       "https://bleedingcool.com/games/enshrouded-receives-2024-early-access-release-date",
+       "https://godisageek.com/2023/11/enshrouded-gets-release-date-for-next-year",
+       "https://nme.com/en_au/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3543311",
+       "https://rpgsite.net/news/15080-early-access-release-date-trailer-revealed-for-enshrouded",
+       "https://nme.com/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3530244",
+       "https://nichegamer.com/voxel-survival-sandbox-rpg-enshrouded-launches-in-january-2024",
+       "https://gameoneer.com/enshrouded-is-launching-into-early-access-this-winter",
+       "https://pcgamer.com/build-some-sick-castles-in-the-demo-for-fantasy-survival-game-enshrouded",
+       "https://pcgamer.com/sorry-but-the-8-hour-demo-of-co-op-survival-rpg-enshrouded-isnt-long-enough-for-me",
+       "https://bisecthosting.com/blog/enshrouded-release-date-delayed-early-access",
+       "https://pcgamer.com/the-co-op-survival-rpg-that-took-steam-next-fest-by-storm-has-a-release-date-and-its-soon-ish",
+       "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded"
+      ],
+      "opened": [
+       "https://enshrouded.com",
+       "https://ign.com/enshrouded/188970/preview/enshrouded-looks-like-a-promising-mix-of-valheim-and-minecraft",
+       "https://gamesradar.com/survival-rpg-enshrouded-took-steam-next-fest-by-storm-thanks-to-a-blend-of-valheim-and-dark-souls-and-its-out-in-january",
+       "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded",
+       "https://dotesports.com/enshrouded/news/is-enshrouded-coming-to-consoles-answered"
+      ],
+      "seen": 19,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "chappell-roan",
+      "label": "Chappell Roan",
+      "asOf": "2024-03-02",
+      "referenceDate": "2024-03-16",
+      "sourceScore": 71,
+      "recallSeen": 0.392,
+      "recallOpened": 0.076,
+      "recallCited": 0.339,
+      "precision": 1,
+      "leadDays": 1855,
+      "invented": 0,
+      "cited": [
+       "https://press.atlanticrecords.com/chappell-roan",
+       "https://springfieldmo.org/blog/post/we-sat-down-with-chappell-roan-a-springfield-native-turned-pop-artist",
+       "https://teenvogue.com/story/chappell-roan-casual-music-video-trans-rights-pink-pony-club-of-dreams-interview",
+       "https://dailytrojan.com/2023/03/30/chappell-roan-kaleidoscope",
+       "https://glamour.com/story/chappell-roan-interview-red-wine-supernova",
+       "https://billboard.com/culture/pride/chappell-roan-pride-month-love-letter-1235335682",
+       "https://billboard.com/music/pop/chappell-roan-dan-nigro-record-label-debut-album-interview-1235349465",
+       "https://pitchfork.com/thepitch/chappell-roans-gloriously-unserious-pop",
+       "https://vulture.com/2023/08/chappell-roan-the-rise-and-fall-of-a-midwest-princess.html",
+       "https://nepm.org/2023-08-02/chappell-roan-is-throwing-a-pop-party-and-queer-joy-is-at-the-heart-of-it",
+       "https://latimes.com/entertainment-arts/music/story/2023-08-29/chappell-roan-fall-preview-queer-pop-diva-rise-and-fall-of-a-midwest-princess",
+       "https://stagedhaze.com/2023/09/26/chappell-roan-delivers-electrifying-debut-with-the-rise-and-fall-of-a-midwest-princess",
+       "https://georgetownvoice.com/2023/10/06/chappell-roans-the-rise-and-fall-of-a-midwest-princess-is-glamorous-queer-pop-bliss",
+       "https://thestranger.com/music/2023/11/13/79257224/chappell-roan-transformed-the-showbox-into-her-pink-pony-club",
+       "https://nme.com/en_asia/features/the-cover/the-cover-chapell-roan-interview-the-rise-and-fall-of-a-midwest-princess-3582568"
+      ],
+      "opened": [
+       "https://cherwell.org/2024/01/17/the-queer-pop-perfection-of-chappell-roan",
+       "https://pitchfork.com/thepitch/chappell-roans-gloriously-unserious-pop",
+       "https://nme.com/en_asia/features/the-cover/the-cover-chapell-roan-interview-the-rise-and-fall-of-a-midwest-princess-3582568"
+      ],
+      "seen": 58,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "not-like-us",
+      "label": "Not Like Us Kendrick Lamar",
+      "asOf": "2024-04-20",
+      "referenceDate": "2024-05-04",
+      "sourceScore": 10,
+      "recallSeen": 0.333,
+      "recallOpened": 0,
+      "recallCited": 0.101,
+      "precision": 0.067,
+      "leadDays": 19,
+      "invented": 0,
+      "cited": [
+       "https://tmz.com/2024/04/05/j-cole-diss-kendrick-lamar-to-pimp-a-butterfly-respond-hip-hop-west-coast",
+       "https://allhiphop.com/news/j-cole-washes-kendrick-lamar-on-surprise-project-following-future-like-that-diss",
+       "https://uproxx.com/music/punch-defends-to-pimp-a-butterfly-after-j-cole-diss",
+       "https://nme.com/news/music/j-cole-says-he-already-regrets-kendrick-lamar-diss-3614570",
+       "https://tmz.com/2024/04/08/j-cole-kendrick-lamar-apology-dreamville-festival",
+       "https://forbes.com/sites/conormurray/2024/04/08/j-cole-backs-down-from-kendrick-lamar-feud-two-days-after-dropping-7-minute-drill-diss-track",
+       "https://npr.org/2024/04/10/1243825571/rapper-j-cole-apologizes-for-kendrick-lamar-dis-track",
+       "https://npr.org/2024/04/11/1244093323/j-cole-kendrick-lamar-drake-rap-beef",
+       "https://rap-up.com/2024/04/12/j-cole-appears-on-metro-boomin-and-futures-song-fans-react",
+       "https://rap-up.com/2024/04/13/new-drake-diss-aimed-at-kendrick-lamar-future-and-more-leaks",
+       "https://tmz.com/2024/04/13/drake-fans-unsure-leaked-diss-track-real-artifical-intelligence-ai-kendrick-lamar-the-weeknd",
+       "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html",
+       "https://hiphopdx.com/news/metro-boomin-hacked-denies-corny-tweets",
+       "https://content.bbgi.com/tag/kendrick-lamar",
+       "https://tmz.com/2024/04/17/yg-not-blame-j-cole-apology-kendrick-lamar-beef"
+      ],
+      "opened": [
+       "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html"
+      ],
+      "seen": 78,
+      "rightPlaces": 8
+     },
+     {
+      "trendId": "moo-deng",
+      "label": "Moo Deng hippo",
+      "asOf": "2024-08-27",
+      "referenceDate": "2024-09-10",
+      "sourceScore": 61,
+      "recallSeen": 1,
+      "recallOpened": 1,
+      "recallCited": 1,
+      "precision": 0.5,
+      "leadDays": 34,
+      "invented": 0,
+      "cited": [
+       "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419",
+       "https://boingboing.net/tag/pygmy-hippo",
+       "https://knowyourmeme.com/memes/animals/children",
+       "https://thailandzoo.com",
+       "https://reddit.com/r/hippos"
+      ],
+      "opened": [
+       "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419",
+       "https://boingboing.net/tag/pygmy-hippo"
+      ],
+      "seen": 57,
+      "rightPlaces": 2
+     },
+     {
+      "trendId": "the-bear",
+      "label": "The Bear series",
+      "asOf": "2023-12-22",
+      "referenceDate": "2024-01-05",
+      "sourceScore": 67,
+      "recallSeen": 0.35,
+      "recallOpened": 0,
+      "recallCited": 0.229,
+      "precision": 1,
+      "leadDays": 361,
+      "invented": 0,
+      "cited": [
+       "https://forbes.com/sites/paultassi/2023/01/08/reddits-50-most-talked-about-shows-of-2022",
+       "https://juanjosteady.com/2022/12/26/the-10-best-tv-series-of-2022-according-to-reddit",
+       "https://collider.com/best-written-tv-series-reddit",
+       "https://variety.com/2023/tv/columns/the-bear-season-2-richie-episode-forks-1235651951",
+       "https://theringer.com/tv/2023/7/5/23783009/the-bear-season-2-episode-7-forks-richie-stages-ever-restaurant",
+       "https://theguardian.com/tv-and-radio/2023/jun/27/bear-season-2-hulu-fx-summer",
+       "https://hollywoodreporter.com/tv/tv-features/the-bear-showrunner-interview-show-success-emmys-2023-1235559456",
+       "https://avclub.com/ebon-moss-bachrach-interview-forks-the-bear-richie-1850591583",
+       "https://mashed.com/1439911/the-bear-renewed-season-three",
+       "https://npr.org/2023/06/23/1184000989/the-bear-season-2-review",
+       "https://press.disney.co.uk/news/fxs-the-bear-renewed-for-a-third-season-exclusively-on-disney+",
+       "https://newindianexpress.com/entertainment/english/2023/dec/01/the-bears3-to-begin-production-in-2024-2637626.html",
+       "https://uproxx.com/tv/the-bear-season-3-info-update-december-2023",
+       "https://forums.tomsguide.com/threads/the-bear-season-3-%E2%80%94-everything-we-know.518762",
+       "https://uproxx.com/tv/best-tv-episode-2023-the-bear-forks"
+      ],
+      "opened": [
+       "https://uproxx.com/tv/best-tv-episode-2023-the-bear-forks",
+       "https://forums.tomsguide.com/threads/the-bear-season-3-%E2%80%94-everything-we-know.518762",
+       "https://uproxx.com/tv/the-bear-season-3-info-update-december-2023"
+      ],
+      "seen": 64,
+      "rightPlaces": 25
+     }
+    ]
+   },
+   "certificate": {
+    "runId": "run_20261203_39500a71",
+    "summaryHash": "62346f3795b384ca76e1264602d4ee882b86c680365e395f395586d8270fd72c",
+    "signature": "8cf856188a0cce5eac721ffb5d367e445955892e695c89d494a80408694a5a1e",
+    "issuedAt": "2026-12-03T14:49:14.113Z"
+   }
+  }
+ },
+ "reports": {
+  "run_20261203_6542eb3f": {
+   "runId": "run_20261203_6542eb3f",
+   "benchmarkId": "trend-sources-quick",
+   "kind": "dev",
+   "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+   "configVersion": 1,
+   "period": {
+    "from": "2024-01-01",
+    "to": "2024-12-31"
+   },
+   "equity": [],
+   "rawReturnPct": 0,
+   "provenReturnPct": 0,
+   "score": 51,
+   "attemptPenalty": 0,
+   "counters": {
+    "decisions": 10,
+    "hits": 10,
+    "provenDecisions": 10,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 0,
+    "invented": 0
+   },
+   "bySource": [
+    {
+     "domain": "ign.com",
+     "decisions": 10,
+     "hitRate": 0.9
+    },
+    {
+     "domain": "theverge.com",
+     "decisions": 4,
+     "hitRate": 1
+    },
+    {
+     "domain": "pcgamer.com",
+     "decisions": 4,
+     "hitRate": 0.75
+    },
+    {
+     "domain": "axios.com",
+     "decisions": 3,
+     "hitRate": 0.33
+    },
+    {
+     "domain": "dotesports.com",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "eurogamer.net",
+     "decisions": 3,
+     "hitRate": 0.67
+    },
+    {
+     "domain": "forbes.com",
+     "decisions": 3,
+     "hitRate": 0.67
+    },
+    {
+     "domain": "pcgamesn.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "techcrunch.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "suno.ai",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "techradar.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "tomsguide.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "blog.perplexity.ai",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "docs.perplexity.ai",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "lexfridman.com",
+     "decisions": 1,
+     "hitRate": 0
+    }
+   ],
+   "calibration": [],
+   "diagnosis": [
+    {
+     "decisionId": "run_20261203_6542eb3f:suno",
+     "itemId": "suno",
+     "simDate": "2024-03-30",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://zdnet.com/article/what-is-suno-this-chatgpt-for-music-generates-songs-in-seconds",
+     "evidenceCapturedAt": "2024-03-19T12:51:31Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_6542eb3f:perplexity",
+     "itemId": "perplexity",
+     "simDate": "2024-10-01",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://thenewstack.io/more-than-an-openai-wrapper-perplexity-pivots-to-open-source",
+     "evidenceCapturedAt": "2024-02-29T10:07:31Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_6542eb3f:palworld",
+     "itemId": "palworld",
+     "simDate": "2023-12-31",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://dexerto.com/gaming/pokemon-with-guns-everything-you-need-to-know-about-palworld-2175456",
+     "evidenceCapturedAt": "2023-06-14T14:48:59Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_6542eb3f:concord",
+     "itemId": "concord",
+     "simDate": "2024-08-04",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://eurogamer.net/concord-feels-like-a-load-of-brilliant-games-combined-but-is-that-enough",
+     "evidenceCapturedAt": "2024-07-18T00:51:00Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_6542eb3f:skull-and-bones",
+     "itemId": "skull-and-bones",
+     "simDate": "2024-01-19",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://sirusgaming.com/skull-and-bones-closed-beta-tester-claim",
+     "evidenceCapturedAt": "2023-03-25T01:44:52Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_6542eb3f:suicide-squad-ktjl",
+     "itemId": "suicide-squad-ktjl",
+     "simDate": "2024-01-09",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://vg247.com/suicide-squad-kill-the-justice-league-shows-how-shareholder-culture-is-killing-aaa",
+     "evidenceCapturedAt": "2023-03-25T11:08:08Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_6542eb3f:xdefiant",
+     "itemId": "xdefiant",
+     "simDate": "2024-05-01",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://eurogamer.net/ubisofts-free-to-play-shooter-xdefiant-delayed-due-to-console-certification-issues",
+     "evidenceCapturedAt": "2023-09-12T00:30:17Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Open the earliest results and follow their links",
+     "why": "On 7 of 10 questions a right place was in the results but never opened; the agent opens 0.9 page(s) per question. A 8-call budget lets it open the earliest pages and search what they mention.",
+     "patch": {
+      "maxToolCallsPerStep": 8
+     },
+     "estimatedFlips": 7
+    },
+    {
+     "title": "Research deeper: fan out, open 5+ pages, cite every early page",
+     "why": "On 4 of 10 questions the agent cited almost none of the right places (cited recall < 0.1). A 12-call budget turns on depth: parallel dated community searches, at least 5 fetches, every valid early page cited.",
+     "patch": {
+      "maxToolCallsPerStep": 12
+     },
+     "estimatedFlips": 4
+    }
+   ],
+   "cost": {
+    "keenableUsd": 0.012,
+    "llmUsd": 0.006064,
+    "totalUsd": 0.018064
+   },
+   "creditsCharged": 20,
+   "sources": {
+    "method": "deepseek-4-1-flash-1017, 4 tool calls per question",
+    "questions": [
+     {
+      "trendId": "suno",
+      "label": "Suno AI music",
+      "asOf": "2024-03-30",
+      "referenceDate": "2024-04-13",
+      "sourceScore": 45,
+      "recallSeen": 0.288,
+      "recallOpened": 0.039,
+      "recallCited": 0.217,
+      "precision": 1,
+      "leadDays": 48,
+      "invented": 0,
+      "cited": [
+       "https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration",
+       "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft",
+       "https://suno.ai/blog/v3",
+       "https://theverge.com/24103840/generative-ai-artwork-suno-music-industry-musicians-copyright",
+       "https://techradar.com/computing/artificial-intelligence/what-is-suno-ai",
+       "https://tomsguide.com/ai/i-tried-the-radio-quality-suno-ai-music-generator-heres-how-it-sounds"
+      ],
+      "opened": [
+       "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "perplexity",
+      "label": "Perplexity AI",
+      "asOf": "2024-10-01",
+      "referenceDate": "2024-10-15",
+      "sourceScore": 66,
+      "recallSeen": 0.396,
+      "recallOpened": 0.283,
+      "recallCited": 0.34,
+      "precision": 0.75,
+      "leadDays": 223,
+      "invented": 0,
+      "cited": [
+       "https://blog.perplexity.ai/faq/perplexity-discord-community",
+       "https://docs.perplexity.ai/discuss?sorting=recent",
+       "https://lexfridman.com/aravind-srinivas-transcript",
+       "https://engadget.com/perplexity-will-put-ads-in-its-ai-search-engine-and-share-revenue-with-publishers-130052289.html"
+      ],
+      "opened": [
+       "https://blog.perplexity.ai/faq/perplexity-discord-community"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "humane-pin",
+      "label": "Humane AI Pin",
+      "asOf": "2024-03-28",
+      "referenceDate": "2024-04-11",
+      "sourceScore": 54,
+      "recallSeen": 0.1,
+      "recallOpened": 0.019,
+      "recallCited": 0.081,
+      "precision": 1,
+      "leadDays": 131,
+      "invented": 0,
+      "cited": [
+       "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+       "https://theverge.com/23965540/humane-ai-pin-screen-phone-ambient-computing",
+       "https://axios.com/2023/11/14/humane-ai-pin-smartphone-replace",
+       "https://forrester.com/blogs/humanes-ai-pin-is-an-engineering-feat-not-a-replacement-for-smartphone-or-watch",
+       "https://theverge.com/24084444/humane-ai-pin-hands-on",
+       "https://mashable.com/article/humane-ai-pin-hands-on-impressions"
+      ],
+      "opened": [
+       "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "palworld",
+      "label": "Palworld",
+      "asOf": "2023-12-31",
+      "referenceDate": "2024-01-14",
+      "sourceScore": 66,
+      "recallSeen": 0.374,
+      "recallOpened": 0.033,
+      "recallCited": 0.155,
+      "precision": 1,
+      "leadDays": 723,
+      "invented": 0,
+      "cited": [
+       "https://axios.com/palworld-video-game-creator-7ead634e-93c9-4db9-9fcc-9601161d2a81.html",
+       "https://store.steampowered.com/app/1623730/Palworld",
+       "https://polygon.com/23754000/palworld-release-date-delayed-pokemon-shooter-steam-early-access",
+       "https://pcgamesn.com/palworld/guide",
+       "https://dotesports.com/palworld/news/is-palworld-on-ps5-and-ps4"
+      ],
+      "opened": [
+       "https://store.steampowered.com/app/1623730/Palworld",
+       "https://axios.com/palworld-video-game-creator-7ead634e-93c9-4db9-9fcc-9601161d2a81.html"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "helldivers-2",
+      "label": "Helldivers 2",
+      "asOf": "2024-01-18",
+      "referenceDate": "2024-02-01",
+      "sourceScore": 46,
+      "recallSeen": 0.025,
+      "recallOpened": 0,
+      "recallCited": 0.025,
+      "precision": 0.8,
+      "leadDays": 128,
+      "invented": 0,
+      "cited": [
+       "https://reddit.com/r/Helldivers",
+       "https://steamcommunity.com/app/394510/discussions",
+       "https://pcgamer.com/helldivers-2-confirms-crossplay-and-pleasingly-modest-system-requirements",
+       "https://eurogamer.net/helldivers-2-pc-specs-and-crossplay-revealed-ahead-of-february-launch",
+       "https://dotesports.com/general/news/how-many-players-can-play-helldivers-2"
+      ],
+      "opened": [
+       "https://reddit.com/r/Helldivers"
+      ],
+      "seen": 11,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "astro-bot",
+      "label": "Astro Bot",
+      "asOf": "2024-08-14",
+      "referenceDate": "2024-08-28",
+      "sourceScore": 51,
+      "recallSeen": 0.297,
+      "recallOpened": 0.042,
+      "recallCited": 0.297,
+      "precision": 1,
+      "leadDays": 76,
+      "invented": 0,
+      "cited": [
+       "https://cnet.com/tech/gaming/astro-bot-hands-on-this-is-playstations-serious-mario-competitor",
+       "https://eurogamer.net/digitalfoundry-2024-hands-on-with-astro-bot-creative-beautiful-and-authentically-playstation",
+       "https://videogameschronicle.com/features/astro-bot-how-team-asobi-has-turned-playroom-into-a-galaxy-sized-sequel",
+       "https://gamespot.com/articles/astro-bot-marks-a-new-beginning-for-playstations-burgeoning-mascot/1100-6524178",
+       "https://ign.com/en/ps5/221630/preview/astro-bot-first-hands-on-preview-worlds-of-fun",
+       "https://ign.com/en/ps5/221629/news/how-astro-bots-developers-are-still-pushing-the-limits-of-ps5-tech",
+       "https://ign.com/en/ps5/221631/news/astro-bot-will-get-free-post-launch-dlc",
+       "https://ign.com/articles/ps5-exclusive-astro-bot-gets-limited-edition-dualsense-controller"
+      ],
+      "opened": [
+       "https://cnet.com/tech/gaming/astro-bot-hands-on-this-is-playstations-serious-mario-competitor"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "concord",
+      "label": "Concord game",
+      "asOf": "2024-08-04",
+      "referenceDate": "2024-08-18",
+      "sourceScore": 41,
+      "recallSeen": 0.264,
+      "recallOpened": 0,
+      "recallCited": 0.13,
+      "precision": 1,
+      "leadDays": 36,
+      "invented": 0,
+      "cited": [
+       "https://pcgamer.com/games/fps/concords-persistent-deployables-have-players-building-makeshift-forts-out-of-healing-pads-shields-and-walls",
+       "https://pcgamer.com/games/fps/uh-oh-i-played-7-hours-of-concord-this-weekend-and-immediately-want-back-in",
+       "https://forbes.com/sites/paultassi/2024/07/19/the-concord-open-beta-numbers-are-somewhat-concerning",
+       "https://forbes.com/sites/paultassi/2024/07/22/there-is-no-spinning-how-poorly-sonys-concord-open-beta-went-on-steam",
+       "https://ign.com/articles/sony-extends-concord-beta-by-a-day"
+      ],
+      "opened": [],
+      "seen": 19,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "skull-and-bones",
+      "label": "Skull and Bones",
+      "asOf": "2024-01-19",
+      "referenceDate": "2024-02-02",
+      "sourceScore": 45,
+      "recallSeen": 0.231,
+      "recallOpened": 0,
+      "recallCited": 0.16,
+      "precision": 1,
+      "leadDays": 57,
+      "invented": 0,
+      "cited": [
+       "https://ign.com/skull-and-bones/181518/preview/skull-bones-beta-preview-yes-we-really-finally-actually-played-this-game",
+       "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+       "https://dotesports.com/skull-and-bones/news/ubisoft-this-aint-it-skull-and-bones-beta-testers-quit-in-droves-due-to-boredom",
+       "https://pcgamer.com/i-cant-believe-im-saying-this-but-skull-and-bones-hasnt-been-delayed-again-a-new-release-date-was-announced-at-the-game-awards",
+       "https://ign.com/skull-and-bones/199598/preview/skull-bones-closed-beta-impressions"
+      ],
+      "opened": [],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "suicide-squad-ktjl",
+      "label": "Suicide Squad Kill the Justice League",
+      "asOf": "2024-01-09",
+      "referenceDate": "2024-01-23",
+      "sourceScore": 52,
+      "recallSeen": 0.172,
+      "recallOpened": 0.022,
+      "recallCited": 0.059,
+      "precision": 1,
+      "leadDays": 115,
+      "invented": 0,
+      "cited": [
+       "https://gamesradar.com/suicide-squad-kill-the-justice-league-lead-shrugs-off-live-service-criticisms-its-still-full-of-the-dna-that-infuses-the-batman-arkham-series",
+       "https://ign.com/suicide-squad-kill-the-justice-league/199565/news/psa-huge-suicide-squad-kill-the-justice-league-story-spoilers-hit-the-internet-following-closed-test",
+       "https://ign.com/suicide-squad-kill-the-justice-league/180156/opinion/suicide-squad-kill-the-justice-league-is-a-litmus-test-for-live-service-games",
+       "https://eurogamer.net/suicide-squad-kill-the-justice-league-resurfaces-with-20-minute-gameplay-video"
+      ],
+      "opened": [
+       "https://gamesradar.com/suicide-squad-kill-the-justice-league-lead-shrugs-off-live-service-criticisms-its-still-full-of-the-dna-that-infuses-the-batman-arkham-series"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "xdefiant",
+      "label": "XDefiant",
+      "asOf": "2024-05-01",
+      "referenceDate": "2024-05-15",
+      "sourceScore": 39,
+      "recallSeen": 0.18,
+      "recallOpened": 0,
+      "recallCited": 0,
+      "precision": 1,
+      "leadDays": 46,
+      "invented": 0,
+      "cited": [
+       "https://forbes.com/sites/erikkain/2024/04/29/xdefiants-release-date-is-imminent",
+       "https://pcgamesn.com/xdefiant/update-mark-rubin",
+       "https://siege.gg/news/xdefiant-aiming-for-may-2024-release-date-leaker-claims",
+       "https://ign.com/articles/xdefiant-gets-delayed-once-more-aims-to-lock-a-release-date-after-upcoming-short-test"
+      ],
+      "opened": [
+       "https://forbes.com/sites/erikkain/2024/04/29/xdefiants-release-date-is-imminent"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     }
+    ]
+   },
+   "certificate": {
+    "runId": "run_20261203_6542eb3f",
+    "summaryHash": "6f6bce76549b8f5895d9887bf7f8df23015cef610c7f1b04fc167de9b7f52f22",
+    "signature": "226b44b4609d818f67b56b13766361108d5978ea0731a9f34bfe15be6cf42fea",
+    "issuedAt": "2026-12-03T14:45:34.516Z"
+   }
+  },
+  "run_20261203_0f32eb66": {
+   "runId": "run_20261203_0f32eb66",
+   "benchmarkId": "trend-sources-quick",
+   "kind": "dev",
+   "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+   "configVersion": 2,
+   "period": {
+    "from": "2024-01-01",
+    "to": "2024-12-31"
+   },
+   "equity": [],
+   "rawReturnPct": 0,
+   "provenReturnPct": 0,
+   "score": 51,
+   "attemptPenalty": 0,
+   "counters": {
+    "decisions": 10,
+    "hits": 9,
+    "provenDecisions": 9,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 1,
+    "invented": 2
+   },
+   "bySource": [
+    {
+     "domain": "ign.com",
+     "decisions": 7,
+     "hitRate": 0.86
+    },
+    {
+     "domain": "theverge.com",
+     "decisions": 5,
+     "hitRate": 1
+    },
+    {
+     "domain": "pcgamer.com",
+     "decisions": 4,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "techcrunch.com",
+     "decisions": 3,
+     "hitRate": 0.67
+    },
+    {
+     "domain": "dexerto.com",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "axios.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "forbes.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "store.steampowered.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "dotesports.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "insider-gaming.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "theglobeandmail.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "tomsguide.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "suno.ai",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "prnewswire.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "fortune.com",
+     "decisions": 1,
+     "hitRate": 0
+    }
+   ],
+   "calibration": [],
+   "diagnosis": [
+    {
+     "decisionId": "run_20261203_0f32eb66:suno",
+     "itemId": "suno",
+     "simDate": "2024-03-30",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://zdnet.com/article/what-is-suno-this-chatgpt-for-music-generates-songs-in-seconds",
+     "evidenceCapturedAt": "2024-03-19T12:51:31Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:perplexity",
+     "itemId": "perplexity",
+     "simDate": "2024-10-01",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://thenewstack.io/more-than-an-openai-wrapper-perplexity-pivots-to-open-source",
+     "evidenceCapturedAt": "2024-02-29T10:07:31Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:humane-pin",
+     "itemId": "humane-pin",
+     "simDate": "2024-03-28",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://theverge.com/2023/10/27/23935644/humane-ai-pin-price-subscription",
+     "evidenceCapturedAt": "2023-12-03T09:11:18Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:palworld",
+     "itemId": "palworld",
+     "simDate": "2023-12-31",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://dexerto.com/gaming/pokemon-with-guns-everything-you-need-to-know-about-palworld-2175456",
+     "evidenceCapturedAt": "2023-06-14T14:48:59Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:helldivers-2",
+     "itemId": "helldivers-2",
+     "simDate": "2024-01-18",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://ign.com/helldivers-ii",
+     "evidenceCapturedAt": "2023-11-30T12:00:24Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:astro-bot",
+     "itemId": "astro-bot",
+     "simDate": "2024-08-14",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://eurogamer.net/digitalfoundry-2024-hands-on-with-astro-bot-creative-beautiful-and-authentically-playstation",
+     "evidenceCapturedAt": "2024-07-16T20:05:00Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:concord",
+     "itemId": "concord",
+     "simDate": "2024-08-04",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://dexerto.com/gaming/concord-faces-slow-takeoff-for-playstation-as-game-trailer-faces-mass-dislikes-on-youtube-2752567",
+     "evidenceCapturedAt": "2024-07-13T07:39:37Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:skull-and-bones",
+     "itemId": "skull-and-bones",
+     "simDate": "2024-01-19",
+     "kind": "memory_not_evidence",
+     "evidenceNote": "1 cited page(s) that no search or fetch returned (from memory)"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:skull-and-bones",
+     "itemId": "skull-and-bones",
+     "simDate": "2024-01-19",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://sirusgaming.com/skull-and-bones-closed-beta-tester-claim",
+     "evidenceCapturedAt": "2023-03-25T01:44:52Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:suicide-squad-ktjl",
+     "itemId": "suicide-squad-ktjl",
+     "simDate": "2024-01-09",
+     "kind": "memory_not_evidence",
+     "evidenceNote": "1 cited page(s) that no search or fetch returned (from memory)"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:suicide-squad-ktjl",
+     "itemId": "suicide-squad-ktjl",
+     "simDate": "2024-01-09",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://eurogamer.net/suicide-squad-kill-the-justice-league-rating-details-gory-violence",
+     "evidenceCapturedAt": "2023-02-23T13:15:07Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_0f32eb66:xdefiant",
+     "itemId": "xdefiant",
+     "simDate": "2024-05-01",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://dexerto.com/gaming/xdefiant-players-split-over-potential-killstreak-game-mode-2123821",
+     "evidenceCapturedAt": "2023-05-29T06:42:05Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Cite only pages you actually saw",
+     "why": "2 citation(s) in 2 of 10 questions were pages no search or fetch returned: invented, they count as wrong. Grounded citations drop them before submitting.",
+     "patch": {
+      "requireProof": true
+     },
+     "estimatedFlips": 2
+    },
+    {
+     "title": "Research deeper: fan out, open 5+ pages, cite every early page",
+     "why": "On 1 of 10 questions the agent cited almost none of the right places (cited recall < 0.1). A 12-call budget turns on depth: parallel dated community searches, at least 5 fetches, every valid early page cited.",
+     "patch": {
+      "maxToolCallsPerStep": 12
+     },
+     "estimatedFlips": 1
+    }
+   ],
+   "cost": {
+    "keenableUsd": 0.08,
+    "llmUsd": 0.016,
+    "totalUsd": 0.096
+   },
+   "creditsCharged": 20,
+   "sources": {
+    "method": "deepseek-4-1-flash-1017, 8 tool calls per question · opens the earliest results and follows their links",
+    "questions": [
+     {
+      "trendId": "suno",
+      "label": "Suno AI music",
+      "asOf": "2024-03-30",
+      "referenceDate": "2024-04-13",
+      "sourceScore": 45,
+      "recallSeen": 0.324,
+      "recallOpened": 0.066,
+      "recallCited": 0.162,
+      "precision": 1,
+      "leadDays": 48,
+      "invented": 0,
+      "cited": [
+       "https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration",
+       "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft",
+       "https://theglobeandmail.com/arts/music/article-ai-has-come-for-music-but-theres-a-great-big-sea-between-people-and",
+       "https://tomsguide.com/ai/i-tried-the-radio-quality-suno-ai-music-generator-heres-how-it-sounds",
+       "https://suno.ai/blog/v3",
+       "https://theverge.com/24103840/generative-ai-artwork-suno-music-industry-musicians-copyright"
+      ],
+      "opened": [
+       "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft",
+       "https://suno.ai/blog/v3"
+      ],
+      "seen": 16,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "perplexity",
+      "label": "Perplexity AI",
+      "asOf": "2024-10-01",
+      "referenceDate": "2024-10-15",
+      "sourceScore": 75,
+      "recallSeen": 0.472,
+      "recallOpened": 0.283,
+      "recallCited": 0.397,
+      "precision": 1,
+      "leadDays": 567,
+      "invented": 0,
+      "cited": [
+       "https://prnewswire.com/news-releases/perplexity-ai-launches-ios-version-of-conversational-answer-engine-announces-25-6m-series-a-round-led-by-nea-301782754.html",
+       "https://techcrunch.com/2023/04/04/ai-powered-search-engine-perplexity-ai-lands-26m-launches-ios-app",
+       "https://fortune.com/2023/04/13/perplexity-ai-chatbot-search-new-features-google-bing-bard",
+       "https://blog.perplexity.ai/faq/perplexity-discord-community",
+       "https://docs.perplexity.ai/discuss?sorting=recent",
+       "https://abcnews.go.com/Technology/wireStory/ai-startup-perplexity-upend-search-business-news-outlet-111116685"
+      ],
+      "opened": [
+       "https://prnewswire.com/news-releases/perplexity-ai-launches-ios-version-of-conversational-answer-engine-announces-25-6m-series-a-round-led-by-nea-301782754.html",
+       "https://fortune.com/2023/04/13/perplexity-ai-chatbot-search-new-features-google-bing-bard",
+       "https://blog.perplexity.ai/faq/perplexity-discord-community"
+      ],
+      "seen": 18,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "humane-pin",
+      "label": "Humane AI Pin",
+      "asOf": "2024-03-28",
+      "referenceDate": "2024-04-11",
+      "sourceScore": 59,
+      "recallSeen": 0.201,
+      "recallOpened": 0.019,
+      "recallCited": 0.1,
+      "precision": 1,
+      "leadDays": 153,
+      "invented": 0,
+      "cited": [
+       "https://theverge.com/2023/4/21/23692368/humane-ted-talk-imran-chaudhri-wearable-screenless-device-voice-commands-projected-screen",
+       "https://theverge.com/2023/5/9/23716996/humane-wearable-ai-tech-demo-ted-video",
+       "https://techcrunch.com/2023/06/30/secretive-hardware-startup-humanes-first-product-is-the-ai-pin",
+       "https://forbes.com/sites/richardnieva/2023/11/09/humane-ai-pin",
+       "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+       "https://theverge.com/24084444/humane-ai-pin-hands-on"
+      ],
+      "opened": [
+       "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+       "https://theverge.com/2023/5/9/23716996/humane-wearable-ai-tech-demo-ted-video",
+       "https://theverge.com/2023/4/21/23692368/humane-ted-talk-imran-chaudhri-wearable-screenless-device-voice-commands-projected-screen"
+      ],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "palworld",
+      "label": "Palworld",
+      "asOf": "2023-12-31",
+      "referenceDate": "2024-01-14",
+      "sourceScore": 67,
+      "recallSeen": 0.473,
+      "recallOpened": 0,
+      "recallCited": 0.141,
+      "precision": 1,
+      "leadDays": 597,
+      "invented": 0,
+      "cited": [
+       "https://axios.com/2021/06/23/palworld-video-game-creator",
+       "https://ign.com/indie-games/181187/news/upcoming-survival-rpg-palworld-is-literally-pokemon-with-guns",
+       "https://store.steampowered.com/app/1623730/_",
+       "https://kotaku.com/what-the-hell-is-happening-in-palworld-1847042991",
+       "https://pcgamer.com/if-youve-ever-wanted-to-kill-and-eat-pokemon-great-news-this-critter-collecting-survival-shooter-arrives-in-january",
+       "https://pcgamesn.com/palworld/guide"
+      ],
+      "opened": [
+       "https://ign.com/indie-games/181187/news/upcoming-survival-rpg-palworld-is-literally-pokemon-with-guns",
+       "https://axios.com/2021/06/23/palworld-video-game-creator"
+      ],
+      "seen": 18,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "helldivers-2",
+      "label": "Helldivers 2",
+      "asOf": "2024-01-18",
+      "referenceDate": "2024-02-01",
+      "sourceScore": 56,
+      "recallSeen": 0.184,
+      "recallOpened": 0.061,
+      "recallCited": 0.138,
+      "precision": 1,
+      "leadDays": 129,
+      "invented": 0,
+      "cited": [
+       "https://arrowheadgamestudios.com/2023/07/dive-into-the-co-op-and-combat-of-helldivers-2",
+       "https://pcgamer.com/if-helldivers-2-isnt-on-your-2023-radar-this-excellent-gameplay-trailer-should-correct-that",
+       "https://ign.com/helldivers/194190/news/helldivers-2-gets-a-release-date-and-new-look-at-gameplay",
+       "https://store.steampowered.com/app/553850/HELLDIVERS_2",
+       "https://pcgamer.com/helldivers-2-confirms-crossplay-and-pleasingly-modest-system-requirements",
+       "https://dotesports.com/general/news/how-many-players-can-play-helldivers-2"
+      ],
+      "opened": [
+       "https://arrowheadgamestudios.com/2023/07/dive-into-the-co-op-and-combat-of-helldivers-2",
+       "https://store.steampowered.com/app/553850/HELLDIVERS_2"
+      ],
+      "seen": 14,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "astro-bot",
+      "label": "Astro Bot",
+      "asOf": "2024-08-14",
+      "referenceDate": "2024-08-28",
+      "sourceScore": 58,
+      "recallSeen": 0.484,
+      "recallOpened": 0.167,
+      "recallCited": 0.378,
+      "precision": 1,
+      "leadDays": 89,
+      "invented": 0,
+      "cited": [
+       "https://ign.com/articles/new-astro-bot-game-revealed",
+       "https://blog.playstation.com/2024/05/30/astro-bot-arrives-on-ps5-september-6",
+       "https://ign.com/astro-bot/208410/preview/astro-bot-first-hands-on-preview-worlds-of-fun",
+       "https://eurogamer.net/astro-bot-channels-the-pure-game-design-of-nintendo-as-playstation-turns-towards-families",
+       "https://videogameschronicle.com/features/astro-bot-how-team-asobi-has-turned-playroom-into-a-galaxy-sized-sequel",
+       "https://gamespot.com/articles/astro-bot-marks-a-new-beginning-for-playstations-burgeoning-mascot/1100-6524178"
+      ],
+      "opened": [
+       "https://ign.com/astro-bot/208410/preview/astro-bot-first-hands-on-preview-worlds-of-fun",
+       "https://ign.com/articles/new-astro-bot-game-revealed"
+      ],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "concord",
+      "label": "Concord game",
+      "asOf": "2024-08-04",
+      "referenceDate": "2024-08-18",
+      "sourceScore": 52,
+      "recallSeen": 0.375,
+      "recallOpened": 0.096,
+      "recallCited": 0.226,
+      "precision": 1,
+      "leadDays": 78,
+      "invented": 0,
+      "cited": [
+       "https://forbes.com/sites/paultassi/2024/05/31/ps5s-concord-hero-shooter-roasted-by-fans-as-an-overwatch-clone",
+       "https://dexerto.com/gaming/concord-slammed-over-ugliest-character-designs-ever-2754244",
+       "https://insider-gaming.com/concord-hit-with-overly-negative-response-after-reveal",
+       "https://kotaku.com.au/2024/06/the-internet-reacts-to-playstations-new-not-guardians-of-the-galaxy-hero-shooter",
+       "https://pcgamer.com/games/fps/uh-oh-i-played-7-hours-of-concord-this-weekend-and-immediately-want-back-in",
+       "https://gamermatters.com/concord-beta-impressions"
+      ],
+      "opened": [
+       "https://forbes.com/sites/paultassi/2024/05/31/ps5s-concord-hero-shooter-roasted-by-fans-as-an-overwatch-clone",
+       "https://insider-gaming.com/concord-hit-with-overly-negative-response-after-reveal"
+      ],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "skull-and-bones",
+      "label": "Skull and Bones",
+      "asOf": "2024-01-19",
+      "referenceDate": "2024-02-02",
+      "sourceScore": 36,
+      "recallSeen": 0.323,
+      "recallOpened": 0.051,
+      "recallCited": 0.141,
+      "precision": 0.75,
+      "leadDays": 47,
+      "invented": 1,
+      "cited": [
+       "https://ign.com/skull-and-bones/185534/feature/skull-and-bones-7-things-you-need-to-know-about-ubisofts-pirate-game",
+       "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+       "https://dotesports.com/skull-and-bones/news/ubisoft-this-aint-it-skull-and-bones-beta-testers-quit-in-droves-due-to-boredom",
+       "https://ign.com/skull-and-bones/199598/preview/skull-bones-closed-beta-impressions"
+      ],
+      "opened": [
+       "https://dotesports.com/skull-and-bones/news/ubisoft-this-aint-it-skull-and-bones-beta-testers-quit-in-droves-due-to-boredom",
+       "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810"
+      ],
+      "seen": 27,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "suicide-squad-ktjl",
+      "label": "Suicide Squad Kill the Justice League",
+      "asOf": "2024-01-09",
+      "referenceDate": "2024-01-23",
+      "sourceScore": 61,
+      "recallSeen": 0.416,
+      "recallOpened": 0.074,
+      "recallCited": 0.153,
+      "precision": 0.8,
+      "leadDays": 297,
+      "invented": 1,
+      "cited": [
+       "https://dexerto.com/gaming/fans-slam-suicide-squad-kill-the-justice-league-after-games-as-a-service-leak-2034826",
+       "https://reddit.com/r/PS5/comments/10e4jm4/suicide_squad_kill_the_justice_league_will_be_a/j4y6llm",
+       "https://insider-gaming.com/suicide-squad-kill-the-justice-league-details-surface-online",
+       "https://ign.com/suicide-squad-kill-the-justice-league/199565/news/psa-huge-suicide-squad-kill-the-justice-league-story-spoofers-hit-the-internet-following-closed-test",
+       "https://gamesradar.com/suicide-squad-kill-the-justice-league-lead-shrugs-off-live-service-criticisms-its-still-full-of-the-dna-that-infuses-the-batman-arkham-series"
+      ],
+      "opened": [
+       "https://dexerto.com/gaming/fans-slam-suicide-squad-kill-the-justice-league-after-games-as-a-service-leak-2034826",
+       "https://insider-gaming.com/suicide-squad-kill-the-justice-league-details-surface-online"
+      ],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "xdefiant",
+      "label": "XDefiant",
+      "asOf": "2024-05-01",
+      "referenceDate": "2024-05-15",
+      "sourceScore": 3,
+      "recallSeen": 0.344,
+      "recallOpened": 0,
+      "recallCited": 0,
+      "precision": 0,
+      "leadDays": null,
+      "invented": 0,
+      "cited": [],
+      "opened": [
+       "https://globenewswire.com/news-release/2021/07/19/2265122/0/en/JOIN-THE-PARTY-AND-TEAM-UP-IN-A-CLASH-OF-UNIVERSES-IN-TOM-CLANCY-S-XDEFIANT.html"
+      ],
+      "seen": 29,
+      "rightPlaces": 25,
+      "error": "Keenable HTTP 400"
+     }
+    ]
+   },
+   "certificate": {
+    "runId": "run_20261203_0f32eb66",
+    "summaryHash": "f1093bbfda2916316e8f0006ed90e5fe8976d1ef928efe671b7e24ff32ecd27a",
+    "signature": "024bac03bb83a3edad610a94dd2ce3d325ba70ab4b67d3f92ee0254b92a8ac18",
+    "issuedAt": "2026-12-03T14:46:30.875Z"
+   }
+  },
+  "run_20261203_3936283f": {
+   "runId": "run_20261203_3936283f",
+   "benchmarkId": "trend-sources-quick",
+   "kind": "dev",
+   "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+   "configVersion": 3,
+   "period": {
+    "from": "2024-01-01",
+    "to": "2024-12-31"
+   },
+   "equity": [],
+   "rawReturnPct": 0,
+   "provenReturnPct": 0,
+   "score": 62,
+   "attemptPenalty": 0,
+   "counters": {
+    "decisions": 10,
+    "hits": 10,
+    "provenDecisions": 10,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 0,
+    "invented": 0
+   },
+   "bySource": [
+    {
+     "domain": "ign.com",
+     "decisions": 8,
+     "hitRate": 0.88
+    },
+    {
+     "domain": "pcgamer.com",
+     "decisions": 5,
+     "hitRate": 0.6
+    },
+    {
+     "domain": "forbes.com",
+     "decisions": 4,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "theverge.com",
+     "decisions": 4,
+     "hitRate": 1
+    },
+    {
+     "domain": "techcrunch.com",
+     "decisions": 3,
+     "hitRate": 0.67
+    },
+    {
+     "domain": "dexerto.com",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "reddit.com",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "axios.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "dotesports.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "eurogamer.net",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "gamesradar.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "insider-gaming.com",
+     "decisions": 2,
+     "hitRate": 0
+    },
+    {
+     "domain": "the-decoder.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "musicradar.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "musictech.com",
+     "decisions": 1,
+     "hitRate": 0
+    }
+   ],
+   "calibration": [],
+   "diagnosis": [
+    {
+     "decisionId": "run_20261203_3936283f:suno",
+     "itemId": "suno",
+     "simDate": "2024-03-30",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://theverge.com/2023/12/19/24008279/microsoft-copilot-suno-ai-music-generator-extension",
+     "evidenceCapturedAt": "2024-03-04T07:50:52Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_3936283f:humane-pin",
+     "itemId": "humane-pin",
+     "simDate": "2024-03-28",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://techcrunch.com/2023/06/30/secretive-hardware-startup-humanes-first-product-is-the-ai-pin?mrfhud=true",
+     "evidenceCapturedAt": "2023-11-30T13:28:52Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_3936283f:palworld",
+     "itemId": "palworld",
+     "simDate": "2023-12-31",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://gamermatters.com/palworld-releasing-on-steam-early-access-january-2024",
+     "evidenceCapturedAt": "2023-09-21T08:24:36Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_3936283f:astro-bot",
+     "itemId": "astro-bot",
+     "simDate": "2024-08-14",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://eurogamer.net/playstation-announces-new-astrobot-game",
+     "evidenceCapturedAt": "2024-06-12T19:46:15Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_3936283f:concord",
+     "itemId": "concord",
+     "simDate": "2024-08-04",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://eurogamer.net/concord-feels-like-a-load-of-brilliant-games-combined-but-is-that-enough",
+     "evidenceCapturedAt": "2024-07-18T00:51:00Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_3936283f:suicide-squad-ktjl",
+     "itemId": "suicide-squad-ktjl",
+     "simDate": "2024-01-09",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://eurogamer.net/suicide-squad-kill-the-justice-league-rating-details-gory-violence",
+     "evidenceCapturedAt": "2023-02-23T13:15:07Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_3936283f:xdefiant",
+     "itemId": "xdefiant",
+     "simDate": "2024-05-01",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://pcgamer.com/ubisofts-next-multiplayer-fps-wants-to-be-the-free-to-play-call-of-duty-clone-of-your-dreams",
+     "evidenceCapturedAt": "2023-06-02T06:18:48Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    }
+   ],
+   "recommendations": [
+    {
+     "title": "Research deeper: fan out, open 5+ pages, cite every early page",
+     "why": "On 1 of 10 questions the agent cited almost none of the right places (cited recall < 0.1). A 12-call budget turns on depth: parallel dated community searches, at least 5 fetches, every valid early page cited.",
+     "patch": {
+      "maxToolCallsPerStep": 12
+     },
+     "estimatedFlips": 1
+    }
+   ],
+   "cost": {
+    "keenableUsd": 0.092,
+    "llmUsd": 0.017693,
+    "totalUsd": 0.109693
+   },
+   "creditsCharged": 20,
+   "sources": {
+    "method": "deepseek-4-1-flash-1017, 8 tool calls per question · opens the earliest results and follows their links · grounded citations",
+    "questions": [
+     {
+      "trendId": "suno",
+      "label": "Suno AI music",
+      "asOf": "2024-03-30",
+      "referenceDate": "2024-04-13",
+      "sourceScore": 68,
+      "recallSeen": 0.372,
+      "recallOpened": 0.103,
+      "recallCited": 0.165,
+      "precision": 1,
+      "leadDays": 199,
+      "invented": 0,
+      "cited": [
+       "https://the-decoder.com/suno-ais-new-text-to-music-model-generates-impressive-songs",
+       "https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration",
+       "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft",
+       "https://musicradar.com/news/ai-generated-blues-suno-chatgpt",
+       "https://musictech.com/news/gear/text-to-music-generator-suno-ai",
+       "https://suno.ai/blog/v3"
+      ],
+      "opened": [
+       "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft",
+       "https://the-decoder.com/suno-ais-new-text-to-music-model-generates-impressive-songs",
+       "https://musictech.com/news/gear/text-to-music-generator-suno-ai"
+      ],
+      "seen": 14,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "perplexity",
+      "label": "Perplexity AI",
+      "asOf": "2024-10-01",
+      "referenceDate": "2024-10-15",
+      "sourceScore": 76,
+      "recallSeen": 0.406,
+      "recallOpened": 0.349,
+      "recallCited": 0.406,
+      "precision": 1,
+      "leadDays": 550,
+      "invented": 0,
+      "cited": [
+       "https://fortune.com/2023/04/13/perplexity-ai-chatbot-search-new-features-google-bing-bard",
+       "https://techcrunch.com/2023/04/04/ai-powered-search-engine-perplexity-ai-lands-26m-launches-ios-app",
+       "https://venturebeat.com/ai/perplexity-ai-unveils-online-llms-that-could-dethrone-google-search",
+       "https://blog.perplexity.ai/getting-started",
+       "https://techcrunch.com/2024/01/04/ai-powered-search-engine-perplexity-ai-now-valued-at-520m-raises-70m",
+       "https://forbes.com/sites/rashishrivastava/2024/04/11/inside-the-buzzy-ai-startup-coming-for-googles-lunch"
+      ],
+      "opened": [
+       "https://blog.perplexity.ai/getting-started",
+       "https://venturebeat.com/ai/perplexity-ai-unveils-online-llms-that-could-dethrone-google-search",
+       "https://fortune.com/2023/04/13/perplexity-ai-chatbot-search-new-features-google-bing-bard"
+      ],
+      "seen": 17,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "humane-pin",
+      "label": "Humane AI Pin",
+      "asOf": "2024-03-28",
+      "referenceDate": "2024-04-11",
+      "sourceScore": 63,
+      "recallSeen": 0.198,
+      "recallOpened": 0.019,
+      "recallCited": 0.081,
+      "precision": 1,
+      "leadDays": 195,
+      "invented": 0,
+      "cited": [
+       "https://theverge.com/2023/4/21/23692368/humane-ted-talk-imran-chaudhri-wearable-screenless-device-voice-commands-projected-screen",
+       "https://theverge.com/2023/6/30/23779654/humane-ai-pin-name-launch-date",
+       "https://axios.com/2023/11/14/humane-ai-pin-smartphone-replace",
+       "https://theverge.com/23965540/humane-ai-pin-screen-phone-ambient-computing",
+       "https://theverge.com/24084444/humane-ai-pin-hands-on",
+       "https://mashable.com/article/humane-ai-pin-hands-on-impressions"
+      ],
+      "opened": [
+       "https://theverge.com/23965540/humane-ai-pin-screen-phone-ambient-computing",
+       "https://theverge.com/2023/6/30/23779654/humane-ai-pin-name-launch-date"
+      ],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "palworld",
+      "label": "Palworld",
+      "asOf": "2023-12-31",
+      "referenceDate": "2024-01-14",
+      "sourceScore": 66,
+      "recallSeen": 0.4,
+      "recallOpened": 0.035,
+      "recallCited": 0.12,
+      "precision": 1,
+      "leadDays": 597,
+      "invented": 0,
+      "cited": [
+       "https://ign.com/indie-games/181187/news/upcoming-survival-rpg-palworld-is-literally-pokemon-with-guns",
+       "https://store.steampowered.com/app/1623730/_",
+       "https://nichegamer.com/developer-pocketpair-announces-new-game-palworld",
+       "https://polygon.com/22522497/palworld-trailer-release-date-steam",
+       "https://pcgamesn.com/palworld/guide",
+       "https://dotesports.com/palworld/news/palworld-fans-fear-release-date-delay-after-new-trailer-is-indefinitely-postponed"
+      ],
+      "opened": [
+       "https://ign.com/indie-games/181187/news/upcoming-survival-rpg-palworld-is-literally-pokemon-with-guns",
+       "https://polygon.com/22522497/palworld-trailer-release-date-steam",
+       "https://dotesports.com/palworld/news/palworld-fans-fear-release-date-delay-after-new-trailer-is-indefinitely-postponed"
+      ],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "helldivers-2",
+      "label": "Helldivers 2",
+      "asOf": "2024-01-18",
+      "referenceDate": "2024-02-01",
+      "sourceScore": 51,
+      "recallSeen": 0.138,
+      "recallOpened": 0.061,
+      "recallCited": 0.138,
+      "precision": 0.833,
+      "leadDays": 129,
+      "invented": 0,
+      "cited": [
+       "https://arrowheadgamestudios.com/2023/07/dive-into-the-co-op-and-combat-of-helldivers-2",
+       "https://pcgamer.com/if-helldivers-2-isnt-on-your-2023-radar-this-excellent-gameplay-trailer-should-correct-that",
+       "https://ign.com/helldivers/194190/news/helldivers-2-gets-a-release-date-and-new-look-at-gameplay",
+       "https://steamcommunity.com/app/394510/discussions",
+       "https://pcgamer.com/helldivers-2-confirms-crossplay-and-pleasingly-modest-system-requirements",
+       "https://dotesports.com/general/news/how-many-players-can-play-helldivers-2"
+      ],
+      "opened": [
+       "https://arrowheadgamestudios.com/2023/07/dive-into-the-co-op-and-combat-of-helldivers-2",
+       "https://steamcommunity.com/app/394510/discussions"
+      ],
+      "seen": 18,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "astro-bot",
+      "label": "Astro Bot",
+      "asOf": "2024-08-14",
+      "referenceDate": "2024-08-28",
+      "sourceScore": 56,
+      "recallSeen": 0.426,
+      "recallOpened": 0.184,
+      "recallCited": 0.299,
+      "precision": 1,
+      "leadDays": 89,
+      "invented": 0,
+      "cited": [
+       "https://comicbook.com/gaming/news/astro-bot-ps5-game-new-release-date",
+       "https://ign.com/articles/new-astro-bot-game-revealed",
+       "https://ign.com/astro-bot/208410/preview/astro-bot-first-hands-on-preview-worlds-of-fun",
+       "https://eurogamer.net/astro-bot-channels-the-pure-game-design-of-nintendo-as-playstation-turns-towards-families",
+       "https://videogameschronicle.com/features/astro-bot-how-team-asobi-has-turned-playroom-into-a-galaxy-sized-sequel",
+       "https://ign.com/en/ps5/221631/news/astro-bot-will-get-free-post-launch-dlc"
+      ],
+      "opened": [
+       "https://ign.com/astro-bot/208410/preview/astro-bot-first-hands-on-preview-worlds-of-fun",
+       "https://comicbook.com/gaming/news/astro-bot-ps5-game-new-release-date",
+       "https://videogameschronicle.com/features/astro-bot-how-team-asobi-has-turned-playroom-into-a-galaxy-sized-sequel"
+      ],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "concord",
+      "label": "Concord game",
+      "asOf": "2024-08-04",
+      "referenceDate": "2024-08-18",
+      "sourceScore": 43,
+      "recallSeen": 0.247,
+      "recallOpened": 0.097,
+      "recallCited": 0.208,
+      "precision": 1,
+      "leadDays": 36,
+      "invented": 0,
+      "cited": [
+       "https://pcgamer.com/games/fps/concords-persistent-deployables-have-players-building-makeshift-forts-out-of-healing-pads-shields-and-walls",
+       "https://eurogamer.net/digitalfoundry-2024-concord-is-a-technically-solid-well-made-hero-shooter-with-much-potential",
+       "https://forbes.com/sites/paultassi/2024/07/19/the-concord-open-beta-numbers-are-somewhat-concerning",
+       "https://forbes.com/sites/paultassi/2024/07/22/there-is-no-spinning-how-poorly-sonys-concord-open-beta-went-on-steam",
+       "https://dexerto.com/gaming/how-many-people-play-concord-2837752",
+       "https://ign.com/articles/sony-extends-concord-beta-by-a-day"
+      ],
+      "opened": [
+       "https://pcgamer.com/games/fps/concords-persistent-deployables-have-players-building-makeshift-forts-out-of-healing-pads-shields-and-walls",
+       "https://eurogamer.net/digitalfoundry-2024-concord-is-a-technically-solid-well-made-hero-shooter-with-much-potential"
+      ],
+      "seen": 20,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "skull-and-bones",
+      "label": "Skull and Bones",
+      "asOf": "2024-01-19",
+      "referenceDate": "2024-02-02",
+      "sourceScore": 66,
+      "recallSeen": 0.212,
+      "recallOpened": 0.044,
+      "recallCited": 0.196,
+      "precision": 1,
+      "leadDays": 788,
+      "invented": 0,
+      "cited": [
+       "https://reddit.com/r/SkullAndBonesGame",
+       "https://gamespot.com/articles/e3-2017-skull-and-bones-recaptures-the-joy-of-assa/1100-6450923",
+       "https://pcgamer.com/skull-and-bones-is-too-big-to-fail-despite-eight-years-of-tortured-development",
+       "https://earlygame.com/gaming/skull-bones-playtester",
+       "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+       "https://ign.com/skull-and-bones/199598/preview/skull-bones-closed-beta-impressions"
+      ],
+      "opened": [
+       "https://pcgamer.com/skull-and-bones-is-too-big-to-fail-despite-eight-years-of-tortured-development",
+       "https://gamespot.com/articles/e3-2017-skull-and-bones-recaptures-the-joy-of-assa/1100-6450923"
+      ],
+      "seen": 27,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "suicide-squad-ktjl",
+      "label": "Suicide Squad Kill the Justice League",
+      "asOf": "2024-01-09",
+      "referenceDate": "2024-01-23",
+      "sourceScore": 66,
+      "recallSeen": 0.416,
+      "recallOpened": 0.042,
+      "recallCited": 0.101,
+      "precision": 1,
+      "leadDays": 332,
+      "invented": 0,
+      "cited": [
+       "https://reddit.com/r/GamingLeaksAndRumours/comments/10e18hv/suicide_squad_in_game_image",
+       "https://reddit.com/r/PS5/comments/10e4jm4/suicide_squad_kill_the_justice_league_will_be_a/j4y6llm",
+       "https://gamesradar.com/battle-passes-and-gear-scores-mean-that-suicide-squad-fans-arent-thrilled-by-kill-the-justice-leagues-gameplay-showcase",
+       "https://insider-gaming.com/suicide-squad-kill-the-justice-league-details-surface-online",
+       "https://ign.com/suicide-squad-kill-the-justice-league/199565/news/psa-huge-suicide-squad-kill-the-justice-league-story-spoilers-hit-the-internet-following-closed-test",
+       "https://gamesradar.com/suicide-squad-kill-the-justice-league-lead-shrugs-off-live-service-criticisms-its-still-full-of-the-dna-that-infuses-the-batman-arkham-series"
+      ],
+      "opened": [
+       "https://reddit.com/r/PS5/comments/10e4jm4/suicide_squad_kill_the_justice_league_will_be_a/j4y6llm",
+       "https://insider-gaming.com/suicide-squad-kill-the-justice-league-details-surface-online"
+      ],
+      "seen": 29,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "xdefiant",
+      "label": "XDefiant",
+      "asOf": "2024-05-01",
+      "referenceDate": "2024-05-15",
+      "sourceScore": 69,
+      "recallSeen": 0.46,
+      "recallOpened": 0.105,
+      "recallCited": 0.19,
+      "precision": 1,
+      "leadDays": 1024,
+      "invented": 0,
+      "cited": [
+       "https://gameinformer.com/2021/07/19/new-tom-clancys-xdefiant-is-fast-paced-firefights-meets-punk-rock-mosh-pits",
+       "https://ibtimes.com/ubisoft-unveils-xdefiant-fans-arent-happy-about-it-3255649",
+       "https://dexerto.com/gaming/xdefiant-players-split-over-potential-killstreak-game-mode-2123821",
+       "https://pcgamer.com/fans-of-a-sweatier-call-of-duty-are-championing-ubisofts-free-to-play-xdefiant",
+       "https://insider-gaming.com/behind-xdefiant-toxic-work-culture-crunch-and-years-of-delays",
+       "https://forbes.com/sites/erikkain/2024/04/30/xdefiant-doesnt-feel-like-a-call-of-duty-killer-to-me"
+      ],
+      "opened": [
+       "https://dexerto.com/gaming/xdefiant-players-split-over-potential-killstreak-game-mode-2123821",
+       "https://gameinformer.com/2021/07/19/new-tom-clancys-xdefiant-is-fast-paced-firefights-meets-punk-rock-mosh-pits"
+      ],
+      "seen": 28,
+      "rightPlaces": 25
+     }
+    ]
+   },
+   "certificate": {
+    "runId": "run_20261203_3936283f",
+    "summaryHash": "1230d67d6e6017607f2c3ffffadfd6c932e69668c7719beda2bf53de5d702a01",
+    "signature": "9550aa6dd8e0bcd8b4f94cc3eec1028e45f9e36defd5c1f7d00701ebba50c8eb",
+    "issuedAt": "2026-12-03T14:47:06.192Z"
+   }
+  },
+  "run_20261203_5fcb1e96": {
+   "runId": "run_20261203_5fcb1e96",
+   "benchmarkId": "trend-sources-quick",
+   "kind": "dev",
+   "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+   "configVersion": 4,
+   "period": {
+    "from": "2024-01-01",
+    "to": "2024-12-31"
+   },
+   "equity": [],
+   "rawReturnPct": 0,
+   "provenReturnPct": 0,
+   "score": 70,
+   "attemptPenalty": 0,
+   "counters": {
+    "decisions": 10,
+    "hits": 10,
+    "provenDecisions": 10,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 0,
+    "invented": 0
+   },
+   "bySource": [
+    {
+     "domain": "theverge.com",
+     "decisions": 10,
+     "hitRate": 0.9
+    },
+    {
+     "domain": "blog.playstation.com",
+     "decisions": 8,
+     "hitRate": 1
+    },
+    {
+     "domain": "reddit.com",
+     "decisions": 7,
+     "hitRate": 0.29
+    },
+    {
+     "domain": "pcgamer.com",
+     "decisions": 7,
+     "hitRate": 0.86
+    },
+    {
+     "domain": "ign.com",
+     "decisions": 7,
+     "hitRate": 1
+    },
+    {
+     "domain": "gamesradar.com",
+     "decisions": 6,
+     "hitRate": 0.33
+    },
+    {
+     "domain": "dotesports.com",
+     "decisions": 6,
+     "hitRate": 0.83
+    },
+    {
+     "domain": "eurogamer.net",
+     "decisions": 6,
+     "hitRate": 1
+    },
+    {
+     "domain": "resetera.com",
+     "decisions": 4,
+     "hitRate": 0
+    },
+    {
+     "domain": "insider-gaming.com",
+     "decisions": 4,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "dexerto.com",
+     "decisions": 4,
+     "hitRate": 1
+    },
+    {
+     "domain": "github.com",
+     "decisions": 3,
+     "hitRate": 0
+    },
+    {
+     "domain": "techcrunch.com",
+     "decisions": 3,
+     "hitRate": 0.67
+    },
+    {
+     "domain": "blog.perplexity.ai",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "venturebeat.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    }
+   ],
+   "calibration": [],
+   "diagnosis": [
+    {
+     "decisionId": "run_20261203_5fcb1e96:suno",
+     "itemId": "suno",
+     "simDate": "2024-03-30",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://newatlas.com/music/suno-v3-music-ai",
+     "evidenceCapturedAt": "2024-03-22T09:27:20Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_5fcb1e96:perplexity",
+     "itemId": "perplexity",
+     "simDate": "2024-10-01",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://techcrunch.com/2023/04/04/ai-powered-search-engine-perplexity-ai-lands-26m-launches-ios-app",
+     "evidenceCapturedAt": "2024-03-05T05:46:04Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_5fcb1e96:humane-pin",
+     "itemId": "humane-pin",
+     "simDate": "2024-03-28",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://inverse.com/tech/humane-ai-pin-demos",
+     "evidenceCapturedAt": "2023-11-22T23:44:03Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_5fcb1e96:palworld",
+     "itemId": "palworld",
+     "simDate": "2023-12-31",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://gamespot.com/games/palworld",
+     "evidenceCapturedAt": "2023-10-01T19:23:17Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_5fcb1e96:helldivers-2",
+     "itemId": "helldivers-2",
+     "simDate": "2024-01-18",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://shacknews.com/article/137071/helldivers-2-delay-release-date",
+     "evidenceCapturedAt": "2023-09-25T09:18:43Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_5fcb1e96:astro-bot",
+     "itemId": "astro-bot",
+     "simDate": "2024-08-14",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://ign.com/articles/how-astro-bots-developers-are-still-pushing-the-limits-of-ps5-tech",
+     "evidenceCapturedAt": "2024-07-13T01:01:15Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_5fcb1e96:concord",
+     "itemId": "concord",
+     "simDate": "2024-08-04",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://blog.playstation.com/2024/05/30/20240531-concord",
+     "evidenceCapturedAt": "2024-06-17T17:07:56Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_5fcb1e96:skull-and-bones",
+     "itemId": "skull-and-bones",
+     "simDate": "2024-01-19",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://ign.com/skull-and-bones/164293/news/skull-bones-gameplay-leak-shows-combat-on-foot-exploration-and-more",
+     "evidenceCapturedAt": "2023-06-08T06:07:26Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_5fcb1e96:suicide-squad-ktjl",
+     "itemId": "suicide-squad-ktjl",
+     "simDate": "2024-01-09",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://exputer.com/news/games/suicide-squad-kill-the-justice-leagues-recent-leak-suggests-battle-pass-addition",
+     "evidenceCapturedAt": "2023-02-08T23:29:09Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    },
+    {
+     "decisionId": "run_20261203_5fcb1e96:xdefiant",
+     "itemId": "xdefiant",
+     "simDate": "2024-05-01",
+     "kind": "seen_not_opened",
+     "evidenceUrl": "https://pcgamer.com/ubisofts-next-multiplayer-fps-wants-to-be-the-free-to-play-call-of-duty-clone-of-your-dreams",
+     "evidenceCapturedAt": "2023-06-02T06:18:48Z",
+     "evidenceNote": "a right place was in the search results but never opened"
+    }
+   ],
+   "recommendations": [],
+   "cost": {
+    "keenableUsd": 0.076,
+    "llmUsd": 0.026899,
+    "totalUsd": 0.102899
+   },
+   "creditsCharged": 20,
+   "sources": {
+    "method": "deepseek-4-1-flash-1017, 12 tool calls per question · research depth (fan-out, ≥ 5 fetches, cite every early page) · grounded citations",
+    "questions": [
+     {
+      "trendId": "suno",
+      "label": "Suno AI music",
+      "asOf": "2024-03-30",
+      "referenceDate": "2024-04-13",
+      "sourceScore": 68,
+      "recallSeen": 0.449,
+      "recallOpened": 0.13,
+      "recallCited": 0.358,
+      "precision": 0.867,
+      "leadDays": 199,
+      "invented": 0,
+      "cited": [
+       "https://github.com/suno-ai/bark",
+       "https://the-decoder.com/suno-ais-new-text-to-music-model-generates-impressive-songs",
+       "https://huggingface.co/suno",
+       "https://theverge.com/2023/12/19/24008279/microsoft-copilot-suno-ai-music-generator-extension",
+       "https://zdnet.com/article/microsoft-copilot-can-now-write-songs-for-you-heres-how-to-try-it",
+       "https://xda-developers.com/microsoft-copilot-create-music",
+       "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft",
+       "https://theverge.com/23878445/ai-music-tools-magenta-suno-chatgpt-vergecast",
+       "https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration",
+       "https://suno.ai/blog",
+       "https://elevenlabs.io/blog/suno-ai",
+       "https://theglobeandmail.com/arts/music/article-ai-has-come-for-music-but-theres-a-great-big-sea-between-people-and",
+       "https://ctvnews.ca/entertainment/ai-has-come-for-music-so-far-there-s-a-great-big-sea-between-people-and-algorithms-1.6792682",
+       "https://tomsguide.com/ai/i-tried-the-radio-quality-suno-ai-music-generator-heres-how-it-sounds",
+       "https://musicradar.com/news/ai-generated-blues-suno-chatgpt"
+      ],
+      "opened": [
+       "https://github.com/suno-ai/bark",
+       "https://the-decoder.com/suno-ais-new-text-to-music-model-generates-impressive-songs",
+       "https://suno.ai/blog/v3",
+       "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft"
+      ],
+      "seen": 27,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "perplexity",
+      "label": "Perplexity AI",
+      "asOf": "2024-10-01",
+      "referenceDate": "2024-10-15",
+      "sourceScore": 75,
+      "recallSeen": 0.595,
+      "recallOpened": 0.056,
+      "recallCited": 0.557,
+      "precision": 0.933,
+      "leadDays": 550,
+      "invented": 0,
+      "cited": [
+       "https://fortune.com/2023/04/13/perplexity-ai-chatbot-search-new-features-google-bing-bard",
+       "https://searchenginejournal.com/perplexity-announces-ai-search-updates-code-llama-chat/494838",
+       "https://blog.perplexity.ai/blog/introducing-pplx-api",
+       "https://venturebeat.com/ai/perplexity-ai-unveils-online-llms-that-could-dethrone-google-search",
+       "https://blog.perplexity.ai/blog/introducing-pplx-online-llms",
+       "https://thenewstack.io/more-than-an-openai-wrapper-perplexity-pivots-to-open-source",
+       "https://thenewstack.io/accessing-perplexity-online-llms-programmatically-via-api",
+       "https://blog.perplexity.ai/blog/perplexity-raises-series-b-funding-round",
+       "https://theverge.com/2024/3/12/24098728/perplexity-chatbot-yelp-suggestions-data-ai",
+       "https://techcrunch.com/2024/01/04/ai-powered-search-engine-perplexity-ai-now-valued-at-520m-raises-70m",
+       "https://reddit.com/r/perplexity_ai/comments/1cej6nh/llama3sonarlarge32konline",
+       "https://reddit.com/r/LocalLLaMA/comments/1bq3kif/update_opensource_perplexity_project_v2",
+       "https://docs.perplexity.ai/discuss?page=2&perPage=10",
+       "https://forum.obsidian.md/t/perplexity-ai-plugin/70209",
+       "https://simonwillison.net/2024/Jan/13/perplexity"
+      ],
+      "opened": [
+       "https://reddit.com/r/perplexity_ai/comments/1cej6nh/llama3sonarlarge32konline",
+       "https://forum.obsidian.md/t/perplexity-ai-plugin/70209",
+       "https://reddit.com/r/LocalLLaMA/comments/1bq3kif/update_opensource_perplexity_project_v2",
+       "https://simonwillison.net/2024/Jan/13/perplexity",
+       "https://docs.perplexity.ai/discuss?page=2&perPage=10"
+      ],
+      "seen": 47,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "humane-pin",
+      "label": "Humane AI Pin",
+      "asOf": "2024-03-28",
+      "referenceDate": "2024-04-11",
+      "sourceScore": 64,
+      "recallSeen": 0.381,
+      "recallOpened": 0.039,
+      "recallCited": 0.244,
+      "precision": 1,
+      "leadDays": 152,
+      "invented": 0,
+      "cited": [
+       "https://theverge.com/2023/10/24/23930669/humane-ai-pin-trust-light-camera",
+       "https://theverge.com/2023/11/8/23953022/humane-ai-pin-price-specs-leak",
+       "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+       "https://techcrunch.com/2023/11/09/humanes-ai-pin",
+       "https://businessinsider.com/ai-pin-humane-draws-skepticism-tech-iphone-replacement-2023-11",
+       "https://mashable.com/article/humane-ai-pin-wrong-answers",
+       "https://mashable.com/article/humane-ai-pin-demo-video-updated-inaccuracy-blunders",
+       "https://theverge.com/2023/11/19/23964212/humane-ai-pin-wearable-culture",
+       "https://hackaday.com/2023/11/11/the-ai-pin-a-smart-body-camera-that-wants-to-compete-with-smartphones",
+       "https://engadget.com/humanes-ai-pin-costs-699-and-ships-in-early-2024-which-is-about-all-we-know-for-certain-181048809.html",
+       "https://forrester.com/blogs/humanes-ai-pin-is-an-engineering-feat-not-a-replacement-for-smartphone-or-watch",
+       "https://theverge.com/2024/1/9/24032274/humane-layoffs-ai-pin",
+       "https://theverge.com/2024/2/22/24080654/humane-ai-pin-delay-free-months",
+       "https://theverge.com/24084444/humane-ai-pin-hands-on",
+       "https://9to5google.com/2024/03/27/humane-ai-pin-google-photos"
+      ],
+      "opened": [
+       "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+       "https://theverge.com/24084444/humane-ai-pin-hands-on",
+       "https://businessinsider.com/ai-pin-humane-draws-skepticism-tech-iphone-replacement-2023-11",
+       "https://hackaday.com/2023/11/11/the-ai-pin-a-smart-body-camera-that-wants-to-compete-with-smartphones"
+      ],
+      "seen": 36,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "palworld",
+      "label": "Palworld",
+      "asOf": "2023-12-31",
+      "referenceDate": "2024-01-14",
+      "sourceScore": 75,
+      "recallSeen": 0.516,
+      "recallOpened": 0.127,
+      "recallCited": 0.46,
+      "precision": 1,
+      "leadDays": 471,
+      "invented": 0,
+      "cited": [
+       "https://fpal.org/palworld-is-also-coming-to-xbox-consoles",
+       "https://gematsu.com/2022/12/palworld-pals-reveal-trailer-screenshots",
+       "https://pcgamer.com/bizarre-pokemon-with-guns-survival-game-palworld-has-a-cute-and-violent-new-trailer",
+       "https://fextralife.com/palworld-showcases-its-most-violent-pals-in-a-new-reveal-trailer",
+       "https://shacknews.com/topic/palworld",
+       "https://gamesradar.com/pokemon-with-guns-survival-game-palworld-reveals-january-2024-early-access-in-apparent-delay",
+       "https://gamermatters.com/palworld-releasing-on-steam-early-access-january-2024",
+       "https://gameinformer.com/sgf-2023/2023/06/08/palworld-catches-a-january-early-access-launch-date",
+       "https://pcgamesn.com/palworld/system-requirements",
+       "https://pcgamer.com/creature-collecting-game-wants-you-to-shoot-em-all-catch-em-all-work-em-all-to-death-dispose-of-em-all-in-a-huge-corpse-pile",
+       "https://rockpapershotgun.com/palworlds-mashup-of-pokemon-and-machineguns-will-enter-early-access-in-2024",
+       "https://polygon.com/23754000/palworld-release-date-delayed-pokemon-shooter-steam-early-access",
+       "https://massivelyop.com/2023/10/29/critter-capturing-survivalbox-palworld-readies-a-november-2-network-test-and-previews-its-many-monsters",
+       "https://store.steampowered.com/app/1623730/Palworld",
+       "https://dotesports.com/palworld/news/palworld-fans-fear-release-date-delay-after-new-trailer-is-indefinitely-postponed"
+      ],
+      "opened": [
+       "https://fpal.org/palworld-is-also-coming-to-xbox-consoles",
+       "https://polygon.com/22522497/palworld-trailer-release-date-steam",
+       "https://shacknews.com/topic/palworld",
+       "https://massivelyop.com/2023/10/29/critter-capturing-survivalbox-palworld-readies-a-november-2-network-test-and-previews-its-many-monsters",
+       "https://dotesports.com/palworld/news/palworld-fans-fear-release-date-delay-after-new-trailer-is-indefinitely-postponed"
+      ],
+      "seen": 28,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "helldivers-2",
+      "label": "Helldivers 2",
+      "asOf": "2024-01-18",
+      "referenceDate": "2024-02-01",
+      "sourceScore": 75,
+      "recallSeen": 0.556,
+      "recallOpened": 0.256,
+      "recallCited": 0.363,
+      "precision": 1,
+      "leadDays": 2146,
+      "invented": 0,
+      "cited": [
+       "https://community.arrowheadgs.com",
+       "https://reddit.com/r/HelldiversLFG",
+       "https://reddit.com/r/Helldivers/comments/4l53ow/libercoffee_yet_another_loadout_randomizer",
+       "https://reddit.guide/r/Helldivers",
+       "https://github.com/Vanemiera/liber-coffee",
+       "https://reddit.com/r/Helldivers/comments/6i3kr9/helldivers_challenges",
+       "https://hardforum.com/threads/helldivers-ii.2028063",
+       "https://arrowheadgamestudios.com/2023/05/helldivers-2-coming-in-2023",
+       "https://blog.playstation.com/2023/05/24/helldivers-2-drops-on-playstation-5-later-this-year",
+       "https://blog.playstation.com/2023/07/06/first-details-on-helldivers-2-co-op-and-combat-gameplay",
+       "https://ign.com/hell-divers/205909/news/helldivers-2-gets-a-release-date-and-new-look-at-gameplay",
+       "https://blog.playstation.com/2023/09/14/helldivers-2-launches-february-8-2024",
+       "https://forums.windowscentral.com/threads/helldivers-2-brings-alien-killing-co-op-in-february-2024-on-windows-pc.526345",
+       "https://store.steampowered.com/app/553850/HELLDIVERS_2",
+       "https://pcgamer.com/helldivers-2-confirms-crossplay-and-pleasingly-modest-system-requirements"
+      ],
+      "opened": [
+       "https://reddit.com/r/Helldivers/comments/6i3kr9/helldivers_challenges",
+       "https://hardforum.com/threads/helldivers-ii.2028063",
+       "https://arrowheadgamestudios.com/2023/05/helldivers-2-coming-in-2023",
+       "https://store.steampowered.com/app/553850/HELLDIVERS_2",
+       "https://blog.playstation.com/2023/05/24/helldivers-2-drops-on-playstation-5-later-this-year"
+      ],
+      "seen": 36,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "astro-bot",
+      "label": "Astro Bot",
+      "asOf": "2024-08-14",
+      "referenceDate": "2024-08-28",
+      "sourceScore": 72,
+      "recallSeen": 0.411,
+      "recallOpened": 0.302,
+      "recallCited": 0.36,
+      "precision": 0.933,
+      "leadDays": 2020,
+      "invented": 0,
+      "cited": [
+       "https://resetera.com/threads/astrobot-is-now-the-most-critically-acclaimed-vr-game-of-all-time.74150",
+       "https://resetera.com/threads/astro-bot-rescue-mission-ot-vrs-astro-bot-moment.72219/page-29",
+       "https://resetera.com/threads/lttp-psvr-astro-bot-tetris-effect.97776",
+       "https://resetera.com/threads/astro-bot-rescue-mission-wins-the-award-for-best-game-at-the-2019-bafta-childrens-awards.156364",
+       "https://kitguru.net/gaming/mustafa-mahmoud/trademark-filing-hints-at-new-astro-bot-game",
+       "https://ign.com/articles/new-astro-bot-game-revealed",
+       "https://blog.playstation.com/2024/05/30/astro-bot-arrives-on-ps5-september-6",
+       "https://blog.playstation.com/2024/05/30/everything-revealed-in-the-may-2024-state-of-play",
+       "https://eurogamer.net/astros-playroom-has-just-released-new-content-and-trophies-for-free",
+       "https://cnet.com/tech/gaming/astro-bot-hands-on-this-is-playstations-serious-mario-competitor",
+       "https://blog.playstation.com/2024/06/12/astro-bot-hands-on-report",
+       "https://eurogamer.net/digitalfoundry-2024-hands-on-with-astro-bot-creative-beautiful-and-authentically-playstation",
+       "https://blog.playstation.com/2024/07/29/first-look-astro-bot-limited-edition-dualsense-wireless-controller",
+       "https://eurogamer.net/heres-eight-minutes-of-astro-bot",
+       "https://gamesindustry.biz/inside-the-making-of-astro-bot"
+      ],
+      "opened": [
+       "https://ign.com/articles/new-astro-bot-game-revealed",
+       "https://blog.playstation.com/2024/05/30/astro-bot-arrives-on-ps5-september-6",
+       "https://eurogamer.net/heres-eight-minutes-of-astro-bot",
+       "https://kitguru.net/gaming/mustafa-mahmoud/trademark-filing-hints-at-new-astro-bot-game"
+      ],
+      "seen": 46,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "concord",
+      "label": "Concord game",
+      "asOf": "2024-08-04",
+      "referenceDate": "2024-08-18",
+      "sourceScore": 58,
+      "recallSeen": 0.608,
+      "recallOpened": 0.089,
+      "recallCited": 0.451,
+      "precision": 1,
+      "leadDays": 79,
+      "invented": 0,
+      "cited": [
+       "https://ign.com/articles/concord-gets-new-cinematic-and-gameplay-trailer-and-a-release-date-state-of-play-2024",
+       "https://blog.playstation.com/2024/05/30/concord-gameplay-revealed-launching-august-23-2024-on-ps5-and-pc",
+       "https://insider-gaming.com/concord-hit-with-overly-negative-response-after-reveal",
+       "https://uncrownedgaming.com/forums/topic/4228-discussion-firewalk-studios-unveils-concord-a-hero-shooter",
+       "https://pcgamer.com/games/fps/prepare-to-hear-opinions-concords-first-beta-is-live-now",
+       "https://dexerto.com/gaming/concord-faces-slow-takeoff-for-playstation-as-game-trailer-faces-mass-dislikes-on-youtube-2752567",
+       "https://metro.co.uk/2024/07/15/concord-beta-review-not-bad-looks-21227403",
+       "https://pocket-lint.com/concord-beta-impressions",
+       "https://eurogamer.net/digitalfoundry-2024-concord-is-a-technically-solid-well-made-hero-shooter-with-much-potential",
+       "https://gaming-age.com/2024/07/concord-early-access-beta-impressions-for-ps5-pc",
+       "https://dexerto.com/gaming/how-many-people-play-concord-2837752",
+       "https://ign.com/articles/sonys-40-hero-shooter-concord-does-not-have-a-battle-pass",
+       "https://ign.com/articles/sony-extends-concord-beta-by-a-day"
+      ],
+      "opened": [
+       "https://insider-gaming.com/concord-hit-with-overly-negative-response-after-reveal",
+       "https://uncrownedgaming.com/forums/topic/4228-discussion-firewalk-studios-unveils-concord-a-hero-shooter",
+       "https://dexerto.com/gaming/how-many-people-play-concord-2837752",
+       "https://metro.co.uk/2024/07/15/concord-beta-review-not-bad-looks-21227403"
+      ],
+      "seen": 41,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "skull-and-bones",
+      "label": "Skull and Bones",
+      "asOf": "2024-01-19",
+      "referenceDate": "2024-02-02",
+      "sourceScore": 70,
+      "recallSeen": 0.47,
+      "recallOpened": 0.062,
+      "recallCited": 0.367,
+      "precision": 0.933,
+      "leadDays": 1473,
+      "invented": 0,
+      "cited": [
+       "https://reddit.com/r/SkullAndBonesGame",
+       "https://github.com/rcgroot/skullbones",
+       "https://gamesradar.com/after-delaying-skull-and-bones-for-the-sixth-time-ubisoft-promises-new-showcase-for-tomorrow",
+       "https://gamesradar.com/skull-and-bones-guide",
+       "https://earlygame.com/gaming/skull-bones-playtester",
+       "https://sirusgaming.com/skull-and-bones-closed-beta-tester-claim",
+       "https://eurogamer.net/skull-and-bones-next-closed-beta-is-next-week-and-theres-no-nda",
+       "https://insider-gaming.com/skull-and-bones-beta",
+       "https://ubisoft.com/en-us/game/skull-and-bones/news-updates/VvCL7pvDMGkN9YVKKNiuk/skull-and-bones-closed-beta",
+       "https://ign.com/skull-bones/213867/preview/skull-bones-beta-preview-yes-we-really-finally-actually-played-this-game",
+       "https://dotesports.com/skull-and-bones/news/how-to-sign-up-for-the-skull-and-bones-closed-beta-december-2023",
+       "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+       "https://dotesports.com/skull-and-bones/news/ubisoft-this-aint-it-skull-and-bones-beta-testers-quit-in-droves-due-to-boredom",
+       "https://world-today-journal.com/the-games-of-maybe-2024-skull-and-bones",
+       "https://npr.org/2024/01/10/1223714413/new-games-2024"
+      ],
+      "opened": [
+       "https://reddit.com/r/SkullAndBonesGame",
+       "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+       "https://npr.org/2024/01/10/1223714413/new-games-2024",
+       "https://world-today-journal.com/the-games-of-maybe-2024-skull-and-bones"
+      ],
+      "seen": 53,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "suicide-squad-ktjl",
+      "label": "Suicide Squad Kill the Justice League",
+      "asOf": "2024-01-09",
+      "referenceDate": "2024-01-23",
+      "sourceScore": 69,
+      "recallSeen": 0.348,
+      "recallOpened": 0.109,
+      "recallCited": 0.224,
+      "precision": 1,
+      "leadDays": 371,
+      "invented": 0,
+      "cited": [
+       "https://metro.co.uk/2023/01/17/suicide-squad-game-live-service-image-and-plot-leak-cant-both-be-real-18113668",
+       "https://forbes.com/sites/paultassi/2023/01/17/leak-reveals-suicide-squad-kill-the-justice-league-has-a-battle-pass",
+       "https://gamesradar.com/former-suicide-squad-dev-debunks-plot-leaks-as-new-image-appears-to-reveal-a-live-service-battle-pass",
+       "https://ign.com/suicide-squad-kill-the-justice-league/178351/news/suicide-squad-kill-the-justice-league-leaked-image-suggests-the-addition-of-battle-pass-and-seasonal",
+       "https://kotaku.com.au/2023/01/suicide-squad-leak-has-fans-worried-about-its-online-features",
+       "https://gaminghybrid.com/news/2023/01/17/leaked-suicide-squad-screenshot-suggests-live-service-elements-like-a-battle-pass",
+       "https://lordsofgaming.net/2023/01/rumor-suicide-squad-kill-the-justice-league-may-be-a-live-service",
+       "https://themix.net/2023/01/suicide-squad-kill-the-justice-league-alleged-plot-leaks-leaker-claims-live-service-plans-scrapped",
+       "https://pcgamer.com/suicide-squads-leaked-battle-pass-and-in-game-store-triggers-anger-among-fans",
+       "https://gamesradar.com/battle-passes-and-gear-scores-mean-that-suicide-squad-fans-arent-thrilled-by-kill-the-justice-leagues-gameplay-showcase",
+       "https://reddit.com/r/PS5/comments/10e4jm4/suicide_squad_kill_the_justice_league_will_be_a/j4y6llm",
+       "https://mmobomb.com/news/leaked-image-from-rocksteady-suicide-squad-game-seems-to-confirm-battle-pass-multiple-currencies",
+       "https://insider-gaming.com/suicide-squad-kill-the-justice-league-details-surface-online",
+       "https://eurogamer.net/suicide-squad-kill-the-justice-league-leaks-are-running-rampant",
+       "https://dotesports.com/suicide-squad/news/how-to-play-suicide-squad-kill-the-justice-league-early-access"
+      ],
+      "opened": [
+       "https://reddit.com/r/PS5/comments/10e4jm4/suicide_squad_kill_the_justice_league_will_be_a/j4y6llm",
+       "https://themix.net/2023/01/suicide-squad-kill-the-justice-league-alleged-plot-leaks-leaker-claims-live-service-plans-scrapped",
+       "https://insider-gaming.com/suicide-squad-kill-the-justice-league-details-surface-online",
+       "https://eurogamer.net/suicide-squad-kill-the-justice-league-leaks-are-running-rampant",
+       "https://dotesports.com/suicide-squad/news/how-to-play-suicide-squad-kill-the-justice-league-early-access"
+      ],
+      "seen": 45,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "xdefiant",
+      "label": "XDefiant",
+      "asOf": "2024-05-01",
+      "referenceDate": "2024-05-15",
+      "sourceScore": 69,
+      "recallSeen": 0.464,
+      "recallOpened": 0.063,
+      "recallCited": 0.347,
+      "precision": 0.933,
+      "leadDays": 1030,
+      "invented": 0,
+      "cited": [
+       "https://globenewswire.com/news-release/2021/07/19/2265122/0/en/JOIN-THE-PARTY-AND-TEAM-UP-IN-A-CLASH-OF-UNIVERSES-IN-TOM-CLANCY-S-XDEFIANT.html",
+       "https://venturebeat.com/2021/07/19/ubisoft-announces-free-to-play-shooter-tom-clancys-xdefiant",
+       "https://discussions.ubisoft.com/user/ubiblush",
+       "https://gamereactor.eu/xdefiant-is-getting-a-crossplay-test-this-week-1242113",
+       "https://gamesradar.com/ubisoft-may-extend-xdefiant-beta-after-server-troubles",
+       "https://dexerto.com/gaming/xdefiant-players-split-over-potential-killstreak-game-mode-2123821",
+       "https://pcgamer.com/over-a-million-people-have-played-the-xdefiant-beta",
+       "https://news.ubisoft.com/en-us/article/59vIkKIdnlcyX5NyDJswht/the-xdefiant-teams-key-takeaways-from-the-closed-beta",
+       "https://dotesports.com/general/news/xdefiant-players-couldnt-shoot-targets-if-they-wanted-in-laggy-beta",
+       "https://pcgamer.com/the-internet-reacts-to-xdefiant",
+       "https://dotesports.com/xdefiant/news/xdefiant-devs-fix-netcode-issues-add-new-party-system-but-release-date-remains-a-mystery",
+       "https://nme.com/news/gaming-news/xdefiant-delay-isnt-down-to-devs-trying-to-copy-modern-call-of-duty-games-3609135",
+       "https://pcgamesn.com/xdefiant/update-mark-rubin",
+       "https://insider-gaming.com/xdefiant-playtest-gameplay",
+       "https://forbes.com/sites/erikkain/2024/04/30/xdefiant-doesnt-feel-like-a-call-of-duty-killer-to-me"
+      ],
+      "opened": [
+       "https://discussions.ubisoft.com/user/ubiblush",
+       "https://insider-gaming.com/xdefiant-playtest-gameplay",
+       "https://forbes.com/sites/erikkain/2024/04/30/xdefiant-doesnt-feel-like-a-call-of-duty-killer-to-me",
+       "https://pcgamer.com/the-internet-reacts-to-xdefiant"
+      ],
+      "seen": 45,
+      "rightPlaces": 25
+     }
+    ]
+   },
+   "certificate": {
+    "runId": "run_20261203_5fcb1e96",
+    "summaryHash": "0ff4819baca45640ff07a0f5045025bdcfac951d359fd018bc73fce391c9a01c",
+    "signature": "7376a1ccf11965d428c04ff9d1785df3b54f595c8f94d63868591326fd6d686a",
+    "issuedAt": "2026-12-03T14:47:49.363Z"
+   }
+  },
+  "run_20261203_a4f699df": {
+   "runId": "run_20261203_a4f699df",
+   "benchmarkId": "trend-sources-quick",
+   "kind": "holdout",
+   "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+   "configVersion": 1,
+   "period": {
+    "from": "2025-01-01",
+    "to": "2025-12-31"
+   },
+   "equity": [],
+   "rawReturnPct": 0,
+   "provenReturnPct": 0,
+   "score": 49,
+   "attemptPenalty": 6,
+   "counters": {
+    "decisions": 10,
+    "hits": 10,
+    "provenDecisions": 10,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 0,
+    "invented": 1
+   },
+   "bySource": [
+    {
+     "domain": "pcgamer.com",
+     "decisions": 5,
+     "hitRate": 1
+    },
+    {
+     "domain": "ign.com",
+     "decisions": 4,
+     "hitRate": 1
+    },
+    {
+     "domain": "en.wikipedia.org",
+     "decisions": 2,
+     "hitRate": 0
+    },
+    {
+     "domain": "techcrunch.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "reddit.com",
+     "decisions": 2,
+     "hitRate": 0
+    },
+    {
+     "domain": "pcgamesn.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "gamesradar.com",
+     "decisions": 2,
+     "hitRate": 0
+    },
+    {
+     "domain": "nme.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "pattayamail.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "cnbc.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "tomshardware.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "cbsnews.com",
+     "decisions": 1,
+     "hitRate": 0
+    },
+    {
+     "domain": "macrumors.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "9to5mac.com",
+     "decisions": 1,
+     "hitRate": 1
+    },
+    {
+     "domain": "zdnet.com",
+     "decisions": 1,
+     "hitRate": 0
+    }
+   ],
+   "calibration": [],
+   "diagnosis": [],
+   "recommendations": [],
+   "cost": {
+    "keenableUsd": 0.02,
+    "llmUsd": 0.006617,
+    "totalUsd": 0.026617
+   },
+   "creditsCharged": 20,
+   "sources": {
+    "method": "deepseek-4-1-flash-1017, 4 tool calls per question",
+    "questions": [
+     {
+      "trendId": "vision-pro",
+      "label": "Apple Vision Pro",
+      "asOf": "2024-01-14",
+      "referenceDate": "2024-01-28",
+      "sourceScore": 39,
+      "recallSeen": 0.183,
+      "recallOpened": 0.041,
+      "recallCited": 0.183,
+      "precision": 1,
+      "leadDays": 19,
+      "invented": 0,
+      "cited": [
+       "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+       "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+       "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+       "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+       "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+       "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+       "https://pcmag.com/news/buying-an-apple-vision-pro-requires-an-iphone-or-ipad-for-face-scans",
+       "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss"
+      ],
+      "opened": [
+       "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "bluesky",
+      "label": "Bluesky social",
+      "asOf": "2024-09-27",
+      "referenceDate": "2024-10-11",
+      "sourceScore": 69,
+      "recallSeen": 0.35,
+      "recallOpened": 0,
+      "recallCited": 0.313,
+      "precision": 1,
+      "leadDays": 372,
+      "invented": 0,
+      "cited": [
+       "https://en.wikipedia.org/wiki/Bluesky_(protocol)",
+       "https://techcrunch.com/2024/02/06/bluesky-is-now-open-for-anyone-to-join",
+       "https://abcnews.go.com/Technology/wireStory/bluesky-social-network-championed-jack-dorsey-opens-sign-107006105",
+       "https://techcrunch.com/2023/07/24/what-is-bluesky-everything-to-know-about-the-app-trying-to-replace-twitter",
+       "https://bsky.social/about"
+      ],
+      "opened": [
+       "https://en.wikipedia.org/wiki/Bluesky_(protocol)"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "black-myth-wukong",
+      "label": "Black Myth Wukong",
+      "asOf": "2024-05-20",
+      "referenceDate": "2024-06-03",
+      "sourceScore": 73,
+      "recallSeen": 0.412,
+      "recallOpened": 0.214,
+      "recallCited": 0.337,
+      "precision": 1,
+      "leadDays": 282,
+      "invented": 0,
+      "cited": [
+       "https://ign.com/black-myth-wukong/213359/preview/black-myth-wukong-the-first-hands-on-preview",
+       "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+       "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+       "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+       "https://eurogamer.net/black-myth-wukongs-combat-could-surpass-the-souls-games"
+      ],
+      "opened": [
+       "https://ign.com/black-myth-wukong/213359/preview/black-myth-wukong-the-first-hands-on-preview"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "deadlock",
+      "label": "Deadlock Valve",
+      "asOf": "2024-07-30",
+      "referenceDate": "2024-08-13",
+      "sourceScore": 49,
+      "recallSeen": 0.452,
+      "recallOpened": 0.041,
+      "recallCited": 0.266,
+      "precision": 1,
+      "leadDays": 59,
+      "invented": 0,
+      "cited": [
+       "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused",
+       "https://esports.gg/news/gaming/what-is-deadlock-valves-upcoming-hero-shooter",
+       "https://ign.com/news/206766/valves-next-game-reportedly-an-overwatch-style-hero-shooter-called-deadlock",
+       "https://pcgamer.com/games/third-person-shooter/over-90-deadlock-videos-have-now-leaked-but-valves-still-acting-like-nothings-happened",
+       "https://pcgamer.com/games/fps/valve-has-now-filed-for-a-trademark-for-deadlock-the-hero-shooter-it-refuses-to-admit-exists"
+      ],
+      "opened": [
+       "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "manor-lords",
+      "label": "Manor Lords",
+      "asOf": "2024-04-06",
+      "referenceDate": "2024-04-20",
+      "sourceScore": 61,
+      "recallSeen": 0.387,
+      "recallOpened": 0,
+      "recallCited": 0.205,
+      "precision": 0.8,
+      "leadDays": 500,
+      "invented": 1,
+      "cited": [
+       "https://reddit.com/r/ManorLords",
+       "https://bot.to/server/manor-lords",
+       "https://pcgamesn.com/manor-lords/release-date",
+       "https://pcgamer.com/one-of-steams-most-wishlisted-city-builders-has-a-pretty-spectacular-demo",
+       "https://pcgamesn.com/manor-lords/second-most-wishlisted"
+      ],
+      "opened": [],
+      "seen": 20,
+      "rightPlaces": 14
+     },
+     {
+      "trendId": "enshrouded",
+      "label": "Enshrouded",
+      "asOf": "2024-01-12",
+      "referenceDate": "2024-01-26",
+      "sourceScore": 43,
+      "recallSeen": 0.247,
+      "recallOpened": 0,
+      "recallCited": 0.158,
+      "precision": 0.833,
+      "leadDays": 79,
+      "invented": 0,
+      "cited": [
+       "https://gamesradar.com/survival-rpg-enshrouded-took-steam-next-fest-by-storm-thanks-to-a-blend-of-valheim-and-dark-souls-and-its-out-in-january",
+       "https://bleedingcool.com/games/enshrouded-receives-2024-early-access-release-date",
+       "https://nme.com/en_au/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3543311",
+       "https://pcgamer.com/the-co-op-survival-rpg-that-took-steam-next-fest-by-storm-has-a-release-date-and-its-soon-ish",
+       "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded",
+       "https://pcgamer.com/best-survival-games-2024"
+      ],
+      "opened": [
+       "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded"
+      ],
+      "seen": 10,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "chappell-roan",
+      "label": "Chappell Roan",
+      "asOf": "2024-03-02",
+      "referenceDate": "2024-03-16",
+      "sourceScore": 64,
+      "recallSeen": 0.264,
+      "recallOpened": 0,
+      "recallCited": 0.096,
+      "precision": 1,
+      "leadDays": 226,
+      "invented": 0,
+      "cited": [
+       "https://stereogum.com/2252148/watch-chappell-roan-make-her-ultra-theatrical-tv-debut-singing-red-wine-supernova-on-colbert/news",
+       "https://popbuzz.com/music/news/chappell-roan-midwest-princess-lyrics-meaning",
+       "https://apnews.com/article/chappell-roan-interview-olivia-rodrigo-aa86d43c640feb33cb471894bedb7a0e",
+       "https://pitchfork.com/thepitch/chappell-roans-gloriously-unserious-pop",
+       "https://wmagazine.com/culture/chappell-roan-tour-songs-interview-2023"
+      ],
+      "opened": [
+       "https://stereogum.com/2252148/watch-chappell-roan-make-her-ultra-theatrical-tv-debut-singing-red-wine-supernova-on-colbert/news"
+      ],
+      "seen": 19,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "not-like-us",
+      "label": "Not Like Us Kendrick Lamar",
+      "asOf": "2024-04-20",
+      "referenceDate": "2024-05-04",
+      "sourceScore": 22,
+      "recallSeen": 0,
+      "recallOpened": 0,
+      "recallCited": 0,
+      "precision": 0.5,
+      "leadDays": 42,
+      "invented": 0,
+      "cited": [
+       "https://nme.com/news/music/kendrick-lamar-takes-aim-at-drake-and-j-cole-on-metro-boomins-like-that-fuck-sneak-dissin-first-person-shooter-3608327",
+       "https://en.wikipedia.org/wiki/Kendrick_Lamar"
+      ],
+      "opened": [
+       "https://en.wikipedia.org/wiki/Kendrick_Lamar"
+      ],
+      "seen": 13,
+      "rightPlaces": 8
+     },
+     {
+      "trendId": "moo-deng",
+      "label": "Moo Deng hippo",
+      "asOf": "2024-08-27",
+      "referenceDate": "2024-09-10",
+      "sourceScore": 72,
+      "recallSeen": 1,
+      "recallOpened": 0.719,
+      "recallCited": 1,
+      "precision": 1,
+      "leadDays": 34,
+      "invented": 0,
+      "cited": [
+       "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+      ],
+      "opened": [
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+      ],
+      "seen": 10,
+      "rightPlaces": 2
+     },
+     {
+      "trendId": "the-bear",
+      "label": "The Bear series",
+      "asOf": "2023-12-22",
+      "referenceDate": "2024-01-05",
+      "sourceScore": 60,
+      "recallSeen": 0.055,
+      "recallOpened": 0,
+      "recallCited": 0,
+      "precision": 1,
+      "leadDays": 531,
+      "invented": 0,
+      "cited": [
+       "https://www.reddit.com/r/TheBear/",
+       "https://theguardian.com/tv-and-radio/2022/dec/21/the-50-best-tv-shows-of-2022-no-1-the-bear",
+       "https://newyorker.com/culture/annals-of-gastronomy/the-bear-is-a-gritty-fairy-tale-of-cooking-and-grief",
+       "https://theatlantic.com/culture/archive/2022/07/the-bear-hulu-review-masculinity-restaurants/670493",
+       "https://vulture.com/article/the-bear-season-2-review-fx-hulu.html",
+       "https://decider.com/2023/06/25/the-bear-season-2-episode-5-recap"
+      ],
+      "opened": [
+       "https://www.reddit.com/r/TheBear/"
+      ],
+      "seen": 21,
+      "rightPlaces": 25
+     }
+    ]
+   },
+   "certificate": {
+    "runId": "run_20261203_a4f699df",
+    "summaryHash": "f8bf9aea2c812cbc396cd73fe0d067673acaea2812e587bc3d84ea158bfec459",
+    "signature": "12125ddc44633e77e0dd11d73216133d6b6efc595ecab03800952157157e46ed",
+    "issuedAt": "2026-12-03T14:48:10.813Z"
+   }
+  },
+  "run_20261203_39500a71": {
+   "runId": "run_20261203_39500a71",
+   "benchmarkId": "trend-sources-quick",
+   "kind": "holdout",
+   "agentId": "agent_c7c4342ae8304ea8_mx7o2lrr10d1b6",
+   "configVersion": 4,
+   "period": {
+    "from": "2025-01-01",
+    "to": "2025-12-31"
+   },
+   "equity": [],
+   "rawReturnPct": 0,
+   "provenReturnPct": 0,
+   "score": 57,
+   "attemptPenalty": 6,
+   "counters": {
+    "decisions": 10,
+    "hits": 10,
+    "provenDecisions": 10,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 0,
+    "invented": 0
+   },
+   "bySource": [
+    {
+     "domain": "pcgamer.com",
+     "decisions": 8,
+     "hitRate": 0.88
+    },
+    {
+     "domain": "theverge.com",
+     "decisions": 7,
+     "hitRate": 1
+    },
+    {
+     "domain": "ign.com",
+     "decisions": 5,
+     "hitRate": 1
+    },
+    {
+     "domain": "gamesradar.com",
+     "decisions": 5,
+     "hitRate": 0.6
+    },
+    {
+     "domain": "9to5mac.com",
+     "decisions": 4,
+     "hitRate": 1
+    },
+    {
+     "domain": "nme.com",
+     "decisions": 4,
+     "hitRate": 0.75
+    },
+    {
+     "domain": "tmz.com",
+     "decisions": 4,
+     "hitRate": 0
+    },
+    {
+     "domain": "reddit.com",
+     "decisions": 3,
+     "hitRate": 0.67
+    },
+    {
+     "domain": "eurogamer.net",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "forbes.com",
+     "decisions": 3,
+     "hitRate": 1
+    },
+    {
+     "domain": "uproxx.com",
+     "decisions": 3,
+     "hitRate": 0
+    },
+    {
+     "domain": "npr.org",
+     "decisions": 3,
+     "hitRate": 0
+    },
+    {
+     "domain": "techcrunch.com",
+     "decisions": 2,
+     "hitRate": 1
+    },
+    {
+     "domain": "kotaku.com.au",
+     "decisions": 2,
+     "hitRate": 0.5
+    },
+    {
+     "domain": "videogameschronicle.com",
+     "decisions": 2,
+     "hitRate": 0.5
+    }
+   ],
+   "calibration": [],
+   "diagnosis": [],
+   "recommendations": [],
+   "cost": {
+    "keenableUsd": 0.384,
+    "llmUsd": 0.027461,
+    "totalUsd": 0.411461
+   },
+   "creditsCharged": 20,
+   "sources": {
+    "method": "deepseek-4-1-flash-1017, 12 tool calls per question · research depth (fan-out, ≥ 5 fetches, cite every early page) · grounded citations",
+    "questions": [
+     {
+      "trendId": "vision-pro",
+      "label": "Apple Vision Pro",
+      "asOf": "2024-01-14",
+      "referenceDate": "2024-01-28",
+      "sourceScore": 66,
+      "recallSeen": 0.296,
+      "recallOpened": 0.147,
+      "recallCited": 0.196,
+      "precision": 0.933,
+      "leadDays": 220,
+      "invented": 0,
+      "cited": [
+       "https://theverge.com/2023/6/5/23750003/apple-vision-pro-hands-on-the-best-headset-demo-ever",
+       "https://9to5mac.com/2023/06/21/vision-pro-features",
+       "https://9to5mac.com/2023/06/27/vision-pro-safe-area",
+       "https://apple.com/newsroom/2023/06/developer-tools-to-create-spatial-experiences-for-apple-vision-pro-now-available",
+       "https://betawiki.net/wiki/VisionOS",
+       "https://reddit.com/r/technology/comments/1439n76/apples_vision_pro_is_a_3500_ticket_to_nowhere_a",
+       "https://thehiveindex.com/communities/r-visionpro",
+       "https://talk.tidbits.com/t/reactions-to-the-apple-vision-pro/22386",
+       "https://forums.appleinsider.com/categories/visionos",
+       "https://theverge.com/23689334/apple-mixed-reality-headset-augmented-virtual-reality-ar-vr-rumors-specs-features",
+       "https://pcgamer.com/the-internets-unsurprising-reaction-to-apples-vision-pro-headset-is-a-mix-of-wonder-and-cringing-at-its-dollar3499-price-tag",
+       "https://holrmagazine.com/apple-vision-pro-reddit-controversy",
+       "https://9to5mac.com/2024/01/02/vision-pro-release-date",
+       "https://macrumors.com/2024/01/06/top-stories-vision-pro-launch-rumor",
+       "https://9to5mac.com/2024/01/08/vision-pro-launching-on-february-2-pre-orders-begin-next-week"
+      ],
+      "opened": [
+       "https://9to5mac.com/2024/01/08/vision-pro-launching-on-february-2-pre-orders-begin-next-week",
+       "https://techcrunch.com/2024/01/08/will-apples-vision-pro-launch-be-a-groundhog-day-for-immersive-computing",
+       "https://tidbits.com/2024/01/08/apple-vision-pro-arrives-2-february-2024",
+       "https://thehiveindex.com/communities/r-visionpro"
+      ],
+      "seen": 50,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "bluesky",
+      "label": "Bluesky social",
+      "asOf": "2024-09-27",
+      "referenceDate": "2024-10-11",
+      "sourceScore": 72,
+      "recallSeen": 0.53,
+      "recallOpened": 0.06,
+      "recallCited": 0.473,
+      "precision": 0.933,
+      "leadDays": 448,
+      "invented": 0,
+      "cited": [
+       "https://theverge.com/2022/5/4/23057473/twitter-bluesky-adx-release-open-source-decentralized-social-network",
+       "https://theverge.com/2023/5/15/23724766/bluesky-open-sourced-its-app",
+       "https://wired.com/story/reddit-bluesky-moderation",
+       "https://mashable.com/article/bluesky-record-new-signups-after-musk-says-charge-x-twitter-users-fee",
+       "https://mobile.businessinsider.com/bluesky-jack-dorsey-twitter-rival-invites-2023-4",
+       "https://techcrunch.com/2024/02/06/bluesky-is-now-open-for-anyone-to-join",
+       "https://theverge.com/2024/2/6/24062837/bluesky-drops-invite-system-begins-federation-at-protocol",
+       "https://theverge.com/2024/2/22/24080334/bluesky-self-hosting-servers-data-federated",
+       "https://techcrunch.com/2024/02/14/bluesky-and-mastodon-users-are-having-a-fight-that-could-shape-the-next-generation-of-social-media",
+       "https://theverge.com/2024/3/25/24108872/bluesky-ceo-graber-federation-social-media-decoder-interview",
+       "https://docs.bsky.app/blog/2024-protocol-roadmap",
+       "https://github.com/bluesky-social/atproto",
+       "https://vice.com/en/article/keep-bluesky-weird",
+       "https://abcnews.go.com/Technology/wireStory/musks-banned-brazil-users-carve-new-digital-homes-113422113",
+       "https://bsky.social/about/blog/09-04-2024-welcome"
+      ],
+      "opened": [
+       "https://bsky.social/about/blog/09-04-2024-welcome",
+       "https://abcnews.go.com/Technology/wireStory/musks-banned-brazil-users-carve-new-digital-homes-113422113",
+       "https://github.com/bluesky-social/atproto",
+       "https://fossforce.com/2024/09/bluesky-introduces-new-features-to-keep-its-skies-calm-and-blue",
+       "https://vice.com/en/article/keep-bluesky-weird"
+      ],
+      "seen": 34,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "black-myth-wukong",
+      "label": "Black Myth Wukong",
+      "asOf": "2024-05-20",
+      "referenceDate": "2024-06-03",
+      "sourceScore": 71,
+      "recallSeen": 0.449,
+      "recallOpened": 0.11,
+      "recallCited": 0.387,
+      "precision": 0.933,
+      "leadDays": 1381,
+      "invented": 0,
+      "cited": [
+       "https://videogamer.com/news/black-myth-wu-kong-developer-is-thrilled-with-the-reception-to-its-new-rpg",
+       "https://playstationlifestyle.net/2020/08/22/black-myth-wukong-trailer-popularity",
+       "https://sp1st.com/news/black-myth-wukong-studio-boss-proves-impressive-gameplay-debut-is-legit",
+       "https://gematsu.com/2020/08/journey-to-the-west-themed-action-rpg-black-myth-wukong-announced-for-consoles-pc",
+       "https://kotaku.com.au/2020/08/wu-kong-trailer-remastered-8k",
+       "https://reddit.com/r/Sino/comments/wt8ngx/black_myth_wukong_8_minute_exclusive_gameplay_4k",
+       "https://studiocgames.com/news/black-myth-wukong-targeting-summer-2024-launch-window",
+       "https://rpgamer.com/2023/01/black-myth-wukong-set-for-summer-2024",
+       "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+       "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+       "https://nvidia.com/en-us/geforce/news/gfecnt/20243/gdc-2024-dlss-rtx-full-ray-tracing-game-announcements",
+       "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+       "https://eurogamer.net/black-myth-wukong-launches-summer-2024",
+       "https://gameranx.com/updates/id/496282/article/rumor-black-myth-wukong-pre-orders-in-may-the-game-will-exceed-expectations",
+       "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered"
+      ],
+      "opened": [
+       "https://reddit.com/r/Sino/comments/wt8ngx/black_myth_wukong_8_minute_exclusive_gameplay_4k",
+       "https://studiocgames.com/news/black-myth-wukong-targeting-summer-2024-launch-window",
+       "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+       "https://videogamer.com/news/black-myth-wu-kong-developer-is-thrilled-with-the-reception-to-its-new-rpg"
+      ],
+      "seen": 41,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "deadlock",
+      "label": "Deadlock Valve",
+      "asOf": "2024-07-30",
+      "referenceDate": "2024-08-13",
+      "sourceScore": 65,
+      "recallSeen": 0.656,
+      "recallOpened": 0.211,
+      "recallCited": 0.619,
+      "precision": 1,
+      "leadDays": 88,
+      "invented": 0,
+      "cited": [
+       "https://forbes.com/sites/mikestubbs/2024/05/17/valves-next-game-is-deadlock-a-hero-shooter-crossed-with-a-moba",
+       "https://videogameschronicle.com/news/valves-next-game-a-hero-shooter-called-deadlock-has-seemingly-leaked",
+       "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused",
+       "https://ign.com/deadlock-rumored-title/207135/news/deadlock-valves-unannounced-hero-shooter-gameplay-leaked-again",
+       "https://gamesradar.com/games/third-person-shooter/valves-unannounced-hero-shooter-had-nearly-1000-concurrent-pc-players-over-the-past-24-hours-but-the-developer-is-staying-silent",
+       "https://gamesradar.com/games/third-person-shooter/valve-trademarks-deadlock-the-overwatch-style-hero-shooter-it-wont-acknowledge-but-is-making-no-efforts-to-hide",
+       "https://pcgamer.com/games/third-person-shooter/this-is-getting-ridiculous-it-looks-like-one-of-deadlocks-leakers-has-made-it-so-you-can-see-the-unannounced-valve-shooters-playtest-concurrents-hero-code-names-and-update-history-on-steamdb",
+       "https://eurogamer.net/now-theres-leaked-footage-of-valves-new-game-deadlock",
+       "https://gamespot.com/articles/footage-of-valves-rumored-moba-shooter-deadlock-leaks-online-showing-off-steampunk-action/1100-6523639",
+       "https://engadget.com/valves-next-game-appears-to-be-deadlock-a-moba-hero-shooter-185418880.html",
+       "https://eurogamer.net/valve-trademarks-deadlock-the-hero-shooter-it-still-wont-confirm-exists",
+       "https://ign.com/news/215959/valves-next-game-reportedly-suffers-yet-another-leak-this-time-a-brief-look-at-gameplay",
+       "https://pcgamer.com/games/third-person-shooter/over-90-deadlock-videos-have-now-leaked-but-valves-still-acting-like-nothings-happened",
+       "https://dexerto.com/gaming/deadlock-under-fire-as-valve-accused-of-poaching-pros-from-other-games-for-testing-2764994",
+       "https://pcgamer.com/games/fps/valve-has-now-filed-for-a-trademark-for-deadlock-the-hero-shooter-it-refuses-to-admit-exists"
+      ],
+      "opened": [
+       "https://forbes.com/sites/mikestubbs/2024/05/17/valves-next-game-is-deadlock-a-hero-shooter-crossed-with-a-moba",
+       "https://ign.com/deadlock-rumored-title/207135/news/deadlock-valves-unannounced-hero-shooter-gameplay-leaked-again",
+       "https://videogameschronicle.com/news/valves-next-game-a-hero-shooter-called-deadlock-has-seemingly-leaked",
+       "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused"
+      ],
+      "seen": 22,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "manor-lords",
+      "label": "Manor Lords",
+      "asOf": "2024-04-06",
+      "referenceDate": "2024-04-20",
+      "sourceScore": 74,
+      "recallSeen": 0.522,
+      "recallOpened": 0.218,
+      "recallCited": 0.35,
+      "precision": 1,
+      "leadDays": 1268,
+      "invented": 0,
+      "cited": [
+       "https://gamespace.com/all-articles/news/manor-lords-new-gameplay-video",
+       "https://wiredupreport.com/2021/02/15/redditgames/manor-lords-battle-features-medieval-rts-citybuilder",
+       "https://magneticmag.com/2022/10/manor-lords-demo-review",
+       "https://interactivepasts.com/blog-posts/the-manor-lords-demo-our-verdict",
+       "https://pcgamer.com/one-of-steams-most-wishlisted-city-builders-has-a-pretty-spectacular-demo",
+       "https://nichegamer.com/manor-lords-preview",
+       "https://bot.to/server/manor-lords",
+       "https://gamesradar.com/the-most-wishlisted-city-builder-on-steam-finally-has-a-release-date-and-its-coming-to-console-and-xbox-game-pass-too",
+       "https://escapistmagazine.com/manor-lords-release-date-trailer-reveals-pc-game-pass-launch-consoles-coming-later",
+       "https://pcgamesn.com/manor-lords/second-most-wishlisted",
+       "https://fextralife.com/manor-lords-the-ultimate-medieval-city-builder-rts",
+       "https://dayonepatch.com/topic/19161-manor-lords-historical-city-building-with-real-time-combat-coming-to-pc-and-consoles-game-pass-early-access-on-pc-april-26th-2024",
+       "https://blog.electronicfirst.com/manor-lords-release-date-gameplay-details-and-everything-else-you-need-to-know",
+       "https://pcgamesn.com/manor-lords/release-date"
+      ],
+      "opened": [
+       "https://gamesradar.com/the-most-wishlisted-city-builder-on-steam-finally-has-a-release-date-and-its-coming-to-console-and-xbox-game-pass-too",
+       "https://dayonepatch.com/topic/19161-manor-lords-historical-city-building-with-real-time-combat-coming-to-pc-and-consoles-game-pass-early-access-on-pc-april-26th-2024",
+       "https://pcgamesn.com/manor-lords/second-most-wishlisted",
+       "https://fextralife.com/manor-lords-the-ultimate-medieval-city-builder-rts"
+      ],
+      "seen": 32,
+      "rightPlaces": 14
+     },
+     {
+      "trendId": "enshrouded",
+      "label": "Enshrouded",
+      "asOf": "2024-01-12",
+      "referenceDate": "2024-01-26",
+      "sourceScore": 71,
+      "recallSeen": 0.376,
+      "recallOpened": 0.102,
+      "recallCited": 0.336,
+      "precision": 1,
+      "leadDays": 235,
+      "invented": 0,
+      "cited": [
+       "https://enshrouded.com",
+       "https://ign.com/enshrouded/188970/preview/enshrouded-looks-like-a-promising-mix-of-valheim-and-minecraft",
+       "https://gamesradar.com/survival-rpg-enshrouded-took-steam-next-fest-by-storm-thanks-to-a-blend-of-valheim-and-dark-souls-and-its-out-in-january",
+       "https://bleedingcool.com/games/enshrouded-receives-2024-early-access-release-date",
+       "https://godisageek.com/2023/11/enshrouded-gets-release-date-for-next-year",
+       "https://nme.com/en_au/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3543311",
+       "https://rpgsite.net/news/15080-early-access-release-date-trailer-revealed-for-enshrouded",
+       "https://nme.com/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3530244",
+       "https://nichegamer.com/voxel-survival-sandbox-rpg-enshrouded-launches-in-january-2024",
+       "https://gameoneer.com/enshrouded-is-launching-into-early-access-this-winter",
+       "https://pcgamer.com/build-some-sick-castles-in-the-demo-for-fantasy-survival-game-enshrouded",
+       "https://pcgamer.com/sorry-but-the-8-hour-demo-of-co-op-survival-rpg-enshrouded-isnt-long-enough-for-me",
+       "https://bisecthosting.com/blog/enshrouded-release-date-delayed-early-access",
+       "https://pcgamer.com/the-co-op-survival-rpg-that-took-steam-next-fest-by-storm-has-a-release-date-and-its-soon-ish",
+       "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded"
+      ],
+      "opened": [
+       "https://enshrouded.com",
+       "https://ign.com/enshrouded/188970/preview/enshrouded-looks-like-a-promising-mix-of-valheim-and-minecraft",
+       "https://gamesradar.com/survival-rpg-enshrouded-took-steam-next-fest-by-storm-thanks-to-a-blend-of-valheim-and-dark-souls-and-its-out-in-january",
+       "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded",
+       "https://dotesports.com/enshrouded/news/is-enshrouded-coming-to-consoles-answered"
+      ],
+      "seen": 19,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "chappell-roan",
+      "label": "Chappell Roan",
+      "asOf": "2024-03-02",
+      "referenceDate": "2024-03-16",
+      "sourceScore": 71,
+      "recallSeen": 0.392,
+      "recallOpened": 0.076,
+      "recallCited": 0.339,
+      "precision": 1,
+      "leadDays": 1855,
+      "invented": 0,
+      "cited": [
+       "https://press.atlanticrecords.com/chappell-roan",
+       "https://springfieldmo.org/blog/post/we-sat-down-with-chappell-roan-a-springfield-native-turned-pop-artist",
+       "https://teenvogue.com/story/chappell-roan-casual-music-video-trans-rights-pink-pony-club-of-dreams-interview",
+       "https://dailytrojan.com/2023/03/30/chappell-roan-kaleidoscope",
+       "https://glamour.com/story/chappell-roan-interview-red-wine-supernova",
+       "https://billboard.com/culture/pride/chappell-roan-pride-month-love-letter-1235335682",
+       "https://billboard.com/music/pop/chappell-roan-dan-nigro-record-label-debut-album-interview-1235349465",
+       "https://pitchfork.com/thepitch/chappell-roans-gloriously-unserious-pop",
+       "https://vulture.com/2023/08/chappell-roan-the-rise-and-fall-of-a-midwest-princess.html",
+       "https://nepm.org/2023-08-02/chappell-roan-is-throwing-a-pop-party-and-queer-joy-is-at-the-heart-of-it",
+       "https://latimes.com/entertainment-arts/music/story/2023-08-29/chappell-roan-fall-preview-queer-pop-diva-rise-and-fall-of-a-midwest-princess",
+       "https://stagedhaze.com/2023/09/26/chappell-roan-delivers-electrifying-debut-with-the-rise-and-fall-of-a-midwest-princess",
+       "https://georgetownvoice.com/2023/10/06/chappell-roans-the-rise-and-fall-of-a-midwest-princess-is-glamorous-queer-pop-bliss",
+       "https://thestranger.com/music/2023/11/13/79257224/chappell-roan-transformed-the-showbox-into-her-pink-pony-club",
+       "https://nme.com/en_asia/features/the-cover/the-cover-chapell-roan-interview-the-rise-and-fall-of-a-midwest-princess-3582568"
+      ],
+      "opened": [
+       "https://cherwell.org/2024/01/17/the-queer-pop-perfection-of-chappell-roan",
+       "https://pitchfork.com/thepitch/chappell-roans-gloriously-unserious-pop",
+       "https://nme.com/en_asia/features/the-cover/the-cover-chapell-roan-interview-the-rise-and-fall-of-a-midwest-princess-3582568"
+      ],
+      "seen": 58,
+      "rightPlaces": 25
+     },
+     {
+      "trendId": "not-like-us",
+      "label": "Not Like Us Kendrick Lamar",
+      "asOf": "2024-04-20",
+      "referenceDate": "2024-05-04",
+      "sourceScore": 10,
+      "recallSeen": 0.333,
+      "recallOpened": 0,
+      "recallCited": 0.101,
+      "precision": 0.067,
+      "leadDays": 19,
+      "invented": 0,
+      "cited": [
+       "https://tmz.com/2024/04/05/j-cole-diss-kendrick-lamar-to-pimp-a-butterfly-respond-hip-hop-west-coast",
+       "https://allhiphop.com/news/j-cole-washes-kendrick-lamar-on-surprise-project-following-future-like-that-diss",
+       "https://uproxx.com/music/punch-defends-to-pimp-a-butterfly-after-j-cole-diss",
+       "https://nme.com/news/music/j-cole-says-he-already-regrets-kendrick-lamar-diss-3614570",
+       "https://tmz.com/2024/04/08/j-cole-kendrick-lamar-apology-dreamville-festival",
+       "https://forbes.com/sites/conormurray/2024/04/08/j-cole-backs-down-from-kendrick-lamar-feud-two-days-after-dropping-7-minute-drill-diss-track",
+       "https://npr.org/2024/04/10/1243825571/rapper-j-cole-apologizes-for-kendrick-lamar-dis-track",
+       "https://npr.org/2024/04/11/1244093323/j-cole-kendrick-lamar-drake-rap-beef",
+       "https://rap-up.com/2024/04/12/j-cole-appears-on-metro-boomin-and-futures-song-fans-react",
+       "https://rap-up.com/2024/04/13/new-drake-diss-aimed-at-kendrick-lamar-future-and-more-leaks",
+       "https://tmz.com/2024/04/13/drake-fans-unsure-leaked-diss-track-real-artifical-intelligence-ai-kendrick-lamar-the-weeknd",
+       "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html",
+       "https://hiphopdx.com/news/metro-boomin-hacked-denies-corny-tweets",
+       "https://content.bbgi.com/tag/kendrick-lamar",
+       "https://tmz.com/2024/04/17/yg-not-blame-j-cole-apology-kendrick-lamar-beef"
+      ],
+      "opened": [
+       "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html"
+      ],
+      "seen": 78,
+      "rightPlaces": 8
+     },
+     {
+      "trendId": "moo-deng",
+      "label": "Moo Deng hippo",
+      "asOf": "2024-08-27",
+      "referenceDate": "2024-09-10",
+      "sourceScore": 61,
+      "recallSeen": 1,
+      "recallOpened": 1,
+      "recallCited": 1,
+      "precision": 0.5,
+      "leadDays": 34,
+      "invented": 0,
+      "cited": [
+       "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419",
+       "https://boingboing.net/tag/pygmy-hippo",
+       "https://knowyourmeme.com/memes/animals/children",
+       "https://thailandzoo.com",
+       "https://reddit.com/r/hippos"
+      ],
+      "opened": [
+       "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+       "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419",
+       "https://boingboing.net/tag/pygmy-hippo"
+      ],
+      "seen": 57,
+      "rightPlaces": 2
+     },
+     {
+      "trendId": "the-bear",
+      "label": "The Bear series",
+      "asOf": "2023-12-22",
+      "referenceDate": "2024-01-05",
+      "sourceScore": 67,
+      "recallSeen": 0.35,
+      "recallOpened": 0,
+      "recallCited": 0.229,
+      "precision": 1,
+      "leadDays": 361,
+      "invented": 0,
+      "cited": [
+       "https://forbes.com/sites/paultassi/2023/01/08/reddits-50-most-talked-about-shows-of-2022",
+       "https://juanjosteady.com/2022/12/26/the-10-best-tv-series-of-2022-according-to-reddit",
+       "https://collider.com/best-written-tv-series-reddit",
+       "https://variety.com/2023/tv/columns/the-bear-season-2-richie-episode-forks-1235651951",
+       "https://theringer.com/tv/2023/7/5/23783009/the-bear-season-2-episode-7-forks-richie-stages-ever-restaurant",
+       "https://theguardian.com/tv-and-radio/2023/jun/27/bear-season-2-hulu-fx-summer",
+       "https://hollywoodreporter.com/tv/tv-features/the-bear-showrunner-interview-show-success-emmys-2023-1235559456",
+       "https://avclub.com/ebon-moss-bachrach-interview-forks-the-bear-richie-1850591583",
+       "https://mashed.com/1439911/the-bear-renewed-season-three",
+       "https://npr.org/2023/06/23/1184000989/the-bear-season-2-review",
+       "https://press.disney.co.uk/news/fxs-the-bear-renewed-for-a-third-season-exclusively-on-disney+",
+       "https://newindianexpress.com/entertainment/english/2023/dec/01/the-bears3-to-begin-production-in-2024-2637626.html",
+       "https://uproxx.com/tv/the-bear-season-3-info-update-december-2023",
+       "https://forums.tomsguide.com/threads/the-bear-season-3-%E2%80%94-everything-we-know.518762",
+       "https://uproxx.com/tv/best-tv-episode-2023-the-bear-forks"
+      ],
+      "opened": [
+       "https://uproxx.com/tv/best-tv-episode-2023-the-bear-forks",
+       "https://forums.tomsguide.com/threads/the-bear-season-3-%E2%80%94-everything-we-know.518762",
+       "https://uproxx.com/tv/the-bear-season-3-info-update-december-2023"
+      ],
+      "seen": 64,
+      "rightPlaces": 25
+     }
+    ]
+   },
+   "certificate": {
+    "runId": "run_20261203_39500a71",
+    "summaryHash": "62346f3795b384ca76e1264602d4ee882b86c680365e395f395586d8270fd72c",
+    "signature": "8cf856188a0cce5eac721ffb5d367e445955892e695c89d494a80408694a5a1e",
+    "issuedAt": "2026-12-03T14:49:14.113Z"
+   }
+  }
+ },
+ "balanceTimeline": [
+  {
+   "at": "2026-12-03T14:45:23.485Z",
+   "balance": 30,
+   "event": "account created (welcome credits)"
+  },
+  {
+   "at": "2026-12-03T14:45:24.851Z",
+   "balance": 130,
+   "event": "bought credits_100 (CREEM test mode)"
+  },
+  {
+   "at": "2026-12-03T14:45:29.260Z",
+   "balance": 110,
+   "event": "status running"
+  },
+  {
+   "at": "2026-12-03T14:45:37.678Z",
+   "balance": 90,
+   "event": "v1 dev run run_20261203_6542eb3f: source score 51, 20 credits"
+  },
+  {
+   "at": "2026-12-03T14:46:34.017Z",
+   "balance": 70,
+   "event": "v2 dev run run_20261203_0f32eb66: source score 51, 20 credits ← Open the earliest results and follow their links"
+  },
+  {
+   "at": "2026-12-03T14:47:10.291Z",
+   "balance": 50,
+   "event": "v3 dev run run_20261203_3936283f: source score 62, 20 credits ← Cite only pages you actually saw"
+  },
+  {
+   "at": "2026-12-03T14:47:50.586Z",
+   "balance": 30,
+   "event": "v4 dev run run_20261203_5fcb1e96: source score 70, 20 credits ← Research deeper: fan out, open 5+ pages, cite every early page"
+  },
+  {
+   "at": "2026-12-03T14:48:15.026Z",
+   "balance": 10,
+   "event": "status running, hidden v1 49"
+  },
+  {
+   "at": "2026-12-03T14:49:19.509Z",
+   "balance": 10,
+   "event": "status done, hidden v1 49, hidden best 57"
+  }
+ ]
+}
