@@ -1,4 +1,4 @@
-﻿import { createHash } from "node:crypto";
+import { createHash } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import { z } from "zod";
 import type { SandboxPage } from "../../contracts/types";
@@ -45,6 +45,15 @@ export class ProviderError extends Error {
   }
 }
 let nextSlot = 0;
+const DAY = 86_400_000;
+/** The web as it was before yesterday does not change: archive reads at a past date are cacheable forever. */
+export function isImmutable(path: string, body: object): boolean {
+  const b = body as Record<string, unknown>;
+  const past = (v: unknown) => typeof v === "string" && Date.parse(v) < Date.now() - DAY;
+  if (path === "time-machine/search" || path === "time-machine/fetch") return past(b.as_of);
+  if (path === "search") return past(b.acquired_before) && b.acquired_after == null && b.published_after == null;
+  return false;
+}
 async function request(path: string, body: object, apiKey?: string) {
   const credential = apiKey ?? config.KEENABLE_API_KEY;
   if (!credential) throw new Error("Missing Keenable credential");
@@ -82,7 +91,7 @@ async function request(path: string, body: object, apiKey?: string) {
       if (wait > 30000) throw new ProviderError(r.status);
       await sleep(Math.max(250 * 2 ** attempt, wait || 0));
     }
-  });
+  }, { immutable: isImmutable(path, body) });
   const usageSchema = z.object({
     usage: z.union([
       z

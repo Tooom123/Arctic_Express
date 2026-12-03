@@ -35,8 +35,12 @@ export function database() {
 }
 
 const pending = new Map<string, Promise<unknown>>();
-export async function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
-  if (config.DEMO_MODE === "live") return fn();
+/**
+ * DEMO_MODE live: no cache, EXCEPT `immutable` answers (the archive as it was on a past date never changes),
+ * which are cached in every mode: reruns of the same period (autopilot iterations, holdout replays) cost nothing.
+ */
+export async function cached<T>(key: string, fn: () => Promise<T>, opts: { immutable?: boolean } = {}): Promise<T> {
+  if (config.DEMO_MODE === "live" && !opts.immutable) return fn();
   const db = database();
   const row = db
     .prepare("SELECT payload FROM http_cache WHERE id=?")

@@ -92,3 +92,15 @@ describe("provider resilience and replay", () => {
     expect(await cached("retry", fn)).toEqual({ ok: true });
   });
 });
+
+import { isImmutable } from "./client";
+describe("isImmutable", () => {
+  it("archive reads at a past date are cacheable, live or future-facing ones are not", () => {
+    expect(isImmutable("time-machine/search", { as_of: "2025-03-01T00:00:00.000Z" })).toBe(true);
+    expect(isImmutable("time-machine/fetch", { as_of: new Date().toISOString() })).toBe(false);
+    expect(isImmutable("search", { acquired_before: "2025-03-01T00:00:00.000Z" })).toBe(true);
+    expect(isImmutable("search", { acquired_after: "2025-03-01T00:00:00.000Z" })).toBe(false);
+    expect(isImmutable("time-machine/versions", { url: "x" })).toBe(false);
+    expect(isImmutable("fetch", {})).toBe(false);
+  });
+});
