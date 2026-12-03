@@ -37,6 +37,7 @@
 - [ ] Les **tweets / posts X** sont-ils dans l'index ? Et Reddit, HN, Substack ?
 - [ ] **Monitors** (mode recherche) : délai des premiers résultats, webhook disponible ? Suivi de page déployé ?
 - [ ] **Limites de débit** de nos clés pendant le hack (10 req/s org ?) et crédits offerts ?
+- [ ] **Conditions d'utilisation** : peut-on revendre une analyse dérivée de Keenable via notre API/MCP (les ToS interdisent de reconditionner les sorties en JSON/API et limitent à un usage personnel/interne) ? Peut-on afficher le logo Keenable ? (voir [ui/keenable-ui.md](ui/keenable-ui.md))
 - [ ] Y a-t-il des « idées Keenable » pour le track principal, en plus de celles de CREEM ?
 
 ## 4. Encore ouvertes — équipe / logistique
