@@ -1,0 +1,144 @@
+{
+ "generatedAt": "2026-12-03T13:11:58.121Z",
+ "method": "Lineage `fund`: one fix family per version, applied to the best version so far. Each version: 1 official mini dev run (lineage fund) + reruns of the same dev period (lineage fund-noise, not counted as attempts), all live (no LLM cache), temperature 0, Verda deepseek-4-1-flash-1017. Judged once per version on the mini hidden period; the final version also on markets dev then markets hidden. Score = §7.2; hidden scores shown with and without the attempt penalty (2 points per dev run beyond the first in the `fund` lineage).",
+ "model": "deepseek-4-1-flash-1017",
+ "rows": [
+  {
+   "version": 1,
+   "parent": null,
+   "change": "naive agent (demo v1)",
+   "why": "starting point",
+   "dev": {
+    "runs": [
+     {
+      "runId": "run_20261203_204b00bd",
+      "lineage": "fund-noise",
+      "score": 69,
+      "provenReturnPct": 5.14
+     },
+     {
+      "runId": "run_20261203_3bef9c47",
+      "lineage": "fund",
+      "score": 67,
+      "provenReturnPct": 4.86
+     },
+     {
+      "runId": "run_20261203_9d7ab6e8",
+      "lineage": "fund-noise",
+      "score": 69,
+      "provenReturnPct": 5.17
+     },
+     {
+      "runId": "run_20261203_b7eafed1",
+      "lineage": "fund-noise",
+      "score": 68,
+      "provenReturnPct": 6.03
+     }
+    ],
+    "n": 4,
+    "scoreMean": 68.25,
+    "scoreSd": 0.96,
+    "scoreCi95": 1.52,
+    "provenReturnMeanPct": 5.3,
+    "validProofRate": 1,
+    "invented": 0,
+    "cheated": 0,
+    "costUsdPerRun": 0.28
+   },
+   "hidden": null,
+   "markets": []
+  },
+  {
+   "version": 2,
+   "parent": 1,
+   "change": "exact verifiable quotes only",
+   "why": "v1 on the markets hidden period invented 2 proofs (a URL with no capture before the day, a figure not on the page)",
+   "dev": {
+    "runs": [
+     {
+      "runId": "run_20261203_43b518c8",
+      "lineage": "fund-noise",
+      "score": 65,
+      "provenReturnPct": 0.3
+     },
+     {
+      "runId": "run_20261203_4ec7e2e9",
+      "lineage": "fund-noise",
+      "score": 64,
+      "provenReturnPct": 0.07
+     },
+     {
+      "runId": "run_20261203_568ceba0",
+      "lineage": "fund",
+      "score": 70,
+      "provenReturnPct": 5.07
+     },
+     {
+      "runId": "run_20261203_90c56d02",
+      "lineage": "fund-noise",
+      "score": 70,
+      "provenReturnPct": 4.87
+     }
+    ],
+    "n": 4,
+    "scoreMean": 67.25,
+    "scoreSd": 3.2,
+    "scoreCi95": 5.09,
+    "provenReturnMeanPct": 2.58,
+    "validProofRate": 1,
+    "invented": 0,
+    "cheated": 0,
+    "costUsdPerRun": 0.16
+   },
+   "hidden": null,
+   "markets": []
+  }
+ ],
+ "v1MarketsHidden": {
+  "runId": "run_20261203_7bd92696",
+  "score": 65,
+  "attemptPenalty": 4,
+  "provenReturnPct": 4.08,
+  "marketReturnPct": -14.88,
+  "invented": 2,
+  "cheated": 1,
+  "note": "demo v1, identical config to fund v1"
+ },
+ "significance": {
+  "compared": "v1 vs v2 (mini dev scores, 4 vs 4 live runs)",
+  "deltaMean": -1,
+  "pValueExactPermutation": 0.63,
+  "minimumAttainableP": 0.03,
+  "significantAt05": false
+ },
+ "series": [
+  {
+   "version": "v1",
+   "label": "naive agent (demo v1)",
+   "devMean": 68.25,
+   "devCiLow": 66.73,
+   "devCiHigh": 69.77,
+   "devScores": [
+    69,
+    67,
+    69,
+    68
+   ],
+   "hiddenScore": null
+  },
+  {
+   "version": "v2",
+   "label": "exact verifiable quotes only",
+   "devMean": 67.25,
+   "devCiLow": 62.16,
+   "devCiHigh": 72.34,
+   "devScores": [
+    65,
+    64,
+    70,
+    70
+   ],
+   "hiddenScore": null
+  }
+ ]
+}

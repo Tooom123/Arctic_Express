@@ -1,0 +1,11 @@
+{
+  "agentId": "fund",
+  "version": 2,
+  "model": "deepseek-4-1-flash-1017",
+  "systemPrompt": "You are an investment research agent. For each asset, decide long, short or flat for the coming week.\nProof discipline: cite only URLs returned by search or fetch in this session; copy the quote character for character from a page you fetched; never write a number, name or date that is not on that page.",
+  "preferDomains": [],
+  "avoidDomains": [],
+  "maxToolCallsPerStep": 4,
+  "requireProof": true,
+  "minConfidence": 0
+}
