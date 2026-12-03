@@ -211,3 +211,17 @@ _Updated 2026-12-03 13:50 EET by MONEY (Tom). Details, limits and the full to-do
 2. Stage choice: `WELCOME_CREDITS`, or buy a pack live.
 3. Idle timeout for abandoned external runs.
 4. The autopilot branches from the best version.
+
+## TIME status
+
+_Updated 2026-12-03 13:55 EET by TIME._
+
+**Live check**: `mini` dev, demo v1 on Verda, run `run_20261203_b61a9a22`: 63 s wall, 100 tool calls, 11 decisions, 11 proven, 0 cheated, $0.56 (Keenable $0.50, LLM $0.06), diagnosis + 3 recommendations returned inside the 90 s budgets. `scripts/time-smoke.ts` live: `ok, captured_after_d, not_in_index`.
+
+**What changed (v2)**
+- Proofs: deterministic quote match first (exact / elided "..." / ≥80% word pairs), LLM judge only for paraphrases; one archive fetch per decision; proofs in parallel. `detail` always starts with the capture date (LiveRun stamps).
+- First-seen: precision first: a term on any page the agent had at D, or in either pre-D archive query, clears it; re-crawled pages published before D never count. Failed lookups never accuse.
+- Diagnosis: the hindsight LLM now knows the outcome; 4 losses in parallel; `trends` supported; run-scoped SQL. New optional `DiagnosisEntry.evidenceNote` (one sentence, why the page pointed the right way): SHOW can show it under the evidence link.
+- Recommendations: each validated alone, `estimatedFlips` computed from the diagnosis, short prompts appended (never wipe the agent's prompt), domains merged; rule-based recs from the diagnosis fill gaps if Kimi fails.
+
+**Note**: run tests from PowerShell / `c:\` paths. Under Git Bash (`/c/...`), vitest loads twice and every suite fails with "failed to find the runner".
