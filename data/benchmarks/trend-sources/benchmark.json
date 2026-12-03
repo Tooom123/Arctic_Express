@@ -1,0 +1,321 @@
+{
+  "id": "trend-sources",
+  "name": "Trend sources",
+  "kind": "sources",
+  "status": "live",
+  "tier": "small",
+  "description": "Can your research agent find where a trend starts, before it is mainstream? 60 topics of 2024 (AI tools, games, music, shows, apps; some exploded, some faded). Once a month through 2024, the agent is asked about each topic about two months before it peaked and sees only the web of that day. Scored on how many of the right early places (Reddit threads, forums, GitHub, blogs, press) it finds, how early they are, and whether its citations are real. Price: 2 credits per question.",
+  "universe": [
+    {
+      "id": "sora",
+      "label": "OpenAI Sora",
+      "theme": "ai"
+    },
+    {
+      "id": "devin",
+      "label": "Devin AI software engineer",
+      "theme": "ai"
+    },
+    {
+      "id": "gpt-4o",
+      "label": "GPT-4o",
+      "theme": "ai"
+    },
+    {
+      "id": "suno",
+      "label": "Suno AI music",
+      "theme": "ai"
+    },
+    {
+      "id": "udio",
+      "label": "Udio AI music",
+      "theme": "ai"
+    },
+    {
+      "id": "flux",
+      "label": "Flux image model Black Forest Labs",
+      "theme": "ai"
+    },
+    {
+      "id": "notebooklm",
+      "label": "NotebookLM",
+      "theme": "ai"
+    },
+    {
+      "id": "perplexity",
+      "label": "Perplexity AI",
+      "theme": "ai"
+    },
+    {
+      "id": "claude",
+      "label": "Claude AI Anthropic",
+      "theme": "ai"
+    },
+    {
+      "id": "llama",
+      "label": "Meta Llama 3",
+      "theme": "ai"
+    },
+    {
+      "id": "mistral",
+      "label": "Mistral AI",
+      "theme": "ai"
+    },
+    {
+      "id": "groq",
+      "label": "Groq LPU inference",
+      "theme": "ai"
+    },
+    {
+      "id": "rabbit-r1",
+      "label": "Rabbit R1",
+      "theme": "hardware"
+    },
+    {
+      "id": "humane-pin",
+      "label": "Humane AI Pin",
+      "theme": "hardware"
+    },
+    {
+      "id": "vision-pro",
+      "label": "Apple Vision Pro",
+      "theme": "hardware"
+    },
+    {
+      "id": "bluesky",
+      "label": "Bluesky social",
+      "theme": "social"
+    },
+    {
+      "id": "threads",
+      "label": "Threads app",
+      "theme": "social"
+    },
+    {
+      "id": "arc-browser",
+      "label": "Arc browser",
+      "theme": "software"
+    },
+    {
+      "id": "zed",
+      "label": "Zed editor",
+      "theme": "software"
+    },
+    {
+      "id": "mojo",
+      "label": "Mojo programming language",
+      "theme": "software"
+    },
+    {
+      "id": "htmx",
+      "label": "htmx",
+      "theme": "software"
+    },
+    {
+      "id": "worldcoin",
+      "label": "Worldcoin",
+      "theme": "crypto"
+    },
+    {
+      "id": "farcaster",
+      "label": "Farcaster",
+      "theme": "crypto"
+    },
+    {
+      "id": "hamster-kombat",
+      "label": "Hamster Kombat",
+      "theme": "crypto"
+    },
+    {
+      "id": "notcoin",
+      "label": "Notcoin Telegram",
+      "theme": "crypto"
+    },
+    {
+      "id": "palworld",
+      "label": "Palworld",
+      "theme": "games"
+    },
+    {
+      "id": "helldivers-2",
+      "label": "Helldivers 2",
+      "theme": "games"
+    },
+    {
+      "id": "balatro",
+      "label": "Balatro",
+      "theme": "games"
+    },
+    {
+      "id": "black-myth-wukong",
+      "label": "Black Myth Wukong",
+      "theme": "games"
+    },
+    {
+      "id": "deadlock",
+      "label": "Deadlock Valve",
+      "theme": "games"
+    },
+    {
+      "id": "astro-bot",
+      "label": "Astro Bot",
+      "theme": "games"
+    },
+    {
+      "id": "manor-lords",
+      "label": "Manor Lords",
+      "theme": "games"
+    },
+    {
+      "id": "enshrouded",
+      "label": "Enshrouded",
+      "theme": "games"
+    },
+    {
+      "id": "concord",
+      "label": "Concord game",
+      "theme": "games"
+    },
+    {
+      "id": "skull-and-bones",
+      "label": "Skull and Bones",
+      "theme": "games"
+    },
+    {
+      "id": "suicide-squad-ktjl",
+      "label": "Suicide Squad Kill the Justice League",
+      "theme": "games"
+    },
+    {
+      "id": "xdefiant",
+      "label": "XDefiant",
+      "theme": "games"
+    },
+    {
+      "id": "chappell-roan",
+      "label": "Chappell Roan",
+      "theme": "culture"
+    },
+    {
+      "id": "brat",
+      "label": "Charli XCX Brat",
+      "theme": "culture"
+    },
+    {
+      "id": "espresso",
+      "label": "Sabrina Carpenter Espresso",
+      "theme": "culture"
+    },
+    {
+      "id": "not-like-us",
+      "label": "Not Like Us Kendrick Lamar",
+      "theme": "culture"
+    },
+    {
+      "id": "hawk-tuah",
+      "label": "Hawk Tuah",
+      "theme": "culture"
+    },
+    {
+      "id": "moo-deng",
+      "label": "Moo Deng hippo",
+      "theme": "culture"
+    },
+    {
+      "id": "pesto",
+      "label": "Pesto penguin",
+      "theme": "culture"
+    },
+    {
+      "id": "baby-reindeer",
+      "label": "Baby Reindeer",
+      "theme": "tv"
+    },
+    {
+      "id": "shogun",
+      "label": "Shogun FX series",
+      "theme": "tv"
+    },
+    {
+      "id": "fallout-tv",
+      "label": "Fallout TV series",
+      "theme": "tv"
+    },
+    {
+      "id": "the-bear",
+      "label": "The Bear series",
+      "theme": "tv"
+    },
+    {
+      "id": "3-body-problem",
+      "label": "3 Body Problem Netflix",
+      "theme": "tv"
+    },
+    {
+      "id": "the-acolyte",
+      "label": "The Acolyte",
+      "theme": "tv"
+    },
+    {
+      "id": "skibidi",
+      "label": "Skibidi Toilet",
+      "theme": "culture"
+    },
+    {
+      "id": "grimace-shake",
+      "label": "Grimace shake",
+      "theme": "culture"
+    },
+    {
+      "id": "demure",
+      "label": "very demure very mindful",
+      "theme": "culture"
+    },
+    {
+      "id": "raygun",
+      "label": "Raygun breakdancer",
+      "theme": "culture"
+    },
+    {
+      "id": "quiet-luxury",
+      "label": "quiet luxury",
+      "theme": "culture"
+    },
+    {
+      "id": "girl-dinner",
+      "label": "girl dinner",
+      "theme": "culture"
+    },
+    {
+      "id": "ozempic",
+      "label": "Ozempic",
+      "theme": "health"
+    },
+    {
+      "id": "zepbound",
+      "label": "Zepbound tirzepatide",
+      "theme": "health"
+    },
+    {
+      "id": "prime-drink",
+      "label": "Prime hydration drink",
+      "theme": "consumer"
+    },
+    {
+      "id": "temu",
+      "label": "Temu",
+      "theme": "consumer"
+    }
+  ],
+  "dev": {
+    "from": "2024-01-01",
+    "to": "2024-12-31"
+  },
+  "holdout": {
+    "from": "2025-01-01",
+    "to": "2025-12-31"
+  },
+  "stepDays": 30,
+  "creditsPerStepItem": 0.16666666666666666,
+  "startingCapitalUsd": 0
+}

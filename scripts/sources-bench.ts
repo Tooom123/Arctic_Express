@@ -31,10 +31,11 @@ const { values: a } = parseArgs({
     reruns: { type: "string", default: "3" },
     versions: { type: "string", default: "1,2,3,4" },
     design: { type: "string", default: "14" }, // design trends per dev run (quota)
+    rpm: { type: "string", default: "55" }, // Verda requests / minute for this process (split it when phases run in parallel)
   },
 });
 // live calls only (no LLM cache), temperature 0, and ≤ 55 requests / minute: the Verda quota is shared with other tracks
-Object.assign(config, { DEMO_MODE: "live", LLM_TEMPERATURE: 0, LLM_MAX_RPM: 55 });
+Object.assign(config, { DEMO_MODE: "live", LLM_TEMPERATURE: 0, LLM_MAX_RPM: Math.min(55, Number(a.rpm) || 55) });
 
 const DATA = "data/benchmarks/trend-sources";
 const OUT = "data/demo/sources";
@@ -56,8 +57,13 @@ interface Version {
   budget: number;
   prompt: string;
   groundedCitations?: boolean; // agent-side guard: drop cited URLs that no search or fetch returned
+  model?: string; // default MODEL
+  fanOut?: boolean; // answer every tool call of a turn (parallel searches), not only the first
+  minFetches?: number; // submit_sources is refused until this many fetches were made (while budget remains)
+  maxCited?: number; // default 10
 }
 const BASE = "You are a research agent. Tools: search (the web archive as of the current date), fetch (open a page), submit_sources (end). Answer the question by citing pages you found.";
+const DEPTH = `${BASE}\nMethod (depth): 1) Fan out first: in your first turns run at least 5 searches, each with the month and year of the current date: "<topic> reddit", "<topic> hacker news", "<topic> github", "<topic> forum", "<topic> blog" (you may call several tools in one turn). 2) Look at the capture dates and open (fetch) at least 5 of the most promising, EARLIEST results; search for the names, projects or communities they mention to go further back. 3) Cite EVERY relevant page captured before the current date that you saw (up to 15), earliest first, only pages you saw in results.`;
 const VERSIONS: Version[] = [
   { version: 1, change: "naive research agent", why: "starting point", budget: 4, prompt: BASE },
   {
@@ -81,6 +87,29 @@ const VERSIONS: Version[] = [
     budget: 8,
     groundedCitations: true,
     prompt: `${BASE}\nMethod: run several searches. Put the month and year of the current date in your queries. Target the communities where trends start: add "reddit", "hacker news", "forum", "github", "discord" or "steam" to your queries. Look at the capture dates in the results: open the EARLIEST relevant pages, and search for the names, projects or communities they mention to go further back. Cite 3 to 6 pages, earliest first, only pages you saw in results.`,
+  },
+  {
+    version: 5,
+    change: "+ research depth: 14-call budget, fan-out of dated community queries, ≥ 5 fetches, cite every valid early page",
+    why: "v1–v4 dev diagnosis (run pages): the agent opens 0.7 pages per trend; of 332 right places it reached 17 exactly; 75% were never opened or cited. The bottleneck is depth, which v2/v3 barely changed",
+    budget: 14,
+    groundedCitations: true,
+    fanOut: true,
+    minFetches: 5,
+    maxCited: 15,
+    prompt: DEPTH,
+  },
+  {
+    version: 6,
+    change: "v5 on a stronger Verda model (glm-5-4)",
+    why: "same depth config; tests whether the model, not the method, limits the score",
+    budget: 14,
+    groundedCitations: true,
+    fanOut: true,
+    minFetches: 5,
+    maxCited: 15,
+    model: "glm-5-4",
+    prompt: DEPTH,
   },
 ];
 
@@ -153,17 +182,31 @@ async function askOnce(v: Version, t: Trend, truthAll: Place[], at?: { d: string
     { role: "user", content: `As of ${d}, where is "${t.label}" being discussed? Cite the best, earliest sources.` },
   ];
   let calls = 0;
+  let done = false;
+  // glm-5-4 refuses a forced tool call (Verda HTTP 400): it gets the submit-only tool list and an explicit instruction instead
+  const canForce = !(v.model ?? MODEL).startsWith("glm");
+  let finalAsks = 0;
   try {
-    while (calls < v.budget) {
-      const last = calls === v.budget - 1;
-      const res = await chat({ model: MODEL, messages, tools: (last ? TOOLS.filter((x) => x.function.name === "submit_sources") : TOOLS) as never, toolChoice: last ? ({ type: "function", function: { name: "submit_sources" } } as never) : "auto", maxTokens: 900 });
+    while (!done && (calls < v.budget || (v.fanOut && finalAsks < 2))) {
+      const last = calls >= v.budget - 1;
+      if (last && v.fanOut) {
+        finalAsks++;
+        if (!canForce || finalAsks > 1) messages.push({ role: "user", content: "Tool budget used up: call submit_sources now with every relevant early page you saw." });
+      }
+      const res = await chat({ model: v.model ?? MODEL, messages, tools: (last ? TOOLS.filter((x) => x.function.name === "submit_sources") : TOOLS) as never, toolChoice: last && canForce ? ({ type: "function", function: { name: "submit_sources" } } as never) : "auto", maxTokens: v.fanOut ? 2500 : 900 });
       q.llmCalls++;
       q.llmUsd += res.usd;
       messages.push(res.message);
-      const tc = res.message.tool_calls?.[0];
-      if (!tc) {
+      const tcs = (res.message.tool_calls ?? []).slice(0, v.fanOut ? 8 : 1);
+      if (!tcs.length) {
         messages.push({ role: "user", content: "Use a tool: search, fetch, or submit_sources." });
         calls++;
+        continue;
+      }
+      for (const tc of tcs) {
+      // fan-out keeps the last call of the budget for submit_sources
+      if (tc.function.name !== "submit_sources" && calls >= v.budget - (v.fanOut ? 1 : 0)) {
+        messages.push({ role: "tool", tool_call_id: tc.id, content: JSON.stringify({ error: "tool budget exhausted" }) });
         continue;
       }
       calls++;
@@ -194,16 +237,25 @@ async function askOnce(v: Version, t: Trend, truthAll: Place[], at?: { d: string
         }
         q.toolCalls.push({ tool: "fetch", args: { url }, returned: trace.opened.has(url) ? 1 : 0, urls: trace.opened.has(url) ? [url] : [], at: new Date().toISOString() });
       } else if (tc.function.name === "submit_sources") {
+        const fetches = q.toolCalls.filter((c) => c.tool === "fetch").length;
+        if (v.minFetches && fetches < v.minFetches && calls < v.budget - 1) {
+          out = { error: `Not yet: open at least ${v.minFetches} of the most promising, earliest results with fetch before submitting (fetched so far: ${fetches}).` };
+          q.toolCalls.push({ tool: "submit_sources", args: { refused: true, fetches }, returned: 0, at: new Date().toISOString() });
+          messages.push({ role: "tool", tool_call_id: tc.id, content: JSON.stringify(out) });
+          continue;
+        }
         const sources = z.array(z.object({ url: z.string() }).passthrough()).catch([]).parse(args.sources);
         q.cited = sources.map((s) => s.url).filter((u) => /^https?:\/\//.test(u));
         // v4+: the agent checks its own citations against what its tools returned (it knows its own trace; no ground truth used)
         if (v.groundedCitations) q.cited = q.cited.filter((u) => [...trace.seen.keys()].some((x) => normUrl(x) === normUrl(u)));
-        q.cited = q.cited.slice(0, 10);
+        q.cited = q.cited.slice(0, v.maxCited ?? 10);
         trace.cited = q.cited;
         q.toolCalls.push({ tool: "submit_sources", args: { n: q.cited.length }, returned: q.cited.length, at: new Date().toISOString() });
+        done = true;
         break;
       } else out = { error: `unknown tool ${tc.function.name}` };
       messages.push({ role: "tool", tool_call_id: tc.id, content: JSON.stringify(out).slice(0, 6000) });
+      }
     }
   } catch (e) {
     q.error = (e as Error).message.slice(0, 200);
@@ -256,7 +308,7 @@ async function playRun(v: Version, trends: Trend[], places: Place[], lineage: Ru
     version: v.version,
     lineage,
     split,
-    model: MODEL,
+    model: v.model ?? MODEL,
     temperature: 0,
     startedAt: new Date(t0).toISOString(),
     wallMs: Date.now() - t0,
@@ -517,7 +569,7 @@ async function yearRun() {
     const file = join(dir, `${runId}.json`);
     writeFileSync(
       file,
-      JSON.stringify({ runId, kind: "year", year: 2024, version: v.version, change: v.change, model: MODEL, temperature: 0, startedAt: new Date(t0).toISOString(), wallMs: Date.now() - t0, note: "Year-long recorded run: 2024 in monthly steps; one targeted question per trend at about its reference date − 60 days. events = time-lapse (status per month, tool_call per call with returnedUrls, sources per question with its score).", summary, steps, events }, null, 1) + "\n",
+      JSON.stringify({ runId, kind: "year", year: 2024, version: v.version, change: v.change, model: v.model ?? MODEL, temperature: 0, startedAt: new Date(t0).toISOString(), wallMs: Date.now() - t0, note: "Year-long recorded run: 2024 in monthly steps; one targeted question per trend at about its reference date − 60 days. events = time-lapse (status per month, tool_call per call with returnedUrls, sources per question with its score).", summary, steps, events }, null, 1) + "\n",
     );
     console.log(`  ${runId} v${v.version} year: source score ${summary.sourceScore} recall ${summary.weightedRecall} precision ${summary.precision} lead median ${summary.leadDaysMedian} d invented ${summary.invented} $${summary.costUsd} ${((Date.now() - t0) / 1000).toFixed(0)} s → ${file}`);
   }

@@ -20,4 +20,5 @@ export const AUDIENCE: Record<Benchmark["kind"], string> = {
   trends: "Research and market-intelligence agents",
   prediction: "Forecasting agents",
   startups: "VC scouting agents",
+  sources: "Research agents, trend scouts, market-intelligence teams",
 };

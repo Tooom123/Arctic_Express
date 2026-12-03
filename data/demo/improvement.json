@@ -1,0 +1,247 @@
+{
+ "generatedAt": "2026-12-03T13:51:22.717Z",
+ "benchmark": "trend-sources: does a research agent find the right places to spot a trend early?",
+ "method": "Targeted questions: \"As of D, where is <trend> being discussed? Cite the best, earliest sources\", D = mainstream date − 14 days, web as of D only (Keenable Time Machine). Source score = 100 × (0.4 × earliness-weighted recall [0.2 seen + 0.3 opened + 0.5 cited] + 0.3 × precision + 0.3 × lead-time score). Each version: 1 run (lineage sources) + reruns (lineage sources-noise) on the design trends, live, temperature 0, deepseek-4-1-flash-1017; then the same configs on held-out trends never used to design the fixes (1 run + reruns each). The best version is picked on dev, then tested on held-out. A question that fails on the platform side (network, timeout, 429/5xx) is replayed up to 2 times: from v4 dev on and in every held-out run (v1–v3 dev runs predate it; their failed questions score near 0).",
+ "dataset": {
+  "trends": 188,
+  "exploded": 124,
+  "faded": 64,
+  "places": 4098
+ },
+ "rows": [
+  {
+   "version": 1,
+   "change": "naive research agent",
+   "why": "starting point",
+   "budget": 4,
+   "dev": {
+    "n": 4,
+    "runs": [
+     {
+      "runId": "src_20261203_3dee485c",
+      "lineage": "sources",
+      "sourceScore": 53
+     },
+     {
+      "runId": "src_20261203_9817b6b1",
+      "lineage": "sources-noise",
+      "sourceScore": 51.3
+     },
+     {
+      "runId": "src_20261203_dc5bd7fe",
+      "lineage": "sources-noise",
+      "sourceScore": 54.6
+     },
+     {
+      "runId": "src_20261203_e2aa09d5",
+      "lineage": "sources-noise",
+      "sourceScore": 52.6
+     }
+    ],
+    "sourceScoreMean": 52.88,
+    "sourceScoreSd": 1.36,
+    "sourceScoreCi95": 2.16,
+    "weightedRecall": 0.14,
+    "precision": 0.96,
+    "invented": 3,
+    "costUsdPerRun": 0.07
+   },
+   "heldout": null
+  },
+  {
+   "version": 2,
+   "change": "dated queries + niche communities",
+   "why": "v1 diagnosis: queries without dates surface late mainstream coverage; no query targets the communities (Reddit, Hacker News, forums, GitHub, Discord, Steam) where trends start",
+   "budget": 6,
+   "dev": {
+    "n": 4,
+    "runs": [
+     {
+      "runId": "src_20261203_0145c7f0",
+      "lineage": "sources-noise",
+      "sourceScore": 51.5
+     },
+     {
+      "runId": "src_20261203_80d9fff4",
+      "lineage": "sources-noise",
+      "sourceScore": 53.6
+     },
+     {
+      "runId": "src_20261203_baf34a4b",
+      "lineage": "sources",
+      "sourceScore": 51.1
+     },
+     {
+      "runId": "src_20261203_cd3ea7a3",
+      "lineage": "sources-noise",
+      "sourceScore": 47.8
+     }
+    ],
+    "sourceScoreMean": 51,
+    "sourceScoreSd": 2.4,
+    "sourceScoreCi95": 3.81,
+    "weightedRecall": 0.15,
+    "precision": 0.85,
+    "invented": 17,
+    "costUsdPerRun": 0.19
+   },
+   "heldout": null
+  },
+  {
+   "version": 3,
+   "change": "+ open the results, follow links from the earliest pages, cite the earliest",
+   "why": "v1/v2 diagnosis: right places seen in search results but never opened; citations are the most recent pages, not the earliest",
+   "budget": 8,
+   "dev": {
+    "n": 4,
+    "runs": [
+     {
+      "runId": "src_20261203_0c5356e2",
+      "lineage": "sources-noise",
+      "sourceScore": 57.9
+     },
+     {
+      "runId": "src_20261203_bf6b0463",
+      "lineage": "sources-noise",
+      "sourceScore": 55.4
+     },
+     {
+      "runId": "src_20261203_d5bd3819",
+      "lineage": "sources-noise",
+      "sourceScore": 52.5
+     },
+     {
+      "runId": "src_20261203_ed71e6ce",
+      "lineage": "sources",
+      "sourceScore": 52
+     }
+    ],
+    "sourceScoreMean": 54.45,
+    "sourceScoreSd": 2.75,
+    "sourceScoreCi95": 4.37,
+    "weightedRecall": 0.17,
+    "precision": 0.81,
+    "invented": 3,
+    "costUsdPerRun": 0.17
+   },
+   "heldout": null
+  },
+  {
+   "version": 4,
+   "change": "+ grounded citations (agent drops any URL it never saw)",
+   "why": "v2/v3 dev diagnosis: asked for niche communities, the agent cites community hubs from memory (reddit.com/r/Palworld, steamcommunity.com/app/…) that no search returned: 5 invented URLs per v2 dev run; a prompt rule alone does not stop it",
+   "budget": 8,
+   "dev": {
+    "n": 4,
+    "runs": [
+     {
+      "runId": "src_20261203_4461954f",
+      "lineage": "sources-noise",
+      "sourceScore": 61.3
+     },
+     {
+      "runId": "src_20261203_a050cc6f",
+      "lineage": "sources-noise",
+      "sourceScore": 63.3
+     },
+     {
+      "runId": "src_20261203_ad712705",
+      "lineage": "sources",
+      "sourceScore": 63.3
+     },
+     {
+      "runId": "src_20261203_e9e6aa24",
+      "lineage": "sources-noise",
+      "sourceScore": 63.5
+     }
+    ],
+    "sourceScoreMean": 62.85,
+    "sourceScoreSd": 1.04,
+    "sourceScoreCi95": 1.65,
+    "weightedRecall": 0.2,
+    "precision": 0.94,
+    "invented": 0,
+    "costUsdPerRun": 0.15
+   },
+   "heldout": null
+  }
+ ],
+ "significance": {
+  "dev": {
+   "compared": "v1 vs v4, 4 vs 4 live runs on the design trends",
+   "deltaMean": 9.97,
+   "pExactPermutation": 0.03,
+   "significantAt05": true
+  }
+ },
+ "series": [
+  {
+   "version": "v1",
+   "label": "naive research agent",
+   "devMean": 52.88,
+   "devCiLow": 50.72,
+   "devCiHigh": 55.04,
+   "devScores": [
+    53,
+    51.3,
+    54.6,
+    52.6
+   ],
+   "heldoutMean": null,
+   "heldoutCiLow": null,
+   "heldoutCiHigh": null,
+   "heldoutScores": []
+  },
+  {
+   "version": "v2",
+   "label": "dated queries + niche communities",
+   "devMean": 51,
+   "devCiLow": 47.19,
+   "devCiHigh": 54.81,
+   "devScores": [
+    51.5,
+    53.6,
+    51.1,
+    47.8
+   ],
+   "heldoutMean": null,
+   "heldoutCiLow": null,
+   "heldoutCiHigh": null,
+   "heldoutScores": []
+  },
+  {
+   "version": "v3",
+   "label": "+ open the results, follow links from the earliest pages, cite the earliest",
+   "devMean": 54.45,
+   "devCiLow": 50.08,
+   "devCiHigh": 58.82,
+   "devScores": [
+    57.9,
+    55.4,
+    52.5,
+    52
+   ],
+   "heldoutMean": null,
+   "heldoutCiLow": null,
+   "heldoutCiHigh": null,
+   "heldoutScores": []
+  },
+  {
+   "version": "v4",
+   "label": "+ grounded citations (agent drops any URL it never saw)",
+   "devMean": 62.85,
+   "devCiLow": 61.2,
+   "devCiHigh": 64.5,
+   "devScores": [
+    61.3,
+    63.3,
+    63.3,
+    63.5
+   ],
+   "heldoutMean": null,
+   "heldoutCiLow": null,
+   "heldoutCiHigh": null,
+   "heldoutScores": []
+  }
+ ]
+}

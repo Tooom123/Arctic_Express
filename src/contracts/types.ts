@@ -15,7 +15,7 @@ export interface Cost {
 
 // ---------- Benchmark catalog (HARNESS) ----------
 
-export type BenchmarkKind = "markets" | "trends" | "prediction" | "startups";
+export type BenchmarkKind = "markets" | "trends" | "prediction" | "startups" | "sources"; // "sources": trend-sources, recorded with `npm run sources` (no hosted runs yet)
 
 /** `live` = playable today; `catalog` = shown in the catalog, data still to build. */
 export type BenchmarkStatus = "live" | "catalog";

@@ -225,6 +225,7 @@ export async function createRun(accountId: string, req: RunRequest, opts: Create
   const b = getBenchmarkSync(req.benchmarkId);
   if (!b) throw new RunError("unknown_benchmark");
   if (b.status !== "live") throw new RunError("benchmark_not_live");
+  if (b.kind === "sources") throw new RunError("benchmark_not_live", "trend-sources runs are recorded with `npm run sources` (scripts/sources-bench.ts), not by the orchestrator");
 
   let cfg: AgentConfig | undefined;
   if (req.agent.mode === "hosted") {
@@ -408,7 +409,7 @@ async function runHostedStep(s: RunState, b: Benchmark, cfg: AgentConfig, sandbo
   const decided = new Set(s.decisions.filter((d) => d.simDate === simDate).map((d) => d.itemId));
   const items = b.universe.filter((i) => !decided.has(i.id));
   const seen = new Map(Object.entries(s.seen));
-  const ctx: SandboxCtx = { runId: s.run.id, simDate, universe: b.universe.map((i) => i.id), signal: ac.signal, benchmarkKind: b.kind, stepDays: b.stepDays };
+  const ctx: SandboxCtx = { runId: s.run.id, simDate, universe: b.universe.map((i) => i.id), signal: ac.signal, benchmarkKind: b.kind as Exclude<typeof b.kind, "sources">, stepDays: b.stepDays };
   try {
     const runner = opts.itemRunner ?? (cfg.agentId === "baseline" ? runBaselineItem : runItem);
     const results = await mapLimit(items, opts.itemConcurrency ?? config.ITEM_CONCURRENCY, (item) =>

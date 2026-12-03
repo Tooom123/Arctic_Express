@@ -181,6 +181,7 @@ export async function startRun(account: Account, req: RunRequest): Promise<Start
   const b = await getBenchmark(req.benchmarkId);
   if (!b) return { status: 404, body: { error: "unknown_benchmark" } };
   if (b.status !== "live") return { status: 409, body: { error: "benchmark_not_live" } };
+  if (b.kind === "sources") return { status: 409, body: { error: "benchmark_recorded_only", detail: "Trend-sources runs are recorded by HINDSIGHT (npm run sources) and replayed at /sources/<runId>; hosted runs are not open yet." } };
 
   if (req.agent.mode === "hosted") {
     const cfg = getConfig(req.agent.agentId, req.agent.configVersion);

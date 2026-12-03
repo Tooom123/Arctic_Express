@@ -27,7 +27,7 @@ export const benchmarkSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     name: z.string().min(1),
-    kind: z.enum(["markets", "trends", "prediction", "startups"]),
+    kind: z.enum(["markets", "trends", "prediction", "startups", "sources"]),
     status: z.enum(["live", "catalog"]),
     tier: z.enum(["free", "small", "medium", "pro"]),
     description: z.string().min(1),
