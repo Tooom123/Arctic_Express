@@ -10,6 +10,7 @@ import h from "./home.module.css";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { normUrl } from "@/bench/sources";
+import { RewindTicker } from "./_components/RewindTicker";
 import { SignalStrip } from "./_components/SignalStrip";
 import type { TimelineAgent, TimelinePlace, TimelineTrend } from "./_components/TrendTimeline";
 import { modelDisplay } from "./_lib/format";
@@ -127,6 +128,7 @@ export default function Home() {
     ? hero.places.map((p) => ({ url: p.url, capturedAt: p.capturedAt, title: p.title, domain: p.domain, found: !!hero.agent?.found.includes(p.url) }))
     : [];
   const lead = hero ? Math.max(0, ...hero.places.map((p) => p.leadDays)) : 0;
+  const firstSignal = hero?.places.map((p) => p.capturedAt.slice(0, 10)).sort()[0];
   const hits = strip.filter((p) => p.found).length;
   return (
     <main className="shell">
@@ -134,6 +136,7 @@ export default function Home() {
         <section className="aura" style={{ padding: "88px 56px 56px" }}>
           <VStack gap={10} style={{ rowGap: 64 }}>
             <VStack gap={5} maxWidth={820}>
+              {firstSignal && <RewindTicker to={firstSignal} />}
               <Heading level={1} type="display-1" textWrap="balance" style={{ fontSize: "clamp(48px, 6vw, 84px)", lineHeight: 1.02, letterSpacing: "-0.03em" }}>
                 Backtesting for AI agents.
               </Heading>
