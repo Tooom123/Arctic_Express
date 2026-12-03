@@ -320,7 +320,7 @@ function TrendRow({ row, p }: { row: ViewRow; p: number }) {
   const dT = Date.parse(`${row.d}T00:00:00Z`);
   const t0 = row.places.length ? Date.parse(`${row.places[0]!.at}T00:00:00Z`) : dT - 30 * DAY;
   const span = Math.max(DAY, mT - t0);
-  const pos = (t: number) => `${3 + ((t - t0) / span) * 94}%`;
+  const pos = (t: number) => `${3 + Math.min(1, Math.max(0, (t - t0) / span)) * 94}%`;
   const n = row.places.length;
   const lit = phase === "done" ? n : phase === "active" ? Math.floor(p * 1.25 * n) : 0;
   const byState = (k: PlaceState) => row.places.filter((x) => x.s === k).length;
