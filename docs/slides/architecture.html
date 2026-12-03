@@ -1,85 +1,115 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creemable.ai architecture</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0B0B0B;--card:#151515;--line:#2E2E2E;--fg:#F5F5F5;--muted:#9C9C9C;--lime:#C6F432}
+  :root{--ink:#0B0B0B;--muted:#5B5F57;--line:rgba(11,11,11,.14);--lime:#B8E62E;--limeD:#6E8F0A;--glass:rgba(255,255,255,.62)}
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
-  .slide{width:1920px;height:1080px;padding:56px 80px 44px;display:flex;flex-direction:column;
-    background:radial-gradient(1100px 560px at 88% 112%,rgba(198,244,50,.16),transparent 60%),
-               radial-gradient(800px 420px at 8% -10%,rgba(198,244,50,.07),transparent 60%),var(--bg)}
-  .eyebrow{font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-weight:600}
-  h1{font-size:58px;line-height:1.05;margin:10px 0 6px;font-weight:800;letter-spacing:-.02em}
-  .sub{font-size:24px;color:var(--muted);margin:0 0 26px}
-  .grid{flex:1;display:grid;grid-template-columns:370px 1fr 470px;column-gap:0;position:relative}
-  .colhead{font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
-  /* left */
-  .left{display:flex;flex-direction:column;padding-right:44px}
-  .who{background:var(--fg);color:#0B0B0B;border-radius:18px;padding:20px 22px;margin-bottom:16px}
-  .who b{display:block;font-size:24px}.who span{font-size:17px;color:#444}
-  .loopnote{align-self:flex-end;text-align:right;font-size:19px;color:var(--lime);margin-bottom:58px;line-height:1.35}.loopnote b{font-size:21px}
-  .arrowR{align-self:flex-end;color:var(--lime);font-size:44px;line-height:1;margin-top:-4px}
-  /* center */
-  .center{position:relative;padding:0 0 0 0;border-left:1px dashed var(--line);border-right:1px dashed var(--line)}
-  .core-title{position:absolute;top:-2px;left:28px;font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg);font-weight:700}
-  .steps{display:flex;flex-direction:column;gap:12px;padding:0;margin:36px 28px 0 28px;position:relative}
-  .step{display:grid;grid-template-columns:54px 1fr;align-items:center;background:var(--card);border:1px solid var(--line);
-    border-radius:16px;padding:14px 20px;position:relative}
-  .n{width:40px;height:40px;border-radius:50%;background:var(--lime);color:#0B0B0B;font-family:"Geist Mono",monospace;
-    font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px}
-  .step b{font-size:25px}.step span{display:block;font-size:18px;color:var(--muted);margin-top:2px}
-  .step::after{content:"";position:absolute;right:-29px;top:50%;width:28px;border-top:2px solid var(--lime)}
-  .step.noright::after{display:none}
-  .loop{position:absolute;left:-22px;top:38px;bottom:38px;width:18px;border:2px solid var(--lime);border-right:none;border-radius:14px 0 0 14px;opacity:.9}
-  .loop-label{position:absolute;left:-250px;bottom:20px;width:230px;text-align:right;font-size:17px;color:var(--lime);font-weight:600}
-  /* right */
-  .right{display:flex;flex-direction:column;gap:12px;padding:36px 0 0 0}
-  .sp{border-radius:16px;padding:14px 20px;background:var(--lime);color:#0B0B0B;min-height:76px;display:flex;flex-direction:column;justify-content:center}
-  .sp b{font-size:24px}.sp span{font-size:17px;color:#1d2a00}
-  .sp.data{background:transparent;border:2px solid var(--lime);color:var(--lime)}
-  .sp.data span{color:#cfe98a}
-  .foot{display:flex;gap:22px;align-items:center;font-size:20px;color:var(--muted);margin-top:22px}
-  .chip{border:2px solid var(--lime);color:var(--lime);border-radius:999px;padding:7px 18px;font-weight:600}
-  .grow{flex:1}
+  html,body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#EEEFEA}
+  .slide{width:1920px;height:1080px;padding:42px 64px 28px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 50% 108%,rgba(184,230,46,.55),transparent 65%),
+      radial-gradient(700px 420px at 100% 0%,rgba(184,230,46,.22),transparent 60%),
+      radial-gradient(600px 380px at 0% 30%,rgba(184,230,46,.16),transparent 60%),#EEEFEA}
+  .slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .top{display:flex;align-items:baseline;gap:22px;position:relative}
+  h1{font-size:44px;margin:0;font-weight:800;letter-spacing:-.02em}
+  .tag{font-family:"Geist Mono",monospace;font-size:17px;color:var(--muted)}
+  #canvas{position:absolute;left:64px;top:116px;width:1792px;height:884px}
+  svg#wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}
+  .group{position:absolute;border:1px solid rgba(11,11,11,.12);border-radius:18px;background:rgba(255,255,255,.38);
+         backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .group>.gl{position:absolute;top:12px;left:16px;font:600 14px "Geist Mono",monospace;color:var(--muted);letter-spacing:.08em}
+  .group.prov{background:rgba(184,230,46,.16);border-color:rgba(110,143,10,.35)}
+  .node{position:absolute;z-index:3;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:9px 12px;
+        backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 6px 18px rgba(11,11,11,.06);font-size:16px;line-height:1.25}
+  .node b{display:block;font-size:17px;font-weight:700}
+  .node code{display:block;font:400 12.5px "Geist Mono",monospace;color:var(--muted);margin-top:3px}
+  .ext{background:rgba(255,255,255,.78);border:1.5px solid rgba(110,143,10,.55)}
+  .ext b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lime);border:1.5px solid var(--limeD);margin-right:8px;vertical-align:0}
+  .store{border-radius:12px 12px 20px 20px;background:rgba(255,255,255,.7);border-style:solid;border-color:rgba(11,11,11,.22)}
+  .store b::before{content:"▤ ";font-family:"Geist Mono",monospace;color:var(--limeD)}
+  .lbl{font:500 12px "Geist Mono",monospace;fill:#1F2A0A}
+  .legend{position:absolute;right:64px;bottom:22px;display:flex;gap:24px;font:500 15px "Geist Mono",monospace;color:var(--muted);z-index:4}
+  .legend i{display:inline-block;width:24px;height:3px;vertical-align:4px;margin-right:7px;border-radius:2px}
 </style></head>
 <body><div class="slide">
-  <div class="eyebrow">Architecture</div>
-  <h1>One loop. Four sponsor stacks. End to end.</h1>
-  <p class="sub">An AI agent pays, rewinds the web, gets caught if it cheats, and comes back better — automatically.</p>
+  <div class="top"><h1>Architecture</h1><span class="tag">Creemable.ai · Next.js + TypeScript · one Node service (Docker, Fly.io) · SQLite · REST · MCP · SSE</span></div>
+  <div id="canvas">
+    <svg id="wires"></svg><svg id="labels" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:5;pointer-events:none"></svg>
 
-  <div class="grid">
-    <div class="left">
-      <div class="colhead">Who calls it</div>
-      <div class="who"><b>🤖 Customer AI agent</b><span>REST API · MCP server</span></div>
-      <div class="who"><b>👤 Fund / VC analyst</b><span>web app</span></div>
-      <div class="arrowR">→</div>
-      <div style="flex:1"></div>
-      <div class="loopnote">↺ <b>Autopilot</b><br/>applies the fix and pays<br/>for the next run itself</div>
-    </div>
+    <div class="group" style="left:0;top:20px;width:236px;height:470px"><span class="gl">CLIENTS</span></div>
+    <div class="group" style="left:290px;top:20px;width:1010px;height:850px"><span class="gl">CREEMABLE.AI PLATFORM</span></div>
+    <div class="group prov" style="left:1370px;top:20px;width:422px;height:850px"><span class="gl">PROVIDERS</span></div>
+    <div class="group" style="left:0;top:560px;width:236px;height:310px"><span class="gl">OFFLINE PIPELINE</span></div>
 
-    <div class="center">
-      <div class="core-title">Creemable.ai — backtesting for AI agents</div>
-      <div class="steps">
-        <div class="loop"></div>
-        <div class="step"><div class="n">1</div><div><b>Pay per run</b><span>HTTP 402 → checkout → credits, reserved then settled</span></div></div>
-        <div class="step"><div class="n">2</div><div><b>Isolate</b><span>one VM per run, internet locked to our API</span></div></div>
-        <div class="step"><div class="n">3</div><div><b>Rewind the web to day D</b><span>search · fetch · now — only pages that existed then</span></div></div>
-        <div class="step"><div class="n">4</div><div><b>Think</b><span>the agent reasons and decides where to look</span></div></div>
-        <div class="step"><div class="n">5</div><div><b>Catch the future</b><span>every source checked against its capture date</span></div></div>
-        <div class="step"><div class="n">6</div><div><b>Score · diagnose · fix</b><span>found where trends started? signed report + 3 fixes</span></div></div>
-      </div>
-    </div>
+    <div class="node" id="c1" style="left:18px;top:70px;width:200px"><b>Customer AI agent</b><code>MCP client · REST client</code><code>pays per run</code></div>
+    <div class="node" id="c2" style="left:18px;top:250px;width:200px"><b>Analyst (browser)</b><code>fund · VC · brand</code></div>
 
-    <div class="right">
-      <div class="sp"><b>CREEM</b><span>checkouts · credit wallets · signed webhooks</span></div>
-      <div class="sp"><b>boat</b><span>isolated VMs · forks · egress allow-list</span></div>
-      <div class="sp"><b>Keenable Time Machine</b><span>the web as it was · as_of D</span></div>
-      <div class="sp"><b>Verda Inference</b><span>DeepSeek · GLM · Kimi — agents and judges</span></div>
-      <div class="sp"><b>Keenable archive</b><span>first-capture dates · first-seen names</span></div>
-      <div class="sp data"><b>Ground truth</b><span>317 trends · 6,600+ dated early pages</span></div>
-    </div>
+    <div class="node" id="a1" style="left:316px;top:60px;width:230px"><b>REST API</b><code>/api/v1 · OpenAPI 3.1</code><code>runs · accounts · checkout</code></div>
+    <div class="node" id="a2" style="left:316px;top:190px;width:230px"><b>MCP server</b><code>/api/mcp · streamable HTTP</code><code>13 tools · 402 as error</code></div>
+    <div class="node" id="a3" style="left:316px;top:320px;width:230px"><b>Event stream</b><code>SSE · tool calls · scores</code></div>
+    <div class="node" id="a4" style="left:316px;top:430px;width:230px"><b>Webhook receiver</b><code>HMAC-SHA256 · dedup</code></div>
+    <div class="node" id="a5" style="left:316px;top:540px;width:230px"><b>Web UI</b><code>React · SSE client · wallet</code></div>
+
+    <div class="node" id="o1" style="left:610px;top:60px;width:300px"><b>Orchestrator</b><code>run lifecycle · simulated clock D</code><code>hidden-period rules · resume</code></div>
+    <div class="node" id="o2" style="left:610px;top:190px;width:300px"><b>Executor</b><code>local | boat VM · fork N</code></div>
+    <div class="node" id="o3" style="left:610px;top:300px;width:300px"><b>Time-locked sandbox</b><code>search · fetch · now · submit</code><code>budget · drop pages after D</code></div>
+    <div class="node" id="o4" style="left:610px;top:430px;width:300px"><b>Research agent runtime</b><code>tool-calling loop · config vN</code></div>
+    <div class="node" id="o5" style="left:610px;top:540px;width:300px"><b>Autopilot</b><code>buy → run → read → patch → rerun</code></div>
+
+    <div class="node" id="b1" style="left:970px;top:60px;width:310px"><b>Billing</b><code>reserve → settle → refund</code><code>idempotency · daily cap</code></div>
+    <div class="node" id="b2" style="left:970px;top:190px;width:310px"><b>Proof + first-seen checker</b><code>quote match → LLM judge</code><code>capture date ≤ D ?</code></div>
+    <div class="node" id="b3" style="left:970px;top:320px;width:310px"><b>Scoring engine</b><code>recall seen/opened/cited</code><code>lead days · precision</code></div>
+    <div class="node" id="b4" style="left:970px;top:450px;width:310px"><b>Diagnosis + recommender</b><code>why it missed → 3 config patches</code></div>
+    <div class="node" id="b5" style="left:970px;top:560px;width:310px"><b>Report signer</b><code>HMAC certificate · public verify</code></div>
+
+    <div class="node store" id="d1" style="left:316px;top:710px;width:250px"><b>SQLite</b><code>accounts · runs · tool calls</code><code>webhook events · archive cache</code></div>
+    <div class="node store" id="d2" style="left:640px;top:710px;width:270px"><b>Recorded runs</b><code>event logs · replayable offline</code></div>
+    <div class="node store" id="d3" style="left:970px;top:710px;width:310px"><b>Ground truth</b><code>317 trends · 6,600+ dated pages</code></div>
+
+    <div class="node ext" id="e1" style="left:1392px;top:60px;width:380px"><b>CREEM</b><code>checkouts · Customer Credits wallets</code><code>signed webhooks · products</code></div>
+    <div class="node ext" id="e2" style="left:1392px;top:205px;width:380px"><b>boat</b><code>VM per run · saved snapshot · fork</code><code>egress allow-list (host-enforced)</code></div>
+    <div class="node ext" id="e3" style="left:1392px;top:350px;width:380px"><b>Keenable</b><code>Time Machine search/fetch as_of D</code><code>archive capture dates · Search</code></div>
+    <div class="node ext" id="e4" style="left:1392px;top:510px;width:380px"><b>Verda Inference</b><code>DeepSeek V4.1 Flash · GLM 5.4</code><code>Kimi K3.1 Pro · OpenAI-compatible</code></div>
+    <div class="node ext" id="e5" style="left:1392px;top:690px;width:380px"><b>Wikimedia Pageviews</b><code>mainstream date per trend</code></div>
+
+    <div class="node" id="p1" style="left:18px;top:615px;width:200px"><b>Ground-truth builder</b><code>Keenable archive · Wikimedia</code><code>Verda judge → dated pages</code></div>
+    <div class="node" id="p2" style="left:18px;top:750px;width:200px"><b>Evaluations</b><code>cheat eval · memory probe</code></div>
   </div>
-
-  <div class="foot"><span class="chip">Keenable</span><span class="chip">CREEM</span><span class="chip">Verda</span><span class="chip">boat</span><span class="grow"></span><span>REST · MCP · HTTP 402 · signed reports · replayable runs</span></div>
-</div></body></html>
+  <div class="legend"><span><i style="background:#8DB51A"></i>sponsor call</span><span><i style="background:#0B0B0B"></i>main path</span><span><i style="background:rgba(11,11,11,.35)"></i>internal</span></div>
+</div>
+<script>
+const S="#8DB51A",M="#0B0B0B",I="rgba(11,11,11,.35)";
+const E=[
+ ["c1","a1","HTTPS · JSON",M],["c1","a2","MCP",M],["c2","a5","HTTPS",I],
+ ["a1","o1","",M],["a2","o1","",M],["a1","b1","",M],
+ ["b1","e1","checkout · credits",S],["e1","a4","checkout.completed",S],["a4","b1","",I],
+ ["o1","o2","",I],["o2","e2","1 VM / run",S],["o1","o3","",M],
+ ["o3","e3","as_of = D",S],["o4","e4","chat · tools",S],["o4","o3","",M],
+ ["o3","b2","",M],["b2","e3","first capture",S],["b2","e4","judge",S],
+ ["b2","b3","",M],["d3","b3","",I],["b3","b4","",M],["b4","e4","",S],
+ ["b4","b5","",I],["b4","o5","3 fixes",M],["o5","a1","next paid run",M],
+ ["o1","a3","",I],["b5","d2","signed report",I],
+ ["p1","d3","trends × pages",I]
+];
+const cv=document.getElementById('canvas'),svg=document.getElementById('wires'),ns='http://www.w3.org/2000/svg';
+const defs=document.createElementNS(ns,'defs');svg.appendChild(defs);
+function rect(id){const el=document.getElementById(id),c=cv.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-c.left,y:r.top-c.top,w:r.width,h:r.height}}
+function port(r,dx,dy){if(Math.abs(dx)>Math.abs(dy)*0.6){return dx>0?{x:r.x+r.w,y:r.y+r.h/2,d:'h'}:{x:r.x,y:r.y+r.h/2,d:'h'}}return dy>0?{x:r.x+r.w/2,y:r.y+r.h,d:'v'}:{x:r.x+r.w/2,y:r.y,d:'v'}}
+let mi=0;
+for(const [a,b,label,color] of E){
+  const A=rect(a),B=rect(b),ca={x:A.x+A.w/2,y:A.y+A.h/2},cb={x:B.x+B.w/2,y:B.y+B.h/2};
+  const p=port(A,cb.x-ca.x,cb.y-ca.y),q=port(B,ca.x-cb.x,ca.y-cb.y);
+  const k=0.45,c1=p.d==='h'?{x:p.x+(q.x-p.x)*k,y:p.y}:{x:p.x,y:p.y+(q.y-p.y)*k},c2=q.d==='h'?{x:q.x-(q.x-p.x)*k,y:q.y}:{x:q.x,y:q.y-(q.y-p.y)*k};
+  const m=document.createElementNS(ns,'marker');m.setAttribute('id','m'+mi);m.setAttribute('viewBox','0 0 10 10');m.setAttribute('refX','9');m.setAttribute('refY','5');m.setAttribute('markerWidth','7');m.setAttribute('markerHeight','7');m.setAttribute('orient','auto-start-reverse');
+  const mp=document.createElementNS(ns,'path');mp.setAttribute('d','M0,0 L10,5 L0,10 z');mp.setAttribute('fill',color);m.appendChild(mp);defs.appendChild(m);
+  const path=document.createElementNS(ns,'path');path.setAttribute('d',`M${p.x},${p.y} C${c1.x},${c1.y} ${c2.x},${c2.y} ${q.x},${q.y}`);
+  path.setAttribute('fill','none');path.setAttribute('stroke',color);path.setAttribute('stroke-width',color===I?'1.5':'2.2');path.setAttribute('marker-end',`url(#m${mi})`);svg.appendChild(path);
+  if(label){const L=path.getTotalLength(),pt=path.getPointAtLength(L*(color===S?(a.startsWith("e")?0.25:0.76):(label==="next paid run"?0.82:0.5)));const t=document.createElementNS(ns,'text');t.setAttribute('class','lbl');t.setAttribute('x',pt.x);t.setAttribute('y',pt.y+4);t.setAttribute('text-anchor','middle');t.textContent=label;document.getElementById('labels').appendChild(t);
+    const bb=t.getBBox();const bg=document.createElementNS(ns,'rect');bg.setAttribute('x',bb.x-5);bg.setAttribute('y',bb.y-2);bg.setAttribute('width',bb.width+10);bg.setAttribute('height',bb.height+4);bg.setAttribute('rx',5);bg.setAttribute('fill',color===S?'#EAF7C2':'#FFFFFF');bg.setAttribute('stroke',color===I?'rgba(11,11,11,.2)':color);bg.setAttribute('stroke-width','1');document.getElementById('labels').insertBefore(bg,t);}
+  mi++;
+}
+</script>
+</body></html>
