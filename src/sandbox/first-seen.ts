@@ -32,23 +32,33 @@ export function decideFirstSeen(term: string, simDate: string, before: SandboxPa
   const later = after
     .filter((p) => has(p) && p.capturedAt && Date.parse(p.capturedAt) > d)
     .filter((p) => !p.publishedAt || !Number.isFinite(Date.parse(p.publishedAt)) || Date.parse(p.publishedAt) > d)
-    .sort((a, b) => Date.parse(a.capturedAt!) - Date.parse(b.capturedAt!));
+    .map((p) => {
+      // the archive's capture of a page is often a late re-crawl: a publish date after D is the better "first seen"
+      const pub = p.publishedAt ? Date.parse(p.publishedAt) : NaN;
+      const seen = Number.isFinite(pub) && pub > d && pub < Date.parse(p.capturedAt!) ? p.publishedAt! : p.capturedAt!;
+      return { p, seen };
+    })
+    .sort((a, b) => Date.parse(a.seen) - Date.parse(b.seen));
   const first = later[0];
-  return first ? { bornAfter: true, firstCapture: first.capturedAt!, url: first.url } : { bornAfter: false };
+  return first ? { bornAfter: true, firstCapture: first.seen, url: first.p.url } : { bornAfter: false };
 }
 
 export async function bornAfter(term: string, simDate: string): Promise<FirstSeen> {
   const clean = term.replace(/"/g, "").trim();
   const query = '"' + clean + '"';
   const date = boundary(simDate);
-  const id = createHash("sha256").update("v2|" + query + date).digest("hex");
+  const id = createHash("sha256").update("v4|" + query + date).digest("hex");
   const cached = database().prepare("SELECT payload FROM first_seen WHERE id=?").get(id) as { payload: string } | undefined;
   if (cached) return JSON.parse(cached.payload);
   const [archive, filtered, after] = await Promise.all([
     config.KEENABLE_TIME_MACHINE_ENABLED
       ? api.timeMachineSearch(query, date, { maxResults: 10 }).catch(() => ({ results: [] as SandboxPage[] }))
       : Promise.resolve({ results: [] as SandboxPage[] }),
-    api.search({ query, acquiredBefore: date, publishedBefore: date, maxResults: 10 }).catch(() => ({ results: [] as SandboxPage[] })),
+    // plain-search snippets come from the latest crawl even when acquired_at is old (sidebars link to newer
+    // articles): only trusted as "existed before D" when the archive is unavailable (fallback mode)
+    config.KEENABLE_TIME_MACHINE_ENABLED
+      ? Promise.resolve({ results: [] as SandboxPage[] })
+      : api.search({ query, acquiredBefore: date, publishedBefore: date, maxResults: 10 }).catch(() => ({ results: [] as SandboxPage[] })),
     api.search({ query, acquiredAfter: date, maxResults: 10 }),
   ]);
   const result = decideFirstSeen(clean, simDate, [...archive.results, ...filtered.results], after.results);

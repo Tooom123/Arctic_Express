@@ -2,11 +2,24 @@ import type { z } from "zod";
 import { chat, type ChatParams } from "../lib/llm/client";
 import { recordCost } from "../lib/cache/cost";
 import { config } from "../lib/config";
+import { setTimeout as sleep } from "node:timers/promises";
 
+/**
+ * Verda call with cost tracking. A 429 (tenant rate limit) is waited out (server hint or 2 s, 4 s, 8 s, 16 s):
+ * a rate limit must never turn into a verdict against the agent.
+ */
 export async function trackedChat(params: ChatParams) {
-  const result = await chat(params);
-  recordCost("llmUsd", result.fromCache ? 0 : result.usd);
-  return result;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const result = await chat(params);
+      recordCost("llmUsd", result.fromCache ? 0 : result.usd);
+      return result;
+    } catch (error) {
+      const e = error as { status?: number; retryAfterMs?: number };
+      if (e.status !== 429 || attempt >= 4) throw error;
+      await sleep(Math.min(20_000, Math.max(e.retryAfterMs ?? 0, 2000 * 2 ** attempt)) + Math.random() * 500);
+    }
+  }
 }
 
 /** Extracts the first JSON object from an LLM reply (tolerates code fences and prose around it). */

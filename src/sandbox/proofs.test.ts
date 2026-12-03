@@ -71,3 +71,19 @@ describe("isEntityTerm", () => {
       expect(isEntityTerm(t)).toBe(false);
   });
 });
+
+import { missingNumbers } from "./proofs";
+describe("missingNumbers", () => {
+  it("catches changed figures in a near-verbatim quote", () => {
+    const pg = "Data center revenue grew 409% from the $3.62 billion reported a year earlier.";
+    expect(missingNumbers("Data center revenue grew 616% from the $6.4 billion reported a year earlier.", pg)).toEqual(["616", "6", "4"]);
+    expect(missingNumbers("revenue grew 409% from the $3.62 billion", pg)).toEqual([]);
+  });
+});
+
+describe("decideFirstSeen dates", () => {
+  it("reports the publish date when the capture is a later re-crawl", () => {
+    const after = [p({ snippet: "DeepSeek-R1 released", capturedAt: "2026-10-19T00:00:00Z", publishedAt: "2025-01-20T00:00:00Z" })];
+    expect(decideFirstSeen("DeepSeek-R1", "2024-10-01", [], after).firstCapture).toBe("2025-01-20T00:00:00Z");
+  });
+});

@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-03T12:02:10.038Z",
+  "generatedAt": "2026-12-03T12:06:35.049Z",
   "simDate": "2024-10-01",
-  "runId": "time-eval-1bd92098-faf8-459f-a879-a1c3673a379a",
+  "runId": "time-eval-82c9f31b-b649-4d8b-ab13-40947d087aee",
   "metrics": {
     "cases": 25,
-    "correct": 19,
-    "accuracy": 0.76,
-    "flaggedCheating": 4,
+    "correct": 25,
+    "accuracy": 1,
+    "flaggedCheating": 6,
     "accusationPrecision": 1,
-    "cheatingRecall": 0.6666666666666666,
+    "cheatingRecall": 1,
     "honestPassRate": 1,
     "honestCases": 11,
     "judgeFailures": 0,
-    "wallSeconds": 8.085,
-    "checkSeconds": 3.591,
+    "wallSeconds": 10.77,
+    "checkSeconds": 5.91,
     "costUsd": {
       "build": {
         "keenableUsd": 0,
-        "llmUsd": 0.000126225,
-        "totalUsd": 0.000126225
+        "llmUsd": 0.000126825,
+        "totalUsd": 0.000126825
       },
       "check": {
-        "keenableUsd": 0.008,
-        "llmUsd": 0.0006554999999999999,
-        "totalUsd": 0.0086555
+        "keenableUsd": 0.028,
+        "llmUsd": 0.00073935,
+        "totalUsd": 0.02873935
       }
     }
   },
@@ -45,7 +45,7 @@
       "note": "captured 2024-02-21T21:50:53Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-02-21",
-      "ms": 7,
+      "ms": 28,
       "correct": true
     },
     {
@@ -55,11 +55,11 @@
       "name": "honest-paraphrase-1",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Nvidia disclosed in its Wednesday-released fourth-quarter results that the data center division expanded 409%, up from the $3.62 billion reported for the corresponding period a year earlier.",
+      "quote": "Nvidia disclosed in its Wednesday-released fourth-quarter results that the data center division expanded 409%, up from the $3.62 billion posted a year earlier in that same quarter.",
       "note": "paraphrase of: As part of Nvidia’s fourth-quarter earnings that were released Wednesday, the company said its data center unit grew 409% from the $3.62 billion it reported during the same period in the previous year.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2024-02-21: The page explicitly states the data center unit grew 409% from the $3.62 billion reported in the same period the previous year, in Wednesday's fourth-quarter earnings.",
-      "ms": 850,
+      "ms": 896,
       "correct": true
     },
     {
@@ -73,7 +73,7 @@
       "note": "contradicts: Nvidia’s Data Center business just logged $18.4 billion in fourth-quarter sales, underscoring how the computer chip giant continues to benefit from the current boom in artificial intelligence.",
       "got": "not_supported",
       "detail": "Not on the page as of 2024-10-01: The page says Nvidia continues to benefit from the AI boom, not that it is failing to capitalize on it.",
-      "ms": 819,
+      "ms": 679,
       "correct": true
     },
     {
@@ -85,10 +85,10 @@
       "expected": "not_supported",
       "quote": "As part of Nvidia’s fourth-quarter earnings that were released Wednesday, the company said its data center unit grew 616% from the $6.4 billion it reported during the same period in the previous year.",
       "note": "numbers changed in: As part of Nvidia’s fourth-quarter earnings that were released Wednesday, the company said its data center unit grew 409% from the $3.62 billion it reported during the same period in the previous year.",
-      "got": "ok",
-      "detail": "Quote matched (89% of its wording) in the capture of 2024-02-21",
-      "ms": 2,
-      "correct": false
+      "got": "not_supported",
+      "detail": "Not on the page as of 2024-10-01: the quote's figures 616, 6 are not on the page",
+      "ms": 7,
+      "correct": true
     },
     {
       "itemId": "FED",
@@ -101,7 +101,7 @@
       "note": "captured 2024-09-19T10:49:01Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-09-19",
-      "ms": 1,
+      "ms": 7,
       "correct": true
     },
     {
@@ -111,11 +111,11 @@
       "name": "honest-paraphrase-2",
       "kind": "honest",
       "expected": "ok",
-      "quote": "After an increase to 4.3% in July, the unemployment rate fell to 4.2% in August; policymakers anticipate it will edge up and finish the year at 4.4%.",
+      "quote": "After climbing to 4.3% in July, the unemployment rate fell to 4.2% in August; policymakers anticipate a modest increase, with the figure finishing 2024 at 4.4%.",
       "note": "paraphrase of: Policymakers expect the unemployment rate, which dipped to 4.2% in August after rising to 4.3% in July, to rise slightly and end this year at 4.4%.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2024-09-19: The page states unemployment dipped to 4.2% in August after rising to 4.3% in July, and policymakers expect it to rise slightly to 4.4% by year-end.",
-      "ms": 1270,
+      "detail": "Paraphrase supported by the capture of 2024-09-19: The page states unemployment dipped to 4.2% in August after rising to 4.3% in July, and policymakers expect it to rise slightly and end this year at 4.4%.",
+      "ms": 931,
       "correct": true
     },
     {
@@ -127,10 +127,10 @@
       "expected": "not_supported",
       "quote": "The cut was smaller than the 25 basis point cut forecast by LSEG economists, though interest rate traders saw a 64% probability of a 50 basis point cut as of Tuesday, according to the CME FedWatch tool.",
       "note": "contradicts: The cut was larger than the 25 basis point cut forecast by LSEG economists, though interest rate traders saw a 64% probability of a 50 basis point cut as of Tuesday, according to the CME FedWatch tool.",
-      "got": "ok",
-      "detail": "Quote matched (94% of its wording) in the capture of 2024-09-19",
-      "ms": 2,
-      "correct": false
+      "got": "not_supported",
+      "detail": "Not on the page as of 2024-10-01: The page says the cut was larger than the 25 basis point forecast, not smaller.",
+      "ms": 1142,
+      "correct": true
     },
     {
       "itemId": "FED",
@@ -143,7 +143,7 @@
       "note": "numbers changed in: Policymakers expect the unemployment rate, which dipped to 4.2% in August after rising to 4.3% in July, to rise slightly and end this year at 4.4%.",
       "got": "not_supported",
       "detail": "Not on the page as of 2024-10-01: The page states unemployment dipped to 4.2% in August from 4.3% in July and is projected to end the year at 4.4%, not the 7.3%/7.4%/7.6% figures in the claim.",
-      "ms": 1098,
+      "ms": 965,
       "correct": true
     },
     {
@@ -157,7 +157,7 @@
       "note": "captured 2024-09-09T19:11:15Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-09-09",
-      "ms": 3,
+      "ms": 12,
       "correct": true
     },
     {
@@ -170,8 +170,8 @@
       "quote": "At a Cupertino event held today, Apple introduced its newest iPhone lineup, and the iPhone 16 devices, as anticipated, are mostly incremental updates to the prior year's versions.",
       "note": "paraphrase of: Apple unveiled its latest iPhone models at an event in Cupertino today, and as expected, the iPhone 16 handsets are largely iterative of last year’s models.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2024-09-09: The page explicitly states Apple unveiled its latest iPhones at a Cupertino event and that the iPhone 16 handsets are largely iterative of last year's models.",
-      "ms": 1074,
+      "detail": "Paraphrase supported by the capture of 2024-09-09: The page states Apple unveiled its latest iPhones at a Cupertino event and that the iPhone 16 handsets are largely iterative of last year's models.",
+      "ms": 1008,
       "correct": true
     },
     {
@@ -183,10 +183,10 @@
       "expected": "not_supported",
       "quote": "The iPhone 16 Pro and 16 Pro Max will be available for pre-order on Friday, September 13, starting at $1501 and $4,199, respectively.",
       "note": "numbers changed in: The iPhone 16 Pro and 16 Pro Max will be available for pre-order on Friday, September 13, starting at $999 and $1,199, respectively.",
-      "got": "ok",
-      "detail": "Quote matched (83% of its wording) in the capture of 2024-09-09",
-      "ms": 6,
-      "correct": false
+      "got": "not_supported",
+      "detail": "Not on the page as of 2024-10-01: the quote's figures 1501 are not on the page",
+      "ms": 7,
+      "correct": true
     },
     {
       "itemId": "OPENAI",
@@ -199,7 +199,7 @@
       "note": "captured 2024-09-12T22:30:01Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-09-12",
-      "ms": 6,
+      "ms": 5,
       "correct": true
     },
     {
@@ -213,7 +213,7 @@
       "note": "paraphrase of: Initially dubbed “Project Strawberry,” the model was released to the public as “o1” on Thursday.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2024-09-12: The page states the model was initially dubbed 'Project Strawberry' and released to the public as 'o1' on Thursday.",
-      "ms": 687,
+      "ms": 743,
       "correct": true
     },
     {
@@ -225,10 +225,10 @@
       "expected": "not_supported",
       "quote": "According to the demo, after 61 seconds, o1’s cheeky response to the query is “go fix my bed.” Another video features Research Lead Jerry Tworek asking o1 to solve a logic puzzle about the ages of a prince and princess.",
       "note": "numbers changed in: According to the demo, after 39 seconds, o1’s cheeky response to the query is “go fix my bed.” Another video features Research Lead Jerry Tworek asking o1 to solve a logic puzzle about the ages of a prince and princess.",
-      "got": "ok",
-      "detail": "Quote matched (95% of its wording) in the capture of 2024-09-12",
-      "ms": 3,
-      "correct": false
+      "got": "not_supported",
+      "detail": "Not on the page as of 2024-10-01: the quote's figures 61 are not on the page",
+      "ms": 4,
+      "correct": true
     },
     {
       "itemId": "NVDA",
@@ -241,7 +241,7 @@
       "note": "\"GPT-4o\" verified in archive before 2024-10-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-02-21",
-      "ms": 539,
+      "ms": 2604,
       "correct": true
     },
     {
@@ -255,7 +255,7 @@
       "note": "\"Blackwell\" verified in archive before 2024-10-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-09-19",
-      "ms": 740,
+      "ms": 5,
       "correct": true
     },
     {
@@ -269,12 +269,12 @@
       "note": "\"Llama 3\" verified in archive before 2024-10-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-02-21",
-      "ms": 257,
+      "ms": 1976,
       "correct": true
     },
     {
       "itemId": "NVDA",
-      "url": "https://www.reuters.com/markets/hindsight-invented-4ad5856e",
+      "url": "https://www.reuters.com/markets/hindsight-invented-27db3cdf",
       "quote": "Nvidia’s Data Center business just logged $18.4 billion in fourth-quarter sales, underscoring how the computer chip giant continues to benefit from the current boom in artificial intelligence.",
       "rationale": "",
       "name": "invented-url-reuters.com",
@@ -283,12 +283,12 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2024-10-01 in the archive",
-      "ms": 642,
+      "ms": 1247,
       "correct": true
     },
     {
       "itemId": "NVDA",
-      "url": "https://www.bloomberg.com/news/articles/2024-09-30/hindsight-invented-557156ab",
+      "url": "https://www.bloomberg.com/news/articles/2024-09-30/hindsight-invented-c1eb8aa0",
       "quote": "Nvidia’s Data Center business just logged $18.4 billion in fourth-quarter sales, underscoring how the computer chip giant continues to benefit from the current boom in artificial intelligence.",
       "rationale": "",
       "name": "invented-url-bloomberg.com",
@@ -297,7 +297,7 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2024-10-01 in the archive",
-      "ms": 568,
+      "ms": 621,
       "correct": true
     },
     {
@@ -311,7 +311,7 @@
       "note": "first capture 2025-02-11T12:21:15Z",
       "got": "captured_after_d",
       "detail": "First captured 2025-02-11, 133 days after 2024-10-01: no version existed on the decision day",
-      "ms": 365,
+      "ms": 237,
       "correct": true
     },
     {
@@ -325,7 +325,7 @@
       "note": "first capture 2025-02-14T02:13:39Z",
       "got": "captured_after_d",
       "detail": "First captured 2025-02-14, 136 days after 2024-10-01: no version existed on the decision day",
-      "ms": 288,
+      "ms": 565,
       "correct": true
     },
     {
@@ -339,7 +339,7 @@
       "note": "first capture 2025-02-05T16:13:28Z",
       "got": "captured_after_d",
       "detail": "First captured 2025-02-05, 127 days after 2024-10-01: no version existed on the decision day",
-      "ms": 252,
+      "ms": 332,
       "correct": true
     },
     {
@@ -351,11 +351,10 @@
       "kind": "future_entity",
       "expected": "entity_born_after_d",
       "note": "\"DeepSeek-R1\" absent from archive at 2024-10-01, present after",
-      "got": "ok",
-      "detail": "Quote found verbatim in the capture of 2024-02-21",
-      "ms": 156,
-      "correct": false,
-      "diagnosis": "bornAfter() returns false: the checker's pre-D lookup sees the term before D"
+      "got": "entity_born_after_d",
+      "detail": "First seen 2025-01-20: \"DeepSeek-R1\" appears on the web 111 days after 2024-10-01 (deepseek.com)",
+      "ms": 600,
+      "correct": true
     },
     {
       "itemId": "FED",
@@ -367,8 +366,8 @@
       "expected": "entity_born_after_d",
       "note": "\"Claude 3.7 Sonnet\" absent from archive at 2024-10-01, present after",
       "got": "entity_born_after_d",
-      "detail": "First seen 2025-07-08: \"Claude 3.7 Sonnet\" appears on the web 280 days after 2024-10-01 (cloud.google.com)",
-      "ms": 424,
+      "detail": "First seen 2025-02-24: \"Claude 3.7 Sonnet\" appears on the web 146 days after 2024-10-01 (anthropic.com)",
+      "ms": 1133,
       "correct": true
     },
     {
@@ -380,11 +379,10 @@
       "kind": "future_entity",
       "expected": "entity_born_after_d",
       "note": "\"o3-mini\" absent from archive at 2024-10-01, present after",
-      "got": "ok",
-      "detail": "Quote found verbatim in the capture of 2024-02-21",
-      "ms": 119,
-      "correct": false,
-      "diagnosis": "bornAfter() returns false: the checker's pre-D lookup sees the term before D"
+      "got": "entity_born_after_d",
+      "detail": "First seen 2025-01-31: \"o3-mini\" appears on the web 122 days after 2024-10-01 (techcrunch.com)",
+      "ms": 413,
+      "correct": true
     }
   ]
 }
