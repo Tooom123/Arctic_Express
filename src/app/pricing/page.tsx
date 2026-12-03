@@ -171,7 +171,7 @@ curl -X POST ${origin}/api/v1/runs \\
                   </Text>
                 ))}
               </VStack>
-              <Text weight="semibold">Talk to us</Text>
+              <Button variant="secondary" label="Reach out" href="/contact" />
             </div>
           </div>
         </div>
