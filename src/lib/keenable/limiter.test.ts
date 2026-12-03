@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { database } from "../cache";
 import { spawn } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -6,8 +7,14 @@ import { join } from "node:path";
 import { cooldown, reserveSlot } from "./limiter";
 
 describe("shared Keenable limiter", () => {
+  // never leave a far-future slot in the shared test DB: later requests in this run would wait for it
+  afterEach(() => {
+    database().prepare("DELETE FROM keenable_limiter").run();
+  });
   it("spaces slots by 1000/rps and a 429 cooldown delays everyone", () => {
-    const t = 1_000_000_000_000;
+    // the schedule is shared with every other test file in the run (same test DB, real requests reserve slots
+    // at Date.now()): start far beyond anything already scheduled, so the expectations are order-independent
+    const t = Date.now() + 10 * 365 * 86_400_000;
     const waits = [0, 1, 2, 3].map(() => reserveSlot(8, t));
     expect(waits).toEqual([0, 125, 250, 375]);
     cooldown(2000, t);
