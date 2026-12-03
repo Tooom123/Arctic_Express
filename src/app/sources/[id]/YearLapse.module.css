@@ -12,7 +12,12 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 640px;
+  max-width: 720px;
+}
+
+.title h1 {
+  font-size: 34px;
+  line-height: 1.15;
 }
 
 .stats {
@@ -111,8 +116,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--lime-3);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+  background: var(--color-text-primary);
   animation: pulse 1s ease-in-out infinite;
 }
 
@@ -156,7 +160,7 @@
   all: unset;
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-text-secondary);
   padding: 2px 4px;
@@ -193,16 +197,17 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 20px;
+  height: 22px;
   padding: 0 5px;
   border-radius: 5px;
-  font-size: 11px;
+  font-size: 13px;
+  color: var(--color-text-primary);
   overflow: hidden;
   transition: opacity 0.3s;
 }
 
 .chipUpcoming {
-  opacity: 0.32;
+  opacity: 0.45;
   box-shadow: inset 0 0 0 1px var(--color-border);
 }
 
@@ -211,22 +216,21 @@
 }
 
 .chipDone {
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
 [data-theme="dark"] .chipDone {
   background: rgba(255, 255, 255, 0.07);
 }
 
+/* the source score as a neutral bar: lime is kept for pages the agent found */
 .chipFill {
   position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--lime-3);
+  inset: auto auto 0 0;
+  height: 3px;
+  background: var(--color-text-primary);
   opacity: 0.55;
-}
-
-[data-theme="dark"] .chipFill {
-  opacity: 0.35;
 }
 
 .chipLabel {
@@ -262,8 +266,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--lime-3);
-  box-shadow: 0 0 0 2px var(--color-text-primary);
+  background: var(--color-text-primary);
 }
 
 .scrub {
@@ -288,10 +291,46 @@
   flex-wrap: wrap;
 }
 
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legendList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
 .legendItem {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+}
+
+.legendGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 16px;
+}
+
+.keyAsked {
+  height: 16px;
+  border-left: 1.5px dashed var(--color-text-primary);
+}
+
+.keyMainstream {
+  width: 2px;
+  height: 16px;
+  background: var(--color-text-primary);
 }
 
 .rows {
@@ -304,7 +343,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 92px 64px;
+  grid-template-columns: 220px minmax(0, 1fr) 100px 64px;
   align-items: center;
   gap: 16px;
   min-height: 40px;
@@ -328,8 +367,7 @@
   height: 7px;
   margin-right: 7px;
   border-radius: 50%;
-  background: var(--lime-3);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+  background: var(--color-text-primary);
   vertical-align: 1px;
 }
 
@@ -348,7 +386,7 @@
 }
 
 .meta {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -372,8 +410,8 @@
 .axisStart {
   position: absolute;
   left: 0;
-  bottom: -4px;
-  font-size: 10px;
+  bottom: -8px;
+  font-size: 12px;
   color: var(--color-text-secondary);
 }
 
@@ -381,7 +419,7 @@
   position: absolute;
   top: 3px;
   bottom: 3px;
-  border-left: 1px dashed var(--color-text-secondary);
+  border-left: 1.5px dashed var(--color-text-primary);
 }
 
 .mMark {
@@ -395,9 +433,9 @@
 
 .mLabel {
   position: absolute;
-  top: -3px;
+  top: -4px;
   left: 5px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -431,7 +469,7 @@
 }
 
 .opened {
-  background: var(--color-background-body);
+  background: var(--lime-1);
   box-shadow: inset 0 0 0 2px var(--color-text-primary);
   z-index: 2;
 }
@@ -446,7 +484,7 @@
   width: 7px;
   height: 7px;
   background: var(--color-text-secondary);
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 .placeDot.missed {
@@ -468,7 +506,7 @@
 }
 
 .small {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--color-text-secondary);
 }
 
@@ -503,4 +541,13 @@
   .row {
     transition: none;
   }
+}
+
+[data-theme="dark"] .chipDone {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .opened {
+  background: #2a3a12;
 }

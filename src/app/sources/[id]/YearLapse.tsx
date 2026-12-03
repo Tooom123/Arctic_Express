@@ -108,6 +108,7 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
   const focus = selected ?? autoMonth;
   const focusRows = timed.filter((t) => t.month === focus);
   const runLabel = [view.version != null ? `Version ${view.version}` : null, view.model ? modelDisplay(view.model) : null].filter(Boolean).join(" · ");
+  const trendCount = new Set(view.rows.map((r) => r.trendId)).size;
   const scope = view.kind === "year" ? "2024 in monthly steps" : view.split ? (SPLIT[view.split] ?? view.split) : null;
 
   return (
@@ -117,9 +118,14 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
           <Text type="supporting" color="secondary">
             Trend sources · recorded run <span className="mono">{view.runId}</span>
           </Text>
-          <Heading level={1}>Where was each 2024 trend discussed before it broke?</Heading>
+          <Heading level={1}>
+            Our research agent, sent back to {monthsWith.length === 1 ? "one month" : `${monthsWith.length} months`} of {YEAR}, searching for where {trendCount} trend{trendCount === 1 ? "" : "s"} started.
+          </Heading>
           <Text color="secondary">
-            {[runLabel, scope, `${s.questions} questions, each asked on the web as it was that day`].filter(Boolean).join(" · ")}
+            Each question is asked on the web as it was that day. It scores well when the agent finds the early pages that discussed the trend before it went mainstream.
+          </Text>
+          <Text type="supporting" color="secondary">
+            {[runLabel, scope, `${s.questions} questions`].filter(Boolean).join(" · ")}
           </Text>
           {totalTrends ? (
             <Text type="supporting" color="secondary">
@@ -188,6 +194,9 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
             </HStack>
           </div>
 
+          <Text type="supporting" color="secondary">
+            One chip per question, in the month it was asked. The bar and number are its source score out of 100. Click a month to see its questions.
+          </Text>
           <MonthGrid timed={timed} clock={clock} phaseOf={phaseOf} focus={focus} onFocus={setSelected} />
           <div className={css.scrub}>
             <Slider
@@ -213,20 +222,8 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
               <Text weight="semibold">
                 {MONTHS_LONG[focus]} {YEAR} · {focusRows.length} question{focusRows.length === 1 ? "" : "s"}
               </Text>
-              <HStack gap={3}>
-                {(["cited", "opened", "domain", "missed"] as const).map((k) => (
-                  <span key={k} className={css.legendItem}>
-                    <span className={`${css.dot} ${css[k]}`} aria-hidden />
-                    <Text type="supporting" color="secondary">
-                      {STATE_LABEL[k]}
-                    </Text>
-                  </span>
-                ))}
-              </HStack>
             </div>
-            <Text type="supporting" color="secondary">
-              Each row: the right places for that trend, by capture date, up to the day it went mainstream (M). The dashed line is the day the question was asked.
-            </Text>
+            <Legend />
             <ol className={css.rows}>
               {focusRows.map((t) => (
                 <TrendRow key={`${t.row.trendId}-${t.row.d}`} row={t.row} p={phaseOf(t)} />
@@ -308,6 +305,45 @@ function MonthGrid({ timed, clock, phaseOf, focus, onFocus }: { timed: Timed[]; 
         );
       })}
       <span className={css.playhead} style={{ left: `${monthX(clock) * 100}%` }} aria-hidden />
+    </div>
+  );
+}
+
+/** Plain-words key for the rows below: what each mark on a trend's line means. */
+function Legend() {
+  const dots: [string, string][] = [
+    ["cited", "found and cited by the agent"],
+    ["opened", "found: opened, not cited"],
+    ["domain", "same site only"],
+    ["missed", "missed"],
+  ];
+  return (
+    <div className={css.legend} aria-label="Legend">
+      <Text type="supporting" color="secondary">
+        Each row is one trend. Every mark on its line is an early page that discussed it, placed by date:
+      </Text>
+      <ul className={css.legendList}>
+        {dots.map(([k, label]) => (
+          <li key={k} className={css.legendItem}>
+            <span className={css.legendGlyph} aria-hidden>
+              <span className={`${css.dot} ${css[k]}`} />
+            </span>
+            {label}
+          </li>
+        ))}
+        <li className={css.legendItem}>
+          <span className={css.legendGlyph} aria-hidden>
+            <span className={css.keyAsked} />
+          </span>
+          day the question was asked
+        </li>
+        <li className={css.legendItem}>
+          <span className={css.legendGlyph} aria-hidden>
+            <span className={css.keyMainstream} />
+          </span>
+          M = the day the trend went mainstream
+        </li>
+      </ul>
     </div>
   );
 }
