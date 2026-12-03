@@ -136,7 +136,9 @@
 
 /* Headline figures: huge, one short label each; the "So far" row has no lime card */
 .big {
-  font-size: clamp(48px, 5.6vw, 72px);
+  /* scales with the column count so "260/260" fits a quarter-width card */
+  font-size: clamp(36px, calc(14vw / var(--cols, 3)), 72px);
+  white-space: nowrap;
 }
 
 .plain .stat:first-child {
