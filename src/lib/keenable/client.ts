@@ -123,7 +123,11 @@ export function timeMachineSearch(
   opts: Options = {},
 ) {
   z.iso.datetime({ offset: true }).parse(asOf);
-  z.number().int().min(1).max(50).parse(opts.maxResults ?? 10);
+  z.number()
+    .int()
+    .min(1)
+    .max(50)
+    .parse(opts.maxResults ?? 10);
   return pages(
     "time-machine/search",
     { query, as_of: asOf, max_results: opts.maxResults },
