@@ -98,11 +98,62 @@ export const createCheckout = (pack: PackId) =>
 
 export const verifyCertificateUrl = (runId: string) => `/api/v1/certificates/${encodeURIComponent(runId)}`;
 
-/** Unwraps an SSE payload: accepts `{type, data}` envelopes or the bare object. */
-export function parseSseData(raw: string): unknown {
+// ---------- Launching runs and autopilot sessions from the UI ----------
+
+export const AGENT_ID_STORAGE = "hindsight_agent_id";
+
+export function getAgentId(): string {
+  if (typeof window === "undefined") return "demo";
   try {
-    return JSON.parse(raw);
+    return window.localStorage.getItem(AGENT_ID_STORAGE) || "demo";
   } catch {
-    return null;
+    return "demo";
   }
+}
+
+export function setAgentId(id: string | null): void {
+  if (typeof window === "undefined") return;
+  if (id && id.trim()) window.localStorage.setItem(AGENT_ID_STORAGE, id.trim());
+  else window.localStorage.removeItem(AGENT_ID_STORAGE);
+}
+
+function newKey(prefix: string): string {
+  const r =
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  return `${prefix}-${r}`;
+}
+
+/** POST /api/v1/runs → 202 { runId } | 402 PaymentRequired (body has checkout_url). */
+export const startRun = (benchmarkId: string, kind: "dev" | "holdout" = "dev") =>
+  apiFetch<{ runId: string; reserved?: number }>("/api/v1/runs", {
+    method: "POST",
+    body: JSON.stringify({
+      benchmarkId,
+      kind,
+      agent: { mode: "hosted", agentId: getAgentId() },
+      idempotencyKey: newKey("ui"),
+    }),
+  });
+
+/** POST /api/v1/autopilot → 202 { session } (or { sessionId }). */
+export async function startAutopilot(
+  benchmarkId: string,
+  opts: { maxIterations?: number; parallelBranches?: number } = {},
+): Promise<ApiResult<{ id: string }>> {
+  const r = await apiFetch<{ session?: AutopilotSession; sessionId?: string }>("/api/v1/autopilot", {
+    method: "POST",
+    body: JSON.stringify({ agentId: getAgentId(), benchmarkId, ...opts }),
+  });
+  if (!r.ok) return r;
+  const id = r.data?.session?.id ?? r.data?.sessionId;
+  return id ? { ok: true, data: { id }, status: r.status } : { ok: false, status: r.status, error: "no_session_id" };
+}
+
+/** Extracts the checkout_url of a 402 body, if any. */
+export function checkoutUrlOf(body: unknown): string | null {
+  return body && typeof body === "object" && "checkout_url" in body
+    ? String((body as { checkout_url: unknown }).checkout_url)
+    : null;
 }

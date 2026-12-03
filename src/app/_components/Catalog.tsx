@@ -7,6 +7,7 @@ import { AUDIENCE, SAMPLE_BENCHMARKS } from "../_fixtures/benchmarks";
 import { getBenchmarks } from "../_lib/api";
 import { int, stepsInPeriod } from "../_lib/format";
 import type { DataSource } from "../_lib/useRunStream";
+import { LaunchButton } from "./LaunchButton";
 import { SourceBadge } from "./SourceBadge";
 
 const KIND_LABEL: Record<Benchmark["kind"], string> = {
@@ -61,9 +62,12 @@ function BenchCard({ b }: { b: Benchmark }) {
         )}
       </div>
       {live ? (
-        <Link className="btn primary" href="/runs/demo">
-          Watch a run →
-        </Link>
+        <div className="grid" style={{ gridTemplateColumns: "1fr", gap: 8 }}>
+          <LaunchButton what="run" benchmarkId={b.id} label={`Start a dev run · ${int(devCost)} credits`} primary />
+          <Link className="btn" href="/runs/demo">
+            Watch the demo
+          </Link>
+        </div>
       ) : (
         <button className="btn" disabled>
           Coming next

@@ -63,7 +63,8 @@ export function stepsInPeriod(from: string, to: string, stepDays: number): numbe
   const a = Date.parse(`${from}T00:00:00Z`);
   const b = Date.parse(`${to}T00:00:00Z`);
   if (!Number.isFinite(a) || !Number.isFinite(b) || stepDays <= 0) return 0;
-  return Math.floor((b - a) / (stepDays * 86400000)) + 1;
+  // the last date of a period is the final mark, not a decision step (mini: 4 steps, markets: 13)
+  return Math.floor((b - a) / (stepDays * 86400000));
 }
 
 export function addDays(d: string, n: number): string {

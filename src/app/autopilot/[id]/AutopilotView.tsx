@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { AutopilotIteration, AutopilotSession, Report } from "@/contracts/types";
 import { MiniLines } from "../../_components/EquityChart";
+import { LaunchButton } from "../../_components/LaunchButton";
 import { SourceBadge } from "../../_components/SourceBadge";
 import { SAMPLE_CONFIG_PATCHES, sampleAutopilot } from "../../_fixtures/autopilot";
 import { SAMPLE_BENCHMARKS } from "../../_fixtures/benchmarks";
@@ -207,6 +208,8 @@ export function AutopilotView({ id }: { id: string }) {
             Replay
           </button>
         )}
+        <LaunchButton what="autopilot" benchmarkId="mini" label="New autopilot on Mini" />
+
       </div>
 
       <section className="grid" style={{ gridTemplateColumns: "minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)", marginBottom: 18 }}>

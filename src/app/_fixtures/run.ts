@@ -101,7 +101,7 @@ export function makeSampleRun(opts: SampleRunOptions): SampleRun {
   const provenHitRate = opts.provenHitRate ?? 0.56;
   const period = kind === "dev" ? benchmark.dev : benchmark.holdout;
   const steps: string[] = [];
-  for (let d = period.from; d <= period.to; d = addDays(d, benchmark.stepDays)) steps.push(d);
+  for (let d = period.from; addDays(d, benchmark.stepDays) <= period.to; d = addDays(d, benchmark.stepDays)) steps.push(d);
   const items = benchmark.universe;
   const N = items.length;
   const created = "2026-12-03T10:41:00.000Z";

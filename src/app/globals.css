@@ -795,6 +795,7 @@ svg .end-label {
   margin: 0;
 }
 .bench .price {
+  white-space: nowrap;
   font-size: 28px;
   font-weight: 800;
 }

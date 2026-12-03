@@ -8,9 +8,11 @@ import {
   type PackId,
   type WalletEntry,
   createCheckout,
+  getAgentId,
   getApiKey,
   getBalance,
   getWalletEntries,
+  setAgentId,
   setApiKey,
 } from "../_lib/api";
 import { dateTime, int } from "../_lib/format";
@@ -25,6 +27,11 @@ export function WalletView() {
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState<PackId | null>(null);
   const [banner, setBanner] = useState<string | null>(null);
+  const [agentInput, setAgentInput] = useState("");
+  useEffect(() => {
+    const a = getAgentId();
+    setAgentInput(a === "demo" ? "" : a);
+  }, []);
 
   const load = useCallback(async () => {
     const k = getApiKey();
@@ -148,6 +155,18 @@ export function WalletView() {
                 Forget
               </button>
             )}
+          </div>
+          <div className="row" style={{ marginTop: 10 }}>
+            <span className="muted" style={{ fontSize: 13, whiteSpace: "nowrap" }}>
+              Hosted agent id
+            </span>
+            <input
+              className="input"
+              placeholder="demo"
+              value={agentInput}
+              onChange={(e) => setAgentInput(e.target.value)}
+              onBlur={() => setAgentId(agentInput)}
+            />
           </div>
           {note && (
             <div className="warn" style={{ fontSize: 13, marginTop: 10 }}>
