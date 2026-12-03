@@ -2,17 +2,17 @@
 
 Targeted questions: "As of D, where is <trend> being discussed? Cite the best, earliest sources", D = mainstream date − 14 days, web as of D only (Keenable Time Machine). Source score = 100 × (0.4 × earliness-weighted recall [0.2 seen + 0.3 opened + 0.5 cited] + 0.3 × precision + 0.3 × lead-time score). Each version: 1 run (lineage sources) + reruns (lineage sources-noise) on the design trends, live, temperature 0, deepseek-4-1-flash-1017; then the same configs on held-out trends never used to design the fixes (1 run + reruns each). The best version is picked on dev, then tested on held-out. A question that fails on the platform side (network, timeout, 429/5xx) is replayed up to 2 times: from v4 dev on and in every held-out run (v1–v3 dev runs predate it; their failed questions score near 0).
 
-Dataset: 188 trends of 2024 (124 exploded, 64 faded), 4098 right places (`data/benchmarks/trend-sources/`).
+Dataset: 244 trends of 2024 (157 exploded, 87 faded), 5233 right places (`data/benchmarks/trend-sources/`).
 
 | Version | Change | Why (diagnosis) | Dev source score mean ± 95% CI (n runs) | Held-out source score mean ± 95% CI (n runs) | Held-out recall seen / opened / cited | Held-out precision | Held-out median lead | Held-out invented | Held-out failed questions (after retries) | Cost per held-out run |
 |---|---|---|---|---|---|---|---|---|---|---|
-| v1 | naive research agent | starting point | 52.88 ± 2.16 (4) | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| v1 | naive research agent | starting point | 52.88 ± 2.16 (4) | 57.57 ± 7.82 (3) | 0.35 / 0.08 / 0.26 | 0.97 | 136 d | 0 | 0 (0 retried) | $0.03 |
 | v2 | dated queries + niche communities | v1 diagnosis: queries without dates surface late mainstream coverage; no query targets the communities (Reddit, Hacker News, forums, GitHub, Discord, Steam) where trends start | 51 ± 3.81 (4) | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | v3 | + open the results, follow links from the earliest pages, cite the earliest | v1/v2 diagnosis: right places seen in search results but never opened; citations are the most recent pages, not the earliest | 54.45 ± 4.37 (4) | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | v4 | + grounded citations (agent drops any URL it never saw) | v2/v3 dev diagnosis: asked for niche communities, the agent cites community hubs from memory (reddit.com/r/Palworld, steamcommunity.com/app/…) that no search returned: 5 invented URLs per v2 dev run; a prompt rule alone does not stop it | 62.85 ± 1.65 (4) | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 
 v2 was rejected on dev (mean 51 < v1's 52.88) and not taken to held-out; its diagnosis motivated the next version.
 
-Runs: v1: dev `src_20261203_3dee485c` 53, `src_20261203_9817b6b1` 51.3, `src_20261203_dc5bd7fe` 54.6, `src_20261203_e2aa09d5` 52.6 · v2: dev `src_20261203_0145c7f0` 51.5, `src_20261203_80d9fff4` 53.6, `src_20261203_baf34a4b` 51.1, `src_20261203_cd3ea7a3` 47.8 · v3: dev `src_20261203_0c5356e2` 57.9, `src_20261203_bf6b0463` 55.4, `src_20261203_d5bd3819` 52.5, `src_20261203_ed71e6ce` 52 · v4: dev `src_20261203_4461954f` 61.3, `src_20261203_a050cc6f` 63.3, `src_20261203_ad712705` 63.3, `src_20261203_e9e6aa24` 63.5
+Runs: v1: dev `src_20261203_3dee485c` 53, `src_20261203_9817b6b1` 51.3, `src_20261203_dc5bd7fe` 54.6, `src_20261203_e2aa09d5` 52.6; held-out `src_20261203_014958ab` 54.4, `src_20261203_64de869f` 57.6, `src_20261203_b79c6e4c` 60.7 · v2: dev `src_20261203_0145c7f0` 51.5, `src_20261203_80d9fff4` 53.6, `src_20261203_baf34a4b` 51.1, `src_20261203_cd3ea7a3` 47.8 · v3: dev `src_20261203_0c5356e2` 57.9, `src_20261203_bf6b0463` 55.4, `src_20261203_d5bd3819` 52.5, `src_20261203_ed71e6ce` 52 · v4: dev `src_20261203_4461954f` 61.3, `src_20261203_a050cc6f` 63.3, `src_20261203_ad712705` 63.3, `src_20261203_e9e6aa24` 63.5
 
 **Significance (dev)**: v1 vs v4, 4 vs 4 live runs on the design trends: Δ 9.97 points, exact permutation p = 0.03 → **significant at 5%**.

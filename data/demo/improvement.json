@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-03T13:51:22.717Z",
+ "generatedAt": "2026-12-03T13:57:57.627Z",
  "benchmark": "trend-sources: does a research agent find the right places to spot a trend early?",
  "method": "Targeted questions: \"As of D, where is <trend> being discussed? Cite the best, earliest sources\", D = mainstream date − 14 days, web as of D only (Keenable Time Machine). Source score = 100 × (0.4 × earliness-weighted recall [0.2 seen + 0.3 opened + 0.5 cited] + 0.3 × precision + 0.3 × lead-time score). Each version: 1 run (lineage sources) + reruns (lineage sources-noise) on the design trends, live, temperature 0, deepseek-4-1-flash-1017; then the same configs on held-out trends never used to design the fixes (1 run + reruns each). The best version is picked on dev, then tested on held-out. A question that fails on the platform side (network, timeout, 429/5xx) is replayed up to 2 times: from v4 dev on and in every held-out run (v1–v3 dev runs predate it; their failed questions score near 0).",
  "dataset": {
-  "trends": 188,
-  "exploded": 124,
-  "faded": 64,
-  "places": 4098
+  "trends": 244,
+  "exploded": 157,
+  "faded": 87,
+  "places": 5233
  },
  "rows": [
   {
@@ -46,7 +46,92 @@
     "invented": 3,
     "costUsdPerRun": 0.07
    },
-   "heldout": null
+   "heldout": {
+    "n": 3,
+    "runs": [
+     {
+      "runId": "src_20261203_014958ab",
+      "lineage": "sources-noise",
+      "sourceScore": 54.4
+     },
+     {
+      "runId": "src_20261203_64de869f",
+      "lineage": "sources-noise",
+      "sourceScore": 57.6
+     },
+     {
+      "runId": "src_20261203_b79c6e4c",
+      "lineage": "sources",
+      "sourceScore": 60.7
+     }
+    ],
+    "questionsPerRun": 10,
+    "sourceScoreMean": 57.57,
+    "sourceScoreSd": 3.15,
+    "sourceScoreCi95": 7.82,
+    "recallSeen": 0.35,
+    "recallOpened": 0.08,
+    "recallCited": 0.26,
+    "weightedRecall": 0.22,
+    "precision": 0.97,
+    "leadDaysMedian": 136,
+    "invented": 0,
+    "errors": 0,
+    "infraRetried": 0,
+    "costUsdPerRun": 0.03,
+    "perTrend": [
+     {
+      "trendId": "vision-pro",
+      "sourceScoreMean": 45.67,
+      "runs": 3
+     },
+     {
+      "trendId": "bluesky",
+      "sourceScoreMean": 67.33,
+      "runs": 3
+     },
+     {
+      "trendId": "black-myth-wukong",
+      "sourceScoreMean": 60,
+      "runs": 3
+     },
+     {
+      "trendId": "deadlock",
+      "sourceScoreMean": 49,
+      "runs": 3
+     },
+     {
+      "trendId": "manor-lords",
+      "sourceScoreMean": 67,
+      "runs": 3
+     },
+     {
+      "trendId": "enshrouded",
+      "sourceScoreMean": 60.67,
+      "runs": 3
+     },
+     {
+      "trendId": "chappell-roan",
+      "sourceScoreMean": 60.33,
+      "runs": 3
+     },
+     {
+      "trendId": "not-like-us",
+      "sourceScoreMean": 34.33,
+      "runs": 3
+     },
+     {
+      "trendId": "moo-deng",
+      "sourceScoreMean": 72,
+      "runs": 3
+     },
+     {
+      "trendId": "the-bear",
+      "sourceScoreMean": 59.33,
+      "runs": 3
+     }
+    ]
+   }
   },
   {
    "version": 2,
@@ -172,7 +257,8 @@
    "deltaMean": 9.97,
    "pExactPermutation": 0.03,
    "significantAt05": true
-  }
+  },
+  "heldoutVsV1": []
  },
  "series": [
   {
@@ -187,10 +273,14 @@
     54.6,
     52.6
    ],
-   "heldoutMean": null,
-   "heldoutCiLow": null,
-   "heldoutCiHigh": null,
-   "heldoutScores": []
+   "heldoutMean": 57.57,
+   "heldoutCiLow": 49.75,
+   "heldoutCiHigh": 65.39,
+   "heldoutScores": [
+    54.4,
+    57.6,
+    60.7
+   ]
   },
   {
    "version": "v2",

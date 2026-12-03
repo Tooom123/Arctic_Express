@@ -31,7 +31,8 @@ const { values: a } = parseArgs({
     reruns: { type: "string", default: "3" },
     versions: { type: "string", default: "1,2,3,4" },
     design: { type: "string", default: "14" }, // design trends per dev run (quota)
-    rpm: { type: "string", default: "55" }, // Verda requests / minute for this process (split it when phases run in parallel)
+    rpm: { type: "string", default: "55" },
+    conc: { type: "string", default: "8" }, // scale phase: questions in flight per version // Verda requests / minute for this process (split it when phases run in parallel)
   },
 });
 // live calls only (no LLM cache), temperature 0, and ≤ 55 requests / minute: the Verda quota is shared with other tracks
@@ -286,7 +287,7 @@ interface RunFile {
   runId: string;
   version: number;
   lineage: "sources" | "sources-noise";
-  split: "design" | "heldout";
+  split: "design" | "heldout" | "scale";
   model: string;
   temperature: number;
   startedAt: string;
@@ -295,12 +296,15 @@ interface RunFile {
   summary: { questions: number; sourceScore: number; weightedRecall: number; precision: number; leadDaysMedian: number | null; invented: number; costUsd: number; llmCalls: number; errors: number };
 }
 
-async function playRun(v: Version, trends: Trend[], places: Place[], lineage: RunFile["lineage"], split: RunFile["split"]): Promise<RunFile> {
+async function playRun(v: Version, trends: Trend[], places: Place[], lineage: RunFile["lineage"], split: RunFile["split"], conc = 4, atOf?: (t: Trend) => { d: string; m: string }): Promise<RunFile> {
   const t0 = Date.now();
   const runId = `src_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}_${randomBytes(4).toString("hex")}`;
   const questions: QuestionRun[] = [];
   // 4 questions at a time: keeps the shared Verda quota fair
-  for (let i = 0; i < trends.length; i += 4) questions.push(...(await Promise.all(trends.slice(i, i + 4).map((t) => askQuestion(v, t, places)))));
+  for (let i = 0; i < trends.length; i += conc) {
+    questions.push(...(await Promise.all(trends.slice(i, i + conc).map((t) => askQuestion(v, t, places, atOf?.(t))))));
+    if (split === "scale") console.log(`    v${v.version} scale ${questions.length}/${trends.length}`);
+  }
   const mean = (xs: number[]) => xs.reduce((s, x) => s + x, 0) / Math.max(1, xs.length);
   const leads = questions.map((q) => q.score.leadDays).filter((x): x is number => x != null).sort((x, y) => x - y);
   const r: RunFile = {
@@ -339,8 +343,16 @@ async function playRun(v: Version, trends: Trend[], places: Place[], lineage: Ru
   return r;
 }
 
+/** The improvement loop uses the core 2024 set only (built and sample-checked by HARNESS); shards (SOURCES: 2023, 2025, extra topics) are not part of it. */
+function coreIds(): Set<string> {
+  const raw = JSON.parse(readFileSync(join(DATA, "trends.json"), "utf8")) as { trends: { id: string }[] } | { id: string }[];
+  return new Set((Array.isArray(raw) ? raw : raw.trends).map((t) => t.id));
+}
+
 function splits() {
-  const { trends, places } = load();
+  const { trends: all, places } = load();
+  const core = coreIds();
+  const trends = all.filter((t) => core.has(t.id));
   const exploded = trends.filter((t) => t.outcome === "exploded" && t.mainstreamDate && places.some((p) => p.trendId === t.id && p.capturedAt < `${addDays(t.mainstreamDate!, -LEAD_DAYS)}T00:00:00Z`));
   const design = exploded.filter((t) => !isHeldOut(t.id)).slice(0, Number(a.design));
   const heldout = exploded.filter((t) => isHeldOut(t.id));
@@ -353,6 +365,24 @@ async function dev() {
   const { design, places } = splits();
   console.log(`[sources] design trends (${design.length}): ${design.map((t) => t.id).join(", ")}`);
   for (const v of versionsToRun()) await Promise.all([playRun(v, design, places, "sources", "design"), ...Array.from({ length: Number(a.reruns) }, () => playRun(v, design, places, "sources-noise", "design"))]);
+}
+
+/** Scale evaluation: every trend (core + shards) not used to design the fixes, with at least one right place before D; one live run per version, versions in parallel, paired per trend. */
+function scaleSet() {
+  const { trends, places } = load();
+  const design = new Set(splits().design.map((t) => t.id));
+  const at = (t: Trend) => {
+    const m = t.mainstreamDate ?? (t as unknown as { referenceDate: string }).referenceDate;
+    return { m, d: addDays(m, -LEAD_DAYS) };
+  };
+  const set = trends.filter((t) => !design.has(t.id) && places.some((p) => p.trendId === t.id && p.capturedAt < `${at(t).d}T00:00:00Z`));
+  return { set, places, at };
+}
+
+async function scale() {
+  const { set, places, at } = scaleSet();
+  console.log(`[sources] scale evaluation: ${set.length} trends (not used for design), versions ${a.versions}`);
+  await Promise.all(versionsToRun().map((v) => playRun(v, set, places, "sources", "scale", Number(a.conc), at)));
 }
 
 async function heldout() {
@@ -474,6 +504,20 @@ function report() {
     }
     significance = sig;
   }
+  // every version with held-out runs vs v1: paired sign-flip on per-trend means (the same held-out trends for all)
+  const heldoutVsV1 = !v1?.heldout
+    ? []
+    : rows
+        .filter((r) => r.version > 1 && r.heldout)
+        .map((r) => {
+          const by = new Map(v1.heldout!.perTrend.map((q) => [q.trendId, q.sourceScoreMean]));
+          const diffs = r.heldout!.perTrend.filter((q) => by.has(q.trendId)).map((q) => q.sourceScoreMean - by.get(q.trendId)!);
+          const p = pairedP(diffs);
+          return { version: r.version, trends: diffs.length, runs: `${v1.heldout!.n} vs ${r.heldout!.n}`, deltaMean: r2(r.heldout!.sourceScoreMean - v1.heldout!.sourceScoreMean), trendsBetter: diffs.filter((d) => d > 0).length, trendsWorse: diffs.filter((d) => d < 0).length, pPairedSignFlip: Math.round(p * 1000) / 1000, significantAt05: p < 0.05 };
+        });
+  if (significance) significance.heldoutVsV1 = heldoutVsV1;
+  {
+  }
   const { trends: dsTrends, places } = load();
   const ds = { trends: dsTrends };
   const out = {
@@ -498,6 +542,10 @@ function report() {
     const s = significance as { dev: { compared: string; deltaMean: number; pExactPermutation: number; significantAt05: boolean }; heldout?: { compared: string; deltaMean: number; pPairedSignFlip: number; trendsBetter: number; trendsWorse: number; pRunMeansPermutation: number; runMeansNote: string; significantAt05: boolean } };
     md.push("", `**Significance (dev)**: ${s.dev.compared}: Δ ${s.dev.deltaMean} points, exact permutation p = ${s.dev.pExactPermutation} → **${s.dev.significantAt05 ? "significant at 5%" : "not significant at 5%"}**.`);
     if (s.heldout) md.push("", `**Significance (held-out, the verdict)**: ${s.heldout.compared}: Δ ${s.heldout.deltaMean} points; better on ${s.heldout.trendsBetter} trends, worse on ${s.heldout.trendsWorse}; paired sign-flip p = ${s.heldout.pPairedSignFlip} → **${s.heldout.significantAt05 ? "significant at 5%" : "not significant at 5%"}**. Run means: permutation p = ${s.heldout.pRunMeansPermutation} (${s.heldout.runMeansNote}).`);
+  }
+  if (heldoutVsV1.length) {
+    md.push("", "**Held-out, every version vs v1** (paired sign-flip on per-trend mean scores, same unseen trends):", "", "| Version | Δ vs v1 (points) | Trends better / worse | p | Verdict |", "|---|---|---|---|---|");
+    for (const h of heldoutVsV1) md.push(`| v${h.version} | ${h.deltaMean > 0 ? "+" : ""}${h.deltaMean} | ${h.trendsBetter} / ${h.trendsWorse} of ${h.trends} | ${h.pPairedSignFlip} | ${h.significantAt05 ? "significant at 5%" : "not significant at 5%"} |`);
   }
   writeFileSync("data/demo/IMPROVEMENT.md", md.join("\n") + "\n");
   console.log(md.join("\n"));
@@ -526,7 +574,8 @@ export function yearPlan(trends: Trend[], year = 2024): { steps: string[]; bySte
 
 async function yearRun() {
   const { trends, places } = load();
-  const plan = yearPlan(trends.filter((t) => ((t as unknown as { referenceDate?: string }).referenceDate ?? t.mainstreamDate ?? "").startsWith("2024")));
+  const core = coreIds();
+  const plan = yearPlan(trends.filter((t) => core.has(t.id)).filter((t) => ((t as unknown as { referenceDate?: string }).referenceDate ?? t.mainstreamDate ?? "").startsWith("2024")));
   for (const v of versionsToRun()) {
     const runId = `src_year_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}_${randomBytes(4).toString("hex")}`;
     const t0 = Date.now();
@@ -577,6 +626,7 @@ async function yearRun() {
 
 async function main() {
   if (a.phase === "year") await yearRun();
+  if (a.phase === "scale") await scale();
   if (a.phase === "dev") await dev();
   else if (a.phase === "heldout") await heldout();
   report();

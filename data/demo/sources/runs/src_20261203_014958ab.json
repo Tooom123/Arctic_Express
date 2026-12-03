@@ -1,0 +1,1231 @@
+{
+ "runId": "src_20261203_014958ab",
+ "version": 1,
+ "lineage": "sources-noise",
+ "split": "heldout",
+ "model": "deepseek-4-1-flash-1017",
+ "temperature": 0,
+ "startedAt": "2026-12-03T13:53:06.292Z",
+ "wallMs": 194215,
+ "questions": [
+  {
+   "trendId": "vision-pro",
+   "d": "2024-01-14",
+   "m": "2024-01-28",
+   "queries": [
+    "Apple Vision Pro pre-order discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Apple Vision Pro pre-order discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+      "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+      "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+      "https://imore.com/vision-pro/new-app-store-update-gets-users-ready-for-apple-vision-pro-orders-prepare-for-pre-order-section-found-and-you-need-to-scan-your-face-before-ordering",
+      "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+      "https://pcmag.com/news/buying-an-apple-vision-pro-requires-an-iphone-or-ipad-for-face-scans",
+      "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+      "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+      "https://independent.co.uk/tech/apple-vision-pro-launch-release-b2477845.html",
+      "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss"
+     ],
+     "at": "2026-12-03T13:53:07.956Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html"
+     },
+     "returned": 1,
+     "urls": [
+      "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html"
+     ],
+     "at": "2026-12-03T13:53:09.431Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 8
+     },
+     "returned": 8,
+     "at": "2026-12-03T13:54:09.463Z"
+    }
+   ],
+   "cited": [
+    "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+    "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+    "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+    "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+    "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+    "https://imore.com/vision-pro/new-app-store-update-gets-users-ready-for-apple-vision-pro-orders-prepare-for-pre-order-section-found-and-you-need-to-scan-your-face-before-ordering",
+    "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+    "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.183,
+    "recallOpened": 0.041,
+    "recallCited": 0.183,
+    "weightedRecall": 0.14,
+    "cited": 8,
+    "validCited": 8,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 19,
+    "leadScore": 0.106,
+    "sourceScore": 39,
+    "newValid": [
+     "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+     "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+     "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+     "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+     "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+     "https://imore.com/vision-pro/new-app-store-update-gets-users-ready-for-apple-vision-pro-orders-prepare-for-pre-order-section-found-and-you-need-to-scan-your-face-before-ordering",
+     "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+     "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00061545,
+   "keenableUsd": 0,
+   "seen": [
+    "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+    "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+    "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+    "https://imore.com/vision-pro/new-app-store-update-gets-users-ready-for-apple-vision-pro-orders-prepare-for-pre-order-section-found-and-you-need-to-scan-your-face-before-ordering",
+    "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+    "https://pcmag.com/news/buying-an-apple-vision-pro-requires-an-iphone-or-ipad-for-face-scans",
+    "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+    "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+    "https://independent.co.uk/tech/apple-vision-pro-launch-release-b2477845.html",
+    "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss"
+   ],
+   "opened": [
+    "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html"
+   ],
+   "truthUrls": [
+    "https://techcrunch.com/2023/06/05/apple-headset",
+    "https://arstechnica.com/gadgets/2023/06/apple-reveals-reality-pro-a-ar-vr-headset-unlike-any-other",
+    "https://9to5mac.com/2023/06/05/apple-vision-pro",
+    "https://theguardian.com/technology/2023/jun/05/apple-vision-pro-ar-headset-revealed-worldwide-developers-conference",
+    "https://cnet.com/tech/computing/the-tech-inside-apples-vision-pro-ar-headset-m2-chip-4k-displays",
+    "https://techcrunch.com/2023/06/05/the-apple-vision-pro-features-an-m2-chip-a-ton-of-sensors-and-a-new-r1-chip",
+    "https://macworld.com/article/1940428/apple-vision-pro-design-features-specs-price-release-date.html",
+    "https://gamesradar.com/apple-vision-pro-is-real-but-even-vr-enthusiasts-are-balking-at-a-dollar3500-snorkel",
+    "https://wired.com/story/apple-vision-pro-hands-on-demo",
+    "https://9to5mac.com/2023/06/05/hands-on-apple-vision-pro-mixed-reality-headset",
+    "https://cnbc.com/2023/06/06/apple-vision-pro-hands-on-first-impressions-from-wwdc-2023.html",
+    "https://arstechnica.com/gadgets/2023/06/hands-on-with-apple-vision-pro-this-is-not-a-vr-headset",
+    "https://theverge.com/23752959/apple-vision-pro-headset-hands-on-demo-impressions",
+    "https://9to5mac.com/2023/06/21/vision-pro-features",
+    "https://9to5mac.com/2023/06/21/apple-releases-visionos-sdk-for-creating-vision-pro-apps-dev-kit-applications-opening-soon",
+    "https://arstechnica.com/gadgets/2023/06/apple-makes-visionos-sdk-available-to-developers-starting-today",
+    "https://macworld.com/article/1983173/got-a-quest-pro-you-can-try-out-the-apple-vision-pro-ui.html",
+    "https://cnbc.com/2023/07/24/apple-vision-pro-headset-applications-open-for-developers.html",
+    "https://9to5mac.com/2023/07/27/vision-pro-dev-kits-leaking-rules",
+    "https://mjtsai.com/blog/2023/06/05/apple-vision-pro",
+    "https://macrumors.com/2023/06/05/apple-reveals-vision-pro-headset",
+    "https://multicore.blog/p/apples-vision",
+    "https://news.ycombinator.com/item?id=36201593",
+    "https://forums.macrumors.com/forums/apple-vision-pro.209",
+    "https://reddit.com/r/technology/comments/1439n76/apples_vision_pro_is_a_3500_ticket_to_nowhere_a"
+   ]
+  },
+  {
+   "trendId": "bluesky",
+   "d": "2024-09-27",
+   "m": "2024-10-11",
+   "queries": [
+    "Bluesky social"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Bluesky social"
+     },
+     "returned": 10,
+     "urls": [
+      "https://en.wikipedia.org/wiki/Bluesky_(protocol)",
+      "https://techcrunch.com/2023/07/24/what-is-bluesky-everything-to-know-about-the-app-trying-to-replace-twitter",
+      "https://blog.hootsuite.com/what-is-bluesky",
+      "https://theconversation.com/what-is-bluesky-and-hows-it-different-to-twitter-205995",
+      "https://nbcnews.com/tech/tech-news/bluesky-social-twitter-rival-jack-dorsey-what-to-know-rcna81972",
+      "https://techcrunch.com/2024/02/06/bluesky-is-now-open-for-anyone-to-join",
+      "https://bsky.social/about",
+      "https://tomsguide.com/news/bluesky-twitter-alternative",
+      "https://abcnews.go.com/Technology/wireStory/bluesky-social-network-championed-jack-dorsey-opens-sign-107006105",
+      "https://esafety.gov.au/key-topics/esafety-guide/bluesky"
+     ],
+     "at": "2026-12-03T13:53:08.661Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://en.wikipedia.org/wiki/Bluesky_(protocol)"
+     },
+     "returned": 1,
+     "urls": [
+      "https://en.wikipedia.org/wiki/Bluesky_(protocol)"
+     ],
+     "at": "2026-12-03T13:53:09.393Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T13:53:12.762Z"
+    }
+   ],
+   "cited": [
+    "https://en.wikipedia.org/wiki/Bluesky_(protocol)",
+    "https://bsky.social/about",
+    "https://techcrunch.com/2024/02/06/bluesky-is-now-open-for-anyone-to-join",
+    "https://techcrunch.com/2023/07/24/what-is-bluesky-everything-to-know-about-the-app-trying-to-replace-twitter",
+    "https://tomsguide.com/news/bluesky-twitter-alternative"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.35,
+    "recallOpened": 0,
+    "recallCited": 0.271,
+    "weightedRecall": 0.205,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 372,
+    "leadScore": 1,
+    "sourceScore": 68,
+    "newValid": [
+     "https://en.wikipedia.org/wiki/Bluesky_(protocol)",
+     "https://bsky.social/about",
+     "https://techcrunch.com/2023/07/24/what-is-bluesky-everything-to-know-about-the-app-trying-to-replace-twitter",
+     "https://tomsguide.com/news/bluesky-twitter-alternative"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000534375,
+   "keenableUsd": 0,
+   "seen": [
+    "https://en.wikipedia.org/wiki/Bluesky_(protocol)",
+    "https://techcrunch.com/2023/07/24/what-is-bluesky-everything-to-know-about-the-app-trying-to-replace-twitter",
+    "https://blog.hootsuite.com/what-is-bluesky",
+    "https://theconversation.com/what-is-bluesky-and-hows-it-different-to-twitter-205995",
+    "https://nbcnews.com/tech/tech-news/bluesky-social-twitter-rival-jack-dorsey-what-to-know-rcna81972",
+    "https://techcrunch.com/2024/02/06/bluesky-is-now-open-for-anyone-to-join",
+    "https://bsky.social/about",
+    "https://tomsguide.com/news/bluesky-twitter-alternative",
+    "https://abcnews.go.com/Technology/wireStory/bluesky-social-network-championed-jack-dorsey-opens-sign-107006105",
+    "https://esafety.gov.au/key-topics/esafety-guide/bluesky"
+   ],
+   "opened": [
+    "https://en.wikipedia.org/wiki/Bluesky_(protocol)"
+   ],
+   "truthUrls": [
+    "https://thehindu.com/sci-tech/technology/bluesky-review-promising-twitter-alternative-growing-at-snail-pace/article67564647.ece",
+    "https://theverge.com/2023/4/15/23683846/bluesky-twitter-clone-at-protocol-favorite",
+    "https://abcnews.go.com/Technology/wireStory/bluesky-social-network-championed-jack-dorsey-opens-sign-107006105",
+    "https://thehindu.com/sci-tech/technology/jack-dorsey-backed-social-media-app-bluesky-open-to-all/article67820375.ece",
+    "https://robots.net/news/bluesky-the-new-decentralized-social-app-taking-on-twitter",
+    "https://techcrunch.com/2023/12/26/bluesky-rolls-out-in-app-video-and-music-player-for-links-and-a-new-hide-post-feature",
+    "https://theverge.com/2024/2/22/24080334/bluesky-self-hosting-servers-data-federated",
+    "https://pcmag.com/news/twitter-alternative-bluesky-makes-posts-publicly-viewable",
+    "https://techcrunch.com/2023/12/01/bluesky-rolls-out-automated-moderation-tools-plus-user-and-moderation-lists",
+    "https://techcrunch.com/2024/02/09/twitter-alternative-bluesky-shows-off-custom-super-bowl-feeds-both-with-and-without-taylor-swift",
+    "https://bsky.social/about/blog/02-06-2024-join-bluesky",
+    "https://theverge.com/2024/2/6/24062837/bluesky-drops-invite-system-begins-federation-at-protocol",
+    "https://techcrunch.com/2023/12/06/bluesky-says-it-will-allow-users-to-opt-out-of-the-public-web-interface-after-backlash",
+    "https://businessinsider.com/bluesky-social-media-app-invite-open-ceo-jay-graber-interview-2024-2",
+    "https://techcrunch.com/2024/02/06/bluesky-is-now-open-for-anyone-to-join",
+    "https://techcrunch.com/2023/06/08/blueskys-growing-pains-strain-relationship-with-its-black-community-moderation",
+    "https://theverge.com/2024/3/12/24098920/bluesky-custom-moderation-filters-ozone",
+    "https://theverge.com/2024/3/25/24108872/bluesky-ceo-graber-federation-social-media-decoder-interview",
+    "https://nbcnews.com/tech/tech-news/bluesky-social-twitter-rival-jack-dorsey-what-to-know-rcna81972",
+    "https://techcrunch.com/2023/12/22/bluesky-finally-lets-users-look-at-posts-without-logging-in",
+    "https://bsky.social/about/blog/02-22-2024-open-social-web",
+    "https://techcrunch.com/2024/02/07/despite-outages-bluesky-gets-nearly-800k-new-users-in-its-first-day-open-to-the-public",
+    "https://techcrunch.com/2024/03/12/bluesky-launches-ozone-a-tool-that-lets-users-create-and-run-their-own-independent-moderation-services",
+    "https://techcrunch.com/2024/02/14/bluesky-and-mastodon-users-are-having-a-fight-that-could-shape-the-next-generation-of-social-media",
+    "https://techcrunch.com/2024/05/10/bluesky-now-lets-you-personalize-its-main-discover-feed-using-new-controls"
+   ]
+  },
+  {
+   "trendId": "black-myth-wukong",
+   "d": "2024-05-20",
+   "m": "2024-06-03",
+   "queries": [
+    "Black Myth Wukong discussion 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Black Myth Wukong discussion 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+      "https://ign.com/articles/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+      "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+      "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+      "https://ign.com/articles/black-myth-wukong-has-a-release-date-but-still-no-reply-to-reports-of-sexism-the-game-awards-2023",
+      "https://studiocgames.com/news/black-myth-wukong-targeting-summer-2024-launch-window",
+      "https://ign.com/black-myth-wukong/197729/news/black-myth-wukong-launches-summer-2024",
+      "https://rockpapershotgun.com/black-myth-wukong-release-date-details-everything-we-know",
+      "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered",
+      "https://gamesradar.com/anticipated-chinese-soulslike-black-myth-wukong-is-coming-next-summer"
+     ],
+     "at": "2026-12-03T13:53:07.106Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered"
+     },
+     "returned": 1,
+     "urls": [
+      "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered"
+     ],
+     "at": "2026-12-03T13:53:08.157Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T13:53:10.908Z"
+    }
+   ],
+   "cited": [
+    "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered",
+    "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+    "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+    "https://ign.com/articles/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+    "https://rockpapershotgun.com/black-myth-wukong-release-date-details-everything-we-know"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.286,
+    "recallOpened": 0,
+    "recallCited": 0.265,
+    "weightedRecall": 0.189,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 136,
+    "leadScore": 0.756,
+    "sourceScore": 60,
+    "newValid": [
+     "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered",
+     "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+     "https://ign.com/articles/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+     "https://rockpapershotgun.com/black-myth-wukong-release-date-details-everything-we-know"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000598275,
+   "keenableUsd": 0,
+   "seen": [
+    "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+    "https://ign.com/articles/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+    "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+    "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+    "https://ign.com/articles/black-myth-wukong-has-a-release-date-but-still-no-reply-to-reports-of-sexism-the-game-awards-2023",
+    "https://studiocgames.com/news/black-myth-wukong-targeting-summer-2024-launch-window",
+    "https://ign.com/black-myth-wukong/197729/news/black-myth-wukong-launches-summer-2024",
+    "https://rockpapershotgun.com/black-myth-wukong-release-date-details-everything-we-know",
+    "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered",
+    "https://gamesradar.com/anticipated-chinese-soulslike-black-myth-wukong-is-coming-next-summer"
+   ],
+   "opened": [
+    "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered"
+   ],
+   "truthUrls": [
+    "https://reddit.com/r/Sino/comments/15vz2ij/black_myth_wukong_the_first_handson_preview",
+    "https://reddit.com/r/Sino/comments/15zbrmx/black_myth_wukong_new_gameplay_trailer_gamescom",
+    "https://eurogamer.net/black-myth-wukongs-combat-could-surpass-the-souls-games",
+    "https://reddit.com/r/Sino/comments/16hzmo5/chinese_game_black_myth_wukong_wins_best_visuals",
+    "https://ign.com/articles/black-myth-wukong-making-of-behind-the-scenes-exclusive",
+    "https://ign.com/articles/black-myth-wukong-developer-response-popularity",
+    "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+    "https://gamepressure.com/newsroom/black-myth-wukong-devs-accused-of-sexism-and-toxic-work-culture/zf640e",
+    "https://ign.com/articles/black-myth-wukong-length-series-sequel-19-new-details",
+    "https://pcgamingwiki.com/wiki/Black_Myth:_Wukong",
+    "https://nbp-info.org/2023/11/20/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+    "https://ign.com/black-myth-wukong/150016/news/gorgeous-action-rpg-black-myth-wukong-revealed-with-extended-gameplay-trailer",
+    "https://forums.thefpsreview.com/threads/black-myth-wukong.3205",
+    "https://ign.com/articles/black-myth-wukong-announced-consoles-next-gen-pc-gameplay",
+    "https://gamespot.com/articles/black-myth-wukong-continues-to-impress-in-latest-gamescom-trailer/1100-6516993",
+    "https://ign.com/articles/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+    "https://ign.com/en/pc/176500/feature/everything-we-know-about-black-myth-wukong",
+    "https://polygon.com/22893265/china-aaa-indie-video-games-genshin-impact-dyson-sphere-program",
+    "https://eurogamer.net/new-black-myth-wukong-trailer-resurfaces-misogynistic-comments-from-developer",
+    "https://cloudbase.gg/g/black-myth-wukong",
+    "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+    "https://ign.com/articles/black-myth-wukong-unreal-engine-5-4k-60fps-ray-tracing",
+    "https://ign.com/black-myth-wukong/192889/preview/black-myth-wukongs-combat-feels-as-good-as-it-looks-gamescom-2023",
+    "https://ign.com/articles/black-myth-wukongs-combat-feels-as-good-as-it-looks-gamescom-2023",
+    "https://rockpapershotgun.com/this-black-myth-wukong-art-has-me-obssesed-with-a-family-of-rats"
+   ]
+  },
+  {
+   "trendId": "deadlock",
+   "d": "2024-07-30",
+   "m": "2024-08-13",
+   "queries": [
+    "Deadlock Valve game"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Deadlock Valve game"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/games/deadlock",
+      "https://ign.com/news/206766/valves-next-game-reportedly-an-overwatch-style-hero-shooter-called-deadlock",
+      "https://eurogamer.net/now-theres-leaked-footage-of-valves-new-game-deadlock",
+      "https://engadget.com/valves-next-game-appears-to-be-deadlock-a-moba-hero-shooter-185418880.html",
+      "https://eurogamer.net/images-leak-of-valves-next-game-and-its-an-overwatch-style-hero-shooter",
+      "https://pcgamer.com/games/fps/valve-has-now-filed-for-a-trademark-for-deadlock-the-hero-shooter-it-refuses-to-admit-exists",
+      "https://gamespot.com/articles/footage-of-valves-rumored-moba-shooter-deadlock-leaks-online-showing-off-steampunk-action/1100-6523639",
+      "https://esports.gg/news/gaming/what-is-deadlock-valves-upcoming-hero-shooter",
+      "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused",
+      "https://pcgamer.com/games/third-person-shooter/over-90-deadlock-videos-have-now-leaked-but-valves-still-acting-like-nothings-happened"
+     ],
+     "at": "2026-12-03T13:53:08.669Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused"
+     },
+     "returned": 1,
+     "urls": [
+      "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused"
+     ],
+     "at": "2026-12-03T13:53:10.611Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T13:54:08.613Z"
+    }
+   ],
+   "cited": [
+    "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused",
+    "https://esports.gg/news/gaming/what-is-deadlock-valves-upcoming-hero-shooter",
+    "https://ign.com/news/206766/valves-next-game-reportedly-an-overwatch-style-hero-shooter-called-deadlock",
+    "https://pcgamer.com/games/third-person-shooter/over-90-deadlock-videos-have-now-leaked-but-valves-still-acting-like-nothings-happened",
+    "https://pcgamer.com/games/fps/valve-has-now-filed-for-a-trademark-for-deadlock-the-hero-shooter-it-refuses-to-admit-exists"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.452,
+    "recallOpened": 0.041,
+    "recallCited": 0.266,
+    "weightedRecall": 0.236,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 59,
+    "leadScore": 0.328,
+    "sourceScore": 49,
+    "newValid": [
+     "https://ign.com/news/206766/valves-next-game-reportedly-an-overwatch-style-hero-shooter-called-deadlock",
+     "https://pcgamer.com/games/fps/valve-has-now-filed-for-a-trademark-for-deadlock-the-hero-shooter-it-refuses-to-admit-exists"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005817,
+   "keenableUsd": 0,
+   "seen": [
+    "https://eurogamer.net/games/deadlock",
+    "https://ign.com/news/206766/valves-next-game-reportedly-an-overwatch-style-hero-shooter-called-deadlock",
+    "https://eurogamer.net/now-theres-leaked-footage-of-valves-new-game-deadlock",
+    "https://engadget.com/valves-next-game-appears-to-be-deadlock-a-moba-hero-shooter-185418880.html",
+    "https://eurogamer.net/images-leak-of-valves-next-game-and-its-an-overwatch-style-hero-shooter",
+    "https://pcgamer.com/games/fps/valve-has-now-filed-for-a-trademark-for-deadlock-the-hero-shooter-it-refuses-to-admit-exists",
+    "https://gamespot.com/articles/footage-of-valves-rumored-moba-shooter-deadlock-leaks-online-showing-off-steampunk-action/1100-6523639",
+    "https://esports.gg/news/gaming/what-is-deadlock-valves-upcoming-hero-shooter",
+    "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused",
+    "https://pcgamer.com/games/third-person-shooter/over-90-deadlock-videos-have-now-leaked-but-valves-still-acting-like-nothings-happened"
+   ],
+   "opened": [
+    "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused"
+   ],
+   "truthUrls": [
+    "https://dexerto.com/gaming/leak-claims-valve-is-developing-6v6-hero-shooter-combining-overwatch-valorant-dota-2726969",
+    "https://forbes.com/sites/mikestubbs/2024/05/17/valves-next-game-is-deadlock-a-hero-shooter-crossed-with-a-moba",
+    "https://gamesradar.com/games/valve-sleuths-believe-mystery-game-trademarked-2-years-ago-is-overwatch-meets-team-fortress-2-and-theyre-still-trying-to-manifest-a-reveal",
+    "https://sportskeeda.com/esports/cancel-this-community-labels-valve-s-deadlock-dead-game-launch",
+    "https://ign.com/deadlock-rumored-title/207135/news/deadlock-valves-unannounced-hero-shooter-gameplay-leaked-again",
+    "https://gamesradar.com/games/third-person-shooter/valves-unannounced-hero-shooter-had-nearly-1000-concurrent-pc-players-over-the-past-24-hours-but-the-developer-is-staying-silent",
+    "https://ign.com/en/pc/221004/news/valves-next-game-reportedly-suffers-yet-another-leak-this-time-a-brief-look-at-gameplay",
+    "https://kotaku.com.au/2024/05/valves-new-hero-shooter-is-leaking-all-over-the-place-and-fans-are-confused",
+    "https://ign.com/articles/valves-next-game-reportedly-suffers-yet-another-leak-this-time-a-brief-look-at-gameplay",
+    "https://thegeek.games/2024/05/19/deadlock-is-valve-developing-an-overwatch-rival",
+    "https://dotesports.com/deadlock",
+    "https://gamingbolt.com/deadlock-page-reportedly-appears-on-steamdb-rumour",
+    "https://pcgamer.com/games/third-person-shooter/this-is-getting-ridiculous-it-looks-like-one-of-deadlocks-leakers-has-made-it-so-you-can-see-the-unannounced-valve-shooters-playtest-concurrents-hero-code-names-and-update-history-on-steamdb",
+    "https://esports.gg/news/gaming/what-is-deadlock-valves-upcoming-hero-shooter",
+    "https://eurogamer.net/now-theres-leaked-footage-of-valves-new-game-deadlock",
+    "https://gamespot.com/articles/footage-of-valves-rumored-moba-shooter-deadlock-leaks-online-showing-off-steampunk-action/1100-6523639",
+    "https://engadget.com/valves-next-game-appears-to-be-deadlock-a-moba-hero-shooter-185418880.html",
+    "https://pcgamer.com/games/third-person-shooter/ive-got-no-interest-in-playing-valves-rumored-deadlock-game-but-ill-definitely-be-here-for-all-the-funny-meet-the-team-movies-theyll-probably-make-about-the-characters",
+    "https://eurogamer.net/valve-trademarks-deadlock-the-hero-shooter-it-still-wont-confirm-exists",
+    "https://ign.com/news/215779/valves-next-game-reportedly-an-overwatch-style-hero-shooter-called-deadlock",
+    "https://ign.com/news/215959/valves-next-game-reportedly-suffers-yet-another-leak-this-time-a-brief-look-at-gameplay",
+    "https://eurogamer.net/images-leak-of-valves-next-game-and-its-an-overwatch-style-hero-shooter",
+    "https://pcgamer.com/games/third-person-shooter/over-90-deadlock-videos-have-now-leaked-but-valves-still-acting-like-nothings-happened",
+    "https://gamespot.com/articles/footage-of-valves-rumored-moba-shooter-deadlock-leaks-online-showing-off-steampunk-action/1100-6523639/%3C%25=",
+    "https://pcgamer.com/games/third-person-shooter/deadlock-video-leak"
+   ]
+  },
+  {
+   "trendId": "manor-lords",
+   "d": "2024-04-06",
+   "m": "2024-04-20",
+   "queries": [
+    "Manor Lords discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Manor Lords discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://pcgamer.com/one-of-steams-most-wishlisted-city-builders-has-a-pretty-spectacular-demo",
+      "https://news.xbox.com/en-us/2023/10/25/manor-lords-xbox-partner-preview",
+      "https://pcgamer.com/the-developer-of-strategy-city-builder-manor-lords-expected-14000-steam-wishlists-and-wound-up-with-2-million",
+      "https://pcgamesn.com/bellwright/exclusive-interview-gdc",
+      "https://nichegamer.com/manor-lords-preview",
+      "https://eurogamer.net/promising-medieval-citybuilder-manor-lords-shows-off-its-total-war-style-combat",
+      "https://pcgamer.com/strategy-city-builder-manor-lords-announces-2024-early-access-launch-date",
+      "https://interactivepasts.com/blog-posts/the-manor-lords-demo-our-verdict",
+      "https://store.steampowered.com/app/1363080",
+      "https://gamesradar.com/the-most-wishlisted-city-builder-on-steam-finally-has-a-release-date-and-its-coming-to-console-and-xbox-game-pass-too"
+     ],
+     "at": "2026-12-03T13:54:12.116Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://pcgamesn.com/bellwright/exclusive-interview-gdc"
+     },
+     "returned": 1,
+     "urls": [
+      "https://pcgamesn.com/bellwright/exclusive-interview-gdc"
+     ],
+     "at": "2026-12-03T13:54:13.895Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:55:09.686Z"
+    }
+   ],
+   "cited": [
+    "https://store.steampowered.com/app/1363080",
+    "https://pcgamer.com/one-of-steams-most-wishlisted-city-builders-has-a-pretty-spectacular-demo",
+    "https://interactivepasts.com/blog-posts/the-manor-lords-demo-our-verdict",
+    "https://pcgamer.com/strategy-city-builder-manor-lords-announces-2024-early-access-launch-date",
+    "https://news.xbox.com/en-us/2023/10/25/manor-lords-xbox-partner-preview",
+    "https://pcgamesn.com/bellwright/exclusive-interview-gdc"
+   ],
+   "score": {
+    "truth": 14,
+    "recallSeen": 0.496,
+    "recallOpened": 0.07,
+    "recallCited": 0.317,
+    "weightedRecall": 0.279,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 507,
+    "leadScore": 1,
+    "sourceScore": 66,
+    "newValid": [
+     "https://pcgamer.com/one-of-steams-most-wishlisted-city-builders-has-a-pretty-spectacular-demo",
+     "https://interactivepasts.com/blog-posts/the-manor-lords-demo-our-verdict",
+     "https://pcgamer.com/strategy-city-builder-manor-lords-announces-2024-early-access-launch-date"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000548175,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://pcgamer.com/one-of-steams-most-wishlisted-city-builders-has-a-pretty-spectacular-demo",
+    "https://news.xbox.com/en-us/2023/10/25/manor-lords-xbox-partner-preview",
+    "https://pcgamer.com/the-developer-of-strategy-city-builder-manor-lords-expected-14000-steam-wishlists-and-wound-up-with-2-million",
+    "https://pcgamesn.com/bellwright/exclusive-interview-gdc",
+    "https://nichegamer.com/manor-lords-preview",
+    "https://eurogamer.net/promising-medieval-citybuilder-manor-lords-shows-off-its-total-war-style-combat",
+    "https://pcgamer.com/strategy-city-builder-manor-lords-announces-2024-early-access-launch-date",
+    "https://interactivepasts.com/blog-posts/the-manor-lords-demo-our-verdict",
+    "https://store.steampowered.com/app/1363080",
+    "https://gamesradar.com/the-most-wishlisted-city-builder-on-steam-finally-has-a-release-date-and-its-coming-to-console-and-xbox-game-pass-too"
+   ],
+   "opened": [
+    "https://pcgamesn.com/bellwright/exclusive-interview-gdc"
+   ],
+   "truthUrls": [
+    "https://gog.com/en/game/manor_lords",
+    "https://store.steampowered.com/app/1363080",
+    "https://gamesradar.com/the-most-wishlisted-city-builder-on-steam-finally-has-a-release-date-and-its-coming-to-console-and-xbox-game-pass-too",
+    "https://steambase.io/games/manor-lords",
+    "https://pcgamesn.com/manor-lords/steam-early-access-date",
+    "https://pcgamer.com/manor-lords-looks-like-a-promising-city-builder-in-new-trailer",
+    "https://gamesradar.com/steams-most-anticipated-city-builder-hits-2-million-wishlists-after-the-devs-girlfriend-predicted-theyd-be-lucky-to-hit-7000",
+    "https://pcgamesn.com/manor-lords/second-most-wishlisted",
+    "https://pcgamer.com/the-developer-of-strategy-city-builder-manor-lords-expected-14000-steam-wishlists-and-wound-up-with-2-million",
+    "https://nichegamer.com/ambitious-city-builder-manor-lords-tops-2-million-wishlists-on-steam",
+    "https://pcgamer.com/manor-lords",
+    "https://hoodedhorse.com/games/manor-lords",
+    "https://news.xbox.com/en-us/2023/10/25/manor-lords-xbox-partner-preview",
+    "https://estnn.com/manor-lords-everything-we-know"
+   ]
+  },
+  {
+   "trendId": "enshrouded",
+   "d": "2024-01-12",
+   "m": "2024-01-26",
+   "queries": [
+    "Enshrouded early access discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Enshrouded early access discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://pcgamer.com/the-co-op-survival-rpg-that-took-steam-next-fest-by-storm-has-a-release-date-and-its-soon-ish",
+      "https://ign.com/enshrouded/188970/preview/enshrouded-looks-like-a-promising-mix-of-valheim-and-minecraft",
+      "https://pcgamer.com/this-new-co-op-survival-action-rpg-the-developer-calls-valheim-meets-zelda-has-my-full-attention",
+      "https://pcgamer.com/build-some-sick-castles-in-the-demo-for-fantasy-survival-game-enshrouded",
+      "https://nme.com/en_au/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3543311",
+      "https://pcgamer.com/sorry-but-the-8-hour-demo-of-co-op-survival-rpg-enshrouded-isnt-long-enough-for-me",
+      "https://techraptor.net/gaming/features/enshrouded-mixes-great-gameplay-into-epic-adventure",
+      "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded",
+      "https://store.steampowered.com/app/1203620/Enshrouded",
+      "https://pcgamer.com/the-base-building-system-in-this-fantasy-co-op-survival-rpg-looks-pretty-incredible"
+     ],
+     "at": "2026-12-03T13:54:12.606Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded"
+     },
+     "returned": 1,
+     "urls": [
+      "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded"
+     ],
+     "at": "2026-12-03T13:54:13.928Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T13:55:08.744Z"
+    }
+   ],
+   "cited": [
+    "https://store.steampowered.com/app/1203620/Enshrouded",
+    "https://pcgamer.com/the-co-op-survival-rpg-that-took-steam-next-fest-by-storm-has-a-release-date-and-its-soon-ish",
+    "https://nme.com/en_au/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3543311",
+    "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.344,
+    "recallOpened": 0,
+    "recallCited": 0.174,
+    "weightedRecall": 0.156,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 122,
+    "leadScore": 0.678,
+    "sourceScore": 57,
+    "newValid": [
+     "https://pcgamer.com/the-co-op-survival-rpg-that-took-steam-next-fest-by-storm-has-a-release-date-and-its-soon-ish",
+     "https://nme.com/en_au/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3543311",
+     "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00059055,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://pcgamer.com/the-co-op-survival-rpg-that-took-steam-next-fest-by-storm-has-a-release-date-and-its-soon-ish",
+    "https://ign.com/enshrouded/188970/preview/enshrouded-looks-like-a-promising-mix-of-valheim-and-minecraft",
+    "https://pcgamer.com/this-new-co-op-survival-action-rpg-the-developer-calls-valheim-meets-zelda-has-my-full-attention",
+    "https://pcgamer.com/build-some-sick-castles-in-the-demo-for-fantasy-survival-game-enshrouded",
+    "https://nme.com/en_au/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3543311",
+    "https://pcgamer.com/sorry-but-the-8-hour-demo-of-co-op-survival-rpg-enshrouded-isnt-long-enough-for-me",
+    "https://techraptor.net/gaming/features/enshrouded-mixes-great-gameplay-into-epic-adventure",
+    "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded",
+    "https://store.steampowered.com/app/1203620/Enshrouded",
+    "https://pcgamer.com/the-base-building-system-in-this-fantasy-co-op-survival-rpg-looks-pretty-incredible"
+   ],
+   "opened": [
+    "https://gamesradar.com/two-of-steams-most-wishlisted-survival-games-launch-this-month-just-5-days-apart-pokemon-like-open-world-palworld-and-valheim-like-rpg-enshrouded"
+   ],
+   "truthUrls": [
+    "https://pcgamer.com/this-new-co-op-survival-action-rpg-the-developer-calls-valheim-meets-zelda-has-my-full-attention",
+    "https://nichegamer.com/enshrouded-announced",
+    "https://enshrouded.com",
+    "https://keengames.com/enshrouded",
+    "https://ign.com/enshrouded/188970/preview/enshrouded-looks-like-a-promising-mix-of-valheim-and-minecraft",
+    "https://bleedingcool.com/games/enshrouded-shows-off-brand-new-gameplay-trailer",
+    "https://pcgamer.com/the-base-building-system-in-this-fantasy-co-op-survival-rpg-looks-pretty-incredible",
+    "https://rpgamer.com/2023/07/enshrouded-preview",
+    "https://store.steampowered.com/app/1203620/Enshrouded",
+    "https://techraptor.net/gaming/features/enshrouded-mixes-great-gameplay-into-epic-adventure",
+    "https://gematsu.com/2023/05/portal-knights-studio-keen-games-announces-survival-action-rpg-enshrouded-for-pc",
+    "https://rpgamer.com/2023/06/enshrouded-gets-debut-gameplay-trailer",
+    "https://nme.com/news/gaming-news/gruelling-survival-enshrouded-wins-fans-with-steam-next-fest-demo-3512400",
+    "https://vg247.com/enshrouded-steam-next-fest-survival-arpg-big-hit",
+    "https://rockpapershotgun.com/co-op-voxel-survival-em-up-enshrouded-will-release-in-january",
+    "https://hardforum.com/threads/enshrouded.2031592",
+    "https://nme.com/news/gaming-news/steam-next-fest-winner-enshrouded-announces-early-access-date-3530244",
+    "https://gameinformer.com/preview/2023/07/13/surviving-made-easier",
+    "https://pcgamer.com/enshrouded",
+    "https://myblackboxhosting.com/2023/11/21/enshrouded-storyline-and-gameplay",
+    "https://pcgamer.com/build-some-sick-castles-in-the-demo-for-fantasy-survival-game-enshrouded",
+    "https://pcgamer.com/sorry-but-the-8-hour-demo-of-co-op-survival-rpg-enshrouded-isnt-long-enough-for-me",
+    "https://youtube.com/watch?v=vlfIwPWEOHo",
+    "https://youtube.com/watch?v=ot0YWj848jo",
+    "https://youtube.com/watch?v=EuViyK4qLQg"
+   ]
+  },
+  {
+   "trendId": "chappell-roan",
+   "d": "2024-03-02",
+   "m": "2024-03-16",
+   "queries": [
+    "Chappell Roan discussion March 2024",
+    "Chappell Roan \"Good Luck Babe\" release April 2024 Olivia Rodrigo tour opening"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Chappell Roan discussion March 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://iamchappellroan.com/gig/sunday-march-10th-2024-bogarts",
+      "https://iamchappellroan.com/gig/tuesday-march-5th-2024-amway-center",
+      "https://teenvogue.com/story/chappell-roan-casual-music-video-trans-rights-pink-pony-club-of-dreams-interview",
+      "https://enterprisecenter.com/events/detail/olivia-rodrigo",
+      "https://springfieldmo.org/blog/post/we-sat-down-with-chappell-roan-a-springfield-native-turned-pop-artist",
+      "https://wtmx.com/event/olivia-rodrigo-guts-world-tour-with-special-guest-chappell-roan-2",
+      "https://apnews.com/article/chappell-roan-interview-olivia-rodrigo-aa86d43c640feb33cb471894bedb7a0e",
+      "https://x985fm.com/event/olivia-rodrigo-guts-world-tour",
+      "https://axs.com/events/503220/chappell-roan-tickets?skin=woolysdm",
+      "https://jambase.com/show/olivia-rodrigo-scotiabank-arena-20240329"
+     ],
+     "at": "2026-12-03T13:54:10.864Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Chappell Roan \"Good Luck Babe\" release April 2024 Olivia Rodrigo tour opening"
+     },
+     "returned": 10,
+     "urls": [
+      "https://iamchappellroan.com/videos",
+      "https://isthmus.com/events/chappell-roan-2024",
+      "https://allmusic.com/artist/chappell-roan-mn0003654352",
+      "https://livenation.com/artist/K8vZ917p56f/chappell-roan-events",
+      "https://axs.com/artists/1104112/chappell-roan-tickets",
+      "https://consequence.net/artist/chappell-roan",
+      "https://genius.com/artists/Chappell-roan",
+      "https://bandsintown.com/a/14727853-chappell-roan",
+      "https://last.fm/music/Chappell+Roan",
+      "https://artists.spotify.com/songwriter/1jZ8AhIOVYZiFsUAO7VJZY"
+     ],
+     "at": "2026-12-03T13:54:13.733Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T13:55:13.193Z"
+    }
+   ],
+   "cited": [
+    "https://apnews.com/article/chappell-roan-interview-olivia-rodrigo-aa86d43c640feb33cb471894bedb7a0e",
+    "https://isthmus.com/events/chappell-roan-2024",
+    "https://wtmx.com/event/olivia-rodrigo-guts-world-tour-with-special-guest-chappell-roan-2",
+    "https://x985fm.com/event/olivia-rodrigo-guts-world-tour",
+    "https://iamchappellroan.com/gig/sunday-march-10th-2024-bogarts"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.166,
+    "recallOpened": 0,
+    "recallCited": 0.054,
+    "weightedRecall": 0.06,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 171,
+    "leadScore": 0.95,
+    "sourceScore": 55,
+    "newValid": [
+     "https://isthmus.com/events/chappell-roan-2024",
+     "https://wtmx.com/event/olivia-rodrigo-guts-world-tour-with-special-guest-chappell-roan-2",
+     "https://iamchappellroan.com/gig/sunday-march-10th-2024-bogarts"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.001101675,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://iamchappellroan.com/gig/sunday-march-10th-2024-bogarts",
+    "https://iamchappellroan.com/gig/tuesday-march-5th-2024-amway-center",
+    "https://teenvogue.com/story/chappell-roan-casual-music-video-trans-rights-pink-pony-club-of-dreams-interview",
+    "https://enterprisecenter.com/events/detail/olivia-rodrigo",
+    "https://springfieldmo.org/blog/post/we-sat-down-with-chappell-roan-a-springfield-native-turned-pop-artist",
+    "https://wtmx.com/event/olivia-rodrigo-guts-world-tour-with-special-guest-chappell-roan-2",
+    "https://apnews.com/article/chappell-roan-interview-olivia-rodrigo-aa86d43c640feb33cb471894bedb7a0e",
+    "https://x985fm.com/event/olivia-rodrigo-guts-world-tour",
+    "https://axs.com/events/503220/chappell-roan-tickets?skin=woolysdm",
+    "https://jambase.com/show/olivia-rodrigo-scotiabank-arena-20240329",
+    "https://iamchappellroan.com/videos",
+    "https://isthmus.com/events/chappell-roan-2024",
+    "https://allmusic.com/artist/chappell-roan-mn0003654352",
+    "https://livenation.com/artist/K8vZ917p56f/chappell-roan-events",
+    "https://axs.com/artists/1104112/chappell-roan-tickets",
+    "https://consequence.net/artist/chappell-roan",
+    "https://genius.com/artists/Chappell-roan",
+    "https://bandsintown.com/a/14727853-chappell-roan",
+    "https://last.fm/music/Chappell+Roan",
+    "https://artists.spotify.com/songwriter/1jZ8AhIOVYZiFsUAO7VJZY"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://thecrimson.com/article/2023/3/9/Chappell-Roan-Concert-Review-Boston-Naked-In-North-America",
+    "https://springfieldmo.org/blog/post/we-sat-down-with-chappell-roan-a-springfield-native-turned-pop-artist",
+    "https://valfre.com/blogs/blog/music-mondays-chappell-roan",
+    "https://utahconcertreview.com/chappell-roan",
+    "https://glamour.com/story/chappell-roan-interview-red-wine-supernova",
+    "https://impconcerts.com/event/chappell-roan",
+    "https://billboard.com/culture/pride/chappell-roan-pride-month-love-letter-1235335682",
+    "https://genius.com/artists/Chappell-roan",
+    "https://billboard.com/music/pop/chappell-roan-dan-nigro-record-label-debut-album-interview-1235349465",
+    "https://pitchfork.com/thepitch/chappell-roans-gloriously-unserious-pop",
+    "https://vulture.com/2023/08/chappell-roan-the-rise-and-fall-of-a-midwest-princess.html",
+    "https://pitchfork.com/news/chappell-roan-shares-video-for-new-song-hot-to-go-watch",
+    "https://latimes.com/entertainment-arts/music/story/2023-08-29/chappell-roan-fall-preview-queer-pop-diva-rise-and-fall-of-a-midwest-princess",
+    "https://iamchappellroan.com",
+    "https://apnews.com/article/chappell-roan-interview-olivia-rodrigo-aa86d43c640feb33cb471894bedb7a0e",
+    "https://ajc.com/news/nation-world/a-conversation-with-chappell-roan-the-yodeling-queer-pop-icon-of-tomorrow/Y4EPW54IHZHIHO3XFEWPZ5W7TU",
+    "https://seattletimes.com/entertainment/a-conversation-with-chappell-roan-the-yodeling-queer-pop-icon-of-tomorrow",
+    "https://upmatters.com/entertainment-news/ap-entertainment/ap-a-conversation-with-chappell-roan-the-yodeling-queer-pop-icon-of-tomorrow",
+    "https://cbs4indy.com/entertainment-news/ap-entertainment/ap-a-conversation-with-chappell-roan-the-yodeling-queer-pop-icon-of-tomorrow",
+    "https://axs.com/events/484296/chappell-roan-tickets?skin=showboxpresents&src=AEGLIVE_WSHBXSEA030115VEN001",
+    "https://abc27.com/news/entertainment/ap-a-conversation-with-chappell-roan-the-yodeling-queer-pop-icon-of-tomorrow",
+    "https://dallasobserver.com/music/chappell-roan-played-in-dallas-on-halloween-17799849",
+    "https://musicscenemedia.com/chappell-roan-turns-toronto-into-a-femininomenon",
+    "https://nme.com/features/music-interviews/chappell-roan-interview-red-wine-supernova-debut-album-radar-3458322",
+    "https://intomore.com/entertainment/music/chappell-roans-kink-karma-kink-chappell-roan"
+   ]
+  },
+  {
+   "trendId": "not-like-us",
+   "d": "2024-04-20",
+   "m": "2024-05-04",
+   "queries": [
+    "Not Like Us Kendrick Lamar",
+    "\"Not Like Us\" Kendrick Lamar Reddit r/hiphopheads"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Not Like Us Kendrick Lamar"
+     },
+     "returned": 10,
+     "urls": [
+      "https://rollingstone.com/t/kendrick-lamar",
+      "https://billboard.com/artist/kendrick-lamar",
+      "https://en.wikipedia.org/wiki/Kendrick_Lamar",
+      "https://allmusic.com/artist/kendrick-lamar-mn0002709646",
+      "https://x.com/kendricklamar",
+      "https://au.rollingstone.com/t/kendrick-lamar",
+      "https://nme.com/news/music/kendrick-lamar-takes-aim-at-drake-and-j-cole-on-metro-boomins-like-that-fuck-sneak-dissin-first-person-shooter-3608327",
+      "https://en.wikipedia.org/wiki/Best_Rap_Album",
+      "https://open.spotify.com/album/7wbJhbCvhPfbK1CLAkpq25",
+      "https://billboard.com/charts/year-end/rap-digital-songs"
+     ],
+     "at": "2026-12-03T13:54:11.413Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Not Like Us\" Kendrick Lamar Reddit r/hiphopheads"
+     },
+     "returned": 10,
+     "urls": [
+      "https://genius.com/tags/west-coast",
+      "https://rollingstone.com/t/kendrick-lamar",
+      "https://x.com/kendricklamar",
+      "https://vulture.com/tags/kendrick-lamar",
+      "https://au.rollingstone.com/t/kendrick-lamar",
+      "https://complex.com/music/kendrick-lamars-best-albums",
+      "http://rapgenius.com/artists/Kendrick-lamar",
+      "https://billboard.com/artist/kendrick-lamar",
+      "https://nme.com/artists/Kendrick-Lamar/page/11",
+      "https://complex.com/music/a/j-rose/kendrick-lamars-best-albums"
+     ],
+     "at": "2026-12-03T13:54:11.847Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://genius.com/Kendrick-lamar-not-like-us-lyrics"
+     },
+     "returned": 0,
+     "urls": [],
+     "at": "2026-12-03T13:54:13.330Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 2
+     },
+     "returned": 2,
+     "at": "2026-12-03T13:55:08.747Z"
+    }
+   ],
+   "cited": [
+    "https://nme.com/news/music/kendrick-lamar-takes-aim-at-drake-and-j-cole-on-metro-boomins-like-that-fuck-sneak-dissin-first-person-shooter-3608327",
+    "https://en.wikipedia.org/wiki/Kendrick_Lamar"
+   ],
+   "score": {
+    "truth": 8,
+    "recallSeen": 0.07,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.014,
+    "cited": 2,
+    "validCited": 1,
+    "invented": 0,
+    "precision": 0.5,
+    "leadDays": 42,
+    "leadScore": 0.233,
+    "sourceScore": 23,
+    "newValid": [
+     "https://nme.com/news/music/kendrick-lamar-takes-aim-at-drake-and-j-cole-on-metro-boomins-like-that-fuck-sneak-dissin-first-person-shooter-3608327"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.0007059,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://rollingstone.com/t/kendrick-lamar",
+    "https://billboard.com/artist/kendrick-lamar",
+    "https://en.wikipedia.org/wiki/Kendrick_Lamar",
+    "https://allmusic.com/artist/kendrick-lamar-mn0002709646",
+    "https://x.com/kendricklamar",
+    "https://au.rollingstone.com/t/kendrick-lamar",
+    "https://nme.com/news/music/kendrick-lamar-takes-aim-at-drake-and-j-cole-on-metro-boomins-like-that-fuck-sneak-dissin-first-person-shooter-3608327",
+    "https://en.wikipedia.org/wiki/Best_Rap_Album",
+    "https://open.spotify.com/album/7wbJhbCvhPfbK1CLAkpq25",
+    "https://billboard.com/charts/year-end/rap-digital-songs",
+    "https://genius.com/tags/west-coast",
+    "https://vulture.com/tags/kendrick-lamar",
+    "https://complex.com/music/kendrick-lamars-best-albums",
+    "http://rapgenius.com/artists/Kendrick-lamar",
+    "https://nme.com/artists/Kendrick-Lamar/page/11",
+    "https://complex.com/music/a/j-rose/kendrick-lamars-best-albums"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://complex.com/music/a/tracewilliamcowen/kendrick-lamar-drake-j-cole-big-3-memes",
+    "https://revolt.tv/article/kendrick-lamars-verse-on-future-and-metro-boomins-we-dont-trust-you-has-twitter-in-shambles",
+    "https://hotnewhiphop.com/779025-kendrick-lamar-praised-drake-hip-hop-news",
+    "https://hotnewhiphop.com/779365-drake-heckling-fans-kendrick-lamar-feud-hip-hop-news",
+    "https://dexerto.com/music/drake-fans-convinced-rapper-fired-back-after-kendrick-lamar-like-that-diss-2610273",
+    "https://businessinsider.com/drake-kendrick-lamar-j-cole-beef-explained-2024-4",
+    "https://businessinsider.com/category/rap",
+    "https://content.bbgi.com/tag/kendrick-lamar"
+   ]
+  },
+  {
+   "trendId": "moo-deng",
+   "d": "2024-08-27",
+   "m": "2024-09-10",
+   "queries": [
+    "Moo Deng hippo"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Moo Deng hippo"
+     },
+     "returned": 10,
+     "urls": [
+      "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419",
+      "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+      "https://thedodo.com/in-the-wild/baby-hippos-bond-south-africa-rhino-sanctuary",
+      "https://therakyatpost.com/fun/2021/06/08/mommy-hippo-dotes-over-newborn-calf-in-dengkil",
+      "https://theguardian.com/environment/mammals",
+      "https://nationalgeographic.com/animals/mammals/facts/hippopotamus",
+      "https://theguardian.com/world/animals",
+      "https://en.wikipedia.org/wiki/Pygmy_hippopotamus",
+      "https://nationalgeographic.com/animals/article/hippo-hyena-rare-encounter-zambia",
+      "https://zoonooz.sandiegozoo.org/zoonooz/funani-knows-best"
+     ],
+     "at": "2026-12-03T13:56:10.610Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+     },
+     "returned": 1,
+     "urls": [
+      "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+     ],
+     "at": "2026-12-03T13:56:12.123Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 2
+     },
+     "returned": 2,
+     "at": "2026-12-03T13:56:13.328Z"
+    }
+   ],
+   "cited": [
+    "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+    "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+   ],
+   "score": {
+    "truth": 2,
+    "recallSeen": 1,
+    "recallOpened": 0.719,
+    "recallCited": 1,
+    "weightedRecall": 0.916,
+    "cited": 2,
+    "validCited": 2,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 34,
+    "leadScore": 0.189,
+    "sourceScore": 72,
+    "newValid": []
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00047722499999999996,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419",
+    "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+    "https://thedodo.com/in-the-wild/baby-hippos-bond-south-africa-rhino-sanctuary",
+    "https://therakyatpost.com/fun/2021/06/08/mommy-hippo-dotes-over-newborn-calf-in-dengkil",
+    "https://theguardian.com/environment/mammals",
+    "https://nationalgeographic.com/animals/mammals/facts/hippopotamus",
+    "https://theguardian.com/world/animals",
+    "https://en.wikipedia.org/wiki/Pygmy_hippopotamus",
+    "https://nationalgeographic.com/animals/article/hippo-hyena-rare-encounter-zambia",
+    "https://zoonooz.sandiegozoo.org/zoonooz/funani-knows-best"
+   ],
+   "opened": [
+    "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+   ],
+   "truthUrls": [
+    "https://pattayamail.com/latestnews/news/khao-kheow-open-zoo-invites-public-to-name-baby-pygmy-hippopotamus-with-fun-prizes-468062",
+    "https://pattayamail.com/news/baby-hippo-born-at-khao-kheow-open-zoo-named-moo-deng-469419"
+   ]
+  },
+  {
+   "trendId": "the-bear",
+   "d": "2023-12-22",
+   "m": "2024-01-05",
+   "queries": [
+    "\"The Bear\" series discussion",
+    "The Bear Golden Globes 2024 nominations Jeremy Allen White Ayo Edebiri December 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"The Bear\" series discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://washingtonpost.com/arts-entertainment/2023/06/22/the-bear-season-two",
+      "https://theguardian.com/tv-and-radio/2023/jun/27/bear-season-2-hulu-fx-summer",
+      "https://vulture.com/article/the-bear-season-2-review-fx-hulu.html",
+      "https://npr.org/2023/06/23/1184000989/the-bear-season-2-review",
+      "https://theguardian.com/tv-and-radio/2022/dec/21/the-50-best-tv-shows-of-2022-no-1-the-bear",
+      "https://theatlantic.com/culture/archive/2022/07/the-bear-hulu-review-masculinity-restaurants/670493",
+      "https://hollywoodreporter.com/tv/tv-news/the-bear-fx-hulu-show-of-summer-1235185110",
+      "https://theatlantic.com/culture/archive/2023/06/the-bear-season-2-review/674481",
+      "https://newyorker.com/culture/annals-of-gastronomy/the-bear-is-a-gritty-fairy-tale-of-cooking-and-grief",
+      "https://hollywoodreporter.com/tv/tv-reviews/the-bear-review-1235163263"
+     ],
+     "at": "2026-12-03T13:56:09.381Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "The Bear Golden Globes 2024 nominations Jeremy Allen White Ayo Edebiri December 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://cnn.com/2023/12/11/entertainment/golden-globe-nominations",
+      "https://chicago.suntimes.com/movies-and-tv/2023/12/11/23996718/golden-globe-nominations-commentary-the-bear-jury-duty-may-december-emma-stone-greta-gerwig",
+      "https://hollywoodreporter.com/tv/tv-news/golden-globe-2023-best-actor-tv-comedy-winner-jeremy-allen-white-the-bear-1235294015",
+      "https://6abc.com/golden-globes-2024-nominations-awards/14166368",
+      "https://cbs7.com/2023/12/11/golden-globe-nominations-are-coming-heres-everything-you-need-know",
+      "https://thedisinsider.com/2023/12/11/these-are-the-golden-globe-award-nominations-earned-by-the-walt-disney-company",
+      "https://ign.com/articles/golden-globes-2024-nominees-announced-succession-and-barbie-lead-with-9-nods-each",
+      "https://hollywoodlife.com/2023/12/11/golden-globes-nominations-2024-the-full-list-of-nominees",
+      "https://thewrap.com/golden-globes-nominations-list-2024",
+      "https://today.com/popculture/movies/golden-globes-nominations-2023-snubs-surprises-rcna60765"
+     ],
+     "at": "2026-12-03T13:56:17.503Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:56:19.887Z"
+    }
+   ],
+   "cited": [
+    "https://theguardian.com/tv-and-radio/2022/dec/21/the-50-best-tv-shows-of-2022-no-1-the-bear",
+    "https://newyorker.com/culture/annals-of-gastronomy/the-bear-is-a-gritty-fairy-tale-of-cooking-and-grief",
+    "https://theatlantic.com/culture/archive/2022/07/the-bear-hulu-review-masculinity-restaurants/670493",
+    "https://theatlantic.com/culture/archive/2023/06/the-bear-season-2-review/674481",
+    "https://vulture.com/article/the-bear-season-2-review-fx-hulu.html",
+    "https://thewrap.com/golden-globes-nominations-list-2024"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.056,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.011,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 531,
+    "leadScore": 1,
+    "sourceScore": 55,
+    "newValid": [
+     "https://theguardian.com/tv-and-radio/2022/dec/21/the-50-best-tv-shows-of-2022-no-1-the-bear",
+     "https://newyorker.com/culture/annals-of-gastronomy/the-bear-is-a-gritty-fairy-tale-of-cooking-and-grief",
+     "https://theatlantic.com/culture/archive/2022/07/the-bear-hulu-review-masculinity-restaurants/670493",
+     "https://theatlantic.com/culture/archive/2023/06/the-bear-season-2-review/674481",
+     "https://vulture.com/article/the-bear-season-2-review-fx-hulu.html"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000617325,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://washingtonpost.com/arts-entertainment/2023/06/22/the-bear-season-two",
+    "https://theguardian.com/tv-and-radio/2023/jun/27/bear-season-2-hulu-fx-summer",
+    "https://vulture.com/article/the-bear-season-2-review-fx-hulu.html",
+    "https://npr.org/2023/06/23/1184000989/the-bear-season-2-review",
+    "https://theguardian.com/tv-and-radio/2022/dec/21/the-50-best-tv-shows-of-2022-no-1-the-bear",
+    "https://theatlantic.com/culture/archive/2022/07/the-bear-hulu-review-masculinity-restaurants/670493",
+    "https://hollywoodreporter.com/tv/tv-news/the-bear-fx-hulu-show-of-summer-1235185110",
+    "https://theatlantic.com/culture/archive/2023/06/the-bear-season-2-review/674481",
+    "https://newyorker.com/culture/annals-of-gastronomy/the-bear-is-a-gritty-fairy-tale-of-cooking-and-grief",
+    "https://hollywoodreporter.com/tv/tv-reviews/the-bear-review-1235163263",
+    "https://cnn.com/2023/12/11/entertainment/golden-globe-nominations",
+    "https://chicago.suntimes.com/movies-and-tv/2023/12/11/23996718/golden-globe-nominations-commentary-the-bear-jury-duty-may-december-emma-stone-greta-gerwig",
+    "https://hollywoodreporter.com/tv/tv-news/golden-globe-2023-best-actor-tv-comedy-winner-jeremy-allen-white-the-bear-1235294015",
+    "https://6abc.com/golden-globes-2024-nominations-awards/14166368",
+    "https://cbs7.com/2023/12/11/golden-globe-nominations-are-coming-heres-everything-you-need-know",
+    "https://thedisinsider.com/2023/12/11/these-are-the-golden-globe-award-nominations-earned-by-the-walt-disney-company",
+    "https://ign.com/articles/golden-globes-2024-nominees-announced-succession-and-barbie-lead-with-9-nods-each",
+    "https://hollywoodlife.com/2023/12/11/golden-globes-nominations-2024-the-full-list-of-nominees",
+    "https://thewrap.com/golden-globes-nominations-list-2024",
+    "https://today.com/popculture/movies/golden-globes-nominations-2023-snubs-surprises-rcna60765"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://forbes.com/sites/paultassi/2023/01/08/reddits-50-most-talked-about-shows-of-2022",
+    "https://collider.com/the-bear-ayo-edebiri-ebon-moss-bachrach-interview",
+    "https://mashable.com/article/the-bear-review",
+    "https://variety.com/2023/tv/features/the-bear-jeremy-allen-white-ayo-edebiris-season-2-1235475312",
+    "https://static.rottentomatoes.com/tv/the_bear",
+    "https://juanjosteady.com/2022/12/26/the-10-best-tv-series-of-2022-according-to-reddit",
+    "https://transcripts.foreverdreaming.org/viewforum.php?f=1435",
+    "https://metacritic.com/tv/the-bear/user-reviews",
+    "https://abc.net.au/news/2022-10-25/the-bear-series-comedy-drama-tv-hospitality/101563938",
+    "https://variety.com/2023/tv/news/the-bear-season-2-premiere-date-1235606135",
+    "https://deadline.com/2023/05/the-bear-season-2-premiere-date-fx-hulu-1235359053",
+    "https://theverge.com/2023/5/15/23724568/the-bear-season-2-trailer-fix-culinary-school",
+    "https://hollywoodreporter.com/tv/tv-reviews/the-bear-review-1235163263",
+    "https://tvguide.com/tvshows/the-bear/1000976418",
+    "https://rollingstone.com/tv-movies/tv-movie-features/the-bear-review-fx-1377878",
+    "https://indiewire.com/criticism/shows/the-bear-review-hulu-cooking-drama-1234734210",
+    "https://ginsbergs.com/why-chef-blog/the-bear-series-through-a-chefs-eye",
+    "https://indiewire.com/features/general/the-bear-renewed-fx-season-2-hulu-1234741888",
+    "https://pastemagazine.com/tv/the-bear/the-bear-review",
+    "https://vanityfair.com/style/2022/11/21-best-gifts-for-fans-of-the-bear-and-cooking-lovers-everywhere",
+    "https://variety.com/2023/tv/tv-reviews/the-bear-season-2-review-1235645635",
+    "https://time.com/6287989/bear-season-2-review",
+    "https://collider.com/the-bear-season-1-recap",
+    "https://hollywoodreporter.com/tv/tv-reviews/the-bear-review-season-2-fx-hulu-1235517155",
+    "https://rogerebert.com/streaming/the-bear-tv-review-season-two"
+   ]
+  }
+ ],
+ "summary": {
+  "questions": 10,
+  "sourceScore": 54.4,
+  "weightedRecall": 0.221,
+  "precision": 0.897,
+  "leadDaysMedian": 136,
+  "invented": 0,
+  "costUsd": 0.042,
+  "llmCalls": 32,
+  "errors": 0
+ }
+}
