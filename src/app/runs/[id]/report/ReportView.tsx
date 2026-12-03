@@ -71,11 +71,11 @@ export function Certificate({ report, live }: { report: Report; live: boolean })
       <div className="eyebrow" style={{ marginBottom: 4 }}>
         Summary hash (sha256)
       </div>
-      <div className="hash">{cert.summaryHash}</div>
+      <div className="hash">{cert.summaryHash || "— not signed (placeholder runner)"}</div>
       <div className="eyebrow" style={{ margin: "10px 0 4px" }}>
         Signature
       </div>
-      <div className="hash">{cert.signature}</div>
+      <div className="hash">{cert.signature || "—"}</div>
       <div className="row wrap" style={{ marginTop: 14 }}>
         <span className="muted" style={{ fontSize: 13 }}>
           Issued {dateTime(cert.issuedAt)}
