@@ -15,6 +15,7 @@ import path from "node:path";
 import type { Account, Benchmark, Report, Run, RunRequest } from "@/contracts/types";
 import * as catalog from "@/bench/catalog";
 import * as orchestrator from "@/bench/orchestrator";
+import { stepDates as harnessStepDates } from "@/bench/dates";
 import { getAccount } from "@/billing/accounts";
 import { signReport } from "@/billing/certificate";
 import { estimateCredits, existingRun, getBalance, reserve, settle, type ReserveResult } from "@/billing/credits";
@@ -77,10 +78,8 @@ export function publicBenchmark(b: Benchmark) {
 }
 
 export function stepDates(from: string, to: string, stepDays: number): string[] {
-  const out: string[] = [];
-  const end = new Date(`${to}T00:00:00Z`).getTime();
-  for (let t = new Date(`${from}T00:00:00Z`).getTime(); t <= end; t += stepDays * 86400000) out.push(new Date(t).toISOString().slice(0, 10));
-  return out;
+  // Same calendar as the orchestrator (HARNESS src/bench/dates.ts): a step D is played if D + stepDays ≤ to.
+  return harnessStepDates({ from, to }, stepDays);
 }
 
 // ---------- Run store (API side, fed by the event stream) ----------
