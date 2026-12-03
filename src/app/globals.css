@@ -1,47 +1,53 @@
 /* HINDSIGHT — UI styles (owner: SHOW). Dark by default, projector-first: high contrast, big numbers. */
 
+/* Monochrome, ASCII-flavoured: black on white, hairlines, monospace labels. Red only means "from the future". */
 :root {
-  --bg: #07090d;
-  --bg-2: #0c1017;
-  --surface: #111620;
-  --surface-2: #171d29;
-  --border: #232b3a;
-  --border-strong: #34405a;
-  --text: #eef2f8;
-  --muted: #8c97ab;
-  --faint: #5b6679;
-  --proven: #2ff3c0; /* the one accent: evidence-backed */
-  --proven-dim: rgba(47, 243, 192, 0.14);
-  --raw: #dfe5ef;
-  --future: #ff3b4e; /* FROM THE FUTURE / cheated */
-  --future-dim: rgba(255, 59, 78, 0.14);
-  --warn: #ffb547;
-  --warn-dim: rgba(255, 181, 71, 0.14);
-  --info: #7aa7ff;
-  --radius: 14px;
-  --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
-  color-scheme: dark;
+  --bg: #ffffff;
+  --bg-2: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f6f6f6;
+  --border: #ebebeb;
+  --border-strong: #d4d4d4;
+  --text: #0a0a0a;
+  --muted: #6b6b6b;
+  --faint: #a3a3a3;
+  --proven: #0a0a0a; /* evidence-backed = full ink */
+  --proven-dim: #f2f2f2;
+  --raw: #a3a3a3; /* claimed = faded ink */
+  --future: #e5484d; /* the only colour: FROM THE FUTURE / cheated */
+  --future-dim: rgba(229, 72, 77, 0.08);
+  --warn: #6b6b6b;
+  --warn-dim: #f2f2f2;
+  --info: #0a0a0a;
+  --on-ink: #ffffff;
+  --dots: #e4e4e4;
+  --radius: 4px;
+  --mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
 }
 
-:root[data-theme="light"] {
-  --bg: #f4f5f7;
-  --bg-2: #eceef2;
-  --surface: #ffffff;
-  --surface-2: #f6f7fa;
-  --border: #dde1e8;
-  --border-strong: #c2c9d6;
-  --text: #0d1117;
-  --muted: #5a6475;
-  --faint: #8a93a3;
-  --proven: #00a37a;
-  --proven-dim: rgba(0, 163, 122, 0.12);
-  --raw: #3a4253;
-  --future: #e0192f;
-  --future-dim: rgba(224, 25, 47, 0.1);
-  --warn: #b86e00;
-  --warn-dim: rgba(184, 110, 0, 0.12);
-  color-scheme: light;
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --bg-2: #0a0a0a;
+  --surface: #000000;
+  --surface-2: #111111;
+  --border: #1f1f1f;
+  --border-strong: #333333;
+  --text: #ededed;
+  --muted: #8f8f8f;
+  --faint: #555555;
+  --proven: #ffffff;
+  --proven-dim: #161616;
+  --raw: #666666;
+  --future: #ff5c61;
+  --future-dim: rgba(255, 92, 97, 0.1);
+  --warn: #8f8f8f;
+  --warn-dim: #161616;
+  --info: #ededed;
+  --on-ink: #000000;
+  --dots: #1a1a1a;
+  color-scheme: dark;
 }
 
 * {
@@ -62,9 +68,7 @@ body {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(47, 243, 192, 0.06), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(122, 167, 255, 0.05), transparent 60%), var(--bg);
+  background: radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 22px 22px, var(--bg);
 }
 
 a {
@@ -133,7 +137,7 @@ code,
 }
 .nav-links a {
   padding: 7px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   color: var(--muted);
   font-weight: 600;
   font-size: 14px;
@@ -152,7 +156,7 @@ code,
 /* ---------- Building blocks ---------- */
 
 .card {
-  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px 22px;
@@ -237,7 +241,7 @@ code,
   align-items: center;
   gap: 6px;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -280,12 +284,12 @@ code,
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: #1a1200;
+  color: var(--on-ink);
   background: var(--warn);
   white-space: nowrap;
 }
@@ -294,7 +298,7 @@ code,
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 800;
@@ -309,7 +313,7 @@ code,
   justify-content: center;
   gap: 8px;
   padding: 10px 18px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
   color: var(--text);
@@ -330,7 +334,7 @@ code,
 }
 .btn.primary {
   background: var(--proven);
-  color: #00140e;
+  color: var(--on-ink);
   border-color: var(--proven);
 }
 .btn.primary:hover {
@@ -339,7 +343,7 @@ code,
 .btn.small {
   padding: 5px 10px;
   font-size: 13px;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .btn.active {
   border-color: var(--proven);
@@ -353,7 +357,7 @@ code,
 input.input {
   background: var(--bg-2);
   border: 1px solid var(--border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius);
   color: var(--text);
   padding: 10px 12px;
   font-family: var(--mono);
@@ -392,7 +396,7 @@ table.table {
 
 .bar {
   height: 8px;
-  border-radius: 99px;
+  border-radius: var(--radius);
   background: var(--surface-2);
   overflow: hidden;
 }
@@ -400,7 +404,7 @@ table.table {
   display: block;
   height: 100%;
   background: var(--proven);
-  border-radius: 99px;
+  border-radius: var(--radius);
   transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -440,10 +444,10 @@ table.table {
   overflow: hidden;
 }
 .clock .date {
-  font-family: var(--mono);
-  font-size: 50px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-family: var(--sans);
+  font-size: 46px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
   white-space: nowrap;
   line-height: 1.05;
 }
@@ -464,7 +468,7 @@ table.table {
 .clock .steps span {
   flex: 1;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--radius);
   background: var(--surface-2);
   transition: background 0.3s ease;
 }
@@ -495,7 +499,7 @@ table.table {
 }
 .counter {
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface-2);
   border: 1px solid var(--border);
 }
@@ -546,7 +550,7 @@ table.table {
   grid-template-columns: 92px 132px minmax(0, 1fr) auto;
   gap: 10px;
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   align-items: baseline;
   animation: fadeIn 0.3s ease both;
 }
@@ -601,7 +605,7 @@ table.table {
 .decision {
   position: relative;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface-2);
   animation: fadeIn 0.3s ease both;
@@ -643,7 +647,7 @@ table.table {
   letter-spacing: 0.12em;
   color: var(--future);
   border: 3px solid var(--future);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 3px 10px 2px;
   transform: rotate(-4deg);
   text-transform: uppercase;
@@ -693,7 +697,7 @@ table.table {
   display: inline-block;
   width: 18px;
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--radius);
 }
 svg .grid-line {
   stroke: var(--border);
@@ -715,7 +719,7 @@ svg .line-proven {
   fill: none;
   stroke: var(--proven);
   stroke-width: 4;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--proven) 60%, transparent));
+  
 }
 svg .area-gap {
   fill: var(--future-dim);
@@ -838,14 +842,14 @@ svg .end-label {
 }
 .iter.best {
   border-color: var(--proven);
-  box-shadow: 0 0 0 1px var(--proven), 0 0 30px -8px var(--proven);
+  box-shadow: 0 0 0 1px var(--proven);
 }
 .iter .patch {
   font-family: var(--mono);
   font-size: 12.5px;
   color: var(--muted);
   background: var(--bg-2);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 8px 10px;
   margin-top: 10px;
   border: 1px dashed var(--border-strong);
@@ -868,7 +872,7 @@ svg .end-label {
 }
 .drain {
   height: 18px;
-  border-radius: 9px;
+  border-radius: var(--radius);
   background: var(--surface-2);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -876,7 +880,7 @@ svg .end-label {
 .drain > span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--warn), var(--future));
+  background: var(--text);
   transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -894,7 +898,7 @@ svg .end-label {
   line-height: 1.7;
   background: var(--bg-2);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 12px 14px;
   white-space: pre-wrap;
   color: var(--muted);
@@ -904,7 +908,7 @@ svg .end-label {
 }
 .reco {
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface-2);
 }
@@ -960,5 +964,362 @@ svg .end-label {
   }
   .hero h1 {
     font-size: 40px;
+  }
+}
+
+/* ======================================================================
+   ASCII layer — monochrome, airy, monospace labels, bracketed controls.
+   ====================================================================== */
+
+body {
+  font-size: 15px;
+  letter-spacing: -0.005em;
+}
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* nav: thin, white, monospace links */
+.nav {
+  padding: 0 40px;
+  height: 56px;
+  gap: 36px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+.brand {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+}
+.brand-mark {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+.brand-mark::after {
+  all: unset;
+}
+.brand-mark::before {
+  content: "[◐]";
+  font-family: var(--mono);
+}
+.nav-links a {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 6px 10px;
+}
+.nav-links a:hover {
+  background: transparent;
+  color: var(--text);
+}
+.nav-links a::before {
+  content: "/";
+  color: var(--faint);
+  margin-right: 2px;
+}
+
+.page {
+  max-width: 1280px;
+  padding: 48px 40px 120px;
+}
+
+/* type */
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: 28px;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: "// ";
+  color: var(--faint);
+}
+.big,
+.huge,
+.counter .v,
+.bench .price {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.num {
+  font-family: var(--mono);
+}
+
+/* cards: hairline boxes, no fill, corner ticks */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  position: relative;
+}
+.card::before,
+.card::after {
+  content: "+";
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--faint);
+  pointer-events: none;
+}
+.card::before {
+  top: -6px;
+  left: -4px;
+}
+.card::after {
+  bottom: -6px;
+  right: -4px;
+}
+
+/* buttons: ink-filled primary, outlined secondary, monospace caps */
+.btn {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 11px 18px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+}
+.btn:hover {
+  border-color: var(--text);
+}
+.btn.primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.btn.primary:hover {
+  filter: none;
+  opacity: 0.86;
+}
+.btn.small {
+  font-size: 11px;
+  padding: 5px 9px;
+}
+.btn.active {
+  border-color: var(--text);
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+/* pills & badges: bracketed tags */
+.pill,
+.sample-badge,
+.live-badge {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 0;
+  background: transparent;
+}
+.pill::before,
+.sample-badge::before,
+.live-badge::before {
+  content: "[";
+  margin-right: 2px;
+}
+.pill::after,
+.sample-badge::after,
+.live-badge::after {
+  content: "]";
+  margin-left: 2px;
+}
+.pill.live,
+.live-badge {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+/* tables: plain rules, monospace header */
+.table th {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+}
+.table tbody tr:hover td {
+  background: var(--surface-2);
+}
+
+/* proven = ink, raw = faded dashes; the gap is the story */
+.proven {
+  color: var(--text);
+  font-weight: 600;
+}
+svg .line-proven {
+  stroke-width: 2.5;
+}
+svg .line-raw {
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  opacity: 1;
+}
+
+/* the stamp keeps its red: it is the one thing the jury must see */
+.stamp {
+  border-width: 2px;
+  border-radius: 0;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+/* hero */
+.hero {
+  padding: 56px 0 72px;
+  gap: 56px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.hero h1 {
+  font-size: 68px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  margin: 18px 0 22px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.hero p.lead {
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+
+/* ASCII art panel */
+.ascii {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  margin: 0;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+}
+.ascii-frame {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 18px 18px 14px;
+  position: relative;
+}
+.ascii-frame .ascii-caption {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-top: 1px dashed var(--border-strong);
+  margin-top: 14px;
+  padding-top: 10px;
+}
+
+/* "how it works": a 4-column ruled strip instead of floating cards */
+.how {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.how .card {
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  padding: 28px 24px;
+}
+.how .card:last-child {
+  border-right: 0;
+}
+.how .card::before,
+.how .card::after {
+  content: none;
+}
+.how .n {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--faint);
+  background: none;
+  width: auto;
+  height: auto;
+}
+.how .n::before {
+  content: "[";
+}
+.how .n::after {
+  content: "]";
+}
+.how h3 {
+  font-weight: 500 !important;
+}
+
+.bench:hover {
+  transform: none;
+  border-color: var(--text);
+}
+.bench h3 {
+  font-weight: 500;
+}
+
+.log,
+.log-line {
+  font-family: var(--mono);
+}
+.counter {
+  border-radius: 0;
+}
+
+.scramble {
+  font-family: var(--mono);
+}
+
+@media (max-width: 1100px) {
+  .hero h1 {
+    font-size: 48px;
+  }
+}
+@media (max-width: 640px) {
+  .nav {
+    padding: 0 16px;
+  }
+  .page {
+    padding: 28px 16px 80px;
+  }
+  .hero h1 {
+    font-size: 38px;
+  }
+  .ascii {
+    font-size: 8px;
   }
 }

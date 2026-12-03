@@ -8,7 +8,7 @@ import { SourceBadge } from "../../../_components/SourceBadge";
 import { SAMPLE_BENCHMARKS } from "../../../_fixtures/benchmarks";
 import { sampleRun } from "../../../_fixtures/run";
 import { apiFetch, getRun, verifyCertificateUrl } from "../../../_lib/api";
-import { addDays, clamp, dateTime, int, pct, smallUsd } from "../../../_lib/format";
+import { addDays, agentDisplay, clamp, dateTime, int, pct, smallUsd } from "../../../_lib/format";
 import type { DataSource } from "../../../_lib/useRunStream";
 
 export const DIAGNOSIS_LABEL: Record<DiagnosisKind, { label: string; fix: string }> = {
@@ -168,7 +168,7 @@ export function ReportView({ id }: { id: string }) {
             Report · {report.kind === "holdout" ? "hidden period" : "dev period"} · {report.period.from} → {report.period.to}
           </div>
           <h1>
-            {benchmark?.name ?? report.benchmarkId} · {report.agentId}
+            {benchmark?.name ?? report.benchmarkId} · {agentDisplay(report.agentId)}
             {report.configVersion ? ` v${report.configVersion}` : ""} <span className="faint mono">#{report.runId}</span>
           </h1>
         </div>

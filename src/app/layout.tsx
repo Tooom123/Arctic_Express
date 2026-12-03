@@ -2,6 +2,10 @@ import "./globals.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeToggle } from "./_components/ThemeToggle";
+import { Geist, Geist_Mono } from "next/font/google";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   title: "HINDSIGHT — backtest your agent on the web as it was",
@@ -11,10 +15,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script
-          // apply the saved theme before paint (dark is the default)
+          // apply the saved theme before paint (light is the default)
           dangerouslySetInnerHTML={{
             __html: `try{var t=localStorage.getItem("hindsight_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}`,
           }}

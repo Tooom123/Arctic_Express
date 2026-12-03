@@ -47,6 +47,8 @@ export interface RecordedSummary {
 }
 
 const DIR = () => path.join(process.cwd(), "data/demo/runs");
+/** Red-team runs (the time traveller, built to cheat): replayable and featured, never in the leaderboard table. */
+const REDTEAM_DIR = () => path.join(process.cwd(), "data/demo/redteam");
 const cache = new Map<string, { mtimeMs: number; data: RecordedRun }>();
 
 function load(file: string): RecordedRun | null {
@@ -65,7 +67,7 @@ function load(file: string): RecordedRun | null {
 
 export function getRecorded(runId: string): RecordedRun | null {
   if (!/^[\w-]+$/.test(runId)) return null;
-  return load(path.join(DIR(), `${runId}.json`));
+  return load(path.join(DIR(), `${runId}.json`)) ?? load(path.join(REDTEAM_DIR(), `${runId}.json`));
 }
 
 function summarize(d: RecordedRun): RecordedSummary {
@@ -110,6 +112,17 @@ export function listRecorded(): RecordedSummary[] {
  * LLM runs first; ties go to the most recent. Chosen from real recordings only.
  */
 export function featuredRecorded(list = listRecorded()): RecordedSummary | null {
+  // the red-team run is the demo's raw-vs-proven moment: feature it when TIME has recorded one
+  if (fs.existsSync(REDTEAM_DIR())) {
+    const red = fs
+      .readdirSync(REDTEAM_DIR())
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => load(path.join(REDTEAM_DIR(), f)))
+      .filter((d): d is RecordedRun => !!d && d.run.status === "done")
+      .map(summarize)
+      .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt))[0];
+    if (red) return red;
+  }
   const dev = list.filter((s) => s.kind === "dev");
   const pool = dev.length ? dev : list;
   const gap = (s: RecordedSummary) => Math.abs((s.rawReturnPct ?? 0) - (s.provenReturnPct ?? 0));

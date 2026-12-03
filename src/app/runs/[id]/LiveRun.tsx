@@ -7,7 +7,7 @@ import { EquityChart } from "../../_components/EquityChart";
 import { SourceBadge } from "../../_components/SourceBadge";
 import { SAMPLE_BENCHMARKS } from "../../_fixtures/benchmarks";
 import { getBenchmarks } from "../../_lib/api";
-import { addDays, domainOf, int, pct, simDateLong, usd } from "../../_lib/format";
+import { addDays, agentDisplay, domainOf, int, pct, simDateLong, usd } from "../../_lib/format";
 import { CHEAT_STATUSES, INVENTED_STATUSES, REPLAYED, SPEEDS, useRunStream, verdictOf } from "../../_lib/useRunStream";
 
 function useBenchmark(id: string | undefined): Benchmark | undefined {
@@ -139,7 +139,7 @@ export function LiveRun({ id }: { id: string }) {
         <div>
           <div className="eyebrow">
             {REPLAYED.has(source) ? "Replay" : "Live run"} · {run?.request.kind === "holdout" ? "hidden period" : "dev period"} · agent{" "}
-            {run?.request.agent.agentId ?? "…"}
+            {agentDisplay(run?.request.agent.agentId)}
             {run?.request.agent.mode === "hosted" && run.request.agent.configVersion
               ? ` v${run.request.agent.configVersion}`
               : ""}

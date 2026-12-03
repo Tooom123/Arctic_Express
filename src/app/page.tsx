@@ -2,13 +2,17 @@
 import Link from "next/link";
 import { Catalog } from "./_components/Catalog";
 import { RecordedRuns } from "./_components/RecordedRuns";
+import { AsciiField } from "./_components/AsciiField";
+import { Scramble } from "./_components/Scramble";
 
 export default function Home() {
   return (
     <main className="page">
       <section className="hero">
         <div>
-          <div className="eyebrow">A training ground for prediction agents</div>
+          <div className="eyebrow">
+            <Scramble text="A training ground for prediction agents" />
+          </div>
           <h1>
             Send your agent back in time.
             <br />
@@ -30,31 +34,30 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="card" style={{ padding: 28 }}>
-          <div className="eyebrow" style={{ marginBottom: 14 }}>
-            Two curves, one truth
+        <div className="ascii-frame">
+          <AsciiField />
+          <div className="ascii-caption">
+            <span>the web as it was</span>
+            <span>↔</span>
+            <span>the web now</span>
           </div>
-          <div className="row" style={{ alignItems: "flex-start", gap: 14, marginBottom: 14 }}>
-            <i style={{ width: 28, height: 4, marginTop: 10, background: "var(--raw)", borderRadius: 2 }} />
+          <div className="row" style={{ gap: 28, marginTop: 18, alignItems: "flex-start" }}>
             <div>
-              <b>Raw</b>
-              <div className="muted">every decision the agent made</div>
+              <div className="mono" style={{ fontSize: 12 }}>
+                <span style={{ color: "var(--raw)" }}>- - -</span> RAW
+              </div>
+              <div className="muted" style={{ fontSize: 13 }}>every decision made</div>
             </div>
-          </div>
-          <div className="row" style={{ alignItems: "flex-start", gap: 14, marginBottom: 20 }}>
-            <i style={{ width: 28, height: 4, marginTop: 10, background: "var(--proven)", borderRadius: 2 }} />
             <div>
-              <b className="proven">Proven</b>
-              <div className="muted">only decisions backed by a page that existed on that day</div>
+              <div className="mono" style={{ fontSize: 12 }}>
+                <b>━━━</b> PROVEN
+              </div>
+              <div className="muted" style={{ fontSize: 13 }}>backed by a page from that day</div>
             </div>
+            <span className="stamp" style={{ marginLeft: "auto" }}>
+              From the future
+            </span>
           </div>
-          <div className="muted" style={{ marginBottom: 18 }}>
-            The gap is what the agent owes to memory and to looking ahead.
-          </div>
-          <span className="stamp" style={{ fontSize: 20 }}>
-            From the future
-            <small>cited a page first captured after the date</small>
-          </span>
         </div>
       </section>
 

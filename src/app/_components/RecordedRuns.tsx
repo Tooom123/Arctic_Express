@@ -6,7 +6,7 @@ import { getDemoRuns, type RecordedSummary } from "../_lib/api";
 import { pct } from "../_lib/format";
 
 function agentName(r: RecordedSummary): string {
-  if (r.agentLabel === "time-traveller") return "time-traveller (deliberate cheater)";
+  if (r.agentLabel === "time-traveller") return "red-team agent (built to cheat)";
   if (r.agentId === "baseline") return "baseline (keywords, no LLM)";
   const v = r.configVersion ? ` v${r.configVersion}` : "";
   // account-scoped ids (agent_<account>_<suffix>) are long and say nothing on stage

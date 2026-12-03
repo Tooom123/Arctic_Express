@@ -73,3 +73,10 @@ export function addDays(d: string, n: number): string {
   t.setUTCDate(t.getUTCDate() + n);
   return t.toISOString().slice(0, 10);
 }
+
+/** On-screen agent name: the time traveller is a red-team agent built to cheat, never a customer agent. */
+export function agentDisplay(agentId: string | undefined): string {
+  if (!agentId) return "…";
+  if (agentId === "time-traveller") return "red-team agent (built to cheat)";
+  return /^agent_[0-9a-f]{8,}_/.test(agentId) ? "hosted agent" : agentId;
+}
