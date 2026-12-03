@@ -1,56 +1,74 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  margin-top: -24px;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 28px;
+  gap: 16px;
+  padding: 24px;
   border: 1px solid var(--color-border);
   border-radius: 20px;
   background: var(--color-background-body);
 }
 
 .flagship {
-  padding: 36px 40px;
+  gap: 24px;
+  padding: 40px;
   border-color: var(--color-text-primary);
 }
 
-
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.question {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.45;
-  color: var(--color-text-primary);
-  text-wrap: pretty;
-}
-
-.flagship .question {
-  font-size: 20px;
-  letter-spacing: -0.01em;
+.tag {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--lime-2);
+  color: #000;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .dl {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   flex: 1;
+}
+
+.flagship .dl {
+  flex-direction: row;
+  gap: 48px;
 }
 
 .dl > div {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .dl dt {
@@ -64,22 +82,23 @@
 .dl dd {
   margin: 0;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.tests {
+  font-size: 17px !important;
+}
+
+.flagship .tests {
+  font-size: 22px !important;
+  letter-spacing: -0.01em;
+  max-width: 620px;
 }
 
 .num {
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  .flagship {
-    display: flex;
-    padding: 28px;
-  }
 }
 
 .foot {
@@ -89,6 +108,26 @@
   gap: 16px;
   flex-wrap: wrap;
   margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
   color: var(--color-text-secondary);
   font-size: 14px;
+}
+
+.next {
+  text-align: center;
+  margin-top: -24px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .flagship {
+    padding: 24px;
+  }
+  .flagship .dl {
+    flex-direction: column;
+    gap: 16px;
+  }
 }

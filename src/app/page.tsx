@@ -1,12 +1,12 @@
 /** Home (owner: SHOW), understood in 5 seconds: the tagline, one real trend as a row of dots (found by our agent in lime), the scale, how it works, who it is for, the benchmarks. */
 import { Button } from "@astryxdesign/core/Button";
-import { Grid } from "@astryxdesign/core/Grid";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { loadTrendSources } from "@/bench/trend-sources-data";
-import { Benchmarks } from "./_components/Benchmarks";
+import { Benchmarks, SectionHead } from "./_components/Benchmarks";
+import h from "./home.module.css";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { normUrl } from "@/bench/sources";
@@ -96,31 +96,29 @@ function heroTrend(): { trend: TimelineTrend; places: TimelinePlace[]; agent?: T
   }
 }
 
-/** The scale, read from the data: ground truth (loader: core set + shards) and the proof checker's labelled eval. */
-function scale(): { value: string; label: string }[] {
-  const out: { value: string; label: string }[] = [];
+/** The scale, read from the data: ground truth (loader: core set + shards) and the proof checker's labelled eval. One number per card. */
+function scale(): { value: string; label: string; sub?: string }[] {
+  const out: { value: string; label: string; sub?: string }[] = [];
   const n = (x: number) => x.toLocaleString("en-US");
   try {
     const { trends, places } = loadTrendSources();
     const up = trends.filter((t) => t.outcome === "exploded").length;
-    out.push({ value: n(trends.length), label: "past trends" });
-    out.push({ value: `${n(up)} · ${n(trends.length - up)}`, label: "took off · faded" });
-    out.push({ value: n(places.length), label: "dated early places" });
+    out.push({ value: n(trends.length), label: "trends mapped" });
+    out.push({ value: n(up), label: "took off" });
+    out.push({ value: n(trends.length - up), label: "faded" });
+    out.push({ value: n(places.length), label: "dated early pages" });
   } catch {
     /* no ground truth on this server */
   }
   try {
     const ev = JSON.parse(readFileSync(join(process.cwd(), "data/demo/time-eval.json"), "utf8")) as { metrics?: { falseAccusationRate?: { k: number; n: number } } };
     const f = ev.metrics?.falseAccusationRate;
-    if (f) out.push({ value: n(f.k), label: `false accusations on ${n(f.n)} honest cases` });
+    if (f) out.push({ value: n(f.k), label: "false accusations", sub: `on ${n(f.n)} honest test cases` });
   } catch {
     /* eval not recorded */
   }
   return out;
 }
-
-const rule = { borderTop: "1px solid var(--color-border)", paddingTop: 20 } as const;
-const card = { border: "1px solid var(--color-border)", borderRadius: 20, padding: "28px 28px 24px" } as const;
 
 export default function Home() {
   const hero = heroTrend();
@@ -177,55 +175,52 @@ export default function Home() {
         </section>
 
         {stats.length > 0 && (
-          <VStack gap={4}>
-            <Grid columns={stats.length} gap={4}>
+          <section className={h.section}>
+            <SectionHead title="The ground truth" subtitle="A time-locked web, an automatic reward against ground truth, and protection against reward hacking." />
+            <div className={h.stats} style={{ ["--cols" as string]: stats.length }}>
               {stats.map((x) => (
-                <VStack key={x.label} gap={1} style={card}>
-                  <Text type="display-2" hasTabularNumbers>
-                    {x.value}
-                  </Text>
-                  <Text color="secondary">{x.label}</Text>
-                </VStack>
+                <div key={x.label} className={h.stat}>
+                  <span className={h.value}>{x.value}</span>
+                  <span className={h.label}>{x.label}</span>
+                  {x.sub && <span className={h.sub}>{x.sub}</span>}
+                </div>
               ))}
-            </Grid>
-            <Text color="secondary">A time-locked web, an automatic reward against ground truth, and protection against reward hacking.</Text>
-          </VStack>
+            </div>
+          </section>
         )}
 
-        <VStack gap={6}>
-          <Heading level={2}>How it works</Heading>
-          <Grid columns={3} gap={8}>
+        <section className={h.section}>
+          <SectionHead title="How it works" subtitle="Three steps, on the web exactly as it was on the day." />
+          <div className={h.steps}>
             {STEPS.map(([title, line], i) => (
-              <VStack key={title} gap={2} style={rule}>
-                <Text type="code" color="secondary">
-                  {String(i + 1).padStart(2, "0")}
-                </Text>
-                <Text type="large" weight="semibold">
-                  {title}
-                </Text>
-                <Text color="secondary">{line}</Text>
-              </VStack>
+              <div key={title} className={h.item}>
+                <span className={h.index}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={h.itemTitle}>{title}</span>
+                <span className={h.itemLine}>{line}</span>
+              </div>
             ))}
-          </Grid>
-        </VStack>
+          </div>
+        </section>
 
-        <VStack gap={6}>
-          <Heading level={2}>Who it is for</Heading>
-          <Grid columns={5} gap={8}>
+        <section className={h.section}>
+          <SectionHead title="Who it is for" subtitle="Anyone who needs to know whether a research agent sees things early." />
+          <div className={h.audience}>
             {AUDIENCE.map(([who, line]) => (
-              <VStack key={who} gap={1} style={rule}>
-                <Text weight="semibold">{who}</Text>
-                <Text color="secondary">{line}</Text>
-              </VStack>
+              <div key={who} className={h.item}>
+                <span className={h.itemTitle}>{who}</span>
+                <span className={h.itemLine}>{line}</span>
+              </div>
             ))}
-          </Grid>
-        </VStack>
+          </div>
+        </section>
 
         <Benchmarks />
 
-        <Text type="supporting" color="secondary">
-          Hindsight · Backtesting for AI agents. · Keenable Time Machine · CREEM · Verda · boat
-        </Text>
+        <div className={h.footer}>
+          <Text type="supporting" color="secondary">
+            Hindsight · Backtesting for AI agents. · Keenable Time Machine · CREEM · Verda · boat
+          </Text>
+        </div>
       </VStack>
     </main>
   );
