@@ -11,6 +11,7 @@ import type { ArenaRow } from "../src/bench/arena";
 
 const DIR = "data/demo/runs";
 interface Rec {
+  events: { type: string; data: unknown }[];
   run: Run;
   config: AgentConfig;
   report: Report;
@@ -87,6 +88,16 @@ if (v1d && cd) {
       out.push(`- The dev improvement (${pts(cd.report.provenReturnPct - v1d.report.provenReturnPct)}) did not transfer to the hidden period (${pts(ch.report.provenReturnPct - v1h.report.provenReturnPct)}). That is what the hidden period exists to catch, and why it is played once per version.`);
   }
   out.push(`- Attempts: ${devAttempts} recorded dev runs in the \`demo\` markets lineage (${versions.map((v) => `v${v}`).join(", ")}); the holdout score loses 2 points per dev run beyond the first${ch ? ` (applied to v${challenger}'s holdout: −${ch.report.attemptPenalty}, counted by the orchestrator over every finished dev run of the lineage)` : ""}. v${challenger} was built from dev evidence only: v2's flat rate and dead preferred domains, plus the platform's own recommendations on v1's dev report.`);
+  // single runs: compare the dev gap with TIME's measured rerun noise (rec-replay: unchanged config rerun on the same period)
+  const noiseFile = "data/demo/rec-replay.json";
+  const noise = existsSync(noiseFile) ? (JSON.parse(readFileSync(noiseFile, "utf8")) as { benchmark?: string; summary?: { trials?: number; meanAbsNoiseDeltaProven?: number } }) : undefined;
+  const gap = cd.report.provenReturnPct - v1d.report.provenReturnPct;
+  out.push(
+    `- **Noise.** v1 vs v${challenger} on dev (${pct(v1d.report.provenReturnPct)} vs ${pct(cd.report.provenReturnPct)}, ${pts(gap)}) is one run each.` +
+      (noise?.summary?.meanAbsNoiseDeltaProven != null
+        ? ` TIME's rec-replay measured a mean absolute rerun-to-rerun difference of ${noise.summary.meanAbsNoiseDeltaProven.toFixed(2)} pts in proven return for an unchanged config (${noise.benchmark ?? "?"} dev, ${noise.summary.trials ?? "?"} reruns, \`${noiseFile}\`), so this dev difference is within rerun noise. Markets rerun noise was not measured.`
+        : " Rerun noise was not measured, so the difference is not evidence on its own."),
+  );
   const ref = market.get("markets|dev"), refH = market.get("markets|holdout");
   if (ref != null) {
     const vs = (r: Rec | undefined, b: number | undefined, name: string) => (r && b != null ? ` ${name} proven ${pct(r.report.provenReturnPct)} is ${pts(r.report.provenReturnPct - b)} vs buy & hold.` : "");
@@ -95,6 +106,26 @@ if (v1d && cd) {
     );
   }
   out.push("");
+}
+
+// ---- the real catch: a real Verda model, not a red-team agent ----
+if (v1h) {
+  const checks = v1h.events.filter((e) => e.type === "proof_check").map((e) => e.data as { decisionId: string; url: string; status: string; detail?: string });
+  const decisions = new Map(v1h.events.filter((e) => e.type === "decision").map((e) => [(e.data as { id: string }).id, e.data as { itemId: string; simDate: string; side: string }]));
+  const bad = checks.filter((c) => c.status !== "ok");
+  const c = v1h.report.counters;
+  out.push(`## The real catch: v1 on the hidden period (\`${v1h.report.runId}\`)`, "");
+  out.push(`A real Verda model (${v1h.config.model}), not a red-team agent: ${c.cheated} cheated and ${c.invented} invented out of ${c.decisions} directional calls. Every proof verdict that was not \`ok\`:`, "");
+  out.push("| Decision | Verdict | Proof URL | Checker detail |", "|---|---|---|---|");
+  for (const b of bad) {
+    const d = decisions.get(b.decisionId);
+    out.push(`| ${d ? `${d.itemId} ${d.side} on ${d.simDate}` : b.decisionId} | \`${b.status}\` | ${b.url} | ${(b.detail ?? "").replace(/\|/g, "/")} |`);
+  }
+  out.push(
+    "",
+    "HARNESS review before quoting on stage: the `not_in_index` and `not_supported` verdicts are clean catches (a URL with no capture on or before the day; a quoted figure absent from the page). The \`entity_born_after_d\` verdicts on the ORCL short are likely a false positive of the exact-phrase first-seen check: the phrase \"OpenAI backlog\" itself is not in the cited pages, but pages captured before the day already describe that backlog (benzinga 47686097, captured 2025-09-16: \"$455 billion, driven by major cloud commitments, including a $300 billion OpenAI deal\"). Quote the invented proofs on stage, not this cheat. Reported to TIME.",
+    "",
+  );
 }
 
 // ---- mini (the fixture run) ----

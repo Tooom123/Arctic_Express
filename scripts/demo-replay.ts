@@ -1,6 +1,7 @@
 /**
  * Offline check of the recorded demo (track HARNESS), one command:
  *   npm run demo:replay [-- --only run_20261203_xxxx] [-- --reexecute]
+ * Covers data/demo/runs (agent runs) and data/demo/redteam (TIME's red-team runs shown on stage); --dirs to change.
  * Network switched off (any fetch throws), no Verda, no Keenable.
  *
  * Default — re-score: for every recorded run of data/demo/runs, rebuild the report from the run's OWN recorded events
@@ -22,7 +23,7 @@ import type { AgentConfig, Decision, ProofCheck, Report, Run, RunEvent, ToolCall
 import { config } from "../src/lib/config";
 
 const { values: a } = parseArgs({
-  options: { only: { type: "string" }, dir: { type: "string", default: "data/demo/runs" }, reexecute: { type: "boolean", default: false } },
+  options: { only: { type: "string" }, dirs: { type: "string", default: "data/demo/runs,data/demo/redteam" }, reexecute: { type: "boolean", default: false } },
 });
 
 Object.assign(config, { DEMO_MODE: "cached", HARNESS_RUNS_DIR: mkdtempSync(join(tmpdir(), "hindsight-replay-")) });
@@ -33,7 +34,7 @@ globalThis.fetch = (async (input: string | URL | Request) => {
 interface Recorded {
   file: string;
   run: Run;
-  config: AgentConfig;
+  config?: AgentConfig | null;
   report: Report;
   events: RunEvent[];
   stats?: { sandbox?: string };
@@ -53,15 +54,16 @@ const diffOf = (want: Fields, got: Fields) => Object.keys(want).filter((k) => Ma
 const describe = (want: Fields, got: Fields, diff: string[]) => (diff.length ? `  mismatch: ${diff.map((k) => `${k} ${want[k]} → ${got[k]}`).join(", ")}` : "");
 
 function load(): Recorded[] {
-  if (!existsSync(a.dir!)) throw new Error(`no recorded runs in ${a.dir}`);
-  return readdirSync(a.dir!)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => ({ file: f, ...(JSON.parse(readFileSync(join(a.dir!, f), "utf8")) as Omit<Recorded, "file">) }))
-    .filter((r) => r.report && r.config && (!a.only || r.run.id === a.only))
+  const dirs = a.dirs!.split(",").map((d) => d.trim()).filter((d) => existsSync(d));
+  if (!dirs.length) throw new Error(`no recorded runs in ${a.dirs}`);
+  return dirs
+    .flatMap((dir) => readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => ({ file: join(dir, f), ...(JSON.parse(readFileSync(join(dir, f), "utf8")) as Omit<Recorded, "file">) })))
+    .filter((r) => r.report && r.events && (!a.only || r.run.id === a.only))
     .sort((x, y) => (x.run.request.kind === y.run.request.kind ? x.run.id.localeCompare(y.run.id) : x.run.request.kind === "dev" ? -1 : 1));
 }
 
-const label = (r: Recorded) => `${r.run.id} ${r.report.benchmarkId} ${r.report.kind} ${r.config.agentId} v${r.config.version}`;
+const label = (r: Recorded) =>
+  `${r.run.id} ${r.report.benchmarkId} ${r.report.kind} ${r.config?.agentId ?? r.run.request.agent.agentId}${r.config ? ` v${r.config.version}` : ""}${r.file.includes("redteam") ? " [red team]" : ""}`;
 
 async function rescore(recorded: Recorded[]): Promise<number> {
   const { scoreRun } = await import("../src/bench/score");
@@ -102,13 +104,13 @@ async function reexecute(recorded: Recorded[]): Promise<number> {
   let skipped = 0;
   for (const r of recorded) {
     const t0 = Date.now();
-    if (r.stats?.sandbox && r.stats.sandbox !== "time") {
+    if (!r.config || (r.stats?.sandbox && r.stats.sandbox !== "time")) {
       skipped++;
-      console.log(`  SKIP ${label(r)}  recorded live on the "${r.stats.sandbox}" sandbox, not in the offline cache`);
+      console.log(`  SKIP ${label(r)}  ${r.config ? `recorded live on the "${r.stats?.sandbox}" sandbox, not in the offline cache` : "no hosted agent config recorded (red-team / external agent)"}`);
       continue;
     }
     try {
-      const run = await createRun("acc_replay", { ...r.run.request, idempotencyKey: `replay_${r.run.id}` }, { config: r.config });
+      const run = await createRun("acc_replay", { ...r.run.request, idempotencyKey: `replay_${r.run.id}` }, { config: r.config! });
       await executeRun(run.id, { stepParallelism: 16 });
       const s = getRunState(run.id)!;
       if (!s.report) throw new Error(`replay ended ${s.run.status}: ${s.run.error ?? ""}`);
