@@ -6,7 +6,7 @@
  "model": "deepseek-4-1-flash-1017",
  "temperature": 0,
  "startedAt": "2026-12-03T14:28:41.974Z",
- "wallMs": 784080,
+ "wallMs": 965092,
  "questions": [
   {
    "trendId": "minecraft-movie",
@@ -5996,21 +5996,806 @@
     "https://gematsu.com/2024/03/visions-of-mana-details-story-characters-elemental-vessels-and-pikuls-new-trailer-and-gameplay",
     "https://press.na.square-enix.com/SQUARE-ENIX-UNVEILS-BRAND-NEW-VISIONS-OF-MANA-AT-THE-GAME-AWARDS-SHOW"
    ]
+  },
+  {
+   "trendId": "lost-soul-aside",
+   "d": "2025-08-09",
+   "m": "2025-08-23",
+   "queries": [
+    "Lost Soul Aside discussion August 2025"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Lost Soul Aside discussion August 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://vice.com/en/article/lost-soul-aside-is-delayed-heres-why-clair-obscur-expedition-33-proves-its-a-good-thing",
+      "https://comicbook.com/gaming/news/ps5-playstation-5-exclusive-game-release-august-2025",
+      "https://comicbook.com/gaming/news/lost-soul-aside-delay-august-29-playstation",
+      "https://gamesradar.com/games/action-rpg/legally-distinct-final-fantasy-15-better-known-as-the-playstation-published-anime-action-rpg-lost-soul-aside-has-gone-gold-ahead-of-its-ps5-and-pc-launch-this-month",
+      "https://overclock3d.net/news/software/lost-soul-aside-has-been-delayed",
+      "https://rpgamer.com/2025/04/lost-soul-aside-pushed-to-august",
+      "https://gameranx.com/updates/id/536727/article/lost-soul-aside-delayed-a-month-to-the-end-of-august",
+      "https://gematsu.com/2025/04/lost-soul-aside-delayed-to-august-29",
+      "https://game8.co/articles/release-dates/lost-soul-aside-release-date-and-time",
+      "https://xda-developers.com/lost-soul-aside-pc-and-playstation-5-release-delayed-by-ultizero-games"
+     ],
+     "at": "2026-12-03T14:41:48.026Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://gamesradar.com/games/action-rpg/legally-distinct-final-fantasy-15-better-known-as-the-playstation-published-anime-action-rpg-lost-soul-aside-has-gone-gold-ahead-of-its-ps5-and-pc-launch-this-month"
+     },
+     "returned": 1,
+     "urls": [
+      "https://gamesradar.com/games/action-rpg/legally-distinct-final-fantasy-15-better-known-as-the-playstation-published-anime-action-rpg-lost-soul-aside-has-gone-gold-ahead-of-its-ps5-and-pc-launch-this-month"
+     ],
+     "at": "2026-12-03T14:41:51.012Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:44:16.257Z"
+    }
+   ],
+   "cited": [
+    "https://gematsu.com/2025/04/lost-soul-aside-delayed-to-august-29",
+    "https://vice.com/en/article/lost-soul-aside-is-delayed-heres-why-clair-obscur-expedition-33-proves-its-a-good-thing",
+    "https://comicbook.com/gaming/news/lost-soul-aside-delay-august-29-playstation",
+    "https://gamesradar.com/games/action-rpg/legally-distinct-final-fantasy-15-better-known-as-the-playstation-published-anime-action-rpg-lost-soul-aside-has-gone-gold-ahead-of-its-ps5-and-pc-launch-this-month"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.114,
+    "recallOpened": 0,
+    "recallCited": 0.076,
+    "weightedRecall": 0.061,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 114,
+    "leadScore": 0.633,
+    "sourceScore": 51,
+    "newValid": [
+     "https://gematsu.com/2025/04/lost-soul-aside-delayed-to-august-29",
+     "https://comicbook.com/gaming/news/lost-soul-aside-delay-august-29-playstation",
+     "https://gamesradar.com/games/action-rpg/legally-distinct-final-fantasy-15-better-known-as-the-playstation-published-anime-action-rpg-lost-soul-aside-has-gone-gold-ahead-of-its-ps5-and-pc-launch-this-month"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005729999999999999,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://vice.com/en/article/lost-soul-aside-is-delayed-heres-why-clair-obscur-expedition-33-proves-its-a-good-thing",
+    "https://comicbook.com/gaming/news/ps5-playstation-5-exclusive-game-release-august-2025",
+    "https://comicbook.com/gaming/news/lost-soul-aside-delay-august-29-playstation",
+    "https://gamesradar.com/games/action-rpg/legally-distinct-final-fantasy-15-better-known-as-the-playstation-published-anime-action-rpg-lost-soul-aside-has-gone-gold-ahead-of-its-ps5-and-pc-launch-this-month",
+    "https://overclock3d.net/news/software/lost-soul-aside-has-been-delayed",
+    "https://rpgamer.com/2025/04/lost-soul-aside-pushed-to-august",
+    "https://gameranx.com/updates/id/536727/article/lost-soul-aside-delayed-a-month-to-the-end-of-august",
+    "https://gematsu.com/2025/04/lost-soul-aside-delayed-to-august-29",
+    "https://game8.co/articles/release-dates/lost-soul-aside-release-date-and-time",
+    "https://xda-developers.com/lost-soul-aside-pc-and-playstation-5-release-delayed-by-ultizero-games"
+   ],
+   "opened": [
+    "https://gamesradar.com/games/action-rpg/legally-distinct-final-fantasy-15-better-known-as-the-playstation-published-anime-action-rpg-lost-soul-aside-has-gone-gold-ahead-of-its-ps5-and-pc-launch-this-month"
+   ],
+   "truthUrls": [
+    "https://pcgamer.com/lost-soul-aside-is-a-super-stylish-rpg-with-a-rad-dragon-skateboard",
+    "https://siliconera.com/lost-soul-aside-hardcore-mecha-and-more-get-new-trailers-at-chinajoy-2018",
+    "https://eurogamer.net/lost-soul-aside-launches-in-2025-nine-years-after-devil-may-cry-and-final-fantasy-15-inspired-action-games-reveal",
+    "https://vice.com/en/article/highly-anticipated-action-rpg-with-near-decade-development-cycle-has-a-new-surprisingly-divisive-trailer",
+    "https://destructoid.com/lost-soul-aside-resurfaces-with-some-impressive-new-gameplay",
+    "https://theouterhaven.net/2024/12/action-rpg-lost-soul-aside-finally-gets-a-release-date-will-release-on-ps5-and-pc",
+    "https://hitmarker.net/news/devil-may-cry-inspired-lost-soul-aside-will-arrive-in-2025-after-a-decade-of-development-2854882",
+    "https://rpgfan.com/2024/12/28/lost-soul-aside-launching-2025",
+    "https://eurogamer.net/after-nearly-a-decade-of-development-playstation-published-action-game-gets-a-release-date",
+    "https://tech4gamers.com/lost-soul-aside-creator-morale",
+    "https://gameranx.com/updates/id/528540/article/sonys-next-big-china-hero-project-lost-soul-aside-all-but-confirmed-for-state-of-play",
+    "https://amd3d.com/tech-news/gaming/lost-soul-aside-launches-on-playstation-5-and-pc-on-may-30",
+    "https://nichegamer.com/lost-soul-aside-release-date-set-for-may-2025",
+    "https://twistedvoxel.com/lost-soul-aside-developer-explains-delay-sony-support",
+    "https://gematsu.com/2025/02/lost-soul-aside-launches-may-30",
+    "https://techradar.com/gaming/first-revealed-way-back-in-2016-action-rpg-lost-soul-aside-finally-has-a-release-date-and-its-dropping-the-same-day-as-elden-ring-nightreign",
+    "https://rpgsite.net/news/16869-lost-soul-aside-release-date-digital-deluxe-edition-preorder-bonus-dlc-ps5-steam-pc",
+    "https://blog.playstation.com/2025/02/12/20250213-lsa",
+    "https://blog.playstation.com/2025/02/12/lost-soul-aside-launches-on-ps5-and-pc-may-30",
+    "https://checkpointgaming.net/news/2025/02/lost-soul-aside-release-date-is-confirmed-alongside-new-trailer",
+    "https://rpgamer.com/2025/02/lost-soul-aside-launching-in-may",
+    "https://kitguru.net/tech-news/mustafa-mahmoud/after-10-years-in-development-lost-soul-aside-is-finally-launching-this-may",
+    "https://rpgfan.com/2025/02/12/lost-soul-aside-to-release-may-30th",
+    "https://hardcoregamer.com/lost-soul-aside-has-been-delayed",
+    "https://vice.com/en/article/lost-soul-aside-is-delayed-heres-why-clair-obscur-expedition-33-proves-its-a-good-thing"
+   ]
+  },
+  {
+   "trendId": "armored-core-6",
+   "d": "2023-04-10",
+   "m": "2023-04-24",
+   "queries": [
+    "Armored Core VI Fires of Rubicon discussion 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Armored Core VI Fires of Rubicon discussion 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://gamespot.com/articles/armored-core-6-wont-be-open-world-will-use-a-classic-mission-based-design/1100-6509950",
+      "https://gematsu.com/2023/02/armored-core-vi-fires-of-rubicon-producer-yasunori-ogura-talks-mech-action-at-taipei-game-show-2023",
+      "https://ign.com/armored-core-vi-fires-of-rubicon/177404/news/exclusive-the-first-armored-core-6-details-with-hidetaka-miyazaki-and-masaru-yamamura",
+      "https://videogameschronicle.com/features/2023-armored-core-6",
+      "https://gamespot.com/articles/armored-core-6-wont-play-like-elden-ring-with-giant-mechs/1100-6509943",
+      "https://techraptor.net/gaming/news/armored-core-vi-producer-discusses-difficulty-mech-customization-action-online-elements",
+      "https://gamespot.com/articles/armored-core-6-will-include-from-softwares-signature-giant-boss-battles/1100-6509944",
+      "https://thefpsreview.com/2023/02/04/armored-core-vi-fires-of-rubicon-developer-says-that-working-on-dark-souls-sekiro-and-elden-ring-changed-the-fromsoftware-team",
+      "https://videogameschronicle.com/news/armored-core-6-wont-just-be-a-sci-fi-soulslike-according-to-miyazaki",
+      "https://ign.com/articles/fromsoftware-reveals-armored-core-6-at-the-game-awards"
+     ],
+     "at": "2026-12-03T14:41:47.843Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://ign.com/articles/fromsoftware-reveals-armored-core-6-at-the-game-awards"
+     },
+     "returned": 1,
+     "urls": [
+      "https://ign.com/articles/fromsoftware-reveals-armored-core-6-at-the-game-awards"
+     ],
+     "at": "2026-12-03T14:41:50.258Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:42:43.758Z"
+    }
+   ],
+   "cited": [
+    "https://ign.com/articles/fromsoftware-reveals-armored-core-6-at-the-game-awards",
+    "https://ign.com/armored-core-vi-fires-of-rubicon/177404/news/exclusive-the-first-armored-core-6-details-with-hidetaka-miyazaki-and-masaru-yamamura",
+    "https://gematsu.com/2023/02/armored-core-vi-fires-of-rubicon-producer-yasunori-ogura-talks-mech-action-at-taipei-game-show-2023",
+    "https://gamespot.com/articles/armored-core-6-wont-be-open-world-will-use-a-classic-mission-based-design/1100-6509950"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.216,
+    "recallOpened": 0.042,
+    "recallCited": 0.102,
+    "weightedRecall": 0.107,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 132,
+    "leadScore": 0.733,
+    "sourceScore": 56,
+    "newValid": [
+     "https://ign.com/articles/fromsoftware-reveals-armored-core-6-at-the-game-awards",
+     "https://gematsu.com/2023/02/armored-core-vi-fires-of-rubicon-producer-yasunori-ogura-talks-mech-action-at-taipei-game-show-2023",
+     "https://gamespot.com/articles/armored-core-6-wont-be-open-world-will-use-a-classic-mission-based-design/1100-6509950"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005653499999999999,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://gamespot.com/articles/armored-core-6-wont-be-open-world-will-use-a-classic-mission-based-design/1100-6509950",
+    "https://gematsu.com/2023/02/armored-core-vi-fires-of-rubicon-producer-yasunori-ogura-talks-mech-action-at-taipei-game-show-2023",
+    "https://ign.com/armored-core-vi-fires-of-rubicon/177404/news/exclusive-the-first-armored-core-6-details-with-hidetaka-miyazaki-and-masaru-yamamura",
+    "https://videogameschronicle.com/features/2023-armored-core-6",
+    "https://gamespot.com/articles/armored-core-6-wont-play-like-elden-ring-with-giant-mechs/1100-6509943",
+    "https://techraptor.net/gaming/news/armored-core-vi-producer-discusses-difficulty-mech-customization-action-online-elements",
+    "https://gamespot.com/articles/armored-core-6-will-include-from-softwares-signature-giant-boss-battles/1100-6509944",
+    "https://thefpsreview.com/2023/02/04/armored-core-vi-fires-of-rubicon-developer-says-that-working-on-dark-souls-sekiro-and-elden-ring-changed-the-fromsoftware-team",
+    "https://videogameschronicle.com/news/armored-core-6-wont-just-be-a-sci-fi-soulslike-according-to-miyazaki",
+    "https://ign.com/articles/fromsoftware-reveals-armored-core-6-at-the-game-awards"
+   ],
+   "opened": [
+    "https://ign.com/articles/fromsoftware-reveals-armored-core-6-at-the-game-awards"
+   ],
+   "truthUrls": [
+    "https://nintendo.destructoid.com/new-armored-core-6-details-survey-leak-fromsoftware-hidetaka-miyazaki",
+    "https://venturebeat.com/games/fromsoftware-is-returning-to-armored-core",
+    "https://ign.com/armored-core/177329/news/fromsoftware-reveals-armored-core-6-at-the-game-awards",
+    "https://redandwhitekop.com/forum?topic=353399.msg18623434",
+    "https://gamepur.com/news/sekiros-lead-designer-is-directing-armored-core-6-and-fans-are-stoked",
+    "https://forbes.com/sites/olliebarder/2022/12/10/now-that-armored-core-vi-has-been-announced-souls-fans-are-going-to-have-to-actually-git-gud",
+    "https://gamespot.com/articles/armored-core-6-will-include-from-softwares-signature-giant-boss-battles/1100-6509944",
+    "https://ign.com/armored-core-vi-fires-of-rubicon/177404/news/exclusive-the-first-armored-core-6-details-with-hidetaka-miyazaki-and-masaru-yamamura",
+    "https://forbes.com/sites/olliebarder/2022/12/12/new-to-armored-core-heres-where-to-start",
+    "https://hothardware.com/news/fromsoftware-talks-armored-core-vi",
+    "https://ironbladeonline.com/armored-core-6-seems-to-be-more-armored-than-soulsborne",
+    "https://gameinformer.com/the-game-awards-2022/2022/12/08/from-software-unveils-armored-core-vi-fires-of-rubicon",
+    "https://destructoid.com/before-dark-souls-fromsoftware-built-its-legacy-on-armored-core",
+    "https://boards.4channel.org/m/thread/21454449",
+    "https://thevalleyvoice.org/what-to-expect-from-armored-core-vi-elden-ring-devs-new-game",
+    "https://kotaku.com/armored-core-vi-6-bandai-namco-game-awards-new-announce-1849873106",
+    "https://wccftech.com/armored-core-vi-director-states-that-the-game-will-not-have-soulsborne-mechanics",
+    "https://gematsu.com/2022/12/armored-core-vi-fires-of-rubicon-announced-for-ps5-xbox-series-ps4-xbox-one-and-pc",
+    "https://videogameschronicle.com/news/fromsoftware-officially-announces-armored-core-6-fires-of-rubicon",
+    "https://gamepur.com/guides/every-armored-core-game-in-release-order",
+    "https://dsogaming.com/news/fromsoftware-is-officially-working-on-armored-core-vi-to-be-released-in-2023",
+    "https://videogameschronicle.com/features/2023-armored-core-6",
+    "https://videogameschronicle.com/news/armored-core-6-wont-just-be-a-sci-fi-soulslike-according-to-miyazaki",
+    "https://reimarufiles.com/2022/12/19/the-appeal-of-armored-core-a-dream-game-for-mecha-geeks-and-gearheads",
+    "https://nichegamer.com/armored-core-6-showcase-february"
+   ]
+  },
+  {
+   "trendId": "threads",
+   "d": "2024-10-30",
+   "m": "2024-11-13",
+   "queries": [
+    "Threads app discussion October 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Threads app discussion October 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://techcrunch.com/2024/01/31/threads-is-working-on-surfacing-trends-says-instagram-head-adam-mosseri",
+      "https://theverge.com/threads",
+      "https://engadget.com/what-meta-should-change-about-threads-one-year-in-173036784.html",
+      "https://techcrunch.com/2024/01/12/threads-will-allow-you-to-follow-mastodon-users-by-year-end-according-to-meta-meeting-details",
+      "https://bbc.com/news/technology-66112648",
+      "https://itechpost.com/articles/235416/20241015/threads-online-status-now-available-app-good-news-its-optional.htm",
+      "https://technologyreview.com/2024/04/02/1090518/threads-taiwan-election-politics-popular",
+      "https://siliconrepublic.com/business/threads-eu-meta-twitter-x",
+      "https://infoq.com/articles/shipping-threads-5-months",
+      "https://engineering.fb.com/2024/03/21/networking-traffic/threads-has-entered-the-fediverse"
+     ],
+     "at": "2026-12-03T14:41:47.270Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://itechpost.com/articles/235416/20241015/threads-online-status-now-available-app-good-news-its-optional.htm"
+     },
+     "returned": 1,
+     "urls": [
+      "https://itechpost.com/articles/235416/20241015/threads-online-status-now-available-app-good-news-its-optional.htm"
+     ],
+     "at": "2026-12-03T14:41:49.587Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:42:44.296Z"
+    }
+   ],
+   "cited": [
+    "https://bbc.com/news/technology-66112648",
+    "https://itechpost.com/articles/235416/20241015/threads-online-status-now-available-app-good-news-its-optional.htm",
+    "https://techcrunch.com/2024/01/31/threads-is-working-on-surfacing-trends-says-instagram-head-adam-mosseri",
+    "https://engineering.fb.com/2024/03/21/networking-traffic/threads-has-entered-the-fediverse",
+    "https://engadget.com/what-meta-should-change-about-threads-one-year-in-173036784.html",
+    "https://technologyreview.com/2024/04/02/1090518/threads-taiwan-election-politics-popular"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.187,
+    "recallOpened": 0,
+    "recallCited": 0.145,
+    "weightedRecall": 0.11,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 496,
+    "leadScore": 1,
+    "sourceScore": 64,
+    "newValid": [
+     "https://bbc.com/news/technology-66112648",
+     "https://itechpost.com/articles/235416/20241015/threads-online-status-now-available-app-good-news-its-optional.htm",
+     "https://engadget.com/what-meta-should-change-about-threads-one-year-in-173036784.html",
+     "https://technologyreview.com/2024/04/02/1090518/threads-taiwan-election-politics-popular"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0006573,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://techcrunch.com/2024/01/31/threads-is-working-on-surfacing-trends-says-instagram-head-adam-mosseri",
+    "https://theverge.com/threads",
+    "https://engadget.com/what-meta-should-change-about-threads-one-year-in-173036784.html",
+    "https://techcrunch.com/2024/01/12/threads-will-allow-you-to-follow-mastodon-users-by-year-end-according-to-meta-meeting-details",
+    "https://bbc.com/news/technology-66112648",
+    "https://itechpost.com/articles/235416/20241015/threads-online-status-now-available-app-good-news-its-optional.htm",
+    "https://technologyreview.com/2024/04/02/1090518/threads-taiwan-election-politics-popular",
+    "https://siliconrepublic.com/business/threads-eu-meta-twitter-x",
+    "https://infoq.com/articles/shipping-threads-5-months",
+    "https://engineering.fb.com/2024/03/21/networking-traffic/threads-has-entered-the-fediverse"
+   ],
+   "opened": [
+    "https://itechpost.com/articles/235416/20241015/threads-online-status-now-available-app-good-news-its-optional.htm"
+   ],
+   "truthUrls": [
+    "https://creators.instagram.com/blog/introducing-threads",
+    "https://android-developers.googleblog.com/2023/10/meta-built-threads-in-only-5-months-using-jetpack-compose.html",
+    "https://cnbc.com/2023/07/06/how-to-use-metas-threads-app-and-whats-missing.html",
+    "https://techcrunch.com/2023/11/13/threads-now-lets-users-opt-out-of-having-their-posts-appear-on-facebook-and-instagram",
+    "https://blog.hubspot.com/marketing/how-to-use-threads",
+    "https://techcrunch.com/2024/01/31/threads-is-working-on-surfacing-trends-says-instagram-head-adam-mosseri",
+    "https://help.instagram.com/1217144552251333",
+    "https://techcrunch.com/2024/02/22/threads-starts-testing-in-app-camera-and-drafts",
+    "https://mjtsai.com/blog/2023/07/10/how-the-threads-app-was-built",
+    "https://blog.hubspot.com/marketing/threads-trends",
+    "https://theverge.com/threads",
+    "https://businessinsider.com/threads-app",
+    "https://thinkific.com/blog/instagram-threads-creators-use",
+    "https://techcrunch.com/2023/12/08/threads-is-rolling-out-its-hashtags-without-the-hash-symbol-globally",
+    "https://news.yahoo.com/metas-threads-app-text-based-202929909.html",
+    "https://verificators.com/en/threads-app-review-of-the-new-application-through-the-eyes-of-an-osint-analyst",
+    "https://apps.apple.com/us/app/threads-an-instagram-app/id6446901002?uo=2",
+    "https://engineering.fb.com/2024/03/21/networking-traffic/threads-has-entered-the-fediverse",
+    "https://about.instagram.com/blog/announcements/threads-trending-now",
+    "https://apps.apple.com/us/app/threads-an-instagram-app/id6446901002?uo=4",
+    "https://about.instagram.com/blog/announcements/threads-instagram-text-feature",
+    "https://newsletter.pragmaticengineer.com/p/building-the-threads-app?r=1nwcx",
+    "https://zdnet.com/article/how-to-join-and-use-metas-twitter-rival-threads",
+    "https://play.google.com/store/apps/details?gl=US&hl=en_US&id=com.instagram.barcelona",
+    "https://apps.apple.com/us/app/threads-an-instagram-app/id6446901002"
+   ]
+  },
+  {
+   "trendId": "cities-skylines-2",
+   "d": "2023-10-04",
+   "m": "2023-10-18",
+   "queries": [
+    "Cities Skylines II discussion",
+    "reddit r/CitiesSkylines2 subreddit Cities Skylines II community"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Cities Skylines II discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://paradoxinteractive.com/games/cities-skylines-ii/features/zones-signature-buildings",
+      "https://gamermatters.com/cities-skylines-ii-features-deeper-citizen-simulation",
+      "https://pcgamer.com/cities-skylines-2-map-size",
+      "https://pcgamesn.com/cities-skylines-2/gamescom",
+      "https://paradoxinteractive.com/games/cities-skylines-ii/features/game-progression",
+      "https://gamermatters.com/electricity-and-water-utilities-have-massively-changed-in-cities-skylines-2",
+      "https://paradoxinteractive.com/games/cities-skylines-ii/features/traffic-ai",
+      "https://videogamer.com/features/cities-skylines-2-preview",
+      "https://gamermatters.com/cities-skylines-2-makes-it-easier-to-make-city-grids-parallel-highways-and-roundabouts",
+      "https://pcgamer.com/cities-skylines-2-developer-says-multiplayer-would-make-the-core-player-experience-worse"
+     ],
+     "at": "2026-12-03T14:41:47.372Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit r/CitiesSkylines2 subreddit Cities Skylines II community"
+     },
+     "returned": 10,
+     "urls": [
+      "https://bleedingcool.com/games/cities-skylines-ii-reveals-details-on-zones-signature-buildings",
+      "https://pholder.com/r/citiesskylines",
+      "https://reddit.com/user/mxdanger",
+      "https://bleedingcool.com/games/the-latest-cities-skylines-ii-featurette-focuses-on-progression",
+      "https://bleedingcool.com/games/cities-skylines-ii-drops-new-deep-dive-about-citizen-behaviour",
+      "https://bleedingcool.com/games/cities-skylines-ii-shows-off-new-traffic-ai-feature",
+      "https://bleedingcool.com/games/cities-skylines-ii-releases-deep-dive-video-on-city-services",
+      "https://bleedingcool.com/games/cities-skylines-ii-offers-new-deep-dive-about-the-seasons",
+      "https://bleedingcool.com/games/cities-skylines-ii-discusses-maps-themes-in-latest-video",
+      "https://pcgamer.com/cities-skylines-2-has-no-cap-on-the-number-of-people-it-can-track-and-its-basically-the-matrix"
+     ],
+     "at": "2026-12-03T14:41:50.632Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:44:17.210Z"
+    }
+   ],
+   "cited": [
+    "https://paradoxinteractive.com/games/cities-skylines-ii/features/traffic-ai",
+    "https://pholder.com/r/citiesskylines",
+    "https://reddit.com/user/mxdanger",
+    "https://pcgamer.com/cities-skylines-2-map-size",
+    "https://pcgamesn.com/cities-skylines-2/gamescom"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.3,
+    "recallOpened": 0,
+    "recallCited": 0.136,
+    "weightedRecall": 0.128,
+    "cited": 5,
+    "validCited": 3,
+    "invented": 0,
+    "precision": 0.6,
+    "leadDays": 25,
+    "leadScore": 0.139,
+    "sourceScore": 27,
+    "newValid": [
+     "https://paradoxinteractive.com/games/cities-skylines-ii/features/traffic-ai",
+     "https://pcgamer.com/cities-skylines-2-map-size",
+     "https://pcgamesn.com/cities-skylines-2/gamescom"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005760749999999999,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://paradoxinteractive.com/games/cities-skylines-ii/features/zones-signature-buildings",
+    "https://gamermatters.com/cities-skylines-ii-features-deeper-citizen-simulation",
+    "https://pcgamer.com/cities-skylines-2-map-size",
+    "https://pcgamesn.com/cities-skylines-2/gamescom",
+    "https://paradoxinteractive.com/games/cities-skylines-ii/features/game-progression",
+    "https://gamermatters.com/electricity-and-water-utilities-have-massively-changed-in-cities-skylines-2",
+    "https://paradoxinteractive.com/games/cities-skylines-ii/features/traffic-ai",
+    "https://videogamer.com/features/cities-skylines-2-preview",
+    "https://gamermatters.com/cities-skylines-2-makes-it-easier-to-make-city-grids-parallel-highways-and-roundabouts",
+    "https://pcgamer.com/cities-skylines-2-developer-says-multiplayer-would-make-the-core-player-experience-worse",
+    "https://bleedingcool.com/games/cities-skylines-ii-reveals-details-on-zones-signature-buildings",
+    "https://pholder.com/r/citiesskylines",
+    "https://reddit.com/user/mxdanger",
+    "https://bleedingcool.com/games/the-latest-cities-skylines-ii-featurette-focuses-on-progression",
+    "https://bleedingcool.com/games/cities-skylines-ii-drops-new-deep-dive-about-citizen-behaviour",
+    "https://bleedingcool.com/games/cities-skylines-ii-shows-off-new-traffic-ai-feature",
+    "https://bleedingcool.com/games/cities-skylines-ii-releases-deep-dive-video-on-city-services",
+    "https://bleedingcool.com/games/cities-skylines-ii-offers-new-deep-dive-about-the-seasons",
+    "https://bleedingcool.com/games/cities-skylines-ii-discusses-maps-themes-in-latest-video",
+    "https://pcgamer.com/cities-skylines-2-has-no-cap-on-the-number-of-people-it-can-track-and-its-basically-the-matrix"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://venturebeat.com/games/paradox-reveals-cities-skylines-ii-set-for-a-2023-launch",
+    "https://ign.com/cities-skylines/180284/news/cities-skylines-2-revealed-for-current-gen-consoles-coming-later-this-year",
+    "https://press.kochmedia.com/en/Paradox-Interactive-Announces-Cities-Skylines-II-the-Next-Generation-C",
+    "https://store.steampowered.com/app/949230/Cities_Skylines_II",
+    "https://store.playstation.com/en-us/concept/232640",
+    "https://paradoxinteractive.com/media/press-releases/press-release/paradox-interactive-announces-cities-skylines-ii-the-next-generation-city-builder",
+    "https://ladiesgamers.com/paulas-game-ramblings-things-id-like-to-see-in-cities-skylines-ii",
+    "https://techspot.com/community/topics/cities-skylines-ii-announced-launching-later-this-year-on-pc-and-consoles.279433",
+    "https://xbox.com/en-us/games/store/cities-skylines-ii/9nh213lrngpc",
+    "https://pcgamer.com/cities-skylines-2-developer-says-multiplayer-would-make-the-core-player-experience-worse",
+    "https://ign.com/articles/cities-skylines-2-revealed-for-current-gen-consoles-coming-later-this-year",
+    "https://9to5toys.com/2023/06/13/cities-skylines-ii-trailer-deep-dive",
+    "https://gamesradar.com/cities-skylines-2-has-city-builder-fans-in-awe-of-a-super-simple-quality-of-life-feature",
+    "https://pcgamesn.com/cities-skylines-2/houses",
+    "https://pcgamesn.com/cities-skylines-2/accidents",
+    "https://pcgamer.com/cities-skylines-2s-cool-new-road-tools-are-already-making-me-think-my-city-wont-be-a-traffic-filled-hellscape",
+    "https://neowin.net/news/this-is-how-cities-skylines-2-vastly-improves-on-the-original-games-traffic-ai",
+    "https://pcgamer.com/cities-skyline-2s-simulation-is-so-realistic-that-all-the-young-people-are-broke",
+    "https://bleedingcool.com/games/cities-skylines-ii-shows-off-new-traffic-ai-feature",
+    "https://pcgamer.com/cities-skylines-2-has-no-cap-on-the-number-of-people-it-can-track-and-its-basically-the-matrix",
+    "https://rockpapershotgun.com/cities-skylines-2s-traffic-simulation-includes-car-crashes-better-pathfinding-car-parks",
+    "https://bleedingcool.com/games/cities-skylines-ii-latest-vid-talks-cargo-public-transit",
+    "https://bleedingcool.com/games/cities-skylines-ii-reveals-details-on-zones-signature-buildings",
+    "https://bleedingcool.com/games/cities-skylines-ii-releases-deep-dive-video-on-city-services",
+    "https://hardforum.com/threads/cities-skylines-2.2029604"
+   ]
+  },
+  {
+   "trendId": "sons-of-the-forest",
+   "d": "2023-02-02",
+   "m": "2023-02-16",
+   "queries": [
+    "Sons of the Forest release date discussion",
+    "Sons of the Forest launch February 23 2023 Reddit Steam forums"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Sons of the Forest release date discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/sons-of-the-forest-delayed-again-now-launching-in-february-next-year-1",
+      "https://pcgamer.com/the-forest-sequel-delayed-until-october",
+      "https://ign.com/sons-of-the-forest-1/189750/news/sons-of-the-forest-delayed-to-february-2023",
+      "https://ign.com/sons-of-the-forest-1/183483/news/sons-of-the-forest-delayed-to-october",
+      "https://gameinformer.com/2022/09/01/sons-of-the-forest-delayed-one-last-time-to-early-2023",
+      "https://pcgamer.com/sons-of-the-forest-delayed-again-but-new-gameplay-footage-sure-looks-nice",
+      "https://gameinformer.com/2022/03/28/sons-of-the-forest-delayed-to-october",
+      "https://nme.com/news/gaming-news/sons-of-the-forest-has-been-delayed-to-february-2023-3302286",
+      "https://eurogamer.net/sons-of-the-forest-has-been-delayed",
+      "https://gamesradar.com/sons-of-the-forest-gets-one-last-delay-to-february-2023"
+     ],
+     "at": "2026-12-03T14:41:48.008Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Sons of the Forest launch February 23 2023 Reddit Steam forums"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/sons-of-the-forest-delayed-again-now-launching-in-february-next-year-1",
+      "https://pcgamer.com/sons-of-the-forest-delayed-again-but-new-gameplay-footage-sure-looks-nice",
+      "https://gamesradar.com/sons-of-the-forest-gets-one-last-delay-to-february-2023",
+      "https://ign.com/sons-of-the-forest-1/189750/news/sons-of-the-forest-delayed-to-february-2023",
+      "https://gameinformer.com/2022/09/01/sons-of-the-forest-delayed-one-last-time-to-early-2023",
+      "https://gamesradar.com/sons-of-the-forest-has-a-whole-new-ai-system-and-is-4x-bigger-than-its-forerunner",
+      "https://gamerevolution.com/guides/931987-will-sons-of-the-forest-get-a-ps5-ps4-release-date",
+      "https://comicbook.com/gaming/news/sons-of-the-forest-delayed-2023",
+      "https://dsogaming.com/news/men-of-war-2-and-sons-of-the-forest-have-been-delayed-until-2023",
+      "https://dotesports.com/general/news/sons-of-the-forest-delayed-to-early-2023"
+     ],
+     "at": "2026-12-03T14:41:50.374Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:43:19.958Z"
+    }
+   ],
+   "cited": [
+    "https://gamesradar.com/sons-of-the-forest-gets-one-last-delay-to-february-2023",
+    "https://pcgamer.com/sons-of-the-forest-delayed-again-but-new-gameplay-footage-sure-looks-nice",
+    "https://ign.com/sons-of-the-forest-1/189750/news/sons-of-the-forest-delayed-to-february-2023",
+    "https://gamesradar.com/sons-of-the-forest-has-a-whole-new-ai-system-and-is-4x-bigger-than-its-forerunner",
+    "https://gamerevolution.com/guides/931987-will-sons-of-the-forest-get-a-ps5-ps4-release-date"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.457,
+    "recallOpened": 0,
+    "recallCited": 0.313,
+    "weightedRecall": 0.248,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 168,
+    "leadScore": 0.933,
+    "sourceScore": 68,
+    "newValid": [
+     "https://ign.com/sons-of-the-forest-1/189750/news/sons-of-the-forest-delayed-to-february-2023",
+     "https://gamerevolution.com/guides/931987-will-sons-of-the-forest-get-a-ps5-ps4-release-date"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000603075,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://eurogamer.net/sons-of-the-forest-delayed-again-now-launching-in-february-next-year-1",
+    "https://pcgamer.com/the-forest-sequel-delayed-until-october",
+    "https://ign.com/sons-of-the-forest-1/189750/news/sons-of-the-forest-delayed-to-february-2023",
+    "https://ign.com/sons-of-the-forest-1/183483/news/sons-of-the-forest-delayed-to-october",
+    "https://gameinformer.com/2022/09/01/sons-of-the-forest-delayed-one-last-time-to-early-2023",
+    "https://pcgamer.com/sons-of-the-forest-delayed-again-but-new-gameplay-footage-sure-looks-nice",
+    "https://gameinformer.com/2022/03/28/sons-of-the-forest-delayed-to-october",
+    "https://nme.com/news/gaming-news/sons-of-the-forest-has-been-delayed-to-february-2023-3302286",
+    "https://eurogamer.net/sons-of-the-forest-has-been-delayed",
+    "https://gamesradar.com/sons-of-the-forest-gets-one-last-delay-to-february-2023",
+    "https://gamesradar.com/sons-of-the-forest-has-a-whole-new-ai-system-and-is-4x-bigger-than-its-forerunner",
+    "https://gamerevolution.com/guides/931987-will-sons-of-the-forest-get-a-ps5-ps4-release-date",
+    "https://comicbook.com/gaming/news/sons-of-the-forest-delayed-2023",
+    "https://dsogaming.com/news/men-of-war-2-and-sons-of-the-forest-have-been-delayed-until-2023",
+    "https://dotesports.com/general/news/sons-of-the-forest-delayed-to-early-2023"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://pcgamer.com/uk/the-forest-sequel-delayed-until-october",
+    "https://pcgamer.com/the-forest-sequel-delayed-until-october",
+    "https://eip.gg/news/sons-of-the-forest-gets-a-steam-page-new-story-details-gamplay-loop-and-more",
+    "https://pcgamer.com/sons-of-the-forest-is-a-demon-hunting-sequel-to-the-terrifying-survival-game-the-forest",
+    "https://gematsu.com/games/sons-of-the-forest",
+    "https://forums.pcgamer.com/threads/sons-of-the-forest-sequel-to-the-forest-is-delayed-until-october.126117",
+    "https://pcgamesn.com/the-forest/steam-player-count",
+    "https://gamesradar.com/sons-of-the-forest-gets-one-last-delay-to-february-2023",
+    "https://store.steampowered.com/app/1326470",
+    "https://nme.com/news/gaming-news/sons-of-the-forest-has-been-delayed-to-february-2023-3302286",
+    "https://pcgamer.com/sons-of-the-forest-delayed-again-but-new-gameplay-footage-sure-looks-nice",
+    "https://eurogamer.net/sons-of-the-forest-delayed-again-now-launching-in-february-next-year-1",
+    "https://gamesradar.com/sons-of-the-forest-guide",
+    "https://gamingbolt.com/sons-of-the-forest-interview-horror-combat-story-and-more",
+    "https://taminggaming.com/en-gb/game/Sons+of+the+Forest",
+    "https://pcgamer.com/a-new-trailer-for-sequel-sons-of-the-forest-is-delightfully-horrific",
+    "https://ign.com/sons-of-the-forest-1",
+    "https://eurogamer.net/sons-of-the-forest-has-been-delayed",
+    "https://blog.turtlebeach.com/sons-of-the-forest-release",
+    "https://gamesradar.com/sons-of-the-forest-solves-the-survival-game-grind-by-letting-you-tell-companions-to-punch-trees",
+    "https://gamesradar.com/sons-of-the-forest-ps5-ps4-xbox-console",
+    "https://gamesradar.com/sons-of-the-forest-companions",
+    "https://techradar.com/news/this-horror-game-provides-ai-friends-to-make-up-for-your-lack-of-real-ones",
+    "https://gamesradar.com/sons-of-the-forest-has-a-whole-new-ai-system-and-is-4x-bigger-than-its-forerunner",
+    "https://gamesradar.com/sons-of-the-forest-isnt-just-a-bigger-sequel-everything-is-more-detailed-this-time"
+   ]
+  },
+  {
+   "trendId": "ac-shadows",
+   "d": "2025-02-28",
+   "m": "2025-03-14",
+   "queries": [
+    "Assassin's Creed Shadows discussion February 2025",
+    "Assassin's Creed Shadows delayed March 20 2025 Reddit discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Assassin's Creed Shadows discussion February 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/assassins-creed-shadows-delay-necessary-to-change-narrative-of-ubisofts-inconsistency-in-quality",
+      "https://ubisoft.com/en-us/game/assassins-creed/news/1lmnk4XTnnqRh1foViGYPR/assassins-creed-shadows-stealth-gameplay-overview",
+      "https://ign.com/en/ps5/225004/news/assassins-creed-shadows-delayed-to-february-2025",
+      "https://ign.com/assassins-creed-codename-red/231671/news/assassins-creed-shadows-delay-puts-it-in-competition-with-ghost-of-yotei-but-ubisoft-ceo-says-theres",
+      "https://eurogamer.net/assassins-creed-shadows-stealthy-combat-and-samurai-weapons-detailed",
+      "https://eurogamer.net/assassins-creed-shadows-delayed-to-2025-following-learnings-from-star-wars-outlaws",
+      "https://gamingtrend.com/news/new-gameplay-update-for-assassins-creed-shadows-steps-into-the-light",
+      "https://ign.com/articles/assassins-creed-shadows-delayed-to-february-2025",
+      "https://techradar.com/gaming/consoles-pc/assassins-creed-shadows-new-combat-overview-details-how-skills-offensive-attacks-and-weapons-are-tailored-to-its-dual-protagonists",
+      "https://bleedingcool.com/games/assassins-creed-shadows-delayed-until-february-2025"
+     ],
+     "at": "2026-12-03T14:41:47.241Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Assassin's Creed Shadows delayed March 20 2025 Reddit discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://gematsu.com/2025/01/assassins-creed-shadows-delayed-to-march-20",
+      "https://nordic.ign.com/assassins-creed-codename-red/90704/news/assassins-creed-shadows-director-says-recent-delay-was-to-polish-parkour-especially-on-super-complex",
+      "https://ign.com/assassins-creed-shadows/204798/news/assassins-creed-shadows-delayed-again-this-time-by-another-month",
+      "https://gamermatters.com/assassins-creed-shadows-delayed-into-march-2025",
+      "https://rpgwatch.com/forum/threads/assassins-creed-shadows-delayed-to-march-20.61434",
+      "https://pcgamer.com/games/action/assassins-creed-shadows-is-delayed-again-to-better-incorporate-player-feedback-gathered-over-the-past-three-months",
+      "https://geeksandgamers.com/assassins-creed-shadows-delayed-again",
+      "https://kotaku.com/ubisoft-assassins-creed-shadows-delay-march-february-1851736266",
+      "https://videogameschronicle.com/news/the-first-assassins-creed-shadows-expansion-details-have-been-revealed",
+      "https://purexbox.com/news/2025/01/assassins-creed-shadows-delayed-again-this-time-to-march-2025"
+     ],
+     "at": "2026-12-03T14:41:50.027Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://nordic.ign.com/assassins-creed-codename-red/90704/news/assassins-creed-shadows-director-says-recent-delay-was-to-polish-parkour-especially-on-super-complex"
+     },
+     "returned": 1,
+     "urls": [
+      "https://nordic.ign.com/assassins-creed-codename-red/90704/news/assassins-creed-shadows-director-says-recent-delay-was-to-polish-parkour-especially-on-super-complex"
+     ],
+     "at": "2026-12-03T14:42:44.134Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:44:17.021Z"
+    }
+   ],
+   "cited": [
+    "https://nordic.ign.com/assassins-creed-codename-red/90704/news/assassins-creed-shadows-director-says-recent-delay-was-to-polish-parkour-especially-on-super-complex",
+    "https://videogameschronicle.com/news/the-first-assassins-creed-shadows-expansion-details-have-been-revealed",
+    "https://gematsu.com/2025/01/assassins-creed-shadows-delayed-to-march-20",
+    "https://ign.com/assassins-creed-shadows/204798/news/assassins-creed-shadows-delayed-again-this-time-by-another-month",
+    "https://pcgamer.com/games/action/assassins-creed-shadows-is-delayed-again-to-better-incorporate-player-feedback-gathered-over-the-past-three-months",
+    "https://eurogamer.net/assassins-creed-shadows-stealthy-combat-and-samurai-weapons-detailed"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.134,
+    "recallOpened": 0,
+    "recallCited": 0.115,
+    "weightedRecall": 0.084,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 58,
+    "leadScore": 0.322,
+    "sourceScore": 43,
+    "newValid": [
+     "https://nordic.ign.com/assassins-creed-codename-red/90704/news/assassins-creed-shadows-director-says-recent-delay-was-to-polish-parkour-especially-on-super-complex",
+     "https://videogameschronicle.com/news/the-first-assassins-creed-shadows-expansion-details-have-been-revealed",
+     "https://gematsu.com/2025/01/assassins-creed-shadows-delayed-to-march-20",
+     "https://ign.com/assassins-creed-shadows/204798/news/assassins-creed-shadows-delayed-again-this-time-by-another-month",
+     "https://pcgamer.com/games/action/assassins-creed-shadows-is-delayed-again-to-better-incorporate-player-feedback-gathered-over-the-past-three-months",
+     "https://eurogamer.net/assassins-creed-shadows-stealthy-combat-and-samurai-weapons-detailed"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.0010073999999999999,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://eurogamer.net/assassins-creed-shadows-delay-necessary-to-change-narrative-of-ubisofts-inconsistency-in-quality",
+    "https://ubisoft.com/en-us/game/assassins-creed/news/1lmnk4XTnnqRh1foViGYPR/assassins-creed-shadows-stealth-gameplay-overview",
+    "https://ign.com/en/ps5/225004/news/assassins-creed-shadows-delayed-to-february-2025",
+    "https://ign.com/assassins-creed-codename-red/231671/news/assassins-creed-shadows-delay-puts-it-in-competition-with-ghost-of-yotei-but-ubisoft-ceo-says-theres",
+    "https://eurogamer.net/assassins-creed-shadows-stealthy-combat-and-samurai-weapons-detailed",
+    "https://eurogamer.net/assassins-creed-shadows-delayed-to-2025-following-learnings-from-star-wars-outlaws",
+    "https://gamingtrend.com/news/new-gameplay-update-for-assassins-creed-shadows-steps-into-the-light",
+    "https://ign.com/articles/assassins-creed-shadows-delayed-to-february-2025",
+    "https://techradar.com/gaming/consoles-pc/assassins-creed-shadows-new-combat-overview-details-how-skills-offensive-attacks-and-weapons-are-tailored-to-its-dual-protagonists",
+    "https://bleedingcool.com/games/assassins-creed-shadows-delayed-until-february-2025",
+    "https://gematsu.com/2025/01/assassins-creed-shadows-delayed-to-march-20",
+    "https://nordic.ign.com/assassins-creed-codename-red/90704/news/assassins-creed-shadows-director-says-recent-delay-was-to-polish-parkour-especially-on-super-complex",
+    "https://ign.com/assassins-creed-shadows/204798/news/assassins-creed-shadows-delayed-again-this-time-by-another-month",
+    "https://gamermatters.com/assassins-creed-shadows-delayed-into-march-2025",
+    "https://rpgwatch.com/forum/threads/assassins-creed-shadows-delayed-to-march-20.61434",
+    "https://pcgamer.com/games/action/assassins-creed-shadows-is-delayed-again-to-better-incorporate-player-feedback-gathered-over-the-past-three-months",
+    "https://geeksandgamers.com/assassins-creed-shadows-delayed-again",
+    "https://kotaku.com/ubisoft-assassins-creed-shadows-delay-march-february-1851736266",
+    "https://videogameschronicle.com/news/the-first-assassins-creed-shadows-expansion-details-have-been-revealed",
+    "https://purexbox.com/news/2025/01/assassins-creed-shadows-delayed-again-this-time-to-march-2025"
+   ],
+   "opened": [
+    "https://nordic.ign.com/assassins-creed-codename-red/90704/news/assassins-creed-shadows-director-says-recent-delay-was-to-polish-parkour-especially-on-super-complex"
+   ],
+   "truthUrls": [
+    "https://forum.dvdtalk.com/video-game-talk/659302-assassins-creed-shadows-2024-a.html",
+    "https://gamesradar.com/games/assassin-s-creed/assassins-creed-shadows-fan-theory-might-have-pinpointed-the-open-world-games-historical-setting-with-a-crucial-event-in-japanese-history",
+    "https://shacknews.com/article/139903/assassins-creed-shadows-playable-offline",
+    "https://forums.guru3d.com/threads/assasins-creed-shadows.452297",
+    "https://ign.com/articles/assassins-creed-shadows-40-details-you-need-to-know",
+    "https://store.epicgames.com/en-US/news/assassins-creed-shadows-codename-red-release-date",
+    "https://news.ubisoft.com/en-us/article/2LH4Ael4X1TlNJY3B3aYg5/assassins-creed-shadows-launches-november-15-features-dual-protagonists-in-feudal-japan",
+    "https://dexerto.com/assassins-creed/assassins-creed-shadows-fans-call-it-a-huge-improvement-over-valhalla-odyssey-2771975",
+    "https://ign.com/articles/assassins-creed-shadows-50-details-you-need-to-know",
+    "https://reddit.com/r/GamingLeaksAndRumours/comments/1crz4f3/assassins_creed_shadows_official_game_artwork",
+    "https://news.ubisoft.com/en-us/article/WpFTfd7XluBrog9iU1k31/assassins-creed-shadows-shows-off-new-combat-and-stealth-gameplay",
+    "https://reddit.com/user/Ajxtt",
+    "https://reddit.com/r/Games/comments/1csoa8c/assassins_creed_shadows_official_cinematic_world",
+    "https://reddit.com/r/gaming/comments/1csoxa1/assassins_creed_shadows_inengine_screenshot",
+    "https://neogaf.com/threads/assassins-creed-shadows-extended-gameplay-walkthrough-ubisoft-forward-2024.1671713/page-2",
+    "https://techpowerup.com/forums/threads/assassins-creed-shadows-shows-off-new-combat-and-stealth-gameplay.323493",
+    "https://reddit.com/r/gaming/comments/1ctiybs/assassins_creed_shadows_will_not_require_you_to",
+    "https://reddit.com/r/GamingLeaksAndRumours/comments/1cs1xzt/tom_henderson_ac_shadows_to_have_mini_battle",
+    "https://rpgwatch.com/forum/threads/assassins-creed-shadows-announced.58696",
+    "https://ign.com/articles/assassins-creed-reddit-says-ubisoft-statement-exacerbated-the-tedious-discussion-about-shadows-warns-users-against-disputing-yasukes-status-as-samurai",
+    "https://eurogamer.net/assassins-creed-reddit-takes-firm-stance-on-yasuke-debate-says-ubisoft-exacerbated-issue-with-statement",
+    "https://eurogamer.net/assassins-creed-shadows-team-acknowledges-elements-that-have-caused-concern-among-japanese-fans",
+    "https://gamesradar.com/games/assassin-s-creed/major-assassins-creed-forum-draws-a-line-under-assassins-creed-shadows-discussions-there-is-no-debate-yasuke-was-a-samurai",
+    "https://news.ubisoft.com/en-us/article/7dWPCtVQU7udC0KkPFOyXh/assassins-creed-shadows-an-update-for-the-japanese-community",
+    "https://ign.com/assassins-creed-shadows/211757/news/assassins-creed-reddit-says-ubisoft-statement-exacerbated-the-tedious-discussion-about-shadows-warns"
+   ]
   }
  ],
  "summary": {
-  "questions": 48,
-  "sourceScore": 53,
-  "weightedRecall": 0.152,
-  "precision": 0.911,
-  "leadDaysMedian": 145,
+  "questions": 54,
+  "sourceScore": 52.8,
+  "weightedRecall": 0.149,
+  "precision": 0.914,
+  "leadDaysMedian": 140,
   "invented": 1,
-  "costUsd": 0.291,
-  "llmCalls": 156,
+  "costUsd": 0.335,
+  "llmCalls": 175,
   "errors": 0
  },
  "partial": {
-  "done": 48,
+  "done": 54,
   "planned": 263
  }
 }

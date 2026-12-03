@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T14:44:09.663Z",
+ "generatedAt": "2026-12-03T14:45:54.189Z",
  "benchmark": "trend-sources: does a research agent find the right places to spot a trend early?",
  "method": "Targeted questions: \"As of D, where is <trend> being discussed? Cite the best, earliest sources\", D = mainstream date − 14 days, web as of D only (Keenable Time Machine). Source score = 100 × (0.4 × earliness-weighted recall [0.2 seen + 0.3 opened + 0.5 cited] + 0.3 × precision + 0.3 × lead-time score). Each version: 1 run (lineage sources) + reruns (lineage sources-noise) on the design trends, live, temperature 0, deepseek-4-1-flash-1017; then the same configs on held-out trends never used to design the fixes (1 run + reruns each). The best version is picked on dev, then tested on held-out. A question that fails on the platform side (network, timeout, 429/5xx) is replayed up to 2 times: from v4 dev on and in every held-out run (v1–v3 dev runs predate it; their failed questions score near 0).",
  "dataset": {
@@ -282,8 +282,8 @@
     "failedQuestions": 0,
     "costUsd": 0.122,
     "llmCalls": 75,
-    "wallMin": 13.07,
-    "partial": "stopped at the hard end after 48 of 263 trends (fixed shuffled order: an unbiased sample)"
+    "wallMin": 16.08,
+    "partial": "stopped at the hard end after 54 of 263 trends (fixed shuffled order: an unbiased sample)"
    },
    {
     "version": 4,
@@ -488,5 +488,51 @@
    "heldoutCiHigh": null,
    "heldoutScores": []
   }
- ]
+ ],
+ "headline": {
+  "note": "Every value is computed by `npm run sources -- --phase report` from the run files in data/demo/sources/runs; scale numbers are paired on the unseen trends both versions answered.",
+  "lead": {
+   "text": "143 days earlier on 24 unseen trends (1.7× the lead time of v1)",
+   "trends": 24,
+   "v1MeanDays": 195,
+   "v4MeanDays": 338,
+   "deltaDays": 143,
+   "deltaCi95Days": 102,
+   "ratio": 1.7,
+   "pSignFlip": 0.0009
+  },
+  "recallSeen": {
+   "text": "55% more of the right places found on 24 unseen trends",
+   "trends": 24,
+   "v1": 0.208,
+   "v4": 0.323,
+   "relativePct": 55,
+   "pSignFlip": 0.0015
+  },
+  "sourceScoreUnseen": {
+   "trends": 24,
+   "deltaPoints": 5.13,
+   "deltaCi95": 5.28,
+   "pSignFlip": 0.0595,
+   "significantAt05": false
+  },
+  "design": {
+   "text": "+10 points on the design trends (v1 vs v4, 4 vs 4 live runs on the design trends), exact permutation p = 0.03",
+   "deltaPoints": 10,
+   "pExactPermutation": 0.03,
+   "leadMedianDaysV1": 115,
+   "leadMedianDaysV4": 297,
+   "leadRatio": 2.6
+  },
+  "totals": {
+   "runs": 21,
+   "questionsAnswered": 332,
+   "keenableTimeMachineCalls": 1200,
+   "searches": 829,
+   "pagesOpened": 371,
+   "pagesChecked": 8696,
+   "llmCalls": 1535,
+   "costUsd": 3.22
+  }
+ }
 }
