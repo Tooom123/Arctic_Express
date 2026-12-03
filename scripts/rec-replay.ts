@@ -6,7 +6,7 @@
  * after every run so a partial experiment is never lost. Runs are stochastic (LLM): compare delta to noise.
  */
 import { parseArgs } from "node:util";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { AgentConfig, Report } from "../src/contracts/types";
 import { createRun, executeRun, getRunState, loadDemoConfig, RunError } from "../src/bench/orchestrator";
@@ -23,6 +23,7 @@ const { values: a } = parseArgs({
     "step-par": { type: "string", default: "2" },
     "max-usd": { type: "string", default: "8" },
     out: { type: "string", default: "data/demo/rec-replay.json" },
+    rescore: { type: "boolean", default: false }, // recompute flips/summary of an existing output from data/runs
   },
 });
 
@@ -85,16 +86,23 @@ function outcomes(runId: string): Map<string, string> {
 function flips(beforeId: string, afterId: string) {
   const b = outcomes(beforeId);
   const af = outcomes(afterId);
-  let lossToWin = 0, lossToFlat = 0, winToLoss = 0, losses = 0;
+  let lossToWin = 0, lossToFlat = 0, winToLoss = 0, winToFlat = 0, flatToWin = 0, flatToLoss = 0, losses = 0, unchanged = 0;
   for (const [k, o] of b) {
     const n = af.get(k);
+    if (n === o) unchanged++;
     if (o === "loss") {
       losses++;
       if (n === "win") lossToWin++;
       else if (n === "flat") lossToFlat++;
-    } else if (o === "win" && n === "loss") winToLoss++;
+    } else if (o === "win") {
+      if (n === "loss") winToLoss++;
+      else if (n === "flat") winToFlat++;
+    } else if (o === "flat") {
+      if (n === "win") flatToWin++;
+      else if (n === "loss") flatToLoss++;
+    }
   }
-  return { lossesBefore: losses, lossToWin, lossToFlat, actualFlips: lossToWin + lossToFlat, winToLoss };
+  return { cells: b.size, unchanged, lossesBefore: losses, lossToWin, lossToFlat, actualFlips: lossToWin + lossToFlat, winToLoss, winToFlat, flatToWin, flatToLoss };
 }
 
 const mean = (xs: number[]) => (xs.length ? Number((xs.reduce((s, x) => s + x, 0) / xs.length).toFixed(3)) : null);
@@ -103,7 +111,18 @@ async function main() {
   sandbox = await resolveSandbox(undefined);
   const out = join(process.cwd(), a.out!);
   mkdirSync(dirname(out), { recursive: true });
-  const trials: Record<string, unknown>[] = [];
+  const trials: Record<string, any>[] = [];
+  let prevStatus = "done";
+  if (a.rescore) {
+    const prev = JSON.parse(readFileSync(out, "utf8"));
+    trials.push(...prev.trials);
+    prevStatus = prev.status;
+    spent = prev.summary.totalCostUsd;
+    for (const t of trials) {
+      if (t.after) t.flips = flips(t.before.runId, t.after.runId);
+      if (t.noise) t.noiseFlips = flips(t.before.runId, t.noise.runId);
+    }
+  }
   const save = (status: string) => {
     const done = trials.filter((t) => t.after) as any[];
     const withNoise = done.filter((t) => t.noise);
@@ -129,12 +148,15 @@ async function main() {
         beatsNoise: withNoise.filter((t) => t.deltaProven > t.noiseDeltaProven).length,
         meanEstimatedFlips: mean(done.map((t) => t.recommendation?.estimatedFlips ?? 0)),
         meanActualFlips: mean(done.map((t) => t.flips.actualFlips)),
+        meanWinsLost: mean(done.map((t) => (t.flips.winToLoss ?? 0) + (t.flips.winToFlat ?? 0))),
         meanNoiseFlips: mean(withNoise.map((t) => t.noiseFlips.actualFlips)),
+        meanNoiseWinsLost: mean(withNoise.map((t) => (t.noiseFlips.winToLoss ?? 0) + (t.noiseFlips.winToFlat ?? 0))),
         totalCostUsd: Number(spent.toFixed(4)),
       },
       trials,
     }, null, 2));
   };
+  if (a.rescore) { save(prevStatus); console.log(`[rec-replay] rescored ${a.out}`); return; }
   const cfgNames = a.configs!.split(",");
   const maxUsd = Number(a["max-usd"]);
   for (let t = 1; t <= Number(a.trials); t++) {

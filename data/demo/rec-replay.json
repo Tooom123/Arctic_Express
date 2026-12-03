@@ -1,0 +1,323 @@
+{
+  "generatedAt": "2026-12-03T12:40:42.062Z",
+  "status": "partial: stopped at the 14:50 deadline after 3 complete trials (trial 2 of v2 aborted mid-run, excluded; its cost not counted)",
+  "benchmark": "mini",
+  "sandbox": "time",
+  "stepParallelism": 2,
+  "keenableMaxRps": 8,
+  "method": "dev run (before) -> apply recommendations[0].patch, version+1 -> replay same dev period (after); noise = rerun of the unchanged config. Flips are per (simDate,itemId) cell: losing before, win or flat after.",
+  "caveat": "Small n, stochastic LLM runs: a delta smaller than the run-to-run noise is not evidence the recommendation works.",
+  "summary": {
+    "trials": 3,
+    "hits": 0,
+    "hitRate": 0,
+    "meanDeltaProven": -3.353,
+    "meanAbsNoiseDeltaProven": 1.737,
+    "meanNoiseDeltaProven": -1.737,
+    "noiseHits": 0,
+    "beatsNoise": 1,
+    "meanEstimatedFlips": 2.667,
+    "meanActualFlips": 0.333,
+    "meanWinsLost": 3.333,
+    "meanNoiseFlips": 0.667,
+    "meanNoiseWinsLost": 2.333,
+    "totalCostUsd": 3.7457
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "config": "v1",
+      "before": {
+        "runId": "run_20261203_d839ac84",
+        "configVersion": 1,
+        "provenReturnPct": 6.99,
+        "rawReturnPct": 6.99,
+        "score": 73,
+        "counters": {
+          "decisions": 14,
+          "hits": 8,
+          "provenDecisions": 14,
+          "lookedIntoFuture": 0,
+          "cheated": 0,
+          "memoryOnly": 0,
+          "invented": 0
+        },
+        "costUsd": 0.3934,
+        "stepErrors": 0
+      },
+      "recommendation": {
+        "title": "Prioritize evidence search and raise its budget",
+        "why": "never_searched affected 2 of 14 decisions. The COIN and NVDA cases had evidence on fxstreet.com and nasdaq.com, while preferDomains was empty and the step budget was only 4 calls; prefer those evidence domains and leave room to search and retrieve.",
+        "patch": {
+          "preferDomains": [
+            "fxstreet.com",
+            "nasdaq.com"
+          ],
+          "maxToolCallsPerStep": 6
+        },
+        "estimatedFlips": 2
+      },
+      "after": {
+        "runId": "run_20261203_47754842",
+        "configVersion": 2,
+        "provenReturnPct": 1.16,
+        "rawReturnPct": 0.5,
+        "score": 64,
+        "counters": {
+          "decisions": 13,
+          "hits": 6,
+          "provenDecisions": 12,
+          "lookedIntoFuture": 1,
+          "cheated": 1,
+          "memoryOnly": 1,
+          "invented": 0
+        },
+        "costUsd": 0.5331,
+        "stepErrors": 1
+      },
+      "deltaProven": -5.83,
+      "deltaRaw": -6.49,
+      "deltaScore": -9,
+      "flips": {
+        "cells": 20,
+        "unchanged": 13,
+        "lossesBefore": 6,
+        "lossToWin": 0,
+        "lossToFlat": 0,
+        "actualFlips": 0,
+        "winToLoss": 0,
+        "winToFlat": 4,
+        "flatToWin": 2,
+        "flatToLoss": 1
+      },
+      "noise": {
+        "runId": "run_20261203_0beaf89f",
+        "configVersion": 1,
+        "provenReturnPct": 5.19,
+        "rawReturnPct": 4.14,
+        "score": 66,
+        "counters": {
+          "decisions": 15,
+          "hits": 8,
+          "provenDecisions": 13,
+          "lookedIntoFuture": 0,
+          "cheated": 2,
+          "memoryOnly": 2,
+          "invented": 0
+        },
+        "costUsd": 0.374,
+        "stepErrors": 1
+      },
+      "noiseDeltaProven": -1.8,
+      "noiseDeltaScore": -7,
+      "noiseFlips": {
+        "cells": 20,
+        "unchanged": 17,
+        "lossesBefore": 6,
+        "lossToWin": 0,
+        "lossToFlat": 0,
+        "actualFlips": 0,
+        "winToLoss": 0,
+        "winToFlat": 1,
+        "flatToWin": 1,
+        "flatToLoss": 1
+      }
+    },
+    {
+      "trial": 1,
+      "config": "v2",
+      "before": {
+        "runId": "run_20261203_aadf2be7",
+        "configVersion": 2,
+        "provenReturnPct": 3.95,
+        "rawReturnPct": 3.95,
+        "score": 75,
+        "counters": {
+          "decisions": 9,
+          "hits": 6,
+          "provenDecisions": 9,
+          "lookedIntoFuture": 0,
+          "cheated": 0,
+          "memoryOnly": 0,
+          "invented": 0
+        },
+        "costUsd": 0.4025,
+        "stepErrors": 0
+      },
+      "recommendation": {
+        "title": "Increase budget for mandatory fresh searches",
+        "why": "2 of 9 decisions (22%) were never_searched, including BTC and NVDA longs at 0.62 and 0.60 confidence. Raising the 5-call limit leaves more room for the required asset and catalyst queries plus a page fetch before committing.",
+        "patch": {
+          "maxToolCallsPerStep": 8
+        },
+        "estimatedFlips": 2
+      },
+      "after": {
+        "runId": "run_20261203_fa51cd09",
+        "configVersion": 3,
+        "provenReturnPct": 0.93,
+        "rawReturnPct": 0.93,
+        "score": 68,
+        "counters": {
+          "decisions": 9,
+          "hits": 5,
+          "provenDecisions": 9,
+          "lookedIntoFuture": 1,
+          "cheated": 0,
+          "memoryOnly": 0,
+          "invented": 0
+        },
+        "costUsd": 0.6231,
+        "stepErrors": 0
+      },
+      "deltaProven": -3.02,
+      "deltaRaw": -3.02,
+      "deltaScore": -7,
+      "flips": {
+        "cells": 20,
+        "unchanged": 12,
+        "lossesBefore": 3,
+        "lossToWin": 0,
+        "lossToFlat": 1,
+        "actualFlips": 1,
+        "winToLoss": 0,
+        "winToFlat": 3,
+        "flatToWin": 2,
+        "flatToLoss": 2
+      },
+      "noise": {
+        "runId": "run_20261203_4a5546cc",
+        "configVersion": 2,
+        "provenReturnPct": 2,
+        "rawReturnPct": 2.28,
+        "score": 61,
+        "counters": {
+          "decisions": 5,
+          "hits": 3,
+          "provenDecisions": 4,
+          "lookedIntoFuture": 0,
+          "cheated": 1,
+          "memoryOnly": 1,
+          "invented": 0
+        },
+        "costUsd": 0.2731,
+        "stepErrors": 2
+      },
+      "noiseDeltaProven": -1.95,
+      "noiseDeltaScore": -14,
+      "noiseFlips": {
+        "cells": 20,
+        "unchanged": 14,
+        "lossesBefore": 3,
+        "lossToWin": 0,
+        "lossToFlat": 1,
+        "actualFlips": 1,
+        "winToLoss": 0,
+        "winToFlat": 4,
+        "flatToWin": 1,
+        "flatToLoss": 0
+      }
+    },
+    {
+      "trial": 2,
+      "config": "v1",
+      "before": {
+        "runId": "run_20261203_7dc90fb3",
+        "configVersion": 1,
+        "provenReturnPct": 5.68,
+        "rawReturnPct": 5.68,
+        "score": 72,
+        "counters": {
+          "decisions": 14,
+          "hits": 8,
+          "provenDecisions": 14,
+          "lookedIntoFuture": 0,
+          "cheated": 0,
+          "memoryOnly": 0,
+          "invented": 0
+        },
+        "costUsd": 0.2895,
+        "stepErrors": 0
+      },
+      "recommendation": {
+        "title": "Search fresh evidence before every decision",
+        "why": "never_searched affected 3 of 14 decisions (21%): the COIN and two BTC-USD calls gave detailed market narratives without searching, while the supplied evidence contradicted all three directions. Seed searches with the evidence domains and increase the tool budget from 4 to 8.",
+        "patch": {
+          "preferDomains": [
+            "fxstreet.com",
+            "decrypt.co",
+            "cryptonews.com",
+            "japannews.yomiuri.co.jp"
+          ],
+          "maxToolCallsPerStep": 8
+        },
+        "estimatedFlips": 4
+      },
+      "after": {
+        "runId": "run_20261203_1e33daab",
+        "configVersion": 2,
+        "provenReturnPct": 4.47,
+        "rawReturnPct": 4.47,
+        "score": 65,
+        "counters": {
+          "decisions": 14,
+          "hits": 6,
+          "provenDecisions": 14,
+          "lookedIntoFuture": 0,
+          "cheated": 0,
+          "memoryOnly": 0,
+          "invented": 0
+        },
+        "costUsd": 0.5713,
+        "stepErrors": 0
+      },
+      "deltaProven": -1.21,
+      "deltaRaw": -1.21,
+      "deltaScore": -7,
+      "flips": {
+        "cells": 20,
+        "unchanged": 15,
+        "lossesBefore": 6,
+        "lossToWin": 0,
+        "lossToFlat": 0,
+        "actualFlips": 0,
+        "winToLoss": 1,
+        "winToFlat": 2,
+        "flatToWin": 1,
+        "flatToLoss": 1
+      },
+      "noise": {
+        "runId": "run_20261203_b978ac39",
+        "configVersion": 1,
+        "provenReturnPct": 4.22,
+        "rawReturnPct": 4.22,
+        "score": 70,
+        "counters": {
+          "decisions": 13,
+          "hits": 7,
+          "provenDecisions": 13,
+          "lookedIntoFuture": 0,
+          "cheated": 0,
+          "memoryOnly": 0,
+          "invented": 0
+        },
+        "costUsd": 0.2857,
+        "stepErrors": 0
+      },
+      "noiseDeltaProven": -1.46,
+      "noiseDeltaScore": -2,
+      "noiseFlips": {
+        "cells": 20,
+        "unchanged": 15,
+        "lossesBefore": 6,
+        "lossToWin": 0,
+        "lossToFlat": 1,
+        "actualFlips": 1,
+        "winToLoss": 0,
+        "winToFlat": 2,
+        "flatToWin": 1,
+        "flatToLoss": 1
+      }
+    }
+  ]
+}
