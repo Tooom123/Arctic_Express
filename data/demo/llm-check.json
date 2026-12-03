@@ -1,0 +1,66 @@
+{
+ "at": "2026-12-03T11:41:12.715Z",
+ "provider": "verda",
+ "rows": [
+  {
+   "model": "deepseek-4-1-flash-1017",
+   "reply": "ready",
+   "toolCall": {
+    "name": "search",
+    "arguments": "{\"query\": \"Nvidia news September 2025\", \"maxResults\": 10}"
+   },
+   "toolLatencyMs": 289,
+   "json": {
+    "ok": true
+   },
+   "jsonLatencyMs": 242,
+   "chatLatencyMs": [
+    214,
+    487,
+    555
+   ],
+   "chatLatencyMedianMs": 487,
+   "usd": 0.000084
+  },
+  {
+   "model": "glm-5-4",
+   "reply": "ready",
+   "toolCall": {
+    "name": "search",
+    "arguments": "{\"query\": \"Nvidia news September 2025\", \"maxResults\": 10}"
+   },
+   "toolLatencyMs": 1855,
+   "json": {
+    "ok": true
+   },
+   "jsonLatencyMs": 1115,
+   "chatLatencyMs": [
+    1672,
+    1882,
+    2112
+   ],
+   "chatLatencyMedianMs": 1882,
+   "usd": 0.002272
+  },
+  {
+   "model": "kimi-k3-1-pro",
+   "reply": "ready",
+   "toolCall": {
+    "name": "search",
+    "arguments": "{\"query\": \"Nvidia news September 2025 NVDA\", \"maxResults\": 10}"
+   },
+   "toolLatencyMs": 5001,
+   "json": {
+    "ok": true
+   },
+   "jsonLatencyMs": 1034,
+   "chatLatencyMs": [
+    1054,
+    1158,
+    1271
+   ],
+   "chatLatencyMedianMs": 1158,
+   "usd": 0.008002
+  }
+ ]
+}

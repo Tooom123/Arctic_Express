@@ -177,6 +177,10 @@ export function setTransport(t: Transport | null): () => void {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Strips <think>…</think> blocks some open models prepend to their answer. */
+/** Models that emit `reasoning_content` and count it against max_tokens (verified live on Verda, see docs/VERDA.md). */
+export const REASONING_MODELS = new Set<string>(["glm-5-4", "kimi-k3-1-pro"]);
+export const REASONING_HEADROOM = 4096;
+
 export function stripThinking(s: string): string {
   return s.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
 }
@@ -196,7 +200,9 @@ export async function chat(p: ChatParams): Promise<ChatResult> {
     }),
     temperature: p.temperature ?? 0.2,
   };
-  if (p.maxTokens) body.max_tokens = p.maxTokens;
+  // Reasoning models (glm-5-4, kimi-k3-1-pro) spend completion tokens on `reasoning_content` BEFORE the answer:
+  // a small max_tokens returns empty content with finish_reason "length" (measured on Verda). Add headroom.
+  if (p.maxTokens) body.max_tokens = REASONING_MODELS.has(String(model)) ? p.maxTokens + REASONING_HEADROOM : p.maxTokens;
   if (p.tools?.length) {
     body.tools = p.tools;
     body.tool_choice = p.toolChoice ?? "auto";
