@@ -28,6 +28,7 @@
     "llm:check": "tsx --env-file-if-exists=.env scripts/llm-check.ts",
     "build-trend-sources": "tsx --env-file-if-exists=.env scripts/build-trend-sources.ts",
     "sources": "tsx --env-file-if-exists=.env scripts/sources-bench.ts",
+    "sources:autopilot": "tsx --env-file-if-exists=.env scripts/sources-autopilot.ts",
     "improve": "tsx --env-file-if-exists=.env scripts/improve.ts",
     "demo:replay": "tsx --env-file-if-exists=.env scripts/demo-replay.ts",
     "demo:results": "tsx --env-file-if-exists=.env scripts/demo-results.ts",
