@@ -1,0 +1,24 @@
+{
+ "builtAt": "2026-12-03T13:07:02.487Z",
+ "rule": "exploded = first 2024 day whose 7-day mean pageviews ≥ max(5 × median of [d−90, d−30], 3000); faded = never; right places = Keenable Time Machine results as of the reference date, captured in the 365 days before it, naming the topic, judged relevant by Verda Flash in batches of 20, earliest 25 kept",
+ "judgeModel": "deepseek-4-1-flash-1017",
+ "judgeCalls": 4,
+ "candidatesMined": 67,
+ "trends": [
+  {
+   "id": "palworld",
+   "label": "Palworld",
+   "article": "Palworld",
+   "domain": "games",
+   "outcome": "exploded",
+   "mainstreamDate": "2024-01-14",
+   "referenceDate": "2024-01-14",
+   "baselineViews": 0,
+   "peak7DayMeanViews": 12263,
+   "ratio": null,
+   "candidates": 67,
+   "named": 67,
+   "places": 25
+  }
+ ]
+}
