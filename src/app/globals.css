@@ -343,3 +343,104 @@ body {
 :root:not([data-theme="dark"]) .rewind-on {
   color: #6fae1e;
 }
+
+/* ---------- The one page header (inner pages) ---------- */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.page-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+}
+
+.crumbs {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.crumbs a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.crumbs a:hover,
+.crumbs a:focus-visible {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crumbs [aria-current] {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--color-text-primary);
+}
+
+.page-sub {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.page-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.fine-print {
+  margin-top: 56px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.fine-print-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0 4px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  max-width: 820px;
+}
+
+/* the logo reads as a link home: the Astryx heading link that contains our |<< mark */
+a:has(.logo-mark) {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  transition: background 120ms ease;
+}
+
+a:has(.logo-mark):hover,
+a:has(.logo-mark):focus-visible {
+  background: color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+}
+
+a:has(.logo-mark):hover .logo-mark {
+  background: var(--lime-3);
+  border-color: #111;
+  color: #111;
+}
