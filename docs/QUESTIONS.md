@@ -63,3 +63,15 @@
 - [x] **Report certificate**: the orchestrator emits an unsigned report (summaryHash only); MONEY settles and signs (docs/MONEY-API.md). The CLI signs locally when `RUN_SIGNING_SECRET` is set.
 - [x] **Recommendations fallback**: when TIME's `recommend()` fails or is unavailable, the harness emits up to 3 rule-based recommendations (labeled "(rule-based)" in `why`), always inside `AgentConfigPatch` bounds.
 - [x] **Local LLM** (`LLM_PROVIDER=local`, Ollama) is wired for offline pipeline tests only. qwen3:4b on a laptop is far too slow for parallel runs (one call ≈ 1-2 min with 20 parallel requests) and its results are never used as demo numbers.
+
+### boat — decisions and findings (track SHOW, 2026-12-03)
+
+- [x] **API vs docs** (trust the API): a fork of a just-created sandbox answers `409 fork_failed` "Fork needs a completed snapshot"; wait for `snapshotAvailable: true` on `GET /sandboxes/:id` (automatic snapshots about every minute, a stop also makes one). `src/exec/boat.ts` waits for it before forking.
+- [x] Right after `PUT /sandboxes/:id/network` the policy reads `status: pending, pendingReason: host`, yet DNS already refuses blocked names (`curl: (6) Could not resolve host: www.google.com`). Policies passed at create / fork time read `enforced`. We always pass the policy at create / fork time.
+- [x] Blocked hosts fail at DNS (curl exit 6); allowed hosts (the tunnel host, `inference.verda.com`) resolve and answer.
+- [x] The GitHub repo answers 404 to anonymous clones (private for now): `infra/boat/setup.ts` falls back to uploading `git archive <pinned commit>` (`PUT /sandboxes/:id/files`, base64, ≤ 5 MiB; ours is 418 KiB).
+- [x] Node: the boat image ships Node 24.22 (nvm also has 22); our `engines` is `>= 22`, so we keep 24 and install nothing.
+- [x] **APP_URL from a VM**: ngrok tunnel to the laptop's `npm run dev` (cloudflared not installed). The tunnel host is the only app entry in the allow list; the worker sends `ngrok-skip-browser-warning`.
+- [x] **Which runs go to a VM**: pull mode needs the run account's `hs_` key and the API only stores its hash. `EXECUTOR=boat` sends an external run to a VM when its key was registered (`registerWorkerKey`); hosted runs keep executing in-process (the orchestrator owns their state). Proposal for later (MONEY's files): accept a short-lived run token signed with `WORKER_TOKEN_SECRET` on the pull routes, so any run can go to a VM.
+- [x] Secrets never reach a VM's disk: VMs are created with `noEnv: true`; the `hs_` key goes on the worker's stdin and the Verda key in the command `env` (neither is saved in boat's command history).
+- [ ] **For MONEY** (seen while testing): (1) `POST /api/v1/runs` without enough credits answers **500** `CREEM_PRODUCT_ID_CREDITS_100 is not set` instead of 402 when the CREEM products are not bootstrapped; (2) with `RUN_SIGNING_SECRET` empty, `finalize` throws and runs stay in `scoring` forever; (3) an older `data/hindsight.sqlite` has an `agent_configs` table without `agent_id`, so `POST /api/v1/accounts` answers 500 (a fresh DB works).

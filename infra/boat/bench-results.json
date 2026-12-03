@@ -1,0 +1,282 @@
+{
+  "at": "2026-12-03T11:25:35.958Z",
+  "benchmarkId": "mini",
+  "n": 4,
+  "appUrl": "https://<ngrok-tunnel>.ngrok-free.dev",
+  "snapshot": "hindsight-worker-d2e87b0",
+  "llm": false,
+  "vmStartMs": 4521,
+  "network": {
+    "mode": "allow",
+    "allow": [
+      "<ngrok-tunnel>.ngrok-free.dev",
+      "inference.verda.com"
+    ],
+    "inbound": "open",
+    "status": "enforced",
+    "source": "sandbox",
+    "apiBound": true,
+    "updatedAt": "2026-12-03T11:25:37.377Z"
+  },
+  "isolation": {
+    "google": {
+      "exit": 6,
+      "stdout": "000",
+      "stderr": "curl: (6) Could not resolve host: www.google.com"
+    },
+    "health": {
+      "exit": 0,
+      "stdout": "{\"ok\":true}"
+    }
+  },
+  "sequential": {
+    "wallMs": 77697,
+    "runs": [
+      {
+        "runId": "run_20261203_4b6362bc",
+        "ok": true,
+        "result": {
+          "runId": "run_20261203_4b6362bc",
+          "steps": 4,
+          "items": 20,
+          "submitted": 20,
+          "llmCalls": 0,
+          "toolCalls": 20,
+          "errors": 0,
+          "llm": false,
+          "wallMs": 11388,
+          "stepWallMs": [
+            2475,
+            2266,
+            3107,
+            1944
+          ]
+        }
+      },
+      {
+        "runId": "run_20261203_e8019e3f",
+        "ok": true,
+        "result": {
+          "runId": "run_20261203_e8019e3f",
+          "steps": 4,
+          "items": 20,
+          "submitted": 20,
+          "llmCalls": 0,
+          "toolCalls": 20,
+          "errors": 0,
+          "llm": false,
+          "wallMs": 13000,
+          "stepWallMs": [
+            3078,
+            4151,
+            2159,
+            1806
+          ]
+        }
+      },
+      {
+        "runId": "run_20261203_c52ff107",
+        "ok": true,
+        "result": {
+          "runId": "run_20261203_c52ff107",
+          "steps": 4,
+          "items": 20,
+          "submitted": 20,
+          "llmCalls": 0,
+          "toolCalls": 20,
+          "errors": 0,
+          "llm": false,
+          "wallMs": 22468,
+          "stepWallMs": [
+            10504,
+            2620,
+            2394,
+            2957
+          ]
+        }
+      },
+      {
+        "runId": "run_20261203_0882db3b",
+        "ok": true,
+        "result": {
+          "runId": "run_20261203_0882db3b",
+          "steps": 4,
+          "items": 20,
+          "submitted": 20,
+          "llmCalls": 0,
+          "toolCalls": 20,
+          "errors": 0,
+          "llm": false,
+          "wallMs": 9994,
+          "stepWallMs": [
+            2873,
+            2016,
+            1757,
+            2032
+          ]
+        }
+      }
+    ]
+  },
+  "parallel": {
+    "wallMs": 26783,
+    "runs": [
+      {
+        "i": 0,
+        "vm": "bx_etvs2juq",
+        "runId": "run_20261203_01370ff5",
+        "forkReadyMs": 2898,
+        "waitSnapshotMs": 1128,
+        "workerMs": 22649,
+        "totalMs": 26675,
+        "ok": true,
+        "result": {
+          "runId": "run_20261203_01370ff5",
+          "steps": 4,
+          "items": 20,
+          "submitted": 20,
+          "llmCalls": 0,
+          "toolCalls": 20,
+          "errors": 0,
+          "llm": false,
+          "wallMs": 19361,
+          "stepWallMs": [
+            4586,
+            3990,
+            4794,
+            4196
+          ]
+        }
+      },
+      {
+        "i": 1,
+        "vm": "bx_8wukesdj",
+        "runId": "run_20261203_44db154f",
+        "forkReadyMs": 3042,
+        "waitSnapshotMs": 1132,
+        "workerMs": 22607,
+        "totalMs": 26781,
+        "ok": true,
+        "result": {
+          "runId": "run_20261203_44db154f",
+          "steps": 4,
+          "items": 20,
+          "submitted": 20,
+          "llmCalls": 0,
+          "toolCalls": 20,
+          "errors": 0,
+          "llm": false,
+          "wallMs": 19767,
+          "stepWallMs": [
+            5677,
+            3412,
+            4815,
+            4795
+          ]
+        }
+      },
+      {
+        "i": 2,
+        "vm": "bx_k6q8e7yv",
+        "runId": "run_20261203_deedf60b",
+        "forkReadyMs": 4374,
+        "waitSnapshotMs": 1129,
+        "workerMs": 21207,
+        "totalMs": 26710,
+        "ok": true,
+        "result": {
+          "runId": "run_20261203_deedf60b",
+          "steps": 4,
+          "items": 20,
+          "submitted": 20,
+          "llmCalls": 0,
+          "toolCalls": 20,
+          "errors": 0,
+          "llm": false,
+          "wallMs": 18632,
+          "stepWallMs": [
+            4079,
+            4684,
+            3996,
+            4005
+          ]
+        }
+      },
+      {
+        "i": 3,
+        "vm": "bx_f4s2fy2p",
+        "runId": "run_20261203_919c172e",
+        "forkReadyMs": 3162,
+        "waitSnapshotMs": 1012,
+        "workerMs": 18689,
+        "totalMs": 22863,
+        "ok": true,
+        "result": {
+          "runId": "run_20261203_919c172e",
+          "steps": 4,
+          "items": 20,
+          "submitted": 20,
+          "llmCalls": 0,
+          "toolCalls": 20,
+          "errors": 0,
+          "llm": false,
+          "wallMs": 17012,
+          "stepWallMs": [
+            4977,
+            3488,
+            4106,
+            2570
+          ]
+        }
+      }
+    ]
+  },
+  "parallelRunStatus": [
+    "done",
+    "done",
+    "done",
+    "done"
+  ],
+  "table": [
+    [
+      "VM start from saved snapshot (create → ready)",
+      "4.5 s"
+    ],
+    [
+      "Isolation: curl https://www.google.com from the VM",
+      "FAILS as required (curl exit 6: (6) Could not resolve host: www.google.com)"
+    ],
+    [
+      "Isolation: curl $APP_URL/api/health from the VM",
+      "SUCCEEDS as required ({\"ok\":true})"
+    ],
+    [
+      "Outbound policy (enforced by boat on the host)",
+      "allow [<ngrok-tunnel>.ngrok-free.dev, inference.verda.com] status enforced"
+    ],
+    [
+      "Fork latency (fork request → ready), per fork",
+      "2.9 s, 3.0 s, 4.4 s, 3.2 s"
+    ],
+    [
+      "Wait for the source VM's first automatic snapshot",
+      "1.1 s"
+    ],
+    [
+      "Workload",
+      "mini pull-mode run per branch, no LLM: Verda key missing, labeled flat decisions + 1 real search per item"
+    ],
+    [
+      "4 branches sequential (local worker, one after the other)",
+      "77.7 s (4/4 ok)"
+    ],
+    [
+      "4 branches parallel (4 boat forks, incl. fork + snapshot wait)",
+      "26.8 s (4/4 ok; runs done, done, done, done)"
+    ],
+    [
+      "Speed-up",
+      "2.90×"
+    ]
+  ]
+}
