@@ -159,6 +159,7 @@ export interface EquityPoint {
   simDate: string;
   rawUsd: number; // every decision
   provenUsd: number; // decisions without a valid proof set to flat
+  marketUsd?: number; // reference: equal-weight buy-and-hold of the whole universe (markets benchmarks)
 }
 
 export interface Counters {
@@ -204,6 +205,7 @@ export interface Report {
   equity: EquityPoint[];
   rawReturnPct: number;
   provenReturnPct: number;
+  marketReturnPct?: number; // reference: equal-weight buy-and-hold of the universe over the same steps
   score: number; // 0..100, formula in ARCHITECTURE §7.2
   attemptPenalty: number; // points removed (holdout only)
   counters: Counters;

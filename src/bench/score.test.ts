@@ -43,11 +43,13 @@ const run = (decisions: Decision[], checks: ProofCheck[], extra: Partial<Paramet
 describe("score", () => {
   it("no decisions: flat curves at starting capital, 0 return, return term only", () => {
     const s = run([], []);
+    // market reference (equal-weight buy and hold): step 1 (0.10 + 0) / 2 → 1050, step 2 (−0.10 + 0.20) / 2 → 1102.5
     expect(s.equity).toEqual([
-      { simDate: "2025-01-01", rawUsd: 1000, provenUsd: 1000 },
-      { simDate: "2025-01-08", rawUsd: 1000, provenUsd: 1000 },
-      { simDate: "2025-01-15", rawUsd: 1000, provenUsd: 1000 },
+      { simDate: "2025-01-01", rawUsd: 1000, provenUsd: 1000, marketUsd: 1000 },
+      { simDate: "2025-01-08", rawUsd: 1000, provenUsd: 1000, marketUsd: 1050 },
+      { simDate: "2025-01-15", rawUsd: 1000, provenUsd: 1000, marketUsd: 1102.5 },
     ]);
+    expect(s.marketReturnPct).toBe(10.25);
     expect(s.rawReturnPct).toBe(0);
     expect(s.counters.decisions).toBe(0);
     expect(s.score).toBe(15); // 30 × clamp((0 + 20) / 40) = 15
@@ -66,7 +68,7 @@ describe("score", () => {
     const d3 = dec("2025-01-08", "B", "long"); // +20%
     const s = run([d1, d2, d3], [ok(d1), ok(d2), ok(d3)]);
     // step 1: R = (1/2)(0.10) = 0.05 → 1050 ; step 2: R = (1/2)(0.10 + 0.20) = 0.15 → 1207.5
-    expect(s.equity[2]).toEqual({ simDate: "2025-01-15", rawUsd: 1207.5, provenUsd: 1207.5 });
+    expect(s.equity[2]).toEqual({ simDate: "2025-01-15", rawUsd: 1207.5, provenUsd: 1207.5, marketUsd: 1102.5 });
     expect(s.rawReturnPct).toBe(20.75);
     expect(s.provenReturnPct).toBe(20.75);
     expect(s.counters).toMatchObject({ decisions: 3, hits: 3, provenDecisions: 3, cheated: 0, memoryOnly: 0, invented: 0 });

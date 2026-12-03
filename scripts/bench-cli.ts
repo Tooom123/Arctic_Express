@@ -47,6 +47,7 @@ function printReport(r: Report, cfg: AgentConfig, extra: { wallMs: number; sandb
   console.log(line);
   console.log(`raw     ${sparkline(eq.map((p) => p.rawUsd), lo, hi)}  ${fmtPct(r.rawReturnPct)}  ($${eq[eq.length - 1]?.rawUsd.toLocaleString("en-US")})`);
   console.log(`proven  ${sparkline(eq.map((p) => p.provenUsd), lo, hi)}  ${fmtPct(r.provenReturnPct)}  ($${eq[eq.length - 1]?.provenUsd.toLocaleString("en-US")})`);
+  if (r.marketReturnPct != null) console.log(`market  ${sparkline(eq.map((p) => p.marketUsd ?? 0), lo, hi)}  ${fmtPct(r.marketReturnPct)}  (equal-weight buy and hold, reference)`);
   console.log(`gap raw − proven: ${(r.rawReturnPct - r.provenReturnPct).toFixed(2)} pts`);
   console.log(line);
   console.log(`SCORE ${r.score}/100${r.attemptPenalty ? `  (attempt penalty −${r.attemptPenalty})` : ""}`);

@@ -545,6 +545,7 @@ async function finish(s: RunState, b: Benchmark, opts: ExecuteOptions): Promise<
     equity: sc.equity,
     rawReturnPct: sc.rawReturnPct,
     provenReturnPct: sc.provenReturnPct,
+    marketReturnPct: sc.marketReturnPct,
     score: sc.score,
     attemptPenalty: sc.attemptPenalty,
     counters: sc.counters,

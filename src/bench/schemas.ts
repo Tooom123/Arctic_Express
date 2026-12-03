@@ -94,6 +94,7 @@ export const equityPointSchema = z.object({
   simDate: day,
   rawUsd: z.number(),
   provenUsd: z.number(),
+  marketUsd: z.number().optional(),
 }) satisfies z.ZodType<EquityPoint>;
 
 const countersSchema = z.object({
@@ -125,6 +126,7 @@ export const reportSchema = z.object({
   equity: z.array(equityPointSchema),
   rawReturnPct: z.number(),
   provenReturnPct: z.number(),
+  marketReturnPct: z.number().optional(),
   score: z.number().min(0).max(100),
   attemptPenalty: z.number().min(0).max(20),
   counters: countersSchema,

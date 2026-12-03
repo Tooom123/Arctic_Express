@@ -119,9 +119,10 @@ export function equityCurves(
   const N = b.universe.length || 1;
   let raw = b.startingCapitalUsd;
   let proven = b.startingCapitalUsd;
+  let market = b.startingCapitalUsd;
   let missingPrices = 0;
   const equity: EquityPoint[] = [];
-  if (steps.length) equity.push({ simDate: steps[0]!, rawUsd: round2(raw), provenUsd: round2(proven) });
+  if (steps.length) equity.push({ simDate: steps[0]!, rawUsd: round2(raw), provenUsd: round2(proven), marketUsd: round2(market) });
   for (const D of steps) {
     let rRaw = 0;
     let rProven = 0;
@@ -139,15 +140,18 @@ export function equityCurves(
     }
     raw *= 1 + rRaw / N;
     proven *= 1 + rProven / N;
-    equity.push({ simDate: addDays(D, b.stepDays), rawUsd: round2(raw), provenUsd: round2(proven) });
+    let rMkt = 0;
+    for (const item of b.universe) rMkt += itemReturn(prices, item.id, D, b.stepDays) ?? 0;
+    market *= 1 + rMkt / N;
+    equity.push({ simDate: addDays(D, b.stepDays), rawUsd: round2(raw), provenUsd: round2(proven), marketUsd: round2(market) });
   }
   return { equity, missingPrices };
 }
 
-export function returnPct(equity: EquityPoint[], key: "rawUsd" | "provenUsd"): number {
+export function returnPct(equity: EquityPoint[], key: "rawUsd" | "provenUsd" | "marketUsd"): number {
   if (equity.length < 2) return 0;
-  const a = equity[0]![key];
-  const z = equity[equity.length - 1]![key];
+  const a = equity[0]![key] ?? 0;
+  const z = equity[equity.length - 1]![key] ?? 0;
   return a > 0 ? round2((z / a - 1) * 100) : 0;
 }
 
@@ -253,6 +257,7 @@ export interface ScoreResult {
   equity: EquityPoint[];
   rawReturnPct: number;
   provenReturnPct: number;
+  marketReturnPct: number;
   score: number;
   attemptPenalty: number;
   counters: Counters;
@@ -273,6 +278,7 @@ export function scoreRun(i: ScoreInput): ScoreResult {
     equity,
     rawReturnPct,
     provenReturnPct,
+    marketReturnPct: returnPct(equity, "marketUsd"),
     score: parts.score,
     attemptPenalty: penalty,
     counters: counters(evals, i.toolCalls),
