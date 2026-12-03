@@ -2,7 +2,7 @@
   "name": "arctic-express-hindsight",
   "version": "0.1.0",
   "private": true,
-  "description": "HINDSIGHT \u2014 a training ground for prediction agents: backtest on the web as it was, catch look-ahead cheating, self-improve (Keenable x CREEM x Verda). Arctic Express Hackathon 2026.",
+  "description": "HINDSIGHT — a training ground for prediction agents: backtest on the web as it was, catch look-ahead cheating, self-improve (Keenable x CREEM x Verda). Arctic Express Hackathon 2026.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -26,6 +26,7 @@
     "fetch-trends": "tsx scripts/fetch-trends.ts",
     "demo:record": "tsx --env-file-if-exists=.env scripts/record-demo.ts",
     "llm:check": "tsx --env-file-if-exists=.env scripts/llm-check.ts",
+    "improve": "tsx --env-file-if-exists=.env scripts/improve.ts",
     "demo:replay": "tsx --env-file-if-exists=.env scripts/demo-replay.ts",
     "demo:results": "tsx --env-file-if-exists=.env scripts/demo-results.ts",
     "boat:setup": "tsx --env-file-if-exists=.env infra/boat/setup.ts",
@@ -35,11 +36,15 @@
     "red-team:names": "tsx --env-file-if-exists=.env scripts/red-team-names.ts",
     "memory:probe": "tsx --env-file-if-exists=.env scripts/memory-probe.ts",
     "memory:curve": "tsx --env-file-if-exists=.env scripts/memory-curve.ts",
-    "flag:audit": "tsx --env-file-if-exists=.env scripts/flag-audit.ts"
+    "flag:audit": "tsx --env-file-if-exists=.env scripts/flag-audit.ts",
+    "memory:premium": "tsx --env-file-if-exists=.env scripts/memory-premium.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
+    "@astryxdesign/core": "0.7.17",
+    "@astryxdesign/theme-neutral": "0.7.17",
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@stylexjs/stylex": "0.19.2",
     "better-sqlite3": "^13.2.0",
     "creem": "^2.3.0",
     "d3": "^7.9.2",
@@ -50,6 +55,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "0.7.17",
     "@types/better-sqlite3": "^9.6.0",
     "@types/d3": "^7.4.3",
     "@types/node": "^26.6.11",

@@ -44,6 +44,8 @@ const schema = z.object({
   LLM_MAX_CONCURRENCY: int(32),
   // Verda Inference allows 100 requests / minute per tenant (x-ratelimit-limit-requests); stay just under it
   LLM_MAX_RPM: int(90),
+  // default sampling temperature of agent calls (judges use 0); the improvement loop runs at 0
+  LLM_TEMPERATURE: z.coerce.number().min(0).max(2).default(0.2),
   LLM_LOCAL_BASE_URL: z.string().default("http://localhost:11434/v1"),
   LLM_LOCAL_MODEL: z.string().default("qwen3:4b"),
   // HARNESS: orchestrator

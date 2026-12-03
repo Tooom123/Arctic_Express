@@ -627,9 +627,9 @@ const emptyCert = (runId: string) => ({ runId, summaryHash: "", signature: "", i
 const round6 = (x: number) => Math.round(x * 1e6) / 1e6;
 
 /** Writes data/demo/runs/<runId>.json: run, config, stats, report and the full event list (replayable). */
-export function recordRun(s: RunState): string {
-  mkdirSync(DEMO_RUNS_DIR(), { recursive: true });
-  const file = join(DEMO_RUNS_DIR(), `${s.run.id}.json`);
+export function recordRun(s: RunState, dir = DEMO_RUNS_DIR()): string {
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, `${s.run.id}.json`);
   writeFileSync(
     file,
     JSON.stringify(

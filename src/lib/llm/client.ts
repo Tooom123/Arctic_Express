@@ -256,7 +256,7 @@ export async function chat(p: ChatParams): Promise<ChatResult> {
       if (m.tool_call_id) o.tool_call_id = m.tool_call_id;
       return o;
     }),
-    temperature: p.temperature ?? 0.2,
+    temperature: p.temperature ?? config.LLM_TEMPERATURE,
   };
   // Reasoning models (glm-5-4, kimi-k3-1-pro) spend completion tokens on `reasoning_content` BEFORE the answer:
   // a small max_tokens returns empty content with finish_reason "length" (measured on Verda). Add headroom.
