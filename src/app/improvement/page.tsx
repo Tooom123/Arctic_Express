@@ -5,7 +5,7 @@
  */
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Heading } from "@astryxdesign/core/Heading";
-import { Text } from "@astryxdesign/core/Text";
+import { FinePrint, PageHeader } from "../_components/PageHeader";
 import { loadTrendSources } from "@/bench/trend-sources-data";
 import { loadImprovement, type BeforeAfter, type Headline, type ScaleHeadline, type Version } from "./data";
 import css from "./Improvement.module.css";
@@ -39,41 +39,27 @@ export default function ImprovementPage() {
     }
   })();
   const hoTrends = versions.find((v) => v.ho?.trends != null)?.ho?.trends ?? null;
+  const title = scale ? (
+    <>
+      <span className={css.heroNum}>{signed(scale.delta)} points</span> on {scale.trends.toLocaleString("en-US")} unseen trends
+    </>
+  ) : headline ? (
+    <>
+      <span className={css.heroNum}>{signed(headline.delta)} points</span>{" "}
+      {headline.split === "heldout" ? `on ${headline.trends ?? ""} unseen trends` : `on the same ${headline.trends ?? ""} trends`}
+    </>
+  ) : (
+    "Does fixing the agent actually help?"
+  );
+  const scaleUp = scale ? scale.delta > 0 : false;
+  const subtitle = scale
+    ? `v${scale.version} vs v1 on trends never used to design the fixes: ${scale.better} better, ${scale.worse} worse, ${!scaleUp ? "no improvement" : scale.significant ? "significant" : "not significant"}.`
+    : headline
+      ? `v${headline.best} vs v${headline.base}, ${runs(headline.bestStats.n)} each, ${headline.p < 0.05 ? "significant" : "not significant"}; the evaluation on ${pending ? `up to ${pending.toLocaleString("en-US")} ` : ""}trends never used to design the fixes is in progress.`
+      : "Source score of each version of our trend-sources agent.";
   return (
     <main className="shell">
-      <header className={css.head}>
-        <Text type="supporting" color="secondary">
-          Improvement loop · trend sources
-        </Text>
-        {scale ? (
-          <>
-            <ScaleHero sc={scale} />
-            {headline ? <DesignLine h={headline} /> : null}
-          </>
-        ) : headline ? (
-          <>
-            <h1 className={css.hero}>
-              Evaluation on every trend never used to design the fixes: <span className={css.heroNum}>in progress</span>
-            </h1>
-            {pending ? (
-              <p className={css.heroSub}>
-                Up to {pending.toLocaleString("en-US")} trends of the dataset, v1 vs v{headline.best}, paired per trend. The headline switches to it when it lands.
-              </p>
-            ) : null}
-            <DesignLine h={headline} />
-          </>
-        ) : (
-          <Heading level={1}>Source score per agent version</Heading>
-        )}
-        {single ? (
-          <Text color="secondary">
-            <span className={css.num}>
-              v{single.v}: {f1(single.dev.mean)}, 1 run so far
-            </span>{" "}
-            — reruns pending before it can be compared.
-          </Text>
-        ) : null}
-      </header>
+      <PageHeader page="Improvement" title={title} subtitle={subtitle} />
 
       <section className={`aura ${css.stage}`}>
         <div className={`glass ${css.panel}`}>
@@ -99,64 +85,47 @@ export default function ImprovementPage() {
       </section>
 
       {beforeAfter ? <Before ba={beforeAfter} /> : null}
+
+      <FinePrint>
+        <p>
+          Each version of the agent is run on the same {data.designTrends ? `${data.designTrends} ` : ""}design trends, then on trends never used to design the fixes. The source score
+          (0–100) rewards early pages the agent opened or cited before the day it was asked. Dots are single runs, bars are 95% confidence intervals.
+        </p>
+        {scale ? <ScaleDetail sc={scale} /> : null}
+        {headline ? <DesignLine h={headline} /> : null}
+        {single ? (
+          <p>
+            <span className={css.num}>
+              v{single.v}: {f1(single.dev.mean)}, 1 run so far
+            </span>{" "}
+            — reruns pending before it can be compared.
+          </p>
+        ) : null}
+      </FinePrint>
     </main>
   );
 }
 
-/** Headline from the scale evaluation: every trend never used to design the fixes, paired per trend vs v1. */
-function ScaleHero({ sc }: { sc: ScaleHeadline }) {
-  const up = sc.delta > 0;
+/** The scale evaluation's statistics (fine print): test, p-value, per-version stats. */
+function ScaleDetail({ sc }: { sc: ScaleHeadline }) {
   const stat = (v: number, x: ScaleHeadline["best"]) =>
     x ? `v${v} ${f1(x.mean)}${x.ci != null ? ` ± ${f1(x.ci)}` : ""}${x.lead != null ? `, first good source ${Math.round(x.lead)} days ahead (median)` : ""}${x.invented != null ? `, ${x.invented} invented links` : ""}` : null;
   return (
-    <>
-      <h1 className={css.hero}>
-        <span className={css.heroNum}>{signed(sc.delta)} points</span> on {sc.trends.toLocaleString("en-US")} trends never used to design the fixes
-      </h1>
-      <p className={css.heroSub}>
-        v{sc.version} vs v1, one live run each, paired per trend: {sc.better} better, {sc.worse} worse · {pStr(sc.p)}, paired sign-flip test ·{" "}
-        <span className={sc.significant && up ? css.sigYes : css.sigNo}>
-          {!up ? "no improvement" : sc.significant ? "significant at 5%" : "not significant at 5%"}
-        </span>
-      </p>
-      <p className={css.heroSub}>
-        {[stat(sc.version, sc.best), stat(1, sc.base)].filter(Boolean).join(" · ")}
-      </p>
-    </>
+    <p>
+      Unseen trends ({sc.trends.toLocaleString("en-US")}): v{sc.version} vs v1, one live run each, paired per trend: {sc.better} better, {sc.worse} worse · {pStr(sc.p)}, paired
+      sign-flip test{sc.significant ? " · significant at 5%" : " · not significant at 5%"}. {[stat(sc.version, sc.best), stat(1, sc.base)].filter(Boolean).join(" · ")}.
+    </p>
   );
 }
 
 /** The 14-design-trend result, as the secondary line under the scale headline. */
 function DesignLine({ h }: { h: Headline }) {
   return (
-    <p className={css.heroSub}>
+    <p>
       {h.split === "heldout" ? `Held-out set (${h.trends ?? ""} trends):` : `Design set (${h.trends ?? ""} trends):`} {signed(h.delta)} points (v{h.best} {f1(h.bestStats.mean)} vs v{h.base} {f1(h.baseStats.mean)}, {runs(h.bestStats.n)} each) · {pStr(h.p)},{" "}
       {h.test}
       {h.p < 0.05 ? " · significant at 5%" : " · not significant at 5%"}
     </p>
-  );
-}
-
-function Hero({ h }: { h: Headline }) {
-  const where = h.split === "heldout" ? `on ${h.trends ?? "the"} trends never used to design the fixes` : `on the same ${h.trends ?? ""} trends`.replace("  ", " ");
-  const sig = h.p < 0.05;
-  return (
-    <>
-      <h1 className={css.hero}>
-        <span className={css.heroNum}>{signed(h.delta)} points</span> {where}
-      </h1>
-      <p className={css.heroSub}>
-        <b>
-          v{h.best} {f1(h.bestStats.mean)}
-        </b>{" "}
-        ({ciStr(h.bestStats)}, {runs(h.bestStats.n)}) vs{" "}
-        <b>
-          v{h.base} {f1(h.baseStats.mean)}
-        </b>{" "}
-        ({ciStr(h.baseStats)}, {runs(h.baseStats.n)}) · {pStr(h.p)}, {h.test} ·{" "}
-        <span className={sig ? css.sigYes : css.sigNo}>{sig ? "significant at 5%" : "not significant at 5%"}</span>
-      </p>
-    </>
   );
 }
 

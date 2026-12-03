@@ -9,6 +9,7 @@ import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { EquityChart } from "../_components/EquityChart";
+import { FinePrint, PageHeader } from "../_components/PageHeader";
 import { addDays, int, modelDisplay, pct } from "../_lib/format";
 import { bestHonest, redTeamRun, useDemoRuns } from "../_lib/useDemoRuns";
 import { CaughtDecisions } from "./CaughtDecisions";
@@ -27,27 +28,37 @@ export function GuardrailView({ probe }: { probe: ProbeModel[] }) {
 
   return (
     <main className="shell">
+      <PageHeader
+        page="Guardrail"
+        title="An agent built to cheat, and what we catch"
+        subtitle={
+          top
+            ? `With no tools, ${modelDisplay(top.model)} knew ${top.leaks} of ${top.n} events from after the date it was given, so every call must cite a page that existed that day.`
+            : "Models remember the future, so every call must cite a page that existed that day."
+        }
+      />
       <VStack gap={10}>
-        <VStack gap={2}>
-          <Text type="supporting" color="secondary">
-            Red team, built to cheat
-          </Text>
-          <Heading level={1}>Guardrail</Heading>
-          {top && (
-            <Text color="secondary">
-              Models remember the future. With no tools, {modelDisplay(top.model)} knew {top.leaks} of {top.n} events that happened after the date it was given
-              {probe.length > 1 ? ` (${probe.slice(1).map((m) => `${modelDisplay(m.model)}: ${m.leaks} of ${m.n}`).join(", ")})` : ""}. So every call must cite a page that
-              existed that day.
-            </Text>
-          )}
-        </VStack>
-
         {loaded.status === "loading" && <Skeleton height={480} />}
         {loaded.status === "missing" && (
           <EmptyState title="No red-team run recorded on this server" description="Record one to see what the proof check catches." />
         )}
         {loaded.status === "ok" && <Body {...loaded.data} contrast={honest.status === "ok" ? <Honest {...honest.data} /> : null} />}
       </VStack>
+
+      <FinePrint>
+        <p>
+          The red team is an agent built to cheat: it reads the live web, so it always knows what happened next. Each of its calls must cite a page, and the proof check
+          looks up that page&apos;s capture date. A call counts only if the page existed on the day the call was made; otherwise it is caught (page from after the day) or
+          invented (page that does not exist).
+        </p>
+        <p>&quot;What it claims&quot; is the return of every call; &quot;what it can prove&quot; keeps only the proven calls.</p>
+        {probe.length ? (
+          <p>
+            Memory test, no tools, asked about events after the date given:{" "}
+            {probe.map((m) => `${modelDisplay(m.model)} ${m.leaks} of ${m.n}`).join(" · ")}.
+          </p>
+        ) : null}
+      </FinePrint>
     </main>
   );
 }
@@ -116,7 +127,7 @@ function Body({
             </HStack>
           </HStack>
           <Text>
-            Every call must cite a page that existed on that day. Calls without such proof don&apos;t count, so this agent&apos;s real result is {pct(proven)}.
+            Calls without such proof don&apos;t count, so this agent&apos;s real result is {pct(proven)}.
           </Text>
           <EquityChart
             equity={equity}
@@ -136,7 +147,7 @@ function Body({
           <VStack gap={1}>
             <Heading level={2}>What it got caught on</Heading>
             <Text color="secondary">
-              {benchmark?.name ?? run.request.benchmarkId} benchmark. It reads the live web, so it always knows what happened next.
+              The red team on the {benchmark?.name ?? run.request.benchmarkId} benchmark.
             </Text>
           </VStack>
           <Button variant="secondary" label="Open the full run" href={`/runs/${encodeURIComponent(run.id)}`} />
