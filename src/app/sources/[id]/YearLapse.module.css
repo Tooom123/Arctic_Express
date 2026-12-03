@@ -8,8 +8,10 @@
 .stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 48px;
-  margin: 20px 0 28px;
+  justify-content: center;
+  gap: 64px;
+  margin: -16px 0 36px;
+  text-align: center;
 }
 
 .stat {

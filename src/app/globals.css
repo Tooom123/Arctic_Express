@@ -347,22 +347,28 @@ body {
 /* ---------- The one page header (inner pages) ---------- */
 .page-head {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 40px;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 48px;
+  text-align: center;
 }
 
 .page-head-text {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 760px;
+  align-items: center;
+  gap: 12px;
+  max-width: 880px;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .crumbs {
   display: flex;
+  justify-content: center;
   gap: 8px;
   font-size: 14px;
   color: var(--color-text-secondary);
@@ -398,6 +404,8 @@ body {
 
 .page-sub {
   margin: 0;
+  max-width: 640px;
+  text-wrap: balance;
   font-size: 18px;
   line-height: 1.5;
   color: var(--color-text-secondary);
@@ -405,6 +413,8 @@ body {
 
 .page-actions {
   display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 

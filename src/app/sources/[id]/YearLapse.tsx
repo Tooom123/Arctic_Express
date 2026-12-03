@@ -115,7 +115,14 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
 
   return (
     <main className={`shell ${css.page}`}>
-      <PageHeader page="Run" title={<>Our agent in {YEAR}, finding where {trendCount} trend{trendCount === 1 ? "" : "s"} began</>} />
+      <PageHeader page="Run" title={
+          <>
+            <span className="nowrap">Our agent in {YEAR},</span>{" "}
+            <span className="nowrap">
+              finding where {trendCount} trend{trendCount === 1 ? "" : "s"} began
+            </span>
+          </>
+        } />
       <dl className={css.stats}>
         <Stat label="Source score" value={s.sourceScore != null ? fmt1(s.sourceScore) : "—"} unit="out of 100" />
         <Stat label="Days ahead" value={s.leadDaysMedian != null ? String(s.leadDaysMedian) : "—"} unit="median, before mainstream" />
