@@ -5,7 +5,7 @@ import { config } from "../lib/config";
 import * as api from "../lib/keenable/client";
 import { boundary } from "./store";
 
-export type FirstSeen = { bornAfter: boolean; firstCapture?: string; url?: string };
+export type FirstSeen = { bornAfter: boolean; firstCapture?: string; url?: string; abstained?: true };
 
 /** Whole days from simDate (YYYY-MM-DD) to an ISO timestamp; 0 if unparsable. */
 export function daysBetween(simDate: string, iso: string): number {
@@ -50,18 +50,23 @@ export async function bornAfter(term: string, simDate: string): Promise<FirstSee
   const id = createHash("sha256").update("v4|" + query + date).digest("hex");
   const cached = database().prepare("SELECT payload FROM first_seen WHERE id=?").get(id) as { payload: string } | undefined;
   if (cached) return JSON.parse(cached.payload);
-  const [archive, filtered, after] = await Promise.all([
-    config.KEENABLE_TIME_MACHINE_ENABLED
-      ? api.timeMachineSearch(query, date, { maxResults: 10 }).catch(() => ({ results: [] as SandboxPage[] }))
-      : Promise.resolve({ results: [] as SandboxPage[] }),
-    // plain-search snippets come from the latest crawl even when acquired_at is old (sidebars link to newer
-    // articles): only trusted as "existed before D" when the archive is unavailable (fallback mode)
-    config.KEENABLE_TIME_MACHINE_ENABLED
-      ? Promise.resolve({ results: [] as SandboxPage[] })
-      : api.search({ query, acquiredBefore: date, publishedBefore: date, maxResults: 10 }).catch(() => ({ results: [] as SandboxPage[] })),
-    api.search({ query, acquiredAfter: date, maxResults: 10 }),
-  ]);
-  const result = decideFirstSeen(clean, simDate, [...archive.results, ...filtered.results], after.results);
+  // Any failed lookup ABSTAINS (not cached, so a later check can still decide): an empty answer caused by a
+  // 429 or a timeout must never read as "nobody mentioned this before D".
+  let before: SandboxPage[];
+  let after: SandboxPage[];
+  try {
+    [before, after] = await Promise.all([
+      config.KEENABLE_TIME_MACHINE_ENABLED
+        ? api.timeMachineSearch(query, date, { maxResults: 10 }).then((r) => r.results)
+        : // plain-search snippets come from the latest crawl even when acquired_at is old (sidebars link to newer
+          // articles): only trusted as "existed before D" when the archive is unavailable (fallback mode)
+          api.search({ query, acquiredBefore: date, publishedBefore: date, maxResults: 10 }).then((r) => r.results),
+      api.search({ query, acquiredAfter: date, maxResults: 10 }).then((r) => r.results),
+    ]);
+  } catch {
+    return { bornAfter: false, abstained: true };
+  }
+  const result = decideFirstSeen(clean, simDate, before, after);
   database().prepare("INSERT OR REPLACE INTO first_seen VALUES (?,?)").run(id, JSON.stringify(result));
   return result;
 }
