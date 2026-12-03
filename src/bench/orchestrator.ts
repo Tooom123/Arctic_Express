@@ -41,6 +41,7 @@ import { emit as emitLocal, history, type EmittedEvent, type RunEventInput } fro
 import { scoreRun, type ScoreResult } from "./score";
 import { runItem, normalizeDecision, type ItemRunResult } from "@/agents/demo/agent";
 import { resolveSandbox, cost as mkCost, type Sandbox, type SandboxCtx } from "@/agents/demo/sandbox";
+import { runBaselineItem } from "@/agents/demo/baseline";
 import { agentConfigSchema } from "./schemas";
 
 export { onEvent, history, emit, type EmittedEvent, type RunEventListener } from "./events";
@@ -263,6 +264,8 @@ export interface ExecuteOptions {
   itemConcurrency?: number;
   stepTimeoutMs?: number;
   record?: boolean;
+  /** Item runner: the LLM demo agent by default; the keyword baseline for agentId "baseline". */
+  itemRunner?: typeof runItem;
   /** Called after each closed step (CLI progress). */
   onStep?: (s: RunState, simDate: string) => void;
 }
@@ -380,8 +383,9 @@ async function runHostedStep(s: RunState, b: Benchmark, cfg: AgentConfig, sandbo
   const seen = new Map(Object.entries(s.seen));
   const ctx: SandboxCtx = { runId: s.run.id, simDate, universe: b.universe.map((i) => i.id), signal: ac.signal };
   try {
+    const runner = opts.itemRunner ?? (cfg.agentId === "baseline" ? runBaselineItem : runItem);
     const results = await mapLimit(items, opts.itemConcurrency ?? config.ITEM_CONCURRENCY, (item) =>
-      runItem(cfg, item, ctx, sandbox, {
+      runner(cfg, item, ctx, sandbox, {
         seen,
         onToolCall: (tc, emitted) => recordToolCall(s, tc, emitted),
         onToolError: (msg) => stepError(s, simDate, msg),

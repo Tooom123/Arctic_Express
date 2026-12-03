@@ -1,0 +1,11 @@
+{
+  "agentId": "baseline",
+  "version": 1,
+  "model": "deepseek-4-1-flash-1017",
+  "systemPrompt": "Keyword baseline (no LLM): one dated search, read the freshest page, count bullish vs bearish words; |score| >= 2 goes long or short with the strongest sentence as proof. See src/agents/demo/baseline.ts. The model field is unused.",
+  "preferDomains": [],
+  "avoidDomains": [],
+  "maxToolCallsPerStep": 3,
+  "requireProof": false,
+  "minConfidence": 0
+}

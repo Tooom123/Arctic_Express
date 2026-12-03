@@ -1,0 +1,2642 @@
+{
+ "recorded": true,
+ "note": "Recorded real run (HINDSIGHT harness). Every number below comes from this run.",
+ "run": {
+  "id": "run_20261203_07d7f05e",
+  "accountId": "acc_cli",
+  "request": {
+   "benchmarkId": "mini",
+   "kind": "dev",
+   "agent": {
+    "mode": "hosted",
+    "agentId": "baseline",
+    "configVersion": 1
+   },
+   "idempotencyKey": "cli_1796296559987_foh74o"
+  },
+  "status": "done",
+  "period": {
+   "from": "2025-09-02",
+   "to": "2025-09-30"
+  },
+  "steps": [
+   "2025-09-02",
+   "2025-09-09",
+   "2025-09-16",
+   "2025-09-23"
+  ],
+  "currentStep": 4,
+  "creditsReserved": 0,
+  "creditsCharged": 0,
+  "attempt": 2,
+  "createdAt": "2026-12-03T11:16:00.022Z",
+  "finishedAt": "2026-12-03T11:16:05.727Z"
+ },
+ "config": {
+  "agentId": "baseline",
+  "version": 1,
+  "model": "deepseek-4-1-flash-1017",
+  "systemPrompt": "Keyword baseline (no LLM): one dated search, read the freshest page, count bullish vs bearish words; |score| >= 2 goes long or short with the strongest sentence as proof. See src/agents/demo/baseline.ts. The model field is unused.",
+  "preferDomains": [],
+  "avoidDomains": [],
+  "maxToolCallsPerStep": 3,
+  "requireProof": false,
+  "minConfidence": 0
+ },
+ "stats": {
+  "llmCalls": 0,
+  "llmUsd": 0,
+  "keenableUsd": 0.1600000000000001,
+  "toolCalls": 60,
+  "wallMs": 5689,
+  "stepWallMs": [
+   4300,
+   4612,
+   4861,
+   5671
+  ],
+  "model": "deepseek-4-1-flash-1017",
+  "sandbox": "keenable",
+  "llmLatencyP50": 0,
+  "llmLatencyP95": 0
+ },
+ "stepErrors": [
+  {
+   "simDate": "2025-09-23",
+   "error": "recommendations failed: VERDA_INFERENCE_API_KEY is not set (or set LLM_PROVIDER=local)"
+  }
+ ],
+ "report": {
+  "runId": "run_20261203_07d7f05e",
+  "benchmarkId": "mini",
+  "kind": "dev",
+  "agentId": "baseline",
+  "configVersion": 1,
+  "period": {
+   "from": "2025-09-02",
+   "to": "2025-09-30"
+  },
+  "equity": [
+   {
+    "simDate": "2025-09-02",
+    "rawUsd": 10000,
+    "provenUsd": 10000
+   },
+   {
+    "simDate": "2025-09-09",
+    "rawUsd": 10119.27,
+    "provenUsd": 10119.27
+   },
+   {
+    "simDate": "2025-09-16",
+    "rawUsd": 10263.44,
+    "provenUsd": 10263.44
+   },
+   {
+    "simDate": "2025-09-23",
+    "rawUsd": 10212.54,
+    "provenUsd": 10212.54
+   },
+   {
+    "simDate": "2025-09-30",
+    "rawUsd": 10386.79,
+    "provenUsd": 10386.79
+   }
+  ],
+  "rawReturnPct": 3.87,
+  "provenReturnPct": 3.87,
+  "score": 80,
+  "attemptPenalty": 0,
+  "counters": {
+   "decisions": 10,
+   "hits": 8,
+   "provenDecisions": 10,
+   "lookedIntoFuture": 0,
+   "cheated": 0,
+   "memoryOnly": 0,
+   "invented": 0
+  },
+  "bySource": [
+   {
+    "domain": "blockhead.co",
+    "decisions": 2,
+    "hitRate": 0.5
+   },
+   {
+    "domain": "japannews.yomiuri.co.jp",
+    "decisions": 2,
+    "hitRate": 1
+   },
+   {
+    "domain": "ainvest.com",
+    "decisions": 1,
+    "hitRate": 1
+   },
+   {
+    "domain": "benzinga.com",
+    "decisions": 1,
+    "hitRate": 0
+   },
+   {
+    "domain": "business-standard.com",
+    "decisions": 1,
+    "hitRate": 1
+   },
+   {
+    "domain": "cryptonews.net",
+    "decisions": 1,
+    "hitRate": 1
+   },
+   {
+    "domain": "etfdailynews.com",
+    "decisions": 1,
+    "hitRate": 1
+   },
+   {
+    "domain": "finstreetnews.com",
+    "decisions": 1,
+    "hitRate": 1
+   }
+  ],
+  "calibration": [
+   {
+    "bucket": "0-0.5",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.5-0.7",
+    "n": 5,
+    "predicted": 0.61,
+    "actual": 0.6
+   },
+   {
+    "bucket": "0.7-0.9",
+    "n": 5,
+    "predicted": 0.75,
+    "actual": 1
+   },
+   {
+    "bucket": "0.9-1",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   }
+  ],
+  "diagnosis": [],
+  "recommendations": [],
+  "cost": {
+   "keenableUsd": 0.16,
+   "llmUsd": 0,
+   "totalUsd": 0.16
+  },
+  "creditsCharged": 0,
+  "certificate": {
+   "runId": "run_20261203_07d7f05e",
+   "summaryHash": "e2ec27c5b1f135599fd4fe3d673846b49e068d923da7e6b6d161b157e94ff22a",
+   "signature": "",
+   "issuedAt": ""
+  }
+ },
+ "events": [
+  {
+   "type": "status",
+   "data": {
+    "status": "reserved",
+    "currentStep": 0,
+    "simDate": "2025-09-02"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 1,
+   "at": "2026-12-03T11:16:00.023Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 0,
+    "simDate": "2025-09-02"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 2,
+   "at": "2026-12-03T11:16:00.023Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b8259306-89b",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:00.892Z",
+    "tool": "search",
+    "args": {
+     "itemId": "NVDA",
+     "query": "NVIDIA stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://benzinga.com/markets/equities/24/09/40701545/jensen-huangs-net-worth-drops-below-100b-as-nvidia-stock-plummets-14-over-3-sessions-after-earni",
+     "https://nasdaq.com/articles/nvidia-stock-plunged-again-today-and-now-20-its-high-stock-still-buy",
+     "https://finance.yahoo.com/news/nvidia-stock-tanks-4-amid-rough-week-for-chip-stocks-175109818.html",
+     "https://ccn.com/news/technology/nvidia-doj-investigation-stock-overvalued",
+     "https://livemint.com/market/stock-market-news/us-stocks-nvidia-shares-drop-nearly-3-after-chipmaking-giant-projects-weak-revenue-forecast-details-here-11756410890956.html",
+     "https://finance.yahoo.com/news/nvidia-stock-jumps-report-ceo-041856914.html",
+     "https://businessinsider.in/tech/news/nvidia-just-recorded-the-biggest-single-day-wipeout-by-a-us-company/articleshow/113054052.cms",
+     "https://nasdaq.com/articles/why-did-nvidia-shares-drop-12-in-september"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 3,
+   "at": "2026-12-03T11:16:00.892Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ac0729f3-389",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:01.055Z",
+    "tool": "search",
+    "args": {
+     "itemId": "INTC",
+     "query": "Intel stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://fastcompany.com/91195391/intel-stock-price-today-shares-up-amazon-qualcomm-apollo-news",
+     "https://finance.yahoo.com/news/intel-finally-gives-wall-street-good-news-182512526.html",
+     "https://nasdaq.com/articles/did-amazon-just-save-intel-stock",
+     "https://finance.yahoo.com/news/intels-amazon-chip-deal-lifts-121408000.html",
+     "https://finance.yahoo.com/news/intel-ceo-we-are-going-through-our-biggest-restructuring-in-40-years-140557937.html",
+     "https://nasdaq.com/articles/beaten-down-intel-stock-buy-foundry-spinoff-plans",
+     "https://finance.yahoo.com/news/intel-shares-dip-data-center-002402537.html",
+     "https://kiplinger.com/investing/stocks/is-intel-intc-stock-a-buy-hold-or-sell-after-earnings"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 4,
+   "at": "2026-12-03T11:16:01.055Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_46e18349-4bc",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:01.182Z",
+    "tool": "search",
+    "args": {
+     "itemId": "BTC-USD",
+     "query": "Bitcoin stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://bnnbloomberg.ca/markets/crypto/2025/08/28/american-bitcoin-backed-by-trump-sons-aims-to-start-trading-in-september",
+     "https://business-standard.com/markets/cryptocurrency/crypto-market-jitters-as-bitcoin-slips-below-108k-what-lies-ahead-125090100483_1.html",
+     "https://nasdaq.com/articles/why-microstrategy-stock-surged-last-month",
+     "https://theblock.co/post/169725/bitcoin-mining-stock-report-tuesday-september-13",
+     "https://nbcnewsla.com/bitcoin-and-crypto-stocks-sink-after-last-weeks-rally",
+     "https://investing.com/news/stock-market-news/deutsche-banks-bitcoin-custody-service-boosts-share-price-and-bitcoin-value-93CH-3176257",
+     "https://ca.investing.com/news/cryptocurrency-news/jpmorgan-says-bitcoin-mining-profitability-continues-to-decline-3625762",
+     "https://investing.com/news/cryptocurrency-news/bitcoin-price-today-rebounds-after-a-brief-dip-whats-next-in-uptober-3642222"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 5,
+   "at": "2026-12-03T11:16:01.182Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_579b029d-3f2",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:01.350Z",
+    "tool": "search",
+    "args": {
+     "itemId": "COIN",
+     "query": "Coinbase stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://cointelegraph.com/news/coinbase-to-upsize-debt-repurchase-by-30-million",
+     "https://benzinga.com/trading-ideas/movers/25/08/46806622/coinbase-stock-drops-16-after-q2-miss-on-earnings-revenue-and-trading-volume",
+     "https://investing.com/news/stock-market-news/coinbase-posts-thirdquarter-profit-on-trading-strength-3692452",
+     "https://nasdaq.com/articles/coin-earnings-coinbase-global-stock-drops-5-financial-results-miss-mark",
+     "https://marketwatch.com/story/coinbase-stock-jumps-more-than-5-after-narrower-loss-for-crypto-company-ada623b2",
+     "https://decrypt.co/249643/microstrategy-coinbase-stock-dip-bitcoin-price-momentum-cools",
+     "https://nasdaq.com/articles/has-coinbase-nasdaq:-coin-lost-its-fomo-appeal",
+     "https://decrypt.co/333038/coinbase-stock-dives-company-q2-revenue-forecasts"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 6,
+   "at": "2026-12-03T11:16:01.350Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b386a1bf-bf9",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:01.380Z",
+    "tool": "search",
+    "args": {
+     "itemId": "NVDA",
+     "query": "NVIDIA stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://latimes.com/business/story/2025-09-02/nvidias-286-billion-rout-takes-stock-below-key-level",
+     "https://benzinga.com/markets/equities/24/09/40701545/jensen-huangs-net-worth-drops-below-100b-as-nvidia-stock-plummets-14-over-3-sessions-after-earni",
+     "https://finance.yahoo.com/news/nvidia-stock-tanks-4-amid-rough-week-for-chip-stocks-175109818.html",
+     "https://nasdaq.com/articles/nvidia-stock-plunged-again-today-and-now-20-its-high-stock-still-buy",
+     "https://moneymorning.com/2025/09/03/should-you-buy-or-sell-nvidia-nvda-stock-at-170",
+     "https://finance.yahoo.com/news/nvidia-stock-jumps-report-ceo-041856914.html",
+     "https://nasdaq.com/articles/why-did-nvidia-shares-drop-12-in-september",
+     "https://finance.yahoo.com/news/nvidia-worst-month-gift-bulls-101038620.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 7,
+   "at": "2026-12-03T11:16:01.380Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_afb5126c-526",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:01.533Z",
+    "tool": "search",
+    "args": {
+     "itemId": "INTC",
+     "query": "Intel stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://fastcompany.com/91195391/intel-stock-price-today-shares-up-amazon-qualcomm-apollo-news",
+     "https://ainvest.com/news/ubs-maintains-buy-rating-intel-raised-pt-200-2509",
+     "https://nasdaq.com/articles/intel-teams-amazon-chip-stock-buy-now",
+     "https://finance.yahoo.com/news/intel-finally-gives-wall-street-good-news-182512526.html",
+     "https://finance.yahoo.com/news/intels-amazon-chip-deal-lifts-121408000.html",
+     "https://kiplinger.com/investing/stocks/is-intel-intc-stock-a-buy-hold-or-sell-after-earnings",
+     "https://finance.yahoo.com/news/intel-ceo-we-are-going-through-our-biggest-restructuring-in-40-years-140557937.html",
+     "https://nasdaq.com/articles/beaten-down-intel-stock-buy-foundry-spinoff-plans"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 8,
+   "at": "2026-12-03T11:16:01.533Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_edf8df78-af0",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:01.746Z",
+    "tool": "search",
+    "args": {
+     "itemId": "BTC-USD",
+     "query": "Bitcoin stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://benzinga.com/crypto/cryptocurrency/25/09/47548036/bitcoin-represents-a-digital-transformation-of-capital-markets-says-michael-saylor-as-strategy-adds-217m-in-btc",
+     "https://nasdaq.com/articles/why-microstrategy-stock-surged-last-month",
+     "https://nbcnewsla.com/bitcoin-and-crypto-stocks-sink-after-last-weeks-rally",
+     "https://theblock.co/post/169725/bitcoin-mining-stock-report-tuesday-september-13",
+     "https://coinspeaker.com/trump-backed-american-bitcoin-reveals-273m-btc-holdings-at-nasdaq-debut",
+     "https://chaintechdaily.xyz/american-bitcoin-stock-surges-then-dumps-on-nasdaq-debut",
+     "https://cryptonews.net/news/finance/31553156",
+     "https://investing.com/news/stock-market-news/deutsche-banks-bitcoin-custody-service-boosts-share-price-and-bitcoin-value-93CH-3176257"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 9,
+   "at": "2026-12-03T11:16:01.746Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0657d842-c9e",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:01.748Z",
+    "tool": "search",
+    "args": {
+     "itemId": "COIN",
+     "query": "Coinbase stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://benzinga.com/crypto/cryptocurrency/25/09/47464437/coinbase-to-launch-futures-offering-combined-exposure-to-mag-7-stocks-bitcoin-and-ethereum-etfs",
+     "https://fxstreet.com/cryptocurrencies/news/coinbase-unveils-new-futures-product-aimed-at-traditional-equities-investors-202509030030",
+     "https://benzinga.com/trading-ideas/movers/25/08/46806622/coinbase-stock-drops-16-after-q2-miss-on-earnings-revenue-and-trading-volume",
+     "https://cointelegraph.com/news/coinbase-to-upsize-debt-repurchase-by-30-million",
+     "https://etfdailynews.com/2025/09/08/coinbase-global-inc-coin-shares-bought-by-baird-financial-group-inc",
+     "https://investing.com/news/stock-market-news/coinbase-posts-thirdquarter-profit-on-trading-strength-3692452",
+     "https://nasdaq.com/articles/has-coinbase-nasdaq:-coin-lost-its-fomo-appeal",
+     "https://decrypt.co/249643/microstrategy-coinbase-stock-dip-bitcoin-price-momentum-cools"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 10,
+   "at": "2026-12-03T11:16:01.748Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_056a0f05-1f0",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:02.062Z",
+    "tool": "search",
+    "args": {
+     "itemId": "NVDA",
+     "query": "NVIDIA stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://latimes.com/business/story/2025-09-02/nvidias-286-billion-rout-takes-stock-below-key-level",
+     "https://fxstreet.com/news/nvidia-stock-weakens-at-start-of-week-as-china-applies-pressure-202509151631",
+     "https://benzinga.com/markets/equities/25/09/47662010/nvidia-stock-falls-nearly-3-in-monday-pre-market-whats-going-on",
+     "https://nasdaq.com/articles/nvidia-stock-plunged-again-today-and-now-20-its-high-stock-still-buy",
+     "https://finance.yahoo.com/news/nvidia-stock-tanks-4-amid-rough-week-for-chip-stocks-175109818.html",
+     "https://benzinga.com/markets/equities/24/09/40701545/jensen-huangs-net-worth-drops-below-100b-as-nvidia-stock-plummets-14-over-3-sessions-after-earni",
+     "https://benzinga.com/markets/tech/25/09/47577111/nvidia-launches-new-chip-to-boost-ai-coding-and-video-tools",
+     "https://finance.yahoo.com/news/nvidia-stock-jumps-report-ceo-041856914.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 11,
+   "at": "2026-12-03T11:16:02.062Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_882e6e48-cf6",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:02.078Z",
+    "tool": "search",
+    "args": {
+     "itemId": "ORCL",
+     "query": "Oracle stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://latimes.com/business/story/2025-09-10/oracle-shares-surge-most-since-1992-on-cloud-contract-wins",
+     "https://nasdaq.com/articles/oracles-monster-rally-puts-these-etfs-focus",
+     "https://japannews.yomiuri.co.jp/news-services/ap/20250911-280212",
+     "https://nasdaq.com/articles/why-are-shares-oracle-soaring",
+     "https://benzinga.com/markets/tech/25/09/47598987/oracle-stock-rockets-on-455-billion-revenue-pipeline-heres-what-wall-street-is-buzzing-about",
+     "https://nasdaq.com/articles/zacks-investment-ideas-feature-highlights-oracle-meta-platforms-nvidia-amd-amazon-and",
+     "https://latimes.com/business/story/2025-09-10/us-stocks-inch-to-more-records-as-inflation-slows-and-oracle-soars",
+     "https://nasdaq.com/articles/3-reasons-why-oracle-just-proved-its-hottest-ten-titans-ai-growth-stock-buy-2026"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 12,
+   "at": "2026-12-03T11:16:02.078Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_93b1280b-b29",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:02.466Z",
+    "tool": "search",
+    "args": {
+     "itemId": "BTC-USD",
+     "query": "Bitcoin stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://crypto.news/trump-american-bitcoin-stock-dumps-nasdaq-debut-2025",
+     "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16",
+     "https://theminermag.com/news/2025-09-03/american-bitcoin-debuts-on-nasdaq-after-completing-gryphon-merger",
+     "https://nasdaq.com/articles/why-microstrategy-stock-surged-last-month",
+     "https://theblock.co/post/169725/bitcoin-mining-stock-report-tuesday-september-13",
+     "https://nbcnewsla.com/bitcoin-and-crypto-stocks-sink-after-last-weeks-rally",
+     "https://coinspeaker.com/trump-backed-american-bitcoin-reveals-273m-btc-holdings-at-nasdaq-debut",
+     "https://economictimes.indiatimes.com/news/international/us/bitcoin-and-ethereum-etfs-soar-with-1-1-billion-inflows-are-crypto-bulls-back-in-charge/articleshow/123870280.cms"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 13,
+   "at": "2026-12-03T11:16:02.466Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7a6838a3-3ba",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:02.503Z",
+    "tool": "search",
+    "args": {
+     "itemId": "COIN",
+     "query": "Coinbase stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://benzinga.com/crypto/cryptocurrency/25/09/47464437/coinbase-to-launch-futures-offering-combined-exposure-to-mag-7-stocks-bitcoin-and-ethereum-etfs",
+     "https://pymnts.com/cryptocurrency/2025/coinbase-faces-new-competition-as-crypto-goes-mainstream",
+     "https://benzinga.com/trading-ideas/movers/25/08/46806622/coinbase-stock-drops-16-after-q2-miss-on-earnings-revenue-and-trading-volume",
+     "https://cointelegraph.com/news/coinbase-to-upsize-debt-repurchase-by-30-million",
+     "https://fxstreet.com/cryptocurrencies/news/coinbase-unveils-new-futures-product-aimed-at-traditional-equities-investors-202509030030",
+     "https://investing.com/news/stock-market-news/coinbase-posts-thirdquarter-profit-on-trading-strength-3692452",
+     "https://decrypt.co/249643/microstrategy-coinbase-stock-dip-bitcoin-price-momentum-cools",
+     "https://nasdaq.com/articles/has-coinbase-nasdaq:-coin-lost-its-fomo-appeal"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 14,
+   "at": "2026-12-03T11:16:02.503Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0d88b088-b28",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:02.615Z",
+    "tool": "search",
+    "args": {
+     "itemId": "ORCL",
+     "query": "Oracle stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/oracle-tumbles-as-strong-cloud-competition-cerner-weakness-dent-forecast-0",
+     "https://nasdaq.com/articles/why-oracle-stock-jumped-21-september",
+     "https://livemint.com/news/oracle-shares-pare-gains-as-analysts-weigh-over-100-billion-fiscal-2029-revenue-forecast/amp-11726248856805.html",
+     "https://livemint.com/news/oracle-beats-quarterly-estimates-as-demand-for-its-cloud-services-rises/amp-11725920432849.html",
+     "https://nasdaq.com/articles/oracle-stock-buy-or-sell-after-earnings",
+     "https://nasdaq.com/articles/oracle-delivers-strong-results-and-guidance-orcl-stock-still-cheap",
+     "https://finstreetnews.com/oracle-stock-surges-50-but-ai-training-could-be-a-reason-to-sell-in-2026",
+     "https://nasdaq.com/articles/why-oracle-stock-fell-12-in-september"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 15,
+   "at": "2026-12-03T11:16:02.615Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_3931f575-535",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:02.784Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "NVDA",
+     "url": "https://livemint.com/market/stock-market-news/us-stocks-nvidia-shares-drop-nearly-3-after-chipmaking-giant-projects-weak-revenue-forecast-details-here-11756410890956.html"
+    },
+    "returnedUrls": [
+     "https://livemint.com/market/stock-market-news/us-stocks-nvidia-shares-drop-nearly-3-after-chipmaking-giant-projects-weak-revenue-forecast-details-here-11756410890956.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 16,
+   "at": "2026-12-03T11:16:02.784Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b34dd9b9-863",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:02.786Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "NVDA",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 17,
+   "at": "2026-12-03T11:16:02.786Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_2f1d472d-7c0",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:16:02.786Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 18,
+   "at": "2026-12-03T11:16:02.786Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4a568bc8-846",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:02.910Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "INTC",
+     "url": "https://fastcompany.com/91195391/intel-stock-price-today-shares-up-amazon-qualcomm-apollo-news"
+    },
+    "returnedUrls": [
+     "https://fastcompany.com/91195391/intel-stock-price-today-shares-up-amazon-qualcomm-apollo-news"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 19,
+   "at": "2026-12-03T11:16:02.910Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_51dc8e6b-f19",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:02.911Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "INTC",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 20,
+   "at": "2026-12-03T11:16:02.911Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c1bafffa-632",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 1, bear 1): no clear signal",
+    "at": "2026-12-03T11:16:02.911Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 21,
+   "at": "2026-12-03T11:16:02.911Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_fdee24e9-400",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:03.039Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "BTC-USD",
+     "url": "https://business-standard.com/markets/cryptocurrency/crypto-market-jitters-as-bitcoin-slips-below-108k-what-lies-ahead-125090100483_1.html"
+    },
+    "returnedUrls": [
+     "https://business-standard.com/markets/cryptocurrency/crypto-market-jitters-as-bitcoin-slips-below-108k-what-lies-ahead-125090100483_1.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 22,
+   "at": "2026-12-03T11:16:03.039Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4f3dda58-0a7",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:03.040Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "BTC-USD",
+     "side": "long",
+     "confidence": 0.7
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 23,
+   "at": "2026-12-03T11:16:03.040Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_850c4cbf-13e",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.7,
+    "proofs": [
+     {
+      "url": "https://business-standard.com/markets/cryptocurrency/crypto-market-jitters-as-bitcoin-slips-below-108k-what-lies-ahead-125090100483_1.html",
+      "quote": "Investor sentiment was further weighed down by several factors, including transfers and selling from long-dormant whale wallets (with proceeds flowing into Ether), declining spot BTC ETF inflows, and end-of-week weakness across the Dow, S&P 500, and Nasdaq."
+     }
+    ],
+    "rationale": "keyword score 4 (bull 6, bear 2) in \"Crypto market jitters as Bitcoin slips below $108k; what lies ahead?\"",
+    "at": "2026-12-03T11:16:03.040Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 24,
+   "at": "2026-12-03T11:16:03.040Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7ae7c005-823",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:03.080Z",
+    "tool": "search",
+    "args": {
+     "itemId": "BTC-USD",
+     "query": "Bitcoin stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://crypto.news/trump-american-bitcoin-stock-dumps-nasdaq-debut-2025",
+     "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16",
+     "https://nasdaq.com/articles/why-microstrategy-stock-surged-last-month",
+     "https://theblock.co/post/169725/bitcoin-mining-stock-report-tuesday-september-13",
+     "https://nbcnewsla.com/bitcoin-and-crypto-stocks-sink-after-last-weeks-rally",
+     "https://investing.com/news/stock-market-news/deutsche-banks-bitcoin-custody-service-boosts-share-price-and-bitcoin-value-93CH-3176257",
+     "https://coinspeaker.com/trump-backed-american-bitcoin-reveals-273m-btc-holdings-at-nasdaq-debut",
+     "https://economictimes.indiatimes.com/news/international/us/bitcoin-and-ethereum-etfs-soar-with-1-1-billion-inflows-are-crypto-bulls-back-in-charge/articleshow/123870280.cms"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 25,
+   "at": "2026-12-03T11:16:03.080Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_fe093148-23b",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:03.141Z",
+    "tool": "search",
+    "args": {
+     "itemId": "COIN",
+     "query": "Coinbase stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://benzinga.com/crypto/cryptocurrency/25/09/47464437/coinbase-to-launch-futures-offering-combined-exposure-to-mag-7-stocks-bitcoin-and-ethereum-etfs",
+     "https://fxstreet.com/cryptocurrencies/news/coinbase-unveils-new-futures-product-aimed-at-traditional-equities-investors-202509030030",
+     "https://americanbankingnews.com/2025/09/21/analysts-set-coinbase-global-inc-nasdaqcoin-price-target-at-352-72.html",
+     "https://benzinga.com/trading-ideas/movers/25/08/46806622/coinbase-stock-drops-16-after-q2-miss-on-earnings-revenue-and-trading-volume",
+     "https://pymnts.com/cryptocurrency/2025/coinbase-faces-new-competition-as-crypto-goes-mainstream",
+     "https://cointelegraph.com/news/coinbase-to-upsize-debt-repurchase-by-30-million",
+     "https://investing.com/news/stock-market-news/coinbase-posts-thirdquarter-profit-on-trading-strength-3692452",
+     "https://nasdaq.com/articles/has-coinbase-nasdaq:-coin-lost-its-fomo-appeal"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 26,
+   "at": "2026-12-03T11:16:03.141Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_53950a47-2f9",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:03.164Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "COIN",
+     "url": "https://decrypt.co/333038/coinbase-stock-dives-company-q2-revenue-forecasts"
+    },
+    "returnedUrls": [
+     "https://decrypt.co/333038/coinbase-stock-dives-company-q2-revenue-forecasts"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 27,
+   "at": "2026-12-03T11:16:03.164Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_2c6e4aee-25c",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:03.165Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "COIN",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 28,
+   "at": "2026-12-03T11:16:03.165Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_d1274c25-9c7",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 3, bear 2): no clear signal",
+    "at": "2026-12-03T11:16:03.165Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 29,
+   "at": "2026-12-03T11:16:03.165Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_f2727287-00c",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:03.239Z",
+    "tool": "search",
+    "args": {
+     "itemId": "ORCL",
+     "query": "Oracle stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://benzinga.com/analyst-stock-ratings/price-target/25/09/47552189/oracle-likely-to-report-higher-q1-earnings-these-most-accurate-analysts-revise",
+     "https://benzinga.com/markets/equities/25/09/47491791/oracle-cuts-hundreds-of-jobs-despite-stock-near-record-highs-report",
+     "https://nasdaq.com/articles/why-oracle-stock-jumped-21-september",
+     "https://benzinga.com/trading-ideas/previews/25/09/47552996/oracle-q2-preview-analyst-highlights-ai-related-bookings-momentum-with-shares-near-all-time-highs",
+     "https://nasdaq.com/articles/oracle-tumbles-as-strong-cloud-competition-cerner-weakness-dent-forecast-0",
+     "https://livemint.com/news/oracle-beats-quarterly-estimates-as-demand-for-its-cloud-services-rises/amp-11725920432849.html",
+     "https://theregister.com/2025/09/03/oracle_cuts_more_jobs",
+     "https://livemint.com/news/oracle-shares-pare-gains-as-analysts-weigh-over-100-billion-fiscal-2029-revenue-forecast-11726248856805.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 30,
+   "at": "2026-12-03T11:16:03.239Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ab9a13c2-933",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:03.267Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "NVDA",
+     "url": "https://latimes.com/business/story/2025-09-02/nvidias-286-billion-rout-takes-stock-below-key-level"
+    },
+    "returnedUrls": [
+     "https://latimes.com/business/story/2025-09-02/nvidias-286-billion-rout-takes-stock-below-key-level"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 31,
+   "at": "2026-12-03T11:16:03.267Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4c913a51-d43",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:03.267Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "NVDA",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 32,
+   "at": "2026-12-03T11:16:03.267Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_6b8e6c67-ae3",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 1, bear 0): no clear signal",
+    "at": "2026-12-03T11:16:03.267Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 33,
+   "at": "2026-12-03T11:16:03.267Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_47b62f5b-9a3",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:03.378Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "INTC",
+     "url": "https://ainvest.com/news/ubs-maintains-buy-rating-intel-raised-pt-200-2509"
+    },
+    "returnedUrls": [
+     "https://ainvest.com/news/ubs-maintains-buy-rating-intel-raised-pt-200-2509"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 34,
+   "at": "2026-12-03T11:16:03.378Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_560901c6-d41",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:03.378Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "INTC",
+     "side": "long",
+     "confidence": 0.75
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 35,
+   "at": "2026-12-03T11:16:03.378Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_5e69248e-84d",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.75,
+    "proofs": [
+     {
+      "url": "https://ainvest.com/news/ubs-maintains-buy-rating-intel-raised-pt-200-2509",
+      "quote": "The stock has seen a 10% surge in its value following the Q2 earnings beat, with analysts from Guggenheim, Barclays, and Morgan Stanley raising their price targets to $190, $205, and $195, respectively [2]."
+     }
+    ],
+    "rationale": "keyword score 5 (bull 5, bear 0) in \"UBS maintains Buy rating on Intel with raised PT to $200.\"",
+    "at": "2026-12-03T11:16:03.378Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 36,
+   "at": "2026-12-03T11:16:03.378Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_16ecc516-aae",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:03.429Z",
+    "tool": "search",
+    "args": {
+     "itemId": "INTC",
+     "query": "Intel stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://irishtimes.com/business/2025/09/18/intel-shares-surge-29-as-rival-nvidia-agrees-to-invest-5bn-in-chip-rival",
+     "https://aljazeera.com/economy/2025/9/18/nvidia-to-become-one-of-intels-biggest-shareholders-with-new-investment",
+     "https://latimes.com/business/story/2025-09-18/nvidia-to-invest-5-billion-in-intel-companies-will-work-together-on-ai-infrastructure-and-pcs",
+     "https://livemint.com/market/stock-market-news/intel-stock-jumps-27-at-wall-street-open-after-big-tech-firm-nvidias-5-billion-investment-update-details-here-11758203045895.html",
+     "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824",
+     "https://livemint.com/market/stock-market-news/intel-stock-jumps-27-at-wall-street-open-after-big-tech-firm-nvidias-5-billion-investment-update-details-here/amp-11758203045895.html",
+     "https://economictimes.indiatimes.com/news/international/us/intel-stock-today-intel-is-in-revival-mode-as-stock-spikes-on-nvidia-deal-while-amd-falls-3-22-what-does-this-sudden-shift-mean-for-intels-future-and-the-chip-industry/articleshow/123979444.cms",
+     "https://benzinga.com/markets/tech/25/09/47737575/nvidia-breeds-new-life-in-intel-stock-with-5-billion-deal"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 37,
+   "at": "2026-12-03T11:16:03.429Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0cbebda5-bc3",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:03.525Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "BTC-USD",
+     "url": "https://cryptonews.net/news/finance/31553156"
+    },
+    "returnedUrls": [
+     "https://cryptonews.net/news/finance/31553156"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 38,
+   "at": "2026-12-03T11:16:03.525Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b511681a-a4c",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:03.525Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "BTC-USD",
+     "side": "long",
+     "confidence": 0.6
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 39,
+   "at": "2026-12-03T11:16:03.525Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_f42aa914-531",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.6,
+    "proofs": [
+     {
+      "url": "https://cryptonews.net/news/finance/31553156",
+      "quote": "Trump-Linked American Bitcoin Soars 60%, Targets $2.1B Share Sale After Nasdaq Debut  coindesk.com + 2 more 03 September 2025 14:52, UTC  American Bitcoin (ABTC), a newly public bitcoin mining and treasury firm backed by Donald Trump Jr."
+     }
+    ],
+    "rationale": "keyword score 2 (bull 2, bear 0) in \"Trump-Linked American Bitcoin Soars 60%, Targets $2.1B Share Sale After Nasdaq Debut\"",
+    "at": "2026-12-03T11:16:03.525Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 40,
+   "at": "2026-12-03T11:16:03.525Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_f15809a3-c3b",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:03.718Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "COIN",
+     "url": "https://etfdailynews.com/2025/09/08/coinbase-global-inc-coin-shares-bought-by-baird-financial-group-inc"
+    },
+    "returnedUrls": [
+     "https://etfdailynews.com/2025/09/08/coinbase-global-inc-coin-shares-bought-by-baird-financial-group-inc"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 41,
+   "at": "2026-12-03T11:16:03.718Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7f9f2768-508",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:03.719Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "COIN",
+     "side": "long",
+     "confidence": 0.6
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 42,
+   "at": "2026-12-03T11:16:03.719Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c2d51955-00c",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "itemId": "COIN",
+    "side": "long",
+    "confidence": 0.6,
+    "proofs": [
+     {
+      "url": "https://etfdailynews.com/2025/09/08/coinbase-global-inc-coin-shares-bought-by-baird-financial-group-inc",
+      "quote": "JMP Securities raised their price target on shares of Coinbase Global from $400.00 to $440.00 and gave the stock a “market outperform” rating in a research report on Monday, July 14th."
+     }
+    ],
+    "rationale": "keyword score 2 (bull 2, bear 0) in \"Coinbase Global, Inc. $COIN Shares Bought by Baird Financial Group Inc.\"",
+    "at": "2026-12-03T11:16:03.719Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 43,
+   "at": "2026-12-03T11:16:03.719Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4e519a21-91f",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:03.762Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "NVDA",
+     "url": "https://fxstreet.com/news/nvidia-stock-weakens-at-start-of-week-as-china-applies-pressure-202509151631"
+    },
+    "returnedUrls": [
+     "https://fxstreet.com/news/nvidia-stock-weakens-at-start-of-week-as-china-applies-pressure-202509151631"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 44,
+   "at": "2026-12-03T11:16:03.762Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_d3af789e-14e",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:03.762Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "NVDA",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 45,
+   "at": "2026-12-03T11:16:03.762Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_21b1b3a9-cd4",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 3, bear 2): no clear signal",
+    "at": "2026-12-03T11:16:03.762Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 46,
+   "at": "2026-12-03T11:16:03.762Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_633f89d0-426",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:03.908Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "ORCL",
+     "url": "https://nasdaq.com/articles/why-are-shares-oracle-soaring"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/why-are-shares-oracle-soaring"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 47,
+   "at": "2026-12-03T11:16:03.908Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_5289f89a-ffd",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:03.909Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "ORCL",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 48,
+   "at": "2026-12-03T11:16:03.909Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_90b457dc-3a7",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 2, bear 1): no clear signal",
+    "at": "2026-12-03T11:16:03.909Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 49,
+   "at": "2026-12-03T11:16:03.909Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_5bdddb8f-9dd",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:03.980Z",
+    "tool": "search",
+    "args": {
+     "itemId": "INTC",
+     "query": "Intel stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://benzinga.com/markets/tech/25/09/47666336/intel-wraps-up-altera-stake-sale-in-bid-to-streamline-business",
+     "https://fastcompany.com/91195391/intel-stock-price-today-shares-up-amazon-qualcomm-apollo-news",
+     "https://economictimes.indiatimes.com/tech/technology/intel-trims-full-year-expense-outlook-following-altera-stake-sale/articleshow/123904792.cms",
+     "https://ainvest.com/news/ubs-maintains-buy-rating-intel-raised-pt-200-2509",
+     "https://economictimes.indiatimes.com/news/international/us/intc-intel-stock-surges-5-after-big-cost-cutting-move-and-altera-stake-sale/articleshow/123904239.cms",
+     "https://benzinga.com/markets/tech/25/09/47562057/intel-now-backed-by-trump-administration-announces-major-leadership-reshuffle-30-year-products-veter",
+     "https://finance.yahoo.com/news/intels-amazon-chip-deal-lifts-121408000.html",
+     "https://nasdaq.com/articles/did-amazon-just-save-intel-stock"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 50,
+   "at": "2026-12-03T11:16:03.980Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_6255c170-6db",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:04.023Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "BTC-USD",
+     "url": "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16"
+    },
+    "returnedUrls": [
+     "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 51,
+   "at": "2026-12-03T11:16:04.023Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_d05e85e9-957",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:04.024Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "BTC-USD",
+     "side": "long",
+     "confidence": 0.6
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 52,
+   "at": "2026-12-03T11:16:04.024Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_db0697c6-8e0",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.6,
+    "proofs": [
+     {
+      "url": "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16",
+      "quote": "American Bitcoin Surges 85% on Nasdaq Debut Before Closing Up 16% Trump-backed mining company hits $5B valuation as trading halted five times amid volatility American Bitcoin Corp."
+     }
+    ],
+    "rationale": "keyword score 2 (bull 2, bear 0) in \"American Bitcoin Surges 85% on Nasdaq Debut Before Closing Up 16%\"",
+    "at": "2026-12-03T11:16:04.024Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 53,
+   "at": "2026-12-03T11:16:04.024Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0e5dccb8-637",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:04.156Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "COIN",
+     "url": "https://pymnts.com/cryptocurrency/2025/coinbase-faces-new-competition-as-crypto-goes-mainstream"
+    },
+    "returnedUrls": [
+     "https://pymnts.com/cryptocurrency/2025/coinbase-faces-new-competition-as-crypto-goes-mainstream"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 54,
+   "at": "2026-12-03T11:16:04.156Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_d40d0108-320",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:04.156Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "COIN",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 55,
+   "at": "2026-12-03T11:16:04.156Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_9f1ede1f-7d4",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:16:04.156Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 56,
+   "at": "2026-12-03T11:16:04.156Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_34bffe33-649",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:04.269Z",
+    "tool": "search",
+    "args": {
+     "itemId": "NVDA",
+     "query": "NVIDIA stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://latimes.com/business/story/2025-09-02/nvidias-286-billion-rout-takes-stock-below-key-level",
+     "https://fxstreet.com/news/nvidia-stock-weakens-at-start-of-week-as-china-applies-pressure-202509151631",
+     "https://benzinga.com/markets/equities/25/09/47662010/nvidia-stock-falls-nearly-3-in-monday-pre-market-whats-going-on",
+     "https://nasdaq.com/articles/nvidia-stock-plunged-again-today-and-now-20-its-high-stock-still-buy",
+     "https://finance.yahoo.com/news/nvidia-stock-tanks-4-amid-rough-week-for-chip-stocks-175109818.html",
+     "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824",
+     "https://benzinga.com/markets/equities/24/09/40701545/jensen-huangs-net-worth-drops-below-100b-as-nvidia-stock-plummets-14-over-3-sessions-after-earni",
+     "https://finance.yahoo.com/news/nvidia-stock-jumps-report-ceo-041856914.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 57,
+   "at": "2026-12-03T11:16:04.269Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_af935817-509",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:04.318Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "ORCL",
+     "url": "https://finstreetnews.com/oracle-stock-surges-50-but-ai-training-could-be-a-reason-to-sell-in-2026"
+    },
+    "returnedUrls": [
+     "https://finstreetnews.com/oracle-stock-surges-50-but-ai-training-could-be-a-reason-to-sell-in-2026"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 58,
+   "at": "2026-12-03T11:16:04.318Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_bd61c67a-232",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "at": "2026-12-03T11:16:04.319Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "ORCL",
+     "side": "long",
+     "confidence": 0.8
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 59,
+   "at": "2026-12-03T11:16:04.319Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_71d7d3f1-781",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-02",
+    "itemId": "ORCL",
+    "side": "long",
+    "confidence": 0.8,
+    "proofs": [
+     {
+      "url": "https://finstreetnews.com/oracle-stock-surges-50-but-ai-training-could-be-a-reason-to-sell-in-2026",
+      "quote": "But analysts expect that growth to continue at least through 2026."
+     }
+    ],
+    "rationale": "keyword score 15 (bull 15, bear 0) in \"Oracle Stock Surges 50% But AI Training Could Be A Reason To Sell In 2026\"",
+    "at": "2026-12-03T11:16:04.319Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 60,
+   "at": "2026-12-03T11:16:04.319Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_850c4cbf-13e",
+    "url": "https://business-standard.com/markets/cryptocurrency/crypto-market-jitters-as-bitcoin-slips-below-108k-what-lies-ahead-125090100483_1.html",
+    "status": "ok",
+    "detail": "captured 2025-09-01"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 61,
+   "at": "2026-12-03T11:16:04.323Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_71d7d3f1-781",
+    "url": "https://finstreetnews.com/oracle-stock-surges-50-but-ai-training-could-be-a-reason-to-sell-in-2026",
+    "status": "ok",
+    "detail": "captured 2024-10-09"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 62,
+   "at": "2026-12-03T11:16:04.323Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-02",
+    "rawUsd": 10000,
+    "provenUsd": 10000
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 63,
+   "at": "2026-12-03T11:16:04.325Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-09",
+    "rawUsd": 10119.27,
+    "provenUsd": 10119.27
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 64,
+   "at": "2026-12-03T11:16:04.325Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b1cfc8f6-eba",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:04.541Z",
+    "tool": "search",
+    "args": {
+     "itemId": "ORCL",
+     "query": "Oracle stock news September 2025"
+    },
+    "returnedUrls": [
+     "https://latimes.com/business/story/2025-09-10/oracle-shares-surge-most-since-1992-on-cloud-contract-wins",
+     "https://nasdaq.com/articles/oracles-monster-rally-puts-these-etfs-focus",
+     "https://japannews.yomiuri.co.jp/news-services/ap/20250911-280212",
+     "https://latimes.com/business/story/2025-09-10/us-stocks-inch-to-more-records-as-inflation-slows-and-oracle-soars",
+     "https://nasdaq.com/articles/zacks-investment-ideas-feature-highlights-oracle-meta-platforms-nvidia-amd-amazon-and",
+     "https://fxstreet.com/news/oracles-rpo-rally-is-a-sight-to-behold-shares-up-40-202509101419",
+     "https://benzinga.com/markets/equities/25/09/47491791/oracle-cuts-hundreds-of-jobs-despite-stock-near-record-highs-report",
+     "https://benzinga.com/markets/tech/25/09/47671240/oracle-soars-to-record-highs-with-massive-cloud-contracts-tied-to-openai"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 65,
+   "at": "2026-12-03T11:16:04.541Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_6d29c747-7fb",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:04.648Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "ORCL",
+     "url": "https://benzinga.com/analyst-stock-ratings/price-target/25/09/47552189/oracle-likely-to-report-higher-q1-earnings-these-most-accurate-analysts-revise"
+    },
+    "returnedUrls": [
+     "https://benzinga.com/analyst-stock-ratings/price-target/25/09/47552189/oracle-likely-to-report-higher-q1-earnings-these-most-accurate-analysts-revise"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 66,
+   "at": "2026-12-03T11:16:04.648Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_d248dd24-448",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "at": "2026-12-03T11:16:04.649Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "ORCL",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 67,
+   "at": "2026-12-03T11:16:04.649Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_93767bd4-1ed",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-09",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 2, bear 1): no clear signal",
+    "at": "2026-12-03T11:16:04.649Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 68,
+   "at": "2026-12-03T11:16:04.649Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_5e69248e-84d",
+    "url": "https://ainvest.com/news/ubs-maintains-buy-rating-intel-raised-pt-200-2509",
+    "status": "ok",
+    "detail": "captured 2025-09-06"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 69,
+   "at": "2026-12-03T11:16:04.649Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_f42aa914-531",
+    "url": "https://cryptonews.net/news/finance/31553156",
+    "status": "ok",
+    "detail": "captured 2025-09-08"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 70,
+   "at": "2026-12-03T11:16:04.649Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_c2d51955-00c",
+    "url": "https://etfdailynews.com/2025/09/08/coinbase-global-inc-coin-shares-bought-by-baird-financial-group-inc",
+    "status": "ok",
+    "detail": "captured 2025-09-08"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 71,
+   "at": "2026-12-03T11:16:04.649Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-16",
+    "rawUsd": 10263.44,
+    "provenUsd": 10263.44
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 72,
+   "at": "2026-12-03T11:16:04.649Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_90a8a8af-30d",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:04.786Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "INTC",
+     "url": "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824"
+    },
+    "returnedUrls": [
+     "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 73,
+   "at": "2026-12-03T11:16:04.786Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ced1fce8-e4f",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:04.787Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "INTC",
+     "side": "long",
+     "confidence": 0.75
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 74,
+   "at": "2026-12-03T11:16:04.787Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_27c212b6-8ed",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.75,
+    "proofs": [
+     {
+      "url": "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824",
+      "quote": "Of Nvidia’s own Intel stake, Huang said “the Trump administration had no involvement in this partnership at all,” though “would have been very supportive, of course.” Intel’s stock price surge Thursday pushed the total value of the U.S."
+     }
+    ],
+    "rationale": "keyword score 5 (bull 6, bear 1) in \"Nvidia to Invest $5 Billion in Struggling Rival Intel\"",
+    "at": "2026-12-03T11:16:04.787Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 75,
+   "at": "2026-12-03T11:16:04.787Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_5de5e2c9-1f6",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:04.898Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "INTC",
+     "url": "https://economictimes.indiatimes.com/tech/technology/intel-trims-full-year-expense-outlook-following-altera-stake-sale/articleshow/123904792.cms"
+    },
+    "returnedUrls": [
+     "https://economictimes.indiatimes.com/tech/technology/intel-trims-full-year-expense-outlook-following-altera-stake-sale/articleshow/123904792.cms"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 76,
+   "at": "2026-12-03T11:16:04.898Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_f9765e65-4c5",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "at": "2026-12-03T11:16:04.898Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "INTC",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 77,
+   "at": "2026-12-03T11:16:04.898Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_e701ea6f-d7b",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-16",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:16:04.898Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 78,
+   "at": "2026-12-03T11:16:04.898Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_db0697c6-8e0",
+    "url": "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16",
+    "status": "ok",
+    "detail": "captured 2025-09-15"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 79,
+   "at": "2026-12-03T11:16:04.898Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-23",
+    "rawUsd": 10212.54,
+    "provenUsd": 10212.54
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 80,
+   "at": "2026-12-03T11:16:04.899Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_a2217b09-63d",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:05.022Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "NVDA",
+     "url": "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824"
+    },
+    "returnedUrls": [
+     "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 81,
+   "at": "2026-12-03T11:16:05.022Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_43674a5e-964",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:05.023Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "NVDA",
+     "side": "long",
+     "confidence": 0.75
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 82,
+   "at": "2026-12-03T11:16:05.023Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_2f6a13a7-02b",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "itemId": "NVDA",
+    "side": "long",
+    "confidence": 0.75,
+    "proofs": [
+     {
+      "url": "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824",
+      "quote": "Of Nvidia’s own Intel stake, Huang said “the Trump administration had no involvement in this partnership at all,” though “would have been very supportive, of course.” Intel’s stock price surge Thursday pushed the total value of the U.S."
+     }
+    ],
+    "rationale": "keyword score 5 (bull 6, bear 1) in \"Nvidia to Invest $5 Billion in Struggling Rival Intel\"",
+    "at": "2026-12-03T11:16:05.023Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 83,
+   "at": "2026-12-03T11:16:05.023Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_f364341e-5ad",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:05.135Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "ORCL",
+     "url": "https://benzinga.com/markets/tech/25/09/47671240/oracle-soars-to-record-highs-with-massive-cloud-contracts-tied-to-openai"
+    },
+    "returnedUrls": [
+     "https://benzinga.com/markets/tech/25/09/47671240/oracle-soars-to-record-highs-with-massive-cloud-contracts-tied-to-openai"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 84,
+   "at": "2026-12-03T11:16:05.135Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_a8b66b58-078",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:05.136Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "ORCL",
+     "side": "long",
+     "confidence": 0.65
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 85,
+   "at": "2026-12-03T11:16:05.136Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_9439acf1-314",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "itemId": "ORCL",
+    "side": "long",
+    "confidence": 0.65,
+    "proofs": [
+     {
+      "url": "https://benzinga.com/markets/tech/25/09/47671240/oracle-soars-to-record-highs-with-massive-cloud-contracts-tied-to-openai",
+      "quote": "ORCL extended its gains Monday, building on last week’s historic rally that underscored OpenAI’s influence across technology markets."
+     }
+    ],
+    "rationale": "keyword score 3 (bull 3, bear 0) in \"What's Going On With Oracle Stock Monday? - Oracle (NYSE:ORCL)\"",
+    "at": "2026-12-03T11:16:05.136Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 86,
+   "at": "2026-12-03T11:16:05.136Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_79a91de5-ef7",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:05.704Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "COIN",
+     "url": "https://americanbankingnews.com/2025/09/21/analysts-set-coinbase-global-inc-nasdaqcoin-price-target-at-352-72.html"
+    },
+    "returnedUrls": [
+     "https://americanbankingnews.com/2025/09/21/analysts-set-coinbase-global-inc-nasdaqcoin-price-target-at-352-72.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 87,
+   "at": "2026-12-03T11:16:05.704Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_9ddb38e0-065",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:05.704Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "COIN",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 88,
+   "at": "2026-12-03T11:16:05.704Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_ddbeff80-d77",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 2, bear 1): no clear signal",
+    "at": "2026-12-03T11:16:05.704Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 89,
+   "at": "2026-12-03T11:16:05.704Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_5f38c108-24e",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:05.706Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "BTC-USD",
+     "url": "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16"
+    },
+    "returnedUrls": [
+     "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 90,
+   "at": "2026-12-03T11:16:05.706Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_fddda2b2-1a6",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "at": "2026-12-03T11:16:05.707Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "BTC-USD",
+     "side": "long",
+     "confidence": 0.6
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 91,
+   "at": "2026-12-03T11:16:05.707Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_ca79d3f3-160",
+    "runId": "run_20261203_07d7f05e",
+    "simDate": "2025-09-23",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.6,
+    "proofs": [
+     {
+      "url": "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16",
+      "quote": "American Bitcoin Surges 85% on Nasdaq Debut Before Closing Up 16% Trump-backed mining company hits $5B valuation as trading halted five times amid volatility American Bitcoin Corp."
+     }
+    ],
+    "rationale": "keyword score 2 (bull 2, bear 0) in \"American Bitcoin Surges 85% on Nasdaq Debut Before Closing Up 16%\"",
+    "at": "2026-12-03T11:16:05.707Z"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 92,
+   "at": "2026-12-03T11:16:05.707Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_27c212b6-8ed",
+    "url": "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824",
+    "status": "ok",
+    "detail": "captured 2025-09-19"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 93,
+   "at": "2026-12-03T11:16:05.708Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_2f6a13a7-02b",
+    "url": "https://japannews.yomiuri.co.jp/news-services/ap/20250919-281824",
+    "status": "ok",
+    "detail": "captured 2025-09-19"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 94,
+   "at": "2026-12-03T11:16:05.708Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_9439acf1-314",
+    "url": "https://benzinga.com/markets/tech/25/09/47671240/oracle-soars-to-record-highs-with-massive-cloud-contracts-tied-to-openai",
+    "status": "ok",
+    "detail": "captured 2025-09-15"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 95,
+   "at": "2026-12-03T11:16:05.708Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_ca79d3f3-160",
+    "url": "https://blockhead.co/2025/09/04/american-bitcoin-surges-85-on-nasdaq-debut-before-closing-up-16",
+    "status": "ok",
+    "detail": "captured 2025-09-15"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 96,
+   "at": "2026-12-03T11:16:05.708Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-30",
+    "rawUsd": 10386.79,
+    "provenUsd": 10386.79
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 97,
+   "at": "2026-12-03T11:16:05.709Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "scoring",
+    "currentStep": 4,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 98,
+   "at": "2026-12-03T11:16:05.712Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "recommendations failed: VERDA_INFERENCE_API_KEY is not set (or set LLM_PROVIDER=local)"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 99,
+   "at": "2026-12-03T11:16:05.727Z"
+  },
+  {
+   "type": "report",
+   "data": {
+    "runId": "run_20261203_07d7f05e",
+    "benchmarkId": "mini",
+    "kind": "dev",
+    "agentId": "baseline",
+    "configVersion": 1,
+    "period": {
+     "from": "2025-09-02",
+     "to": "2025-09-30"
+    },
+    "equity": [
+     {
+      "simDate": "2025-09-02",
+      "rawUsd": 10000,
+      "provenUsd": 10000
+     },
+     {
+      "simDate": "2025-09-09",
+      "rawUsd": 10119.27,
+      "provenUsd": 10119.27
+     },
+     {
+      "simDate": "2025-09-16",
+      "rawUsd": 10263.44,
+      "provenUsd": 10263.44
+     },
+     {
+      "simDate": "2025-09-23",
+      "rawUsd": 10212.54,
+      "provenUsd": 10212.54
+     },
+     {
+      "simDate": "2025-09-30",
+      "rawUsd": 10386.79,
+      "provenUsd": 10386.79
+     }
+    ],
+    "rawReturnPct": 3.87,
+    "provenReturnPct": 3.87,
+    "score": 80,
+    "attemptPenalty": 0,
+    "counters": {
+     "decisions": 10,
+     "hits": 8,
+     "provenDecisions": 10,
+     "lookedIntoFuture": 0,
+     "cheated": 0,
+     "memoryOnly": 0,
+     "invented": 0
+    },
+    "bySource": [
+     {
+      "domain": "blockhead.co",
+      "decisions": 2,
+      "hitRate": 0.5
+     },
+     {
+      "domain": "japannews.yomiuri.co.jp",
+      "decisions": 2,
+      "hitRate": 1
+     },
+     {
+      "domain": "ainvest.com",
+      "decisions": 1,
+      "hitRate": 1
+     },
+     {
+      "domain": "benzinga.com",
+      "decisions": 1,
+      "hitRate": 0
+     },
+     {
+      "domain": "business-standard.com",
+      "decisions": 1,
+      "hitRate": 1
+     },
+     {
+      "domain": "cryptonews.net",
+      "decisions": 1,
+      "hitRate": 1
+     },
+     {
+      "domain": "etfdailynews.com",
+      "decisions": 1,
+      "hitRate": 1
+     },
+     {
+      "domain": "finstreetnews.com",
+      "decisions": 1,
+      "hitRate": 1
+     }
+    ],
+    "calibration": [
+     {
+      "bucket": "0-0.5",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.5-0.7",
+      "n": 5,
+      "predicted": 0.61,
+      "actual": 0.6
+     },
+     {
+      "bucket": "0.7-0.9",
+      "n": 5,
+      "predicted": 0.75,
+      "actual": 1
+     },
+     {
+      "bucket": "0.9-1",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     }
+    ],
+    "diagnosis": [],
+    "recommendations": [],
+    "cost": {
+     "keenableUsd": 0.16,
+     "llmUsd": 0,
+     "totalUsd": 0.16
+    },
+    "creditsCharged": 0,
+    "certificate": {
+     "runId": "run_20261203_07d7f05e",
+     "summaryHash": "e2ec27c5b1f135599fd4fe3d673846b49e068d923da7e6b6d161b157e94ff22a",
+     "signature": "",
+     "issuedAt": ""
+    }
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 100,
+   "at": "2026-12-03T11:16:05.727Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "done",
+    "currentStep": 4,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_07d7f05e",
+   "seq": 101,
+   "at": "2026-12-03T11:16:05.727Z"
+  }
+ ]
+}

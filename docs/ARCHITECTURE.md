@@ -161,6 +161,20 @@ The external agent drives time itself, which works the same over MCP and HTTP:
 - **Once per config version.** A second call returns the existing report (idempotent).
 - The holdout report contains **no diagnosis and no recommendation**: the agent learns nothing from the hidden period.
 
+### 6.4 Measured (HARNESS, 2026-12-03, recorded runs in `data/demo/runs/`)
+
+Keyword **baseline agent** (no LLM, `src/agents/demo/baseline.ts`) on the real sandbox (Keenable Time Machine, `SANDBOX=keenable`), all steps in parallel (`--step-par`), 10 items per step in parallel:
+
+| Run | Items × steps | Tool calls | Wall | Keenable cost | Raw = proven return | Score |
+| --- | --- | --- | --- | --- | --- | --- |
+| mini dev (`run_20261203_07d7f05e`) | 5 × 4 | 60 | 5.7 s | $0.16 | +3.87% | 80 |
+| markets dev (`run_20261203_825904e5`) | 10 × 13 | 390 | 40.2 s | $1.10 | +7.09% | 75 |
+| markets holdout (`run_20261203_15dc4123`) | 10 × 8 | 240 | 21.6 s | $0.68 | −8.17% | 48 |
+
+- A full markets run fits well under the 3-minute target on the sandbox side; LLM agents add the Verda latency (measured by `npm run llm:check` once the key is set).
+- **Day boundary finding**: with `as_of` = end of D, the same baseline on mini dev returned +8.66% instead of +3.87%: it read Oracle's FY26 Q1 story captured 2025-09-09 21:15 UTC for a decision executed at the 2025-09-09 close. The boundary is now **D 00:00 UTC** everywhere (same as track TIME's `boundary`).
+- The baseline is a good dev/holdout cautionary tale: +7.09% on the visible months, −8.17% on the hidden ones.
+
 ## 7. Score (M2)
 
 ### 7.1 Curves

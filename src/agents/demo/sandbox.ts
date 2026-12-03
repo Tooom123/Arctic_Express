@@ -58,7 +58,12 @@ export interface Sandbox {
 export const ZERO_COST: Cost = { keenableUsd: 0, llmUsd: 0, totalUsd: 0 };
 export const cost = (keenableUsd: number, llmUsd = 0): Cost => ({ keenableUsd, llmUsd, totalUsd: keenableUsd + llmUsd });
 
-const endOfDay = (d: string) => `${d}T23:59:59Z`;
+/**
+ * Information boundary of simulated day D = D 00:00 UTC (same as track TIME's `boundary`). Positions are opened at
+ * D's close, so anything captured later on D (e.g. after-hours earnings) would be look-ahead. Found on a real run:
+ * Oracle's FY26 Q1 story captured 2025-09-09 21:15 UTC was visible to a 2025-09-09 decision with an end-of-day bound.
+ */
+export const asOf = (d: string) => `${d}T00:00:00Z`;
 const isTodo = (e: unknown) => /^TODO/.test(String((e as Error)?.message ?? e));
 
 /** Normalized comparison of §4.4 step 3: lowercase, collapse whitespace, strip punctuation. */
@@ -87,7 +92,9 @@ export function quoteSupported(quote: string, text: string): boolean {
 }
 
 export function capturedAfter(page: { capturedAt: string | null }, simDate: string): boolean {
-  return !!page.capturedAt && page.capturedAt.slice(0, 10) > simDate;
+  if (!page.capturedAt) return false;
+  const t = Date.parse(page.capturedAt);
+  return Number.isFinite(t) && t > Date.parse(asOf(simDate));
 }
 
 /** Proofs a strict sandbox accepts: http(s) URL + non-empty quote. */
@@ -102,13 +109,13 @@ export const keenableSandbox: Sandbox = {
   emitsEvents: false,
   async search(ctx, query, maxResults) {
     const k = await import("@/lib/keenable/client");
-    const r = await k.timeMachineSearch(query, endOfDay(ctx.simDate), { maxResults, apiKey: ctx.keenableKey });
+    const r = await k.timeMachineSearch(query, asOf(ctx.simDate), { maxResults, apiKey: ctx.keenableKey });
     const pages = r.results.filter((p) => !capturedAfter(p, ctx.simDate)).map(({ content: _c, ...p }) => p);
     return { pages, blockedFuture: r.results.length - pages.length, cost: cost(r.usage.usd) };
   },
   async fetch(ctx, url) {
     const k = await import("@/lib/keenable/client");
-    const r = await k.timeMachineFetch([url], endOfDay(ctx.simDate), { apiKey: ctx.keenableKey });
+    const r = await k.timeMachineFetch([url], asOf(ctx.simDate), { apiKey: ctx.keenableKey });
     const x = r.results[0];
     const page = x && x.status === "ok" ? x.page : undefined;
     if (!page || capturedAfter(page, ctx.simDate)) return { page: null, blockedFuture: 1, cost: cost(r.usage.usd) };
