@@ -65,6 +65,22 @@ export default function ImprovementPage() {
         : null;
   const about = (x: number) => `~${Math.round(x / 10) * 10}`;
 
+  // Huge relative figures, best vs base, each dropped when its data is missing.
+  const figs: { key: string; big: string; unit?: string; label: string }[] = [];
+  if (hero && lead && lead.base > 0 && lead.best > lead.base) {
+    figs.push({ key: "lead", big: `${(lead.best / lead.base).toFixed(1)}×`, unit: "earlier", label: `first early source found ${about(lead.best)} vs ${about(lead.base)} days before mainstream, ${lead.where}` });
+  }
+  const rB = designBest?.dev.weightedRecall;
+  const rA = designBase?.dev.weightedRecall;
+  if (hero && rB != null && rA != null && rA > 0 && rB > rA) {
+    figs.push({ key: "recall", big: `+${Math.round((rB / rA - 1) * 100)}%`, label: `more of the known early pages found (${rA.toFixed(2)} → ${rB.toFixed(2)} weighted recall)` });
+  }
+  const iB = designBest?.dev.invented;
+  const iA = designBase?.dev.invented;
+  if (hero && iB != null && iA != null && iB < iA) {
+    figs.push({ key: "invented", big: `${iB}`, label: `invented sources (v${hero.base}: ${iA})` });
+  }
+
   const bars: Bar[] = scaleLeads && scale && scale.bars.length >= 2 ? scale.bars : versions.filter((v) => v.dev.n >= 2).map((v) => ({ v: v.v, mean: v.dev.mean, ci: v.dev.ci }));
 
   return (
@@ -89,14 +105,17 @@ export default function ImprovementPage() {
         }
       />
 
-      {lead && hero ? (
-        <div className={css.second}>
-          <span className={css.secondBig}>
-            {about(lead.best)} <span className={css.secondVs}>vs {about(lead.base)}</span>
-          </span>
-          <span className={css.secondLabel}>
-            days ahead of the mainstream, v{hero.best} vs v{hero.base}, {lead.where} (median per run)
-          </span>
+      {figs.length ? (
+        <div className={css.figs}>
+          {figs.map((g) => (
+            <div key={g.key} className={css.fig}>
+              <span className={css.figBig}>
+                {g.big}
+                {g.unit ? <span className={css.figUnit}> {g.unit}</span> : null}
+              </span>
+              <span className={css.figLbl}>{g.label}</span>
+            </div>
+          ))}
         </div>
       ) : null}
 
@@ -229,44 +248,35 @@ function Chart({ bars, highlight, base }: { bars: Bar[]; highlight: number | nul
   );
 }
 
-/** One trend, before and after: two mini cards (v1, best version), each with its found pages on a small timeline. */
+/** One trend, before and after: a one-line caption and two small rows (v1, best version) with their found pages as dots. */
 function Before({ ba }: { ba: BeforeAfter }) {
   const t = (s: string) => Date.parse(`${s}T00:00:00Z`);
   const t0 = Math.min(...ba.base.places.map((p) => t(p.date)), t(ba.d));
   const t1 = t(ba.m);
-  const days = (a: string, b: string) => Math.round((t(b) - t(a)) / 86_400_000);
-  const card = (side: BeforeAfter["base"], hot: boolean) => {
-    const found = side.places.filter((p) => p.found).sort((a, b) => a.date.localeCompare(b.date));
-    const lead = found[0] ? days(found[0].date, ba.m) : null;
-    const pos = (s: string) => `${((t(s) - t0) / Math.max(1, t1 - t0)) * 100}%`;
-    return (
-      <div className={hot ? css.cardHot : css.card}>
-        <span className={css.cardV}>v{side.v}</span>
-        <div className={css.cardNum}>
-          {side.found}
-          <span className={css.cardOf}>/ {ba.total}</span>
-        </div>
-        <div className={css.cardLbl}>{side.found === 1 ? "early page found" : "early pages found"}</div>
-        <div className={css.track} aria-hidden>
-          <span className={css.asked} style={{ left: pos(ba.d) }} />
-          {side.places.map((p, i) => (
-            <span key={i} className={p.found ? css.dotOn : css.dotOff} style={{ left: pos(p.date) }} />
-          ))}
-        </div>
-        <div className={css.cardFoot}>{lead != null ? `first one ${lead} days before it went mainstream` : "none before it went mainstream"}</div>
+  const pos = (s: string) => `${((t(s) - t0) / Math.max(1, t1 - t0)) * 100}%`;
+  const line =
+    ba.base.found > 0
+      ? `${f1(ba.best.found / ba.base.found).replace(/\.0$/, "")}× more early pages found on ${ba.trend}`
+      : `${ba.best.found} vs 0 early pages found on ${ba.trend}`;
+  const row = (side: BeforeAfter["base"], hot: boolean) => (
+    <div className={css.baRow}>
+      <span className={hot ? css.baVHot : css.baV}>v{side.v}</span>
+      <div className={css.track} aria-hidden>
+        <span className={css.asked} style={{ left: pos(ba.d) }} />
+        {side.places.map((p, i) => (
+          <span key={i} className={p.found ? css.dotOn : css.dotOff} style={{ left: pos(p.date) }} />
+        ))}
       </div>
-    );
-  };
+      <span className={css.baCount}>
+        {side.found} / {ba.total}
+      </span>
+    </div>
+  );
   return (
     <section className={css.before}>
-      <div className={css.baHead}>
-        <span className={css.eyebrow}>One trend, before and after</span>
-        <h2 className={css.baTitle}>{ba.trend}</h2>
-      </div>
-      <div className={css.cards}>
-        {card(ba.base, false)}
-        {card(ba.best, true)}
-      </div>
+      <p className={css.baLine}>{line}</p>
+      {row(ba.base, false)}
+      {row(ba.best, true)}
     </section>
   );
 }

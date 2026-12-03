@@ -33,7 +33,7 @@ export interface Run {
 export interface Version {
   v: number;
   plain: string;
-  dev: { n: number; mean: number; ci: number | null; runs: Run[]; invented: number | null; lead: number | null };
+  dev: { n: number; mean: number; ci: number | null; runs: Run[]; invented: number | null; lead: number | null; weightedRecall: number | null };
   ho: { n: number; mean: number; ci: number | null; runs: Run[]; trends: number | null; perTrend: Map<string, number> } | null;
 }
 export interface Headline {
@@ -244,6 +244,7 @@ export function loadImprovement(): {
           runs: devRuns,
           invented: num(dev.invented),
           lead: leadOf(devRuns),
+          weightedRecall: num(dev.weightedRecall),
         },
         ho:
           ho && hoRuns.length

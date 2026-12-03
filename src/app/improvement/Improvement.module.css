@@ -55,32 +55,47 @@
   color: var(--color-text-secondary);
 }
 
-/* ---------- Second figure: lead days ---------- */
-.second {
+/* ---------- Relative figures: best vs base ---------- */
+.figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: -8px auto 48px;
+  max-width: 1080px;
+}
+
+.fig {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  margin: -16px 0 40px;
+  gap: 10px;
+  padding: 28px 24px 26px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
   text-align: center;
 }
 
-.secondBig {
+.figBig {
   font-family: var(--font-family-heading);
-  font-size: clamp(44px, 5.5vw, 72px);
+  font-size: clamp(48px, 5.5vw, 76px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  white-space: nowrap;
 }
 
-.secondVs {
-  color: var(--color-text-secondary);
+.figUnit {
+  font-size: 0.42em;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.secondLabel {
+.figLbl {
+  max-width: 30ch;
   font-size: 15px;
+  line-height: 1.4;
   color: var(--color-text-secondary);
 }
 
@@ -160,100 +175,52 @@
   fill: var(--color-text-primary);
 }
 
-/* ---------- Before / after ---------- */
+/* ---------- Before / after (small) ---------- */
 .before {
-  margin-top: 72px;
+  margin: 48px auto 0;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 8px;
 }
 
-.baHead {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.eyebrow {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--color-text-secondary);
-}
-
-.baTitle {
-  margin: 0;
-  font-size: 28px;
+.baLine {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
 
-.cards {
+.baRow {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: 32px 1fr 56px;
+  align-items: center;
+  gap: 12px;
 }
 
-@media (max-width: 720px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
-}
-
-.card,
-.cardHot {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 24px 26px 22px;
-  border-radius: 20px;
-  border: 1px solid var(--color-border);
-  background: var(--color-background-surface, transparent);
-}
-
-.cardHot {
-  border-color: color-mix(in srgb, var(--lime-3) 80%, var(--color-text-primary));
-  background: color-mix(in srgb, var(--lime-2) 30%, transparent);
-}
-
-[data-theme="dark"] .cardHot {
-  border-color: color-mix(in srgb, var(--lime-3) 55%, transparent);
-  background: color-mix(in srgb, var(--lime-3) 10%, transparent);
-}
-
-.cardV {
-  font-size: 14px;
+.baV,
+.baVHot {
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-text-secondary);
 }
 
-.cardNum {
-  font-size: 64px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
+.baVHot {
   color: var(--color-text-primary);
 }
 
-.cardOf {
-  margin-left: 8px;
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 0;
+.baCount {
+  text-align: right;
+  font-size: 13px;
   color: var(--color-text-secondary);
-}
-
-.cardLbl {
-  font-size: 15px;
-  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 .track {
   position: relative;
   height: 14px;
-  margin: 18px 4px 6px;
+  margin: 0 4px;
 }
 
 .track::before {
@@ -294,12 +261,6 @@
   height: 12px;
   background: var(--lime-3);
   box-shadow: 0 0 0 1.5px var(--color-text-primary);
-}
-
-.cardFoot {
-  font-size: 14px;
-  color: var(--color-text-secondary);
-  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Fine print ---------- */
