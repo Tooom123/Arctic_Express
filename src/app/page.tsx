@@ -125,9 +125,43 @@ function groundTruthField(): { rows: FieldRow[]; pages: number } | null {
   }
 }
 
+/** Hand-picked (run, trend) pairs shown as "Real examples"; every value below is read from the run and the ground truth. */
+const EXAMPLES: [string, string][] = [
+  ["src_20261203_896c414e", "deepseek"],
+  ["src_20261203_e9e6aa24", "baby-reindeer"],
+];
+type Example = { label: string; asked: string; mainstream: string; url: string; domain: string; capturedAt: string; lead: number; runId: string };
+
+/** For each pair: the earliest page the agent cited that is in the ground truth and existed on the day it was asked. */
+function realExamples(): Example[] {
+  try {
+    const { trends, places } = loadTrendSources();
+    return EXAMPLES.flatMap(([runId, trendId]) => {
+      try {
+        const run = JSON.parse(readFileSync(join(process.cwd(), "data/demo/sources/runs", `${runId}.json`), "utf8")) as RunFile & { questions: (RunQuestion & { m?: string })[] };
+        const q = run.questions.find((x) => x.trendId === trendId);
+        const t = trends.find((x) => x.id === trendId);
+        if (!q || !t?.mainstreamDate) return [];
+        const cited = new Set((q.cited ?? []).map(normUrl));
+        const hit = places
+          .filter((p) => p.trendId === trendId && cited.has(normUrl(p.url)) && p.capturedAt.slice(0, 10) < q.d)
+          .sort((a, b) => a.capturedAt.localeCompare(b.capturedAt))[0];
+        if (!hit) return [];
+        return [{ label: t.label, asked: q.d, mainstream: t.mainstreamDate, url: hit.url, domain: hit.domain.replace(/^www\./, ""), capturedAt: hit.capturedAt.slice(0, 10), lead: hit.leadDays, runId }];
+      } catch {
+        return [];
+      }
+    });
+  } catch (e) {
+    console.error("[home] realExamples failed", e);
+    return [];
+  }
+}
+
 export default function Home() {
   const hero = heroTrend();
   const field = groundTruthField();
+  const examples = realExamples();
   const { headline, soFar } = homeStats();
   const strip = hero
     ? hero.places.map((p) => ({ url: p.url, capturedAt: p.capturedAt, title: p.title, domain: p.domain, found: !!hero.agent?.found.includes(p.url) }))
@@ -180,6 +214,30 @@ export default function Home() {
                 <SignalStrip label={hero.trend.label} mainstreamDate={hero.trend.mainstreamDate} places={strip} />
               </div>
             ) : null}
+            {examples.length > 0 && (
+              <div className="glass" style={{ padding: "28px 36px" }}>
+                <VStack gap={4}>
+                  <VStack gap={1}>
+                    <Heading level={3}>Real examples</Heading>
+                    <Text type="supporting" color="secondary">
+                      Found the origin, using only the web of that day.
+                    </Text>
+                  </VStack>
+                  {examples.map((e) => (
+                    <Text key={e.runId + e.label}>
+                      <strong>{e.label}</strong>: asked on {e.asked} (it went mainstream on {e.mainstream}), our agent cited{" "}
+                      <a href={e.url} target="_blank" rel="noreferrer">
+                        {e.domain}
+                      </a>
+                      , captured {e.capturedAt}: <strong>{e.lead} days ahead</strong>.{" "}
+                      <span className="mono" style={{ opacity: 0.6, fontSize: 12 }}>
+                        run {e.runId}
+                      </span>
+                    </Text>
+                  ))}
+                </VStack>
+              </div>
+            )}
           </VStack>
         </section>
 
