@@ -26,7 +26,6 @@
     "fetch-trends": "tsx scripts/fetch-trends.ts",
     "demo:record": "tsx --env-file-if-exists=.env scripts/record-demo.ts",
     "llm:check": "tsx --env-file-if-exists=.env scripts/llm-check.ts",
-    "memory:probe": "tsx --env-file-if-exists=.env scripts/memory-probe.ts",
     "demo:replay": "tsx --env-file-if-exists=.env scripts/demo-replay.ts",
     "demo:results": "tsx --env-file-if-exists=.env scripts/demo-results.ts",
     "boat:setup": "tsx --env-file-if-exists=.env infra/boat/setup.ts",
