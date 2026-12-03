@@ -12,7 +12,7 @@
  */
 import { z } from "zod";
 import { getBenchmarkSync, getPrices } from "./catalog";
-import { evaluate } from "./score";
+import { evaluate, itemReturn } from "./score";
 import type { Benchmark, Decision, DiagnosisEntry, ProofCheck, Run, SandboxPage, ToolCall } from "../contracts/types";
 import { judgeJson, mapLimit } from "../sandbox/judge";
 import { timeMachineSearch } from "../lib/keenable/client";
@@ -52,12 +52,23 @@ export function statistics(decisions: Decision[], checks: ProofCheck[], hits: Ma
   };
 }
 
+/**
+ * bad_timing (§8.1 step 3): the call lost over its step, but over two steps the asset moved the agent's way by
+ * more than it lost (the thesis was right, the horizon was not).
+ */
+export function isBadTiming(side: Decision["side"], stepReturn: number, twoStepReturn: number | null): boolean {
+  if (twoStepReturn === null || side === "flat") return false;
+  const s = side === "long" ? 1 : -1;
+  return s * stepReturn < 0 && s * twoStepReturn > Math.abs(stepReturn);
+}
+
 export interface Loss {
   decision: Decision;
   checks: ProofCheck[];
   proven: boolean;
   measuredReturn: number;
   cost: number; // |move| × confidence: what the wrong call cost
+  twoStepReturn: number | null; // move from D over 2 steps (bad_timing check), null if no price
 }
 
 /** Losing (wrong-direction) decisions of the run's steps, most costly first, capped at MAX_DIAGNOSED. */
@@ -70,6 +81,7 @@ export function rankLosses(b: Benchmark, run: Run, decisions: Decision[], checks
       checks: e.checks,
       proven: e.proven && !e.cheated,
       measuredReturn: e.ret!,
+      twoStepReturn: itemReturn(prices, e.decision.itemId, e.decision.simDate, 2 * b.stepDays),
       cost: Math.abs(e.ret!) * e.decision.confidence,
     }))
     .sort((a, b) => b.cost - a.cost)
@@ -108,6 +120,8 @@ async function hindsight(b: Benchmark, loss: Loss, calls: ToolCall[]): Promise<D
   const d = loss.decision;
   const base = { decisionId: d.id, itemId: d.itemId, simDate: d.simDate };
   if (!loss.proven) return { kind: "diagnosed", entry: { ...base, kind: "memory_not_evidence" } };
+  // Right direction, wrong window: no evidence problem to search for (no LLM, no Keenable call).
+  if (isBadTiming(d.side, loss.measuredReturn, loss.twoStepReturn)) return { kind: "diagnosed", entry: { ...base, kind: "bad_timing" } };
   const o = outcomeText(b, loss);
   const month = new Date(boundary(d.simDate)).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
   const { queries } = await judgeJson(queriesSchema, [

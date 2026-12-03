@@ -119,3 +119,12 @@ it("exposure ignores pages seen after D", () => {
   const calls = [{ simDate: "2025-03-08", tool: "fetch", returnedUrls: [url] }] as ToolCall[];
   expect(exposure(calls, "2025-03-01", url)).toBe("never_searched");
 });
+
+import { isBadTiming } from "./diagnose";
+it("bad_timing: lost over the step, right over two steps by more than the loss", () => {
+  expect(isBadTiming("long", -0.03, 0.05)).toBe(true);
+  expect(isBadTiming("long", -0.03, 0.02)).toBe(false); // recovered less than it lost
+  expect(isBadTiming("short", 0.04, -0.06)).toBe(true);
+  expect(isBadTiming("long", -0.03, null)).toBe(false);
+  expect(isBadTiming("long", 0.03, 0.05)).toBe(false); // not a loss
+});
