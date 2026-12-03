@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { GuardrailView, type ProbeModel } from "./GuardrailView";
 
-export const metadata = { title: "Guardrail — HINDSIGHT" };
+export const metadata = { title: "Cheat detection — Hindsight" };
 export const dynamic = "force-dynamic";
 
 async function probeModels(): Promise<ProbeModel[]> {

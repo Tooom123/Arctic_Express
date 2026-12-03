@@ -471,3 +471,23 @@ a:has(.logo-mark):hover .logo-mark {
 .buy-pack-featured {
   border: 1.5px solid var(--color-text-primary);
 }
+
+/* ---------- Sticky top bar ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.site-nav > * {
+  background: transparent !important;
+}
+
+.site-nav[data-scrolled] {
+  background: color-mix(in srgb, var(--color-background-body, light-dark(#f2f2f2, #111)) 78%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom-color: var(--color-border);
+}

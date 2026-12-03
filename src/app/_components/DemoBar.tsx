@@ -1,7 +1,7 @@
 "use client";
 /**
  * The demo path (owner: SHOW, IDEA §9): Home (a trend and its early places) → Run (places light up) → Improvement →
- * Guardrail → Pricing → Wallet. One quiet "next" link, bottom right.
+ * Cheat detection → Pricing → Wallet. One quiet "next" link, bottom right.
  * Keyboard: "]" next, "[" previous (ignored while typing).
  */
 import { Button } from "@astryxdesign/core/Button";
@@ -15,7 +15,7 @@ function steps(path: string) {
     { href: "/", label: "Home", active: path === "/" },
     { href: run, label: "Run", active: path.startsWith("/sources") },
     { href: "/improvement", label: "Improvement", active: path.startsWith("/improvement") },
-    { href: "/guardrail", label: "Guardrail", active: path.startsWith("/guardrail") },
+    { href: "/guardrail", label: "Cheat detection", active: path.startsWith("/guardrail") },
     { href: "/pricing", label: "Pricing", active: path.startsWith("/pricing") },
     { href: "/wallet", label: "Wallet", active: path.startsWith("/wallet") },
   ];

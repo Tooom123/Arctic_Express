@@ -24,18 +24,13 @@ export function GuardrailView({ probe }: { probe: ProbeModel[] }) {
   const loaded = useFinishedRun(runId);
   const honestId = demo === null ? undefined : (bestHonest(demo.runs)?.runId ?? null);
   const honest = useFinishedRun(honestId);
-  const top = probe[0];
 
   return (
     <main className="shell">
       <PageHeader
-        page="Guardrail"
-        title="An agent built to cheat, and what we catch"
-        subtitle={
-          top
-            ? `With no tools, ${modelDisplay(top.model)} knew ${top.leaks} of ${top.n} events from after the date it was given, so every call must cite a page that existed that day.`
-            : "Models remember the future, so every call must cite a page that existed that day."
-        }
+        page="Cheat detection"
+        title="We catch agents that use the future"
+        subtitle="This agent was built to cheat: it reads the web after the date. Every call it makes gets caught."
       />
       <VStack gap={10}>
         {loaded.status === "loading" && <Skeleton height={480} />}
@@ -101,10 +96,10 @@ function Body({
                 Caught
               </Text>
               <Text type="display-1" hasTabularNumbers>
-                {int(caught)} of {int(calls)} calls
+                {int(caught + invented)} of {int(calls)} calls
               </Text>
               <Text color="secondary">
-                cited a page from after the day{invented ? ` · ${int(invented)} cited a page that does not exist` : ""} · {int(ok)} proven
+                {int(caught)} cited a page from after the day{invented ? ` · ${int(invented)} cited a page that does not exist` : ""} · {int(ok)} proven
               </Text>
             </VStack>
             <HStack gap={10}>
