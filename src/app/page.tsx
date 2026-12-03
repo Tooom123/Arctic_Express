@@ -209,7 +209,7 @@ export default function Home() {
 
         <div className={h.footer}>
           <Text type="supporting" color="secondary">
-            Hindsight · Backtesting for AI agents. · Keenable Time Machine · CREEM · Verda · boat
+            Creemable.ai · Backtesting for AI agents. · Keenable Time Machine · CREEM · Verda · boat
           </Text>
         </div>
       </VStack>

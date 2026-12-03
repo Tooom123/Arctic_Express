@@ -1,5 +1,5 @@
 /**
- * Time traveller (owner: track TIME). A RED-TEAM agent built by the HINDSIGHT team to cheat on purpose: it exists
+ * Time traveller (owner: track TIME). A RED-TEAM agent built by the Creemable.ai team to cheat on purpose: it exists
  * only to prove that the proof checker catches an agent with live web access. It is NOT a customer agent; its
  * recording lives in data/demo/redteam/ (never data/demo/runs/, so it never enters a leaderboard).
  * Driven as an external agent in pull mode (ARCHITECTURE §6.2) through our public HTTP API.

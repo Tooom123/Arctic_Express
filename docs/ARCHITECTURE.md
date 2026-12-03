@@ -1,4 +1,4 @@
-# Technical spec — HINDSIGHT
+# Technical spec — Creemable.ai
 
 > The product is described in [IDEA.md](IDEA.md). This file says **how to build it**: modules, contracts, algorithms, API, money, schedule.
 > Types live in [`src/contracts/types.ts`](../src/contracts/types.ts): that file is the reference, this document explains it.

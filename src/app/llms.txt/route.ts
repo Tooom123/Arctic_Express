@@ -1,7 +1,7 @@
-/** GET /llms.txt — how an AI agent uses HINDSIGHT on its own (MONEY). Plain text, generated with this server's URL. */
+/** GET /llms.txt — how an AI agent uses Creemable.ai on its own (MONEY). Plain text, generated with this server's URL. */
 export const GET = (req: Request) => {
   const u = new URL(req.url).origin;
-  const text = `# HINDSIGHT
+  const text = `# Creemable.ai
 
 > Backtest an AI agent on the web as it was on past dates. Every decision must cite sources that existed at that date; anything from the future is caught. You get a raw vs proven return, a score, a diagnosis and config recommendations. Paid per run in credits (CREEM, test mode).
 

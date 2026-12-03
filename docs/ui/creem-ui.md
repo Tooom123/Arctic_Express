@@ -1,4 +1,4 @@
-# CREEM — reusable UI for HINDSIGHT
+# CREEM — reusable UI for Creemable.ai
 
 > Survey of creem.io, creem.io/pricing, docs.creem.io (Next.js SDK, customer portal, test mode, Convex, storefronts, checkout link) and the site's CSS. CREEM's design system is **inspiration** and integration only: our tool keeps **its own identity** and never poses as a CREEM product.
 
@@ -34,7 +34,7 @@
 
 **For the demo**: a QR code to a `checkout_url` (with `?theme=dark` on a dark page), and the test card `4111 1111 1111 1111` (any future date, any CVC). Other cards: `4507 9900 0000 0028` (declined), `…0010` (insufficient funds), `…0044` (wrong CVC).
 
-## 3. Site patterns to reuse in HINDSIGHT
+## 3. Site patterns to reuse in Creemable.ai
 
 - **Line-by-line price breakdown** (pricing page: "You sell $100.00 / 3.9% −$3.90 / Fixed −$0.40 / After Creem fees $95.70") → our **cost panel**: credits charged, Keenable cost, LLM cost, CREEM fees, margin.
 - **Big number + stat blocks** ("3.9% + 40¢", "Monthly fees $0") → the agent's **wallet balance** in large type, with credits spent per run in small blocks.

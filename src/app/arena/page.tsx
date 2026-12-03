@@ -7,7 +7,7 @@ import { PageHeader } from "../_components/PageHeader";
 import { ArenaView } from "./ArenaView";
 import type { SourceCard } from "./TrendSourcesBoard";
 
-export const metadata = { title: "Arena — HINDSIGHT" };
+export const metadata = { title: "Arena — Creemable.ai" };
 export const dynamic = "force-dynamic";
 
 /** Shown while the client view loads (never a blank page). */

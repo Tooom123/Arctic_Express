@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { latestFinishedSession } from "@/agents/autopilot";
 import { AutopilotView } from "./AutopilotView";
 
-export const metadata = { title: "Autopilot — HINDSIGHT" };
+export const metadata = { title: "Autopilot — Creemable.ai" };
 export const dynamic = "force-dynamic";
 
 export default async function AutopilotPage({ params }: { params: Promise<{ id: string }> }) {

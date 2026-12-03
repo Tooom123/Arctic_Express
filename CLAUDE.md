@@ -1,4 +1,4 @@
-# CLAUDE.md — Arctic Express (HINDSIGHT, working name)
+# CLAUDE.md — Arctic Express (Creemable.ai, working name)
 
 Read before any task: [docs/BENCHMARK-SOURCES.md](docs/BENCHMARK-SOURCES.md) (the core benchmark), [docs/TRACKS.md](docs/TRACKS.md) (your track), [docs/IDEA.md](docs/IDEA.md) (the product), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (spec: modules, contracts, algorithms, API, schedule), then [docs/context/context.md](docs/context/context.md) (CREEM API reference §7.1, Keenable §7.2). ZERO × PROSPECTOR is dropped: do not take inspiration from it. `docs/context/` is the earlier research (in French), for reference only.
 

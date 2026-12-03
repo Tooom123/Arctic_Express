@@ -47,7 +47,7 @@ export function Nav() {
       <TopNav
         heading={
           <TopNavHeading
-            heading="Hindsight"
+            heading="Creemable.ai"
             headingHref="/"
             logo={
               <span className="logo-mark" aria-hidden>

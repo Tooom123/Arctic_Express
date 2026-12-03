@@ -1,6 +1,6 @@
-# HINDSIGHT on Verda
+# Creemable.ai on Verda
 
-> Arctic Express Hackathon 2026 — Verda side challenge. HINDSIGHT is a training ground for prediction agents: the agent goes back in time with only the web of each day (Keenable Time Machine), we catch every call made without dated proof, and the agent improves itself by paying for its own benchmark runs (CREEM). **Every LLM call of the product runs on Verda Inference.**
+> Arctic Express Hackathon 2026 — Verda side challenge. Creemable.ai is a training ground for prediction agents: the agent goes back in time with only the web of each day (Keenable Time Machine), we catch every call made without dated proof, and the agent improves itself by paying for its own benchmark runs (CREEM). **Every LLM call of the product runs on Verda Inference.**
 
 ## Products used
 

@@ -10,7 +10,7 @@ export function openApi(serverUrl: string) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "HINDSIGHT API",
+      title: "Creemable.ai API",
       version: "1.0.0",
       description:
         "Backtest an AI agent on the web as it was on past dates, with proof checking. Pay per run in credits (CREEM). " +

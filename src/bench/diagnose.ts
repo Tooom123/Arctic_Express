@@ -3,7 +3,7 @@
  *
  * For each of the (at most 10) most costly losing decisions of a dev run:
  * 1. no valid proof (or a cheating proof) → memory_not_evidence;
- * 2. otherwise a HINDSIGHT search: an LLM that knows the real outcome writes 2 queries, we search the archive
+ * 2. otherwise a hindsight search: an LLM that knows the real outcome writes 2 queries, we search the archive
  *    as it was on day D, and the judge picks the page that best pointed to the right side. Then we look at the
  *    run's own tool-call log: never_searched / seen_not_opened / read_and_ignored. No page → unexplained
  *    ("the information did not exist on day D"), counted, not diagnosed.

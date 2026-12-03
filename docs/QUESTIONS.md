@@ -36,7 +36,7 @@
 
 ## 4. Open — team
 
-- [x] **Project choice**: HINDSIGHT, a training ground for prediction agents (decision of all 3, see [IDEA.md](IDEA.md)). ZERO × PROSPECTOR dropped.
+- [x] **Project choice**: Creemable.ai, a training ground for prediction agents (decision of all 3, see [IDEA.md](IDEA.md)). ZERO × PROSPECTOR dropped.
 - [ ] Who takes TIME and MONEY? Emile takes HARNESS + SHOW (see [TRACKS.md](TRACKS.md)).
 - [ ] **Price data source** for the asset universe (free, credited).
 - [x] Benchmark periods: default dev 2025-07-01 → 2025-09-30, holdout 2025-10-01 → 2025-11-30 (M2 may adjust).

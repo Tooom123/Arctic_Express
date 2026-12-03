@@ -3,7 +3,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { compareOptions, datasetTrendCount, demoRunId, loadSourcesView } from "../load";
 import { YearLapse } from "./YearLapse";
 
-export const metadata = { title: "Trend sources run — HINDSIGHT" };
+export const metadata = { title: "Trend sources run — Creemable.ai" };
 export const dynamic = "force-dynamic";
 
 /** /sources/<runId>: a recorded trend-sources run played as a 2024 time-lapse. /sources/demo = the demo run. */

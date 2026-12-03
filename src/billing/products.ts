@@ -22,7 +22,7 @@ export const PRODUCTS: PackDef[] = [
     envVar: "CREEM_PRODUCT_ID_CREDITS_100",
     product: {
       externalId: "hindsight-credits-100",
-      name: "HINDSIGHT — 100 credits",
+      name: "Creemable.ai — 100 credits",
       description: "100 backtest credits for your prediction agent (about 3 Mini runs).",
       priceCents: 1000,
       currency: "EUR",
@@ -35,7 +35,7 @@ export const PRODUCTS: PackDef[] = [
     envVar: "CREEM_PRODUCT_ID_CREDITS_1000",
     product: {
       externalId: "hindsight-credits-1000",
-      name: "HINDSIGHT — 1,000 credits",
+      name: "Creemable.ai — 1,000 credits",
       description: "1,000 backtest credits: Markets runs, autopilot iterations, model arena.",
       priceCents: 8000,
       currency: "EUR",
@@ -48,7 +48,7 @@ export const PRODUCTS: PackDef[] = [
     envVar: "CREEM_PRODUCT_ID_FUND_MONTHLY",
     product: {
       externalId: "hindsight-fund-monthly",
-      name: "HINDSIGHT — Fund",
+      name: "Creemable.ai — Fund",
       description: "10,000 credits every month and access to Markets Pro.",
       priceCents: 49900,
       currency: "EUR",

@@ -1,5 +1,5 @@
 /**
- * SHARED CONTRACTS — HINDSIGHT. Single source of truth between the 4 tracks
+ * SHARED CONTRACTS — Creemable.ai. Single source of truth between the 4 tracks
  * (TIME, HARNESS, MONEY, SHOW — see docs/TRACKS.md). Spec: docs/ARCHITECTURE.md.
  * Team rule: adding an optional field = OK; renaming or removing = agreement of all 3 + Discord message.
  * Dates: ISO 8601. Simulated dates (`simDate`) are days "YYYY-MM-DD"; real time (`at`) is a full timestamp.

@@ -29,7 +29,7 @@
 **Spec**: ARCHITECTURE §4 (sandbox), §8 (diagnosis, recommendations), §13.
 
 ```
-You own track TIME of HINDSIGHT. Read CLAUDE.md, docs/IDEA.md, docs/TRACKS.md, docs/ARCHITECTURE.md §4, §8, §13.
+You own track TIME of Creemable.ai. Read CLAUDE.md, docs/IDEA.md, docs/TRACKS.md, docs/ARCHITECTURE.md §4, §8, §13.
 Build, in this order:
 1. src/lib/cache: SQLite (better-sqlite3) with DEMO_MODE live/record/cached, tables listed in the file header.
 2. src/lib/keenable: search, Time Machine search/fetch/versions (POST, as_of RFC 3339 with timezone; tested
@@ -53,7 +53,7 @@ Ambition after that: speed (parallel, cached), first-seen accuracy, clear `detai
 **Spec**: ARCHITECTURE §3 (benchmarks), §5 (demo agent), §6 (orchestrator), §7 (score).
 
 ```
-You own track HARNESS of HINDSIGHT. Read CLAUDE.md, docs/IDEA.md, docs/TRACKS.md, docs/ARCHITECTURE.md §3, §5, §6, §7.
+You own track HARNESS of Creemable.ai. Read CLAUDE.md, docs/IDEA.md, docs/TRACKS.md, docs/ARCHITECTURE.md §3, §5, §6, §7.
 Build, in this order:
 1. data/benchmarks/mini and data/benchmarks/markets: benchmark.json (Benchmark type), 5 and 10 listed assets
    tied to trends, weekly closes in prices.csv from a free public source (credit it in README Credits).
@@ -79,7 +79,7 @@ Ambition after that: markets run under 3 minutes (parallel items, cache), a v2 c
 **Spec**: ARCHITECTURE §9 (money), §10 (autopilot), §11 (API and MCP).
 
 ```
-You own track MONEY of HINDSIGHT. Read CLAUDE.md, docs/IDEA.md, docs/TRACKS.md, docs/ARCHITECTURE.md §9, §10, §11.
+You own track MONEY of Creemable.ai. Read CLAUDE.md, docs/IDEA.md, docs/TRACKS.md, docs/ARCHITECTURE.md §9, §10, §11.
 CREEM test key is in .env (test-api.creem.io). Build, in this order:
 1. src/lib/creem + scripts/creem-bootstrap.ts: products (100 credits, 1,000 credits, Fund monthly), checkouts,
    customers, Customer Credits (credit, debit, reverse, balance). FIRST check that Customer Credits work with
@@ -107,7 +107,7 @@ so any agent can discover the API.
 **Spec**: ARCHITECTURE §12 (UI), §16 (boat, arena), IDEA §9 (demo script).
 
 ```
-You own track SHOW of HINDSIGHT. Read CLAUDE.md, docs/IDEA.md (§9 demo), docs/TRACKS.md, docs/ARCHITECTURE.md §12, §16.
+You own track SHOW of Creemable.ai. Read CLAUDE.md, docs/IDEA.md (§9 demo), docs/TRACKS.md, docs/ARCHITECTURE.md §12, §16.
 Part 1 — UI (build on data/demo/fixtures, switch to the live SSE stream when the API lands):
 1. Live run screen (priority 1): simulated clock, scrolling tool-call log, raw vs proven equity curves (d3 or
    SVG), red "FROM THE FUTURE" stamps on cheated decisions with the first-capture date.

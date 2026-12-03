@@ -1,4 +1,4 @@
-# HINDSIGHT production image (option A: one long-lived Node server + a persistent volume mounted at /data).
+# Creemable.ai production image (option A: one long-lived Node server + a persistent volume mounted at /data).
 # Build: docker build -t hindsight .
 # Run:   docker run -p 3000:3000 -v hindsight-data:/data --env-file .env.prod hindsight
 # State that must survive restarts (SQLite: billing, runs, cache; orchestrator run files) lives on /data.

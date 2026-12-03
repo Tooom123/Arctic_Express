@@ -64,9 +64,9 @@ writeFileSync(
     {
       recorded: true,
       ...(redTeam
-        ? { redTeam: true, purpose: "Red-team agent built by the HINDSIGHT team to cheat on purpose (not a customer agent, excluded from leaderboards)." }
+        ? { redTeam: true, purpose: "Red-team agent built by the Creemable.ai team to cheat on purpose (not a customer agent, excluded from leaderboards)." }
         : {}),
-      note: "Recorded real run (HINDSIGHT). Events rebuilt by scripts/record-from-state.ts from the persisted run state; every number comes from this run.",
+      note: "Recorded real run (Creemable.ai). Events rebuilt by scripts/record-from-state.ts from the persisted run state; every number comes from this run.",
       run: state.run,
       config: state.config ?? null,
       stats: state.stats ?? {},

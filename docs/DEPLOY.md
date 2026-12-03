@@ -1,4 +1,4 @@
-# Deploying HINDSIGHT to production (option A)
+# Deploying Creemable.ai to production (option A)
 
 **Shape:** one long-lived Node server (Next.js `next start`) with a persistent volume at `/data`.
 This is how the app is built: runs execute in the background of the server process, SSE events go through an

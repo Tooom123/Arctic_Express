@@ -1,15 +1,15 @@
-# The project — HINDSIGHT (working name)
+# The project — Creemable.ai (working name)
 
-> **Team decision (all 3 of us)**: we build HINDSIGHT. ZERO × PROSPECTOR is dropped (old version in git history, commit `2aebf6d`).
+> **Team decision (all 3 of us)**: we build Creemable.ai. ZERO × PROSPECTOR is dropped (old version in git history, commit `2aebf6d`).
 > This file **describes the project**. The technical spec is in [ARCHITECTURE.md](ARCHITECTURE.md). Open questions: [QUESTIONS.md](QUESTIONS.md).
 
 ## 1. In one sentence
 
-**HINDSIGHT measures whether your research agent finds the right places to spot a trend before everyone else, on the web exactly as it was, against a ground truth of dated early signals from past trends that exploded or faded, and shows what to fix to find them earlier.**
+**Creemable.ai measures whether your research agent finds the right places to spot a trend before everyone else, on the web exactly as it was, against a ground truth of dated early signals from past trends that exploded or faded, and shows what to fix to find them earlier.**
 
 Stage pitch:
 
-> "Funds, VCs and brands now use AI research agents to spot trends early. But nobody can tell whether their agent looks in the right places. Did it find the Reddit thread, the GitHub repo, the niche blog where the signal was born, or only the news article three months too late? HINDSIGHT replays the past with Keenable's Time Machine, scores your agent against hundreds of dated early signals of real trends, successes and flops, and shows the fixes that make it find them earlier. And because models remember the future, every source must be proven to exist on that day: the score is honest."
+> "Funds, VCs and brands now use AI research agents to spot trends early. But nobody can tell whether their agent looks in the right places. Did it find the Reddit thread, the GitHub repo, the niche blog where the signal was born, or only the news article three months too late? Creemable.ai replays the past with Keenable's Time Machine, scores your agent against hundreds of dated early signals of real trends, successes and flops, and shows the fixes that make it find them earlier. And because models remember the future, every source must be proven to exist on that day: the score is honest."
 
 ## 2. The problem
 
@@ -20,7 +20,7 @@ Stage pitch:
 
 ## 2a. What we built: a backtesting environment for research agents
 
-HINDSIGHT is an **environment** in the reinforcement-learning sense, built for research agents:
+Creemable.ai is an **environment** in the reinforcement-learning sense, built for research agents:
 - **State**: the web exactly as it was on day D (Keenable Time Machine) and a simulated clock.
 - **Actions**: search, open a page, submit an answer or a decision with its sources.
 - **Reward**: computed automatically against ground truth (60+ past trends, 1,000+ dated early places; market prices for the markets benchmarks).
@@ -29,9 +29,9 @@ HINDSIGHT is an **environment** in the reinforcement-learning sense, built for r
 
 What we claim, and what we do not: today funds use it to **evaluate and tune** their agents (manual fixes and the autopilot). We have **not** trained an agent with RL; the same environment is RL-ready, which opens a second market: **AI labs that buy environments to train agents**.
 
-Stage line: "HINDSIGHT is a backtesting environment for research agents: a time-locked web, an automatic reward against ground truth, and protection against reward hacking. Today funds use it to evaluate and tune their agents; tomorrow AI labs can use it to train them."
+Stage line: "Creemable.ai is a backtesting environment for research agents: a time-locked web, an automatic reward against ground truth, and protection against reward hacking. Today funds use it to evaluate and tune their agents; tomorrow AI labs can use it to train them."
 
-## 2b. What makes HINDSIGHT different
+## 2b. What makes Creemable.ai different
 
 1. **A ground truth of right places**: for each past trend, the dated pages and communities that carried the signal before it went mainstream, mined from the Keenable archive, judged and checked ([BENCHMARK-SOURCES.md](BENCHMARK-SOURCES.md)). Exploded **and** faded trends, so the benchmark is not survivorship-biased. It grows with every run.
 2. **A time-locked sandbox**: the agent only sees the web of day D; every source it cites is checked against capture dates (0 false accusations on 58 honest labeled cases, and on every flag of 94 real runs after the fix).

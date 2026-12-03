@@ -3,7 +3,7 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { PageHeader } from "../_components/PageHeader";
 import { ContactForm } from "./ContactForm";
 
-export const metadata = { title: "Reach out — HINDSIGHT" };
+export const metadata = { title: "Reach out — Creemable.ai" };
 
 export default function ContactPage() {
   return (

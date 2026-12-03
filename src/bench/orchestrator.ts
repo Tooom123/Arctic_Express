@@ -775,7 +775,7 @@ export function recordRun(s: RunState, dir = DEMO_RUNS_DIR()): string {
     JSON.stringify(
       {
         recorded: true,
-        note: "Recorded real run (HINDSIGHT harness). Every number below comes from this run.",
+        note: "Recorded real run (Creemable.ai harness). Every number below comes from this run.",
         run: s.run,
         config: s.config,
         stats: { ...s.stats, llmLatencyMs: undefined, llmLatencyP50: pct(s.stats.llmLatencyMs, 0.5), llmLatencyP95: pct(s.stats.llmLatencyMs, 0.95) },

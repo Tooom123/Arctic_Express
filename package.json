@@ -2,7 +2,7 @@
   "name": "arctic-express-hindsight",
   "version": "0.1.0",
   "private": true,
-  "description": "HINDSIGHT — a training ground for prediction agents: backtest on the web as it was, catch look-ahead cheating, self-improve (Keenable x CREEM x Verda). Arctic Express Hackathon 2026.",
+  "description": "Creemable.ai — a training ground for prediction agents: backtest on the web as it was, catch look-ahead cheating, self-improve (Keenable x CREEM x Verda). Arctic Express Hackathon 2026.",
   "type": "module",
   "engines": {
     "node": ">=22"

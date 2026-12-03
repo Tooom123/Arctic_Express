@@ -21,7 +21,7 @@ import { FinePrint, PageHeader } from "../_components/PageHeader";
 import { RunPrices, type PriceRow } from "./RunPrices";
 import s from "./pricing.module.css";
 
-export const metadata = { title: "Pricing — HINDSIGHT" };
+export const metadata = { title: "Pricing — Creemable.ai" };
 export const dynamic = "force-dynamic";
 
 const eur = (cents: number) => `€${(cents / 100).toLocaleString("en-US", { maximumFractionDigits: cents % 100 ? 2 : 0 })}`;
@@ -98,7 +98,7 @@ curl -X POST ${origin}/api/v1/runs \\
 
   const mcp = `{
   "mcpServers": {
-    "hindsight": {
+    "creemable": {
       "type": "http",
       "url": "${origin}/api/mcp",
       "headers": { "Authorization": "Bearer hs_…" }

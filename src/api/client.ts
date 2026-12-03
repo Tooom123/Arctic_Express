@@ -1,5 +1,5 @@
 /**
- * HINDSIGHT public API client (owner: MONEY). Used by the autopilot (which pays like any customer) and the CLI.
+ * Creemable.ai public API client (owner: MONEY). Used by the autopilot (which pays like any customer) and the CLI.
  * Any agent can copy this: it only speaks HTTP + a Bearer hs_… key.
  */
 import type { AgentConfig, AgentConfigPatch, PaymentRequired, Report, Run, RunRequest } from "@/contracts/types";

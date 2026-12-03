@@ -44,13 +44,13 @@ const runId = z.string().describe("Run id returned by start_run");
 
 export function buildMcpServer(origin: string, apiKey: string | null, keenableKey: string | null) {
   const api = apiCaller(origin, apiKey);
-  const server = new McpServer({ name: "hindsight", version: "0.1.0" });
+  const server = new McpServer({ name: "creemable", version: "0.1.0" });
   const kk: Record<string, string> = keenableKey ? { "X-Keenable-Key": keenableKey } : {};
 
   // ---- catalog and money
   server.registerTool(
     "list_benchmarks",
-    { description: "List HINDSIGHT benchmarks (past periods to replay; holdout dates hidden). Price is in credits per step × item." },
+    { description: "List Creemable.ai benchmarks (past periods to replay; holdout dates hidden). Price is in credits per step × item." },
     async () => result(await api("GET", "/benchmarks")),
   );
   server.registerTool(

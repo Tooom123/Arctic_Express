@@ -1,4 +1,4 @@
-# Keenable — reusable UI for HINDSIGHT
+# Keenable — reusable UI for Creemable.ai
 
 > Survey of keenable.ai, keenable.ai/select, keenable.ai/terms, docs.keenable.ai (search, glossary, SELECT, Time Machine, citations), a public SELECT report and the site's HTML (Framer). Keenable's design is **inspiration** only: our tool keeps **its own identity**.
 
@@ -32,7 +32,7 @@
 
 ## 2. Keenable UI we can reuse
 
-| Building block | What it is | Use in HINDSIGHT | Limits |
+| Building block | What it is | Use in Creemable.ai | Limits |
 | --- | --- | --- | --- |
 | **Citations SDK** `to_context()` / `toContext()` + `cited()` | Numbered text block `[n] Title (url) - published <date>`; `cited()` returns the URLs in the same order | Numbered sources under each decision in the report | Text only, rendering is ours; options `max_chars`, `max_snippet_chars`, `include_dates` |
 | **Search results** | `title`, `url`, `snippet`, `published_at`, `acquired_at` (`description` is deprecated and always empty) | Page cards in the live tool-call stream | Show the **capture date**, never `published_at` alone |
@@ -41,7 +41,7 @@
 | **SELECT HTML reports** | Public page `https://select.keenable.ai/r/<slug>/<id>` with question, summary, sourced table, method | Not needed for the minimal scope | Several minutes to generate |
 | Console, search widget, badge | Not found as embeddable elements | — | — |
 
-## 3. Site patterns to reuse in HINDSIGHT
+## 3. Site patterns to reuse in Creemable.ai
 
 - **Every row has its source** (`evidence := true` adds the exact quote) → every decision in the report opens on its proof page and capture date.
 - **Numbered citations** `[n]` + "Sources" list → under each decision.

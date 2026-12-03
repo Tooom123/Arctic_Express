@@ -1,5 +1,5 @@
 /**
- * /api/mcp — HINDSIGHT MCP server, streamable HTTP (MONEY, §11). Stateless: POST JSON-RPC, JSON responses.
+ * /api/mcp — Creemable.ai MCP server, streamable HTTP (MONEY, §11). Stateless: POST JSON-RPC, JSON responses.
  * Auth: Authorization: Bearer hs_… (from POST /api/v1/accounts). Optional X-Keenable-Key for external runs.
  */
 import { handleMcpRequest } from "@/mcp/server";

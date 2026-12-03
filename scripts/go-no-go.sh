@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HINDSIGHT go / no-go checks (ARCHITECTURE §3.2, §4.2). API calls only, no project code.
+# Creemable.ai go / no-go checks (ARCHITECTURE §3.2, §4.2). API calls only, no project code.
 # Usage: set -a; source .env; set +a; bash scripts/go-no-go.sh
 set -u
 K="${KEENABLE_BASE_URL:-https://api.keenable.ai}"

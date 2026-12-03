@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Hindsight — Backtesting for AI agents.",
+  title: "Creemable.ai — Backtesting for AI agents.",
   description: "We send your research agent back to the web as it was, and score whether it found where trends started, before everyone else.",
 };
 

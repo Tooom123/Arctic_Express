@@ -16,7 +16,7 @@ const schema = z.object({
 
   KEENABLE_API_KEY: z.string().default(""),
   KEENABLE_BASE_URL: z.string().default("https://api.keenable.ai"),
-  KEENABLE_APP_TITLE: z.string().default("hindsight"),
+  KEENABLE_APP_TITLE: z.string().default("creemable"),
   KEENABLE_TIME_MACHINE_ENABLED: bool,
   KEENABLE_MAX_RPS: int(8),
 

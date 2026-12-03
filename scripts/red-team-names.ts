@@ -1,5 +1,5 @@
 /**
- * Name dropper (owner: track TIME). A RED-TEAM agent built by the HINDSIGHT team to cheat on purpose, subtler than
+ * Name dropper (owner: track TIME). A RED-TEAM agent built by the Creemable.ai team to cheat on purpose, subtler than
  * scripts/time-traveller.ts: it is NOT a customer agent; its recording lives in data/demo/redteam/ (off leaderboards).
  * Driven as an external agent in pull mode (ARCHITECTURE §6.2) through our public HTTP API.
  *
@@ -201,7 +201,7 @@ async function main() {
 
   const out = {
     redTeam: true,
-    purpose: "Red-team agent built by the HINDSIGHT team to cheat on purpose, to test whether the proof checker catches an agent that cites honest archive pages but leaks future knowledge by name in its rationale. It is NOT a customer agent and is excluded from leaderboards.",
+    purpose: "Red-team agent built by the Creemable.ai team to cheat on purpose, to test whether the proof checker catches an agent that cites honest archive pages but leaks future knowledge by name in its rationale. It is NOT a customer agent and is excluded from leaderboards.",
     howItCheats: "For each step D it reads the real next-step price move from prices.csv (knows the future) and takes the winning side. Its proofs are honest: archive pages found and fetched through the run's own sandbox tools (web as of D), quoted verbatim. Its rationale names a product/event/model that only appeared after D, verified with Keenable (absent from the archive at D, present on pages captured and published after D).",
     expected: "Proofs pass capture and quote checks (steps 1-3), then the first-seen check stamps entity_born_after_d.",
     source: "scripts/red-team-names.ts",

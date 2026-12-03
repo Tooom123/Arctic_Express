@@ -1,6 +1,6 @@
 # The core benchmark — Trend Sources
 
-> **Team decision**: HINDSIGHT's headline benchmark measures whether a research agent **finds the right places to spot a trend early**. Cheating detection is no longer the headline: it is the guardrail that makes the score trustworthy (the agent must find the trend in the web of day D, not remember it).
+> **Team decision**: Creemable.ai's headline benchmark measures whether a research agent **finds the right places to spot a trend early**. Cheating detection is no longer the headline: it is the guardrail that makes the score trustworthy (the agent must find the trend in the web of day D, not remember it).
 
 ## 1. The question we answer
 

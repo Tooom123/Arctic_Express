@@ -9,7 +9,7 @@ import { FinePrint, PageHeader } from "../_components/PageHeader";
 import { loadImprovement, type BeforeAfter, type Headline, type ScaleHeadline } from "./data";
 import css from "./Improvement.module.css";
 
-export const metadata = { title: "Improvement — HINDSIGHT" };
+export const metadata = { title: "Improvement — Creemable.ai" };
 export const dynamic = "force-dynamic";
 
 const f1 = (x: number) => x.toFixed(1);

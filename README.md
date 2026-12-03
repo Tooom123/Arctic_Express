@@ -1,4 +1,4 @@
-# HINDSIGHT — Backtesting for AI agents
+# Creemable.ai — Backtesting for AI agents
 
 **We send your research agent back to the web exactly as it was, and score whether it found the places where trends started, before everyone else.**
 
@@ -160,7 +160,7 @@ flowchart LR
 - **Private benchmarks for funds** — ground truth built on a fund's own universe and themes, runs kept private.
 - **Ground truth at scale** — every year from 2019 to today, human-verified samples, and every valid early page an agent finds added back to the dataset.
 - **Memory curves per model** — when each model stops knowing the future, measured month by month.
-- **Agents selling to agents** — HINDSIGHT listed where AI agents buy services, so an agent that made money can spend part of it to find out what it did wrong and get better.
+- **Agents selling to agents** — Creemable.ai listed where AI agents buy services, so an agent that made money can spend part of it to find out what it did wrong and get better.
 
 ## Run it
 
