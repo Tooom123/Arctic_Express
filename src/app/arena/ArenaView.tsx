@@ -7,7 +7,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
 import { InfoTip } from "@astryxdesign/core/InfoTip";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
@@ -17,6 +16,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { apiFetch } from "../_lib/api";
 import type { BoardRow } from "../sources/load";
+import { FinePrint, PageHeader } from "../_components/PageHeader";
 import { TrendSourcesBoard } from "./TrendSourcesBoard";
 import { agentDisplay, int, modelDisplay, pct, usd } from "../_lib/format";
 
@@ -104,21 +104,17 @@ export function ArenaView({ sources = [] }: { sources?: BoardRow[] }) {
 
   return (
     <main className="shell">
-      <VStack gap={8}>
-        <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
-          <VStack gap={1}>
-            <Text type="supporting" color="secondary">
-              Same period, same rules, ranked by score.
-            </Text>
-            <Heading level={1}>Arena</Heading>
-            <Text color="secondary">
-              {isSources
-                ? "Each version of the research agent, ranked by how well it found the places a trend was discussed before it broke."
-                : k === "holdout"
-                ? "Unseen period: months never shown to the agent while it was tuned. The honest test."
-                : "Practice period: the months agents are tuned on."}
-            </Text>
-          </VStack>
+      <PageHeader
+        page="Arena"
+        title="Every agent, ranked on the same test"
+        subtitle={
+          isSources
+            ? "Each version of the research agent, ranked by how well it found the places a trend was discussed before it broke."
+            : k === "holdout"
+              ? "Unseen period: months never shown to the agent while it was tuned. The honest test."
+              : "Practice period: the months agents are tuned on."
+        }
+        actions={
           <HStack gap={3} wrap="wrap">
             <SegmentedControl label="Benchmark" value={b} onChange={(v) => set("b", v)}>
               {BENCHES.map((x) => (
@@ -133,8 +129,9 @@ export function ArenaView({ sources = [] }: { sources?: BoardRow[] }) {
               </SegmentedControl>
             )}
           </HStack>
-        </HStack>
-
+        }
+      />
+      <VStack gap={10}>
         {isSources && <TrendSourcesBoard rows={sources} />}
 
         {!isSources && state.status === "loading" && (
@@ -272,14 +269,25 @@ export function ArenaView({ sources = [] }: { sources?: BoardRow[] }) {
                 />
               }
             />
-            {rows.length > 0 && (
-              <Text type="supporting" color="secondary">
-                How the score is computed: <span className="mono">{state.board.formula}</span>
-              </Text>
-            )}
           </VStack>
         )}
       </VStack>
+
+      <FinePrint>
+        <p>Every agent on a board runs on the same benchmark, the same period and the same rules, and is ranked by score.</p>
+        {isSources ? (
+          <p>Same trends for every version, each question asked on the web as it was that day.</p>
+        ) : (
+          <>
+            <p>The practice period is the months agents are tuned on; the unseen period is months never shown to the agent while it was tuned.</p>
+            {state.status === "ok" && rows.length > 0 ? (
+              <p>
+                How the score is computed: <span className="mono">{state.board.formula}</span>
+              </p>
+            ) : null}
+          </>
+        )}
+      </FinePrint>
     </main>
   );
 }

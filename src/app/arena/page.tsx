@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { Heading } from "@astryxdesign/core/Heading";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { VStack } from "@astryxdesign/core/VStack";
 import { sourcesBoard } from "../sources/load";
+import { PageHeader } from "../_components/PageHeader";
 import { ArenaView } from "./ArenaView";
 
 export const metadata = { title: "Arena — HINDSIGHT" };
@@ -12,13 +12,11 @@ export const dynamic = "force-dynamic";
 function Loading() {
   return (
     <main className="shell">
-      <VStack gap={8}>
-        <Heading level={1}>Arena</Heading>
-        <VStack gap={3} aria-busy="true">
-          {Array.from({ length: 5 }, (_, i) => (
-            <Skeleton key={i} height={40} index={i} />
-          ))}
-        </VStack>
+      <PageHeader page="Arena" title="Every agent, ranked on the same test" />
+      <VStack gap={3} aria-busy="true">
+        {Array.from({ length: 5 }, (_, i) => (
+          <Skeleton key={i} height={40} index={i} />
+        ))}
       </VStack>
     </main>
   );

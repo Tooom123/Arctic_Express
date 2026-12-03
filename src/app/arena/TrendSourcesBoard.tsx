@@ -125,9 +125,6 @@ export function TrendSourcesBoard({ rows }: { rows: BoardRow[] }) {
           },
         ]}
       />
-      <Text type="supporting" color="secondary">
-        Same trends for every version, each question asked on the web as it was that day.
-      </Text>
     </VStack>
   );
 }
