@@ -6,12 +6,11 @@
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
-import { Heading } from "@astryxdesign/core/Heading";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Slider } from "@astryxdesign/core/Slider";
 import { Text } from "@astryxdesign/core/Text";
-import { Tooltip } from "@astryxdesign/core/Tooltip";
+import { FinePrint, PageHeader } from "../../_components/PageHeader";
 import { modelDisplay } from "../../_lib/format";
 import type { CompareOption, PlaceState, SourcesView, ViewRow } from "../load";
 import css from "./YearLapse.module.css";
@@ -111,57 +110,17 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
   const trendCount = new Set(view.rows.map((r) => r.trendId)).size;
   const scope = view.kind === "year" ? "2024 in monthly steps" : view.split ? (SPLIT[view.split] ?? view.split) : null;
 
+  const cited = view.rows.reduce((a, r) => a + r.cited, 0);
+  const valid = view.rows.reduce((a, r) => a + r.validCited, 0);
+
   return (
-    <main className="shell">
-      <header className={css.head}>
-        <div className={css.title}>
-          <Text type="supporting" color="secondary">
-            Trend sources · recorded run <span className="mono">{view.runId}</span>
-          </Text>
-          <Heading level={1}>
-            Our research agent, sent back to {monthsWith.length === 1 ? "one month" : `${monthsWith.length} months`} of {YEAR}, searching for where {trendCount} trend{trendCount === 1 ? "" : "s"} started.
-          </Heading>
-          <Text color="secondary">
-            Each question is asked on the web as it was that day. It scores well when the agent finds the early pages that discussed the trend before it went mainstream.
-          </Text>
-          <Text type="supporting" color="secondary">
-            {[runLabel, scope, `${s.questions} questions`].filter(Boolean).join(" · ")}
-          </Text>
-          {totalTrends ? (
-            <Text type="supporting" color="secondary">
-              <span className="num">
-                {view.rows.length} of {totalTrends}
-              </span>{" "}
-              trends in the dataset are in this run.
-            </Text>
-          ) : null}
-          {view.change ? (
-            <Text type="supporting" color="secondary">
-              Method: {view.change}
-            </Text>
-          ) : null}
-        </div>
-        <dl className={css.stats}>
-          <Stat
-            label="Source score"
-            tip="0 to 100. 40% earliness-weighted recall of the right places (seen, opened, cited), 30% precision, 30% lead time. Mean over the questions."
-            value={s.sourceScore != null ? fmt1(s.sourceScore) : "—"}
-            unit="/ 100"
-          />
-          <Stat
-            label="Median lead time"
-            tip="Days between the earliest valid source the agent cited and the day the trend went mainstream (M). Median over the questions with a valid citation."
-            value={s.leadDaysMedian != null ? String(s.leadDaysMedian) : "—"}
-            unit="days before mainstream"
-          />
-          <Stat
-            label="Precision"
-            tip="Valid cited sources / cited sources. Valid = a right place of the dataset, or a page dated before the question that the judge found on topic. A source the agent never saw counts as invented."
-            value={s.precision != null ? String(Math.round(s.precision * 100)) : "—"}
-            unit="% of cited sources were valid"
-          />
-        </dl>
-      </header>
+    <main className={`shell ${css.page}`}>
+      <PageHeader page="Run" title={<>Our agent in {YEAR}, finding where {trendCount} trend{trendCount === 1 ? "" : "s"} began</>} />
+      <dl className={css.stats}>
+        <Stat label="Source score" value={s.sourceScore != null ? fmt1(s.sourceScore) : "—"} unit="out of 100" />
+        <Stat label="Days ahead" value={s.leadDaysMedian != null ? String(s.leadDaysMedian) : "—"} unit="median, before mainstream" />
+        <Stat label="Valid sources" value={String(valid)} unit={`of ${cited} cited`} />
+      </dl>
 
       <section className={`aura ${css.stage}`} aria-label="2024 time-lapse">
         <div className={`glass ${css.panel}`}>
@@ -194,9 +153,6 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
             </HStack>
           </div>
 
-          <Text type="supporting" color="secondary">
-            One chip per question, in the month it was asked. The bar and number are its source score out of 100. Click a month to see its questions.
-          </Text>
           <MonthGrid timed={timed} clock={clock} phaseOf={phaseOf} focus={focus} onFocus={setSelected} />
           <div className={css.scrub}>
             <Slider
@@ -222,8 +178,8 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
               <Text weight="semibold">
                 {MONTHS_LONG[focus]} {YEAR} · {focusRows.length} question{focusRows.length === 1 ? "" : "s"}
               </Text>
+              <Legend />
             </div>
-            <Legend />
             <ol className={css.rows}>
               {focusRows.map((t) => (
                 <TrendRow key={`${t.row.trendId}-${t.row.d}`} row={t.row} p={phaseOf(t)} />
@@ -233,11 +189,35 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
         </div>
       </section>
 
-      {view.diagnosis ? (
-        <p className={css.diagnosis}>
-          <Text>{view.diagnosis}</Text>
-        </p>
-      ) : null}
+      <FinePrint>
+        <Text color="secondary">
+          Each question is asked on the web as it was that day. It scores well when the agent finds the early pages that discussed the trend before it went mainstream.
+        </Text>
+        <Text color="secondary">
+          Source score: 0 to 100, mean over the questions. 40% earliness-weighted recall of the right places (seen, opened, cited), 30% precision, 30% lead time.
+        </Text>
+        <Text color="secondary">
+          Days ahead: days between the earliest valid source the agent cited and the day the trend went mainstream (M), median over the questions with a valid citation.
+        </Text>
+        <Text color="secondary">
+          Valid sources: cited sources that are a right place of the dataset, or a page dated before the question that the judge found on topic.
+          {s.precision != null ? ` ${Math.round(s.precision * 100)}% of cited sources were valid.` : ""} A source the agent never saw counts as invented
+          {s.invented != null ? ` (${s.invented} in this run)` : ""}.
+        </Text>
+        <Text color="secondary">
+          Month grid: one chip per question, in the month it was asked; the bar and number are its source score. Click a month to see its questions.
+        </Text>
+        <Text color="secondary">
+          Each row is one trend; every mark on its line is an early page that discussed it, placed by date. Besides cited, opened and missed, a half-filled dot means the agent only reached another page of the same site; the
+          dashed line is the day the question was asked, and M the day the trend went mainstream.
+        </Text>
+        {view.diagnosis ? <Text color="secondary">{view.diagnosis}</Text> : null}
+        <Text type="supporting" color="secondary">
+          Recorded run <span className="mono">{view.runId}</span>
+          {[runLabel, scope, `${s.questions} questions`, totalTrends ? `${view.rows.length} of ${totalTrends} trends in the dataset` : null].filter(Boolean).map((x) => ` · ${x}`)}
+          {view.change ? ` · Method: ${view.change}` : ""}
+        </Text>
+      </FinePrint>
     </main>
   );
 }
@@ -309,57 +289,33 @@ function MonthGrid({ timed, clock, phaseOf, focus, onFocus }: { timed: Timed[]; 
   );
 }
 
-/** Plain-words key for the rows below: what each mark on a trend's line means. */
+/** Three-dot key for the rows: what the agent did with each early page. The rest is in the fine print. */
 function Legend() {
   const dots: [string, string][] = [
-    ["cited", "found and cited by the agent"],
-    ["opened", "found: opened, not cited"],
-    ["domain", "same site only"],
+    ["cited", "found and cited"],
+    ["opened", "opened, not cited"],
     ["missed", "missed"],
   ];
   return (
-    <div className={css.legend} aria-label="Legend">
-      <Text type="supporting" color="secondary">
-        Each row is one trend. Every mark on its line is an early page that discussed it, placed by date:
-      </Text>
-      <ul className={css.legendList}>
-        {dots.map(([k, label]) => (
-          <li key={k} className={css.legendItem}>
-            <span className={css.legendGlyph} aria-hidden>
-              <span className={`${css.dot} ${css[k]}`} />
-            </span>
-            {label}
-          </li>
-        ))}
-        <li className={css.legendItem}>
+    <ul className={css.legendList} aria-label="Legend">
+      {dots.map(([k, label]) => (
+        <li key={k} className={css.legendItem}>
           <span className={css.legendGlyph} aria-hidden>
-            <span className={css.keyAsked} />
+            <span className={`${css.dot} ${css[k]}`} />
           </span>
-          day the question was asked
+          {label}
         </li>
-        <li className={css.legendItem}>
-          <span className={css.legendGlyph} aria-hidden>
-            <span className={css.keyMainstream} />
-          </span>
-          M = the day the trend went mainstream
-        </li>
-      </ul>
-    </div>
+      ))}
+    </ul>
   );
 }
 
 const fmt1 = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
 
-function Stat({ label, tip, value, unit }: { label: string; tip: string; value: string; unit: string }) {
+function Stat({ label, value, unit }: { label: string; value: string; unit: string }) {
   return (
     <div className={css.stat}>
-      <dt>
-        <Tooltip content={tip} placement="below">
-          <span className={css.statLabel} tabIndex={0}>
-            {label}
-          </span>
-        </Tooltip>
-      </dt>
+      <dt className={css.statLabel}>{label}</dt>
       <dd>
         <span className={`num ${css.statValue}`}>{value}</span>
         <span className={css.statUnit}>{unit}</span>

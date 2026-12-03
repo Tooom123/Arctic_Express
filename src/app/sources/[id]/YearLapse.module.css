@@ -1,29 +1,15 @@
 /* Year time-lapse of a trend-sources run (owner: SHOW). */
 
-.head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px;
-  align-items: end;
-  margin-bottom: 28px;
-}
-
-.title {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 720px;
-}
-
-.title h1 {
-  font-size: 34px;
-  line-height: 1.15;
+/* one title line: let it use the page width */
+.page :global(.page-head-text) {
+  max-width: none;
 }
 
 .stats {
   display: flex;
-  gap: 36px;
-  margin: 0;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin: 20px 0 28px;
 }
 
 .stat {
@@ -40,10 +26,9 @@
 }
 
 .statLabel {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-  border-bottom: 1px dashed var(--color-border);
-  cursor: help;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
 .statValue {
@@ -57,7 +42,6 @@
 .statUnit {
   font-size: 13px;
   color: var(--color-text-secondary);
-  max-width: 150px;
 }
 
 .stage {
@@ -197,8 +181,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 22px;
-  padding: 0 5px;
+  min-height: 22px;
+  padding: 3px 5px 4px;
   border-radius: 5px;
   font-size: 13px;
   color: var(--color-text-primary);
@@ -237,13 +221,19 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
 }
 
 .chipScore {
   position: relative;
+  align-self: flex-start;
+  font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -291,19 +281,13 @@
   flex-wrap: wrap;
 }
 
-.legend {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .legendList {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 6px 18px;
   font-size: 13px;
   color: var(--color-text-primary);
 }
@@ -320,17 +304,6 @@
   justify-content: center;
   width: 14px;
   height: 16px;
-}
-
-.keyAsked {
-  height: 16px;
-  border-left: 1.5px dashed var(--color-text-primary);
-}
-
-.keyMainstream {
-  width: 2px;
-  height: 16px;
-  background: var(--color-text-primary);
 }
 
 .rows {
@@ -510,18 +483,9 @@
   color: var(--color-text-secondary);
 }
 
-.diagnosis {
-  margin: 24px 0 0;
-  max-width: 820px;
-}
-
 @media (max-width: 900px) {
-  .head {
-    grid-template-columns: 1fr;
-  }
   .stats {
-    flex-wrap: wrap;
-    gap: 20px;
+    gap: 24px;
   }
   .row {
     grid-template-columns: 130px minmax(0, 1fr) 60px 44px;
