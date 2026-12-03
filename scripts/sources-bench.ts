@@ -108,6 +108,7 @@ interface RunFile {
   startedAt: string;
   wallMs: number;
   questions: QuestionRun[];
+  partial?: { done: number; planned: number }; // scale run stopped before the end (checkpoint)
   summary: { questions: number; sourceScore: number; weightedRecall: number; precision: number; leadDaysMedian: number | null; invented: number; costUsd: number; llmCalls: number; errors: number };
 }
 
@@ -115,14 +116,10 @@ async function playRun(v: Version, trends: Trend[], places: Place[], lineage: Ru
   const t0 = Date.now();
   const runId = `src_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}_${randomBytes(4).toString("hex")}`;
   const questions: QuestionRun[] = [];
-  // 4 questions at a time: keeps the shared Verda quota fair
-  for (let i = 0; i < trends.length; i += conc) {
-    questions.push(...(await Promise.all(trends.slice(i, i + conc).map((t) => askQuestion(v, t, places, atOf?.(t))))));
-    if (split === "scale") console.log(`    v${v.version} scale ${questions.length}/${trends.length}`);
-  }
+  const build = (): RunFile => {
   const mean = (xs: number[]) => xs.reduce((s, x) => s + x, 0) / Math.max(1, xs.length);
   const leads = questions.map((q) => q.score.leadDays).filter((x): x is number => x != null).sort((x, y) => x - y);
-  const r: RunFile = {
+  return {
     runId,
     version: v.version,
     lineage,
@@ -143,8 +140,19 @@ async function playRun(v: Version, trends: Trend[], places: Place[], lineage: Ru
       llmCalls: questions.reduce((s, q) => s + q.llmCalls, 0),
       errors: questions.filter((q) => q.error).length,
     },
+    ...(questions.length < trends.length ? { partial: { done: questions.length, planned: trends.length } } : {}),
+  };
   };
   mkdirSync(RUNS, { recursive: true });
+  // scale runs are checkpointed after every batch (a stopped run keeps what it answered: an unbiased prefix of a fixed shuffle)
+  for (let i = 0; i < trends.length; i += conc) {
+    questions.push(...(await Promise.all(trends.slice(i, i + conc).map((t) => askQuestion(v, t, places, atOf?.(t))))));
+    if (split === "scale") {
+      console.log(`    v${v.version} scale ${questions.length}/${trends.length}`);
+      writeFileSync(join(RUNS, `${runId}.json`), JSON.stringify(build(), null, 1) + "\n");
+    }
+  }
+  const r = build();
   writeFileSync(join(RUNS, `${runId}.json`), JSON.stringify(r, null, 1) + "\n");
   // valid citations outside the dataset are added to it (with their origin)
   const add = questions.flatMap((q) => q.score.newValid.map((url) => ({ trendId: q.trendId, url, origin: `agent:${runId}`, citedAsOf: q.d })));
@@ -190,7 +198,13 @@ function scaleSet() {
     const m = t.mainstreamDate ?? (t as unknown as { referenceDate: string }).referenceDate;
     return { m, d: addDays(m, -LEAD_DAYS) };
   };
-  const set = trends.filter((t) => !design.has(t.id) && places.some((p) => p.trendId === t.id && p.capturedAt < `${at(t).d}T00:00:00Z`));
+  const hash = (id: string) => {
+    let h = 2166136261;
+    for (const c of `scale:${id}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return h >>> 0;
+  };
+  // fixed pseudo-random order: any prefix is an unbiased sample (the run may stop at the hard end)
+  const set = trends.filter((t) => !design.has(t.id) && places.some((p) => p.trendId === t.id && p.capturedAt < `${at(t).d}T00:00:00Z`)).sort((x, y) => hash(x.id) - hash(y.id));
   return { set, places, at };
 }
 
@@ -309,6 +323,7 @@ function scaleBlock() {
       costUsd: r.summary.costUsd,
       llmCalls: r.summary.llmCalls,
       wallMin: r2(r.wallMs / 60000),
+      ...(r.partial ? { partial: `stopped at the hard end after ${r.partial.done} of ${r.partial.planned} trends (fixed shuffled order: an unbiased sample)` } : {}),
     };
   });
   const base = latest.get(1);
