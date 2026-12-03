@@ -1,61 +1,187 @@
-/**
- * Keenable client (owner: track TIME). The ONLY place that calls the Keenable API.
- * Must provide: retries on 429 (Retry-After) and 5xx (backoff), KEENABLE_MAX_RPS limit, SQLite cache keyed by
- * (endpoint, params), cost read from `usage`, DEMO_MODE cached/record.
- * Every function takes an optional `apiKey`: an external agent's own key (X-Keenable-Key, see ARCHITECTURE §4.3),
- * never stored or logged. Default = KEENABLE_API_KEY (our demo agent, proof checks, benchmark building only).
- * Ref: docs/context/context.md §7.2. Pitfalls: fetch via POST (GET is deprecated); as_of in RFC 3339 WITH timezone;
- * not_captured is billed; Time Machine returns 403 "time_machine_not_enabled" until enabled for the org.
- */
-import type { SandboxPage } from "@/contracts/types";
+﻿import { createHash } from "node:crypto";
+import { setTimeout as sleep } from "node:timers/promises";
+import { z } from "zod";
+import type { SandboxPage } from "../../contracts/types";
+import { config } from "../config";
+import { cached } from "../cache";
 
 export interface KeenableUsage {
   credits: number;
   usd: number;
 }
-
 export interface SearchParams {
   query: string;
-  maxResults?: number; // 1-50 (the sandbox caps the agent at 10)
-  acquiredBefore?: string; // fallback mode: pages already captured at D
+  maxResults?: number;
+  acquiredBefore?: string;
   acquiredAfter?: string;
   publishedBefore?: string;
   publishedAfter?: string;
   apiKey?: string;
 }
-
-/** POST /v1/search. Used in fallback mode and for benchmark building. */
-export async function search(_p: SearchParams): Promise<{ results: SandboxPage[]; usage: KeenableUsage }> {
-  throw new Error("TODO(TIME): POST /v1/search");
+const row = z.object({
+  url: z.string().url(),
+  title: z.string().nullish(),
+  snippet: z.string().nullish(),
+  acquired_at: z.string().nullish(),
+  published_at: z.string().nullish(),
+  content: z.string().nullish(),
+  status: z.string().optional(),
+});
+const resultSet = z.object({ results: z.array(row) });
+function page(r: z.infer<typeof row>): SandboxPage {
+  return {
+    url: r.url,
+    title: r.title ?? "",
+    snippet: r.snippet ?? "",
+    capturedAt: r.acquired_at ?? null,
+    publishedAt: r.published_at ?? null,
+    ...(r.content ? { content: r.content } : {}),
+  };
 }
-
-/** POST /v1/fetch (≤ 20 urls). Live web: NEVER exposed to an agent under test (it would leak the future). */
-export async function fetchLive(
-  _urls: string[],
-  _opts?: { prompt?: string; apiKey?: string },
-): Promise<{ pages: SandboxPage[]; usage: KeenableUsage }> {
-  throw new Error("TODO(TIME): POST /v1/fetch");
+export class ProviderError extends Error {
+  constructor(public status: number) {
+    super("Keenable HTTP " + status);
+  }
 }
-
-/** Time Machine search: POST /v1/time-machine/search { query, as_of, max_results } (tested). */
-export async function timeMachineSearch(
-  _query: string,
-  _asOf: string,
-  _opts?: { maxResults?: number; apiKey?: string },
-): Promise<{ results: SandboxPage[]; usage: KeenableUsage }> {
-  throw new Error("TODO(TIME): POST /v1/time-machine/search");
+let nextSlot = 0;
+async function request(path: string, body: object, apiKey?: string) {
+  const credential = apiKey ?? config.KEENABLE_API_KEY;
+  if (!credential) throw new Error("Missing Keenable credential");
+  const key = createHash("sha256")
+    .update(JSON.stringify([config.KEENABLE_BASE_URL, path, body, credential]))
+    .digest("hex");
+  let paid = false;
+  const data = await cached(key, async (): Promise<unknown> => {
+    for (let attempt = 0; ; attempt++) {
+      const slot = Math.max(Date.now(), nextSlot);
+      nextSlot = slot + Math.ceil(1000 / Math.max(1, config.KEENABLE_MAX_RPS));
+      await sleep(Math.max(0, slot - Date.now()));
+      const r = await fetch(new URL("/v1/" + path, config.KEENABLE_BASE_URL), {
+        method: "POST",
+        headers: {
+          "X-API-Key": credential,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(25000),
+        redirect: "error",
+      });
+      if (r.ok) {
+        paid = true;
+        return r.json();
+      }
+      if (attempt >= 2 || (r.status !== 429 && r.status < 500))
+        throw new ProviderError(r.status);
+      const retry = r.headers.get("retry-after");
+      const wait = retry
+        ? /^\d+(\.\d+)?$/.test(retry)
+          ? Number(retry) * 1000
+          : Date.parse(retry) - Date.now()
+        : 0;
+      if (wait > 30000) throw new ProviderError(r.status);
+      await sleep(Math.max(250 * 2 ** attempt, wait || 0));
+    }
+  });
+  const usageSchema = z.object({
+    usage: z.union([
+      z
+        .object({
+          total: z.object({ amount: z.coerce.number().nonnegative() }),
+        })
+        .transform((u) => u.total.amount),
+      z
+        .object({ cost: z.object({ amount: z.coerce.number().nonnegative() }) })
+        .transform((u) => u.cost.amount),
+    ]),
+  });
+  const usd = paid ? usageSchema.parse(data).usage : 0;
+  return { data, usage: { usd, credits: usd / 0.004 } };
 }
-
-/** Time Machine fetch: POST /v1/time-machine/fetch { urls, as_of } (tested). status "not_captured" = no capture before asOf. */
+async function pages(path: string, body: object, key?: string) {
+  const { data, usage } = await request(path, body, key);
+  return { results: resultSet.parse(data).results.map(page), usage };
+}
+export function search(p: SearchParams) {
+  return pages(
+    "search",
+    {
+      query: p.query,
+      max_results: p.maxResults,
+      acquired_before: p.acquiredBefore,
+      acquired_after: p.acquiredAfter,
+      published_before: p.publishedBefore,
+      published_after: p.publishedAfter,
+      disable_cards: true,
+    },
+    p.apiKey,
+  );
+}
+type Options = { maxResults?: number; apiKey?: string };
+export function timeMachineSearch(
+  query: string,
+  asOf: string,
+  opts: Options = {},
+) {
+  z.iso.datetime({ offset: true }).parse(asOf);
+  z.number().int().min(1).max(50).parse(opts.maxResults ?? 10);
+  return pages(
+    "time-machine/search",
+    { query, as_of: asOf, max_results: opts.maxResults },
+    opts.apiKey,
+  );
+}
 export async function timeMachineFetch(
-  _urls: string[],
-  _asOf: string,
-  _opts?: { apiKey?: string },
-): Promise<{ results: { url: string; status: "ok" | "not_captured"; page?: SandboxPage }[]; usage: KeenableUsage }> {
-  throw new Error("TODO(TIME): POST /v1/time-machine/fetch");
+  urls: string[],
+  asOf: string,
+  opts: Options = {},
+) {
+  z.iso.datetime({ offset: true }).parse(asOf);
+  z.array(z.string().url()).min(1).max(20).parse(urls);
+  const { data, usage } = await request(
+    "time-machine/fetch",
+    { urls, as_of: asOf },
+    opts.apiKey,
+  );
+  return {
+    results: resultSet.parse(data).results.map((r) => {
+      if (r.status === "ok")
+        return { url: r.url, status: "ok" as const, page: page(r) };
+      if (r.status === "not_captured")
+        return { url: r.url, status: "not_captured" as const };
+      throw new Error("Unexpected archive fetch status");
+    }),
+    usage,
+  };
 }
-
-/** Time Machine versions of a URL (free). */
-export async function timeMachineVersions(_url: string, _from?: string): Promise<{ versions: string[] }> {
-  throw new Error("TODO(TIME): POST /v1/time-machine/versions");
+export async function timeMachineVersions(
+  url: string,
+  from?: string,
+  opts: Options = {},
+) {
+  const { data } = await request(
+    "time-machine/versions",
+    { url, from },
+    opts.apiKey,
+  );
+  return {
+    versions: z
+      .object({ versions: z.array(z.object({ acquired_at: z.string() })) })
+      .parse(data)
+      .versions.map((v) => v.acquired_at),
+  };
+}
+export async function fetchLive(
+  urls: string[],
+  opts: { prompt?: string; apiKey?: string } = {},
+) {
+  const { data, usage } = await request(
+    "fetch",
+    { urls, ...(opts.prompt ? { content: { prompt: opts.prompt } } : {}) },
+    opts.apiKey,
+  );
+  const rows = resultSet.safeParse(data);
+  return {
+    pages: rows.success ? rows.data.results.map(page) : [page(row.parse(data))],
+    usage,
+  };
 }

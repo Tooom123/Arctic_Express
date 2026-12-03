@@ -1,10 +1,62 @@
-/**
- * SQLite (better-sqlite3), owner: track TIME. DATABASE_PATH.
- * HTTP cache keyed by hash(endpoint + params + simulated date). DEMO_MODE:
- *   live   → real call, no write; record → real call + write; cached → read only (miss = error).
- * Tables: http_cache, accounts, agent_configs, runs, tool_calls, decisions, proof_checks, reports,
- *         autopilot_sessions, webhook_events (dedup by CREEM event id), first_seen (entity → first capture).
- */
-export async function cached<T>(_key: string, _fn: () => Promise<T>): Promise<T> {
-  throw new Error("TODO(TIME)");
+﻿import Database from "better-sqlite3";
+import { mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+import { config } from "../config";
+
+let connection: Database.Database | undefined;
+export function database() {
+  if (connection) return connection;
+  mkdirSync(dirname(config.DATABASE_PATH), { recursive: true });
+  const db = new Database(config.DATABASE_PATH);
+  db.pragma("journal_mode = WAL");
+  db.pragma("busy_timeout = 5000");
+  for (const table of [
+    "http_cache",
+    "accounts",
+    "agent_configs",
+    "runs",
+    "tool_calls",
+    "decisions",
+    "proof_checks",
+    "reports",
+    "autopilot_sessions",
+    "webhook_events",
+    "first_seen",
+  ]) {
+    db.exec(
+      `CREATE TABLE IF NOT EXISTS ${table} (id TEXT PRIMARY KEY, payload TEXT NOT NULL)`,
+    );
+  }
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS evidence(run TEXT, day TEXT, url TEXT, payload TEXT NOT NULL, PRIMARY KEY(run,day,url))",
+  );
+  db.exec(
+    "CREATE UNIQUE INDEX IF NOT EXISTS one_decision ON decisions(json_extract(payload,'$.runId'),json_extract(payload,'$.simDate'),json_extract(payload,'$.itemId'))",
+  );
+  connection = db;
+  return db;
+}
+
+const pending = new Map<string, Promise<unknown>>();
+export async function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  if (config.DEMO_MODE === "live") return fn();
+  const db = database();
+  const row = db
+    .prepare("SELECT payload FROM http_cache WHERE id=?")
+    .get(key) as { payload: string } | undefined;
+  if (row) return JSON.parse(row.payload) as T;
+  if (config.DEMO_MODE === "cached") throw new Error("offline_cache_miss");
+  const existing = pending.get(key);
+  if (existing) return existing as Promise<T>;
+  const request = fn()
+    .then((value) => {
+      db.prepare("INSERT OR REPLACE INTO http_cache VALUES (?,?)").run(
+        key,
+        JSON.stringify(value),
+      );
+      return value;
+    })
+    .finally(() => pending.delete(key));
+  pending.set(key, request);
+  return request;
 }
