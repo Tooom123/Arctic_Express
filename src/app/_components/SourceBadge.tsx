@@ -9,6 +9,18 @@ export function SourceBadge({ source, what }: { source: DataSource; what?: strin
         <span className="dot pulse" /> LIVE API
       </span>
     );
+  if (source === "recorded")
+    return (
+      <span className="live-badge" title="A real run recorded by the HINDSIGHT harness (data/demo/runs), replayed event by event. Nothing generated.">
+        ● RECORDED RUN
+      </span>
+    );
+  if (source === "replay")
+    return (
+      <span className="live-badge" title="A finished run of this API, replayed from its real event log.">
+        ● REAL RUN · REPLAY
+      </span>
+    );
   if (source === "live-sample")
     return (
       <span className="sample-badge" title="Served by the API, but by its placeholder runner: not a recorded run yet.">

@@ -1,6 +1,7 @@
 /** Home = benchmark catalog (owner: track SHOW). Screens: ARCHITECTURE §12. */
 import Link from "next/link";
 import { Catalog } from "./_components/Catalog";
+import { RecordedRuns } from "./_components/RecordedRuns";
 
 export default function Home() {
   return (
@@ -19,7 +20,7 @@ export default function Home() {
           </p>
           <div className="row wrap">
             <Link className="btn primary" href="/runs/demo">
-              Watch a live run →
+              Watch a real run →
             </Link>
             <Link className="btn" href="/autopilot/demo">
               See the autopilot
@@ -75,6 +76,8 @@ export default function Home() {
       </section>
 
       <Catalog />
+
+      <RecordedRuns />
 
       <footer className="faint" style={{ marginTop: 48, fontSize: 13 }}>
         Past web by Keenable (Time Machine) · payments by CREEM (test mode) · inference on Verda. HINDSIGHT is an

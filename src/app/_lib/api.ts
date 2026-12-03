@@ -60,6 +60,33 @@ export const getBenchmarks = () => apiFetch<Benchmark[]>("/api/v1/benchmarks");
 export const getRun = (id: string) =>
   apiFetch<{ run: Run; report?: Report | null; sample?: boolean }>(`/api/v1/runs/${encodeURIComponent(id)}`);
 
+/** Every event of a finished run (live log saved at the end, or a recorded run). */
+export const getRunEvents = (id: string) =>
+  apiFetch<{ events: { type: string; data: unknown }[] }>(`/api/v1/runs/${encodeURIComponent(id)}/events`);
+
+export interface RecordedSummary {
+  runId: string;
+  benchmarkId: string;
+  kind: string;
+  agentId: string;
+  agentLabel: string;
+  configVersion?: number;
+  model?: string;
+  llm: boolean;
+  rawReturnPct?: number;
+  provenReturnPct?: number;
+  marketReturnPct?: number;
+  score?: number;
+  cheated?: number;
+  decisions?: number;
+  toolCalls?: number;
+  wallMs?: number;
+  costUsd?: number;
+  recordedAt: string;
+}
+/** Runs recorded by the harness (real numbers) and the featured one (/runs/demo). */
+export const getDemoRuns = () => apiFetch<{ featured: string | null; runs: RecordedSummary[] }>("/api/v1/demo/runs");
+
 export const runStreamUrl = (id: string) => `/api/v1/runs/${encodeURIComponent(id)}/stream`;
 
 /** Accepts `{ session }` (current MONEY route) or a bare AutopilotSession. */

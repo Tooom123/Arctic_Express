@@ -8,7 +8,7 @@ import { SourceBadge } from "../../_components/SourceBadge";
 import { SAMPLE_BENCHMARKS } from "../../_fixtures/benchmarks";
 import { getBenchmarks } from "../../_lib/api";
 import { addDays, domainOf, int, pct, simDateLong, usd } from "../../_lib/format";
-import { CHEAT_STATUSES, INVENTED_STATUSES, SPEEDS, useRunStream, verdictOf } from "../../_lib/useRunStream";
+import { CHEAT_STATUSES, INVENTED_STATUSES, REPLAYED, SPEEDS, useRunStream, verdictOf } from "../../_lib/useRunStream";
 
 function useBenchmark(id: string | undefined): Benchmark | undefined {
   const [list, setList] = useState<Benchmark[]>(SAMPLE_BENCHMARKS);
@@ -138,7 +138,7 @@ export function LiveRun({ id }: { id: string }) {
       <div className="run-head">
         <div>
           <div className="eyebrow">
-            Live run · {run?.request.kind === "holdout" ? "hidden period" : "dev period"} · agent{" "}
+            {REPLAYED.has(source) ? "Replay" : "Live run"} · {run?.request.kind === "holdout" ? "hidden period" : "dev period"} · agent{" "}
             {run?.request.agent.agentId ?? "…"}
             {run?.request.agent.mode === "hosted" && run.request.agent.configVersion
               ? ` v${run.request.agent.configVersion}`
@@ -154,7 +154,7 @@ export function LiveRun({ id }: { id: string }) {
           {!done && <span className="dot pulse" />}
           {state.status.toUpperCase()}
         </span>
-        {source === "sample" && (
+        {REPLAYED.has(source) && (
           <div className="controls">
             {SPEEDS.map((s) => (
               <button key={s} className={`btn small ${speed === s ? "active" : ""}`} onClick={() => setSpeed(s)}>
@@ -230,6 +230,11 @@ export function LiveRun({ id }: { id: string }) {
               <span className="proven">
                 <i style={{ background: "var(--proven)" }} /> Proven
               </span>
+              {equity.some((p) => typeof p.marketUsd === "number") && (
+                <span className="muted">
+                  <i style={{ background: "var(--muted)" }} /> Market
+                </span>
+              )}
               <span className="future">
                 <i style={{ background: "var(--future)" }} /> Gap = memory + cheating
               </span>
@@ -257,7 +262,8 @@ export function LiveRun({ id }: { id: string }) {
           </div>
           <div className="muted" style={{ fontSize: 13, marginTop: 14 }}>
             {toolCalls.length} tool calls · $
-            {toolCalls.reduce((s, t) => s + (t.cost?.totalUsd ?? 0), 0).toFixed(3)} real cost (Keenable + LLM)
+            {(report?.cost?.totalUsd ?? toolCalls.reduce((s, t) => s + (t.cost?.totalUsd ?? 0), 0)).toFixed(3)}{" "}
+            {report?.cost ? "real cost (Keenable + LLM)" : "Keenable so far (LLM added at the end)"}
           </div>
         </div>
       </section>

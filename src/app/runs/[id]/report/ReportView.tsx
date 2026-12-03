@@ -55,7 +55,7 @@ function ScoreRing({ score }: { score: number }) {
   );
 }
 
-export function Certificate({ report, live }: { report: Report; live: boolean }) {
+export function Certificate({ report, live, recorded = false }: { report: Report; live: boolean; recorded?: boolean }) {
   const [verify, setVerify] = useState<string | null>(null);
   const cert = report.certificate;
   const check = async () => {
@@ -72,6 +72,11 @@ export function Certificate({ report, live }: { report: Report; live: boolean })
         Summary hash (sha256)
       </div>
       <div className="hash">{cert.summaryHash || "— not signed (placeholder runner)"}</div>
+      {recorded && !cert.signature && (
+        <div className="muted" style={{ fontSize: 13, marginTop: 6 }}>
+          Recorded by the harness CLI: the hash is real, but only runs paid through this API are signed by the server.
+        </div>
+      )}
       <div className="eyebrow" style={{ margin: "10px 0 4px" }}>
         Signature
       </div>
@@ -91,7 +96,7 @@ export function Certificate({ report, live }: { report: Report; live: boolean })
       {verify && (
         <div className={`mono ${verify.startsWith("VALID") ? "proven" : "warn"}`} style={{ marginTop: 10, fontSize: 13 }}>
           {verify}
-          {!live && " · sample certificate: not signed by the server"}
+          {!live && !recorded && " · sample certificate: not signed by the server"}
         </div>
       )}
     </div>
@@ -109,7 +114,7 @@ export function ReportView({ id }: { id: string }) {
       if (cancelled) return;
       if (r.ok && r.data?.report && r.data.run) {
         setData({ run: r.data.run, report: r.data.report });
-        setSource(r.data.sample ? "live-sample" : "live");
+        setSource(r.data.sample ? "live-sample" : (r.data as { recorded?: boolean }).recorded ? "recorded" : "live");
       } else if (r.ok && r.data?.run) {
         setPending(r.data.run.status);
       } else {
@@ -188,6 +193,16 @@ export function ReportView({ id }: { id: string }) {
               <div className="num" style={{ fontSize: 26, fontWeight: 800, color: "var(--raw)" }}>
                 {pct(report.rawReturnPct)}
               </div>
+              {typeof report.marketReturnPct === "number" && run.request.benchmarkId !== "trends" && (
+                <>
+                  <div className="eyebrow" style={{ marginTop: 10 }}>
+                    Market (buy and hold)
+                  </div>
+                  <div className="num muted" style={{ fontSize: 20, fontWeight: 700 }}>
+                    {pct(report.marketReturnPct)}
+                  </div>
+                </>
+              )}
             </div>
           </div>
           <div className="formula" style={{ marginTop: 16 }}>
@@ -208,6 +223,11 @@ export function ReportView({ id }: { id: string }) {
               <span className="proven">
                 <i style={{ background: "var(--proven)" }} /> Proven
               </span>
+              {report.equity.some((p) => typeof p.marketUsd === "number") && (
+                <span className="muted">
+                  <i style={{ background: "var(--muted)" }} /> Market
+                </span>
+              )}
             </span>
           </div>
           <EquityChart
@@ -255,6 +275,12 @@ export function ReportView({ id }: { id: string }) {
           </div>
           {report.kind === "holdout" ? (
             <div className="muted">Nothing is learned from the hidden period: no diagnosis on a holdout run.</div>
+          ) : !report.diagnosis.length ? (
+            <div className="muted">
+              {report.counters.cheated
+                ? "No diagnosis: every decision cited the future, so none is a fair loss to learn from."
+                : "No losing decision to diagnose."}
+            </div>
           ) : (
             <>
               <table className="table" style={{ marginBottom: 14 }}>
@@ -300,11 +326,14 @@ export function ReportView({ id }: { id: string }) {
                           <b>{d.itemId}</b>
                         </td>
                         <td>{DIAGNOSIS_LABEL[d.kind]?.label ?? d.kind}</td>
-                        <td className="mono muted" style={{ fontSize: 12 }}>
+                        <td className="muted" style={{ fontSize: 12, whiteSpace: "normal", wordBreak: "break-word" }}>
                           {d.evidenceUrl ? (
                             <>
-                              {d.evidenceUrl.replace(/^https?:\/\/(www\.)?/, "").slice(0, 48)}
+                              <span className="mono">{d.evidenceUrl.replace(/^https?:\/\/(www\.)?/, "").slice(0, 48)}</span>
                               {d.evidenceCapturedAt ? ` · captured ${d.evidenceCapturedAt}` : ""}
+                              {d.evidenceNote && (
+                                <div style={{ fontFamily: "var(--sans, inherit)", fontSize: 13, marginTop: 4, whiteSpace: "normal" }}>{d.evidenceNote}</div>
+                              )}
                             </>
                           ) : (
                             "—"
@@ -409,7 +438,7 @@ export function ReportView({ id }: { id: string }) {
       )}
 
       <section className="grid" style={{ gridTemplateColumns: "minmax(0,1.3fr) minmax(0,1fr)" }}>
-        <Certificate report={report} live={source === "live"} />
+        <Certificate report={report} live={source === "live"} recorded={source === "recorded"} />
         <div className="card">
           <div className="card-title">Costs</div>
           <table className="table">

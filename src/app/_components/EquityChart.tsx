@@ -46,7 +46,7 @@ function useWidth<T extends HTMLElement>() {
 
 export function EquityChart({ equity, steps, endDate, startValue, cheatsByDate = {}, height = 380, money = true }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
-  const pad = { l: 64, r: 126, t: 24, b: 34 };
+  const pad = { l: 64, r: 168, t: 24, b: 34 };
   const iw = width - pad.l - pad.r;
   const ih = height - pad.t - pad.b;
 
@@ -58,7 +58,9 @@ export function EquityChart({ equity, steps, endDate, startValue, cheatsByDate =
   // equity marks start at the first date with the starting capital; add that point if the stream has not sent it
   const needStart = !equity.length || equity[0].simDate !== domain[0];
 
-  const vals = [startValue, ...equity.flatMap((p) => [p.rawUsd, p.provenUsd])];
+  // Market reference (equal-weight buy and hold of the universe, HARNESS): only when the run carries it.
+  const hasMarket = equity.some((p) => typeof p.marketUsd === "number");
+  const vals = [startValue, ...equity.flatMap((p) => [p.rawUsd, p.provenUsd, ...(typeof p.marketUsd === "number" ? [p.marketUsd] : [])])];
   let lo = Math.min(...vals);
   let hi = Math.max(...vals);
   const span = Math.max(hi - lo, Math.abs(startValue) * 0.04, 1);
@@ -70,6 +72,9 @@ export function EquityChart({ equity, steps, endDate, startValue, cheatsByDate =
   const rawPts: [number, number][] = [...startPt, ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.rawUsd)] as [number, number])];
   const provPts: [number, number][] = [...startPt, ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.provenUsd)] as [number, number])];
   const path = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
+  const mktPts: [number, number][] = hasMarket
+    ? [...startPt, ...equity.filter((p) => typeof p.marketUsd === "number").map((p) => [xOf(idx(p.simDate)), yOf(p.marketUsd!)] as [number, number])]
+    : [];
   const gap = rawPts.length > 1 ? `${path(rawPts)}${provPts.slice().reverse().map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join("")}Z` : "";
 
   const ticks = 5;
@@ -104,6 +109,7 @@ export function EquityChart({ equity, steps, endDate, startValue, cheatsByDate =
           ) : null,
         )}
         {gap && <path className="area-gap" d={gap} />}
+        {mktPts.length > 1 && <path d={path(mktPts)} fill="none" stroke="var(--muted)" strokeWidth={1.8} strokeDasharray="1.5 5" strokeLinecap="round" opacity={0.9} />}
         <path className="line-raw" d={path(rawPts)} />
         <path className="line-proven" d={path(provPts)} />
         {equity.map((p) => {
@@ -137,12 +143,25 @@ export function EquityChart({ equity, steps, endDate, startValue, cheatsByDate =
         })}
         {last && (
           <>
-            <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.rawUsd) + 4} fill="var(--raw)">
-              RAW {fmtAxis(last.rawUsd, money, true)}
-            </text>
-            <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.provenUsd) + 4} fill="var(--proven)">
-              PROVEN {fmtAxis(last.provenUsd, money, true)}
-            </text>
+            {Math.abs(yOf(last.rawUsd) - yOf(last.provenUsd)) < 14 ? (
+              <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.provenUsd) + 4} fill="var(--proven)">
+                RAW = PROVEN {fmtAxis(last.provenUsd, money, true)}
+              </text>
+            ) : (
+              <>
+                <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.rawUsd) + 4} fill="var(--raw)">
+                  RAW {fmtAxis(last.rawUsd, money, true)}
+                </text>
+                <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.provenUsd) + 4} fill="var(--proven)">
+                  PROVEN {fmtAxis(last.provenUsd, money, true)}
+                </text>
+              </>
+            )}
+            {typeof last.marketUsd === "number" && Math.abs(yOf(last.marketUsd) - yOf(last.rawUsd)) > 12 && Math.abs(yOf(last.marketUsd) - yOf(last.provenUsd)) > 12 && (
+              <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.marketUsd) + 4} fill="var(--muted)">
+                MARKET {fmtAxis(last.marketUsd, money, true)}
+              </text>
+            )}
           </>
         )}
       </svg>

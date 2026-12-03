@@ -5,11 +5,15 @@
  */
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { Decision, EquityPoint, ProofCheck, Report, Run, RunStatus, ToolCall } from "@/contracts/types";
-import { getRun, runStreamUrl } from "./api";
+import { getRun, getRunEvents, runStreamUrl } from "./api";
 import { sampleRun, type RunEvent } from "../_fixtures/run";
 
-/** live-sample = the API answered, but its runner is a placeholder (`sample: true`). */
-export type DataSource = "loading" | "live" | "live-sample" | "sample";
+/**
+ * live = streaming a run in progress · replay = a finished run of this API, replayed from its real event log ·
+ * recorded = a run recorded by the harness (data/demo/runs), replayed · live-sample = the API's placeholder runner ·
+ * sample = generated fixture (API unreachable).
+ */
+export type DataSource = "loading" | "live" | "replay" | "recorded" | "live-sample" | "sample";
 
 export interface RunState {
   run: Run | null;
@@ -25,6 +29,9 @@ export interface RunState {
 }
 
 const EVENT_TYPES = ["tool_call", "decision", "proof_check", "equity", "status", "report", "billing"] as const;
+
+/** Sources whose screen is a timed replay (speed buttons + Replay). */
+export const REPLAYED = new Set<DataSource>(["sample", "recorded", "replay"]);
 
 const initial: RunState = {
   run: null,
@@ -134,20 +141,30 @@ export function useRunStream(runId: string) {
     let es: EventSource | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
 
+    /** Plays an event list on a timer. Long runs are compressed to ~40 s at 1× (steps still breathe). */
+    const play = (events: StreamEvent[], run: Run, done?: { run: Run; report: Report }) => {
+      dispatch({ kind: "reset", run: { ...run, status: "running", currentStep: 0, creditsCharged: 0 } });
+      const base = (ev: StreamEvent) => (ev.type === "equity" ? 650 : ev.type === "status" ? 250 : ev.type === "tool_call" ? 170 : 90);
+      const total = events.reduce((n, e) => n + base(e), 0);
+      const scale = Math.min(1, 40_000 / Math.max(1, total));
+      let i = 0;
+      const tick = () => {
+        if (cancelled) return;
+        if (i >= events.length) {
+          if (done) dispatch({ kind: "final", run: done.run, report: done.report });
+          return;
+        }
+        const ev = events[i++];
+        dispatch({ kind: "event", ev });
+        timer = setTimeout(tick, Math.max(8, base(ev) * scale) / speedRef.current);
+      };
+      timer = setTimeout(tick, 400);
+    };
+
     const startReplay = () => {
       const sample = sampleRun(runId);
       setSource("sample");
-      dispatch({ kind: "reset", run: { ...sample.run, status: "running", currentStep: 0, creditsCharged: 0 } });
-      let i = 0;
-      const tick = () => {
-        if (cancelled || i >= sample.events.length) return;
-        const ev = sample.events[i++];
-        dispatch({ kind: "event", ev });
-        // pacing: steps breathe a little, the log scrolls fast
-        const base = ev.type === "equity" ? 650 : ev.type === "status" ? 250 : ev.type === "tool_call" ? 170 : 90;
-        timer = setTimeout(tick, base / speedRef.current);
-      };
-      timer = setTimeout(tick, 400);
+      play(sample.events, sample.run);
     };
 
     (async () => {
@@ -158,8 +175,18 @@ export function useRunStream(runId: string) {
         return;
       }
       const { run, report } = r.data;
-      setSource((r.data as { sample?: boolean }).sample ? "live-sample" : "live");
+      const meta = r.data as { sample?: boolean; recorded?: boolean };
+      setSource(meta.sample ? "live-sample" : "live");
       if ((run.status === "done" || run.status === "failed") && report) {
+        // A finished run: replay its real event log (same screen as live), else show the final state.
+        const ev = await getRunEvents(runId);
+        if (cancelled) return;
+        const list = ev.ok ? ev.data.events.map((e) => toEvent(e.type, JSON.stringify(e))).filter((e): e is StreamEvent => !!e) : [];
+        if (list.length) {
+          setSource(meta.sample ? "live-sample" : meta.recorded ? "recorded" : "replay");
+          play(list, run, { run, report });
+          return;
+        }
         dispatch({ kind: "reset", run });
         dispatch({ kind: "final", run, report });
         return;
