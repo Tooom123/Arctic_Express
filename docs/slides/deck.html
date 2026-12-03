@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creemable.ai — pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0B0B0B;--muted:#5B5F57;--lime:#B8E62E;--limeD:#5E7A08;--bg:#EEEFEA}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+  .deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .slide{position:absolute;width:1920px;height:1080px;padding:110px 140px;display:none;flex-direction:column;overflow:hidden;
+    background:
+      radial-gradient(1000px 560px at 50% 112%,rgba(184,230,46,.50),transparent 65%),
+      radial-gradient(700px 420px at 100% 0%,rgba(184,230,46,.18),transparent 60%),var(--bg);transform-origin:center}
+  .slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .slide.on{display:flex}
+  .brand{position:absolute;top:44px;left:140px;font:600 22px "Geist Mono",monospace;letter-spacing:.02em}
+  .page{position:absolute;top:46px;right:140px;font:500 18px "Geist Mono",monospace;color:var(--muted)}
+  .eyebrow{font:600 26px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--limeD)}
+  h1{font-size:112px;line-height:1;margin:14px 0 0;font-weight:900;letter-spacing:-.035em}
+  h2{font-size:84px;line-height:1.02;margin:12px 0 0;font-weight:900;letter-spacing:-.03em}
+  .lead{font-size:34px;line-height:1.35;color:var(--muted);margin:26px 0 0;max-width:1350px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:auto}
+  .card{background:rgba(255,255,255,.62);border:1px solid rgba(11,11,11,.10);border-radius:28px;padding:40px 40px 44px;
+        backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 30px rgba(11,11,11,.06)}
+  .card.hl{background:rgba(232,247,186,.78);border-color:rgba(94,122,8,.35)}
+  .big{font-size:104px;font-weight:900;letter-spacing:-.04em;line-height:1}
+  .big small{font-size:46px;font-weight:800;letter-spacing:-.02em}
+  .k{font:600 20px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--limeD);margin-bottom:18px}
+  .card p{font-size:28px;line-height:1.35;margin:18px 0 0;color:#2A2D26}
+  .foot{position:absolute;left:140px;right:140px;bottom:46px;font:500 18px "Geist Mono",monospace;color:var(--muted)}
+  .center{justify-content:center}
+  .title h1{font-size:150px}
+  .arch{margin-top:18px;flex:1;display:flex;align-items:center;justify-content:center}
+  .arch img{max-width:100%;max-height:100%;border-radius:22px;box-shadow:0 18px 50px rgba(11,11,11,.12)}
+  .demo{font-size:300px;font-weight:900;letter-spacing:-.05em;line-height:1}
+  .dot{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--lime);border:6px solid var(--limeD);vertical-align:.12em;margin-left:.15em}
+</style></head>
+<body><div class="deck">
+
+<!-- 1 TITLE -->
+<section class="slide center title">
+  <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">1 / 6</div>
+  <div class="eyebrow">Does your research agent find trends where they start?</div>
+  <h1>Backtesting<br/>for AI agents.</h1>
+  <p class="lead">We send your agent back to the web exactly as it was, and score whether it found where trends started — before everyone else.</p>
+  <div class="foot">Keenable · CREEM · Verda · boat</div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">2 / 6</div>
+  <div class="eyebrow">Problem</div>
+  <h2>Funds bet money on agents<br/>whose backtests lie.</h2>
+  <div class="cards">
+    <div class="card"><div class="k">Models remember the future</div><div class="big">13<small>/19</small></div><p>future events DeepSeek already knew, with no web. A backtest measures its memory, not its skill.</p></div>
+    <div class="card hl"><div class="k">Fake gains</div><div class="big">+1,469<small>%</small></div><p>claimed by an agent that reads the future. Real, provable result: <b>0%</b>. You deploy it, you lose.</p></div>
+    <div class="card"><div class="k">Signals missed</div><div class="big">75<small>%</small></div><p>of the places where trends start are never opened by a typical research agent. It arrives late.</p></div>
+  </div>
+</section>
+
+<!-- 3 SOLUTION -->
+<section class="slide">
+  <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">3 / 6</div>
+  <div class="eyebrow">Solution</div>
+  <h2>Test it on the past. Fix it.<br/>Only proven results count.</h2>
+  <div class="cards">
+    <div class="card hl"><div class="k">Time · earlier</div><div class="big">+91<small> days</small></div><p>earlier on the first signal after our fixes — on trends the agent had never seen (1.4×, p = 0.01).</p></div>
+    <div class="card"><div class="k">Money · no fake gains</div><div class="big">260<small>/260</small></div><p>cheating calls caught, 0 false accusations. Every call needs a page that existed that day.</p></div>
+    <div class="card"><div class="k">Coverage · better research</div><div class="big">+29<small>%</small></div><p>more of the right places found on unseen trends (p &lt; 0.001). Ground truth: 317 trends, 6,600+ dated pages.</p></div>
+  </div>
+</section>
+
+<!-- 4 ARCHITECTURE -->
+<section class="slide" style="padding-top:96px">
+  <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">4 / 6</div>
+  <div class="arch"><img src="architecture.png" alt="Creemable.ai technical architecture"></div>
+</section>
+
+<!-- 5 PRICING -->
+<section class="slide">
+  <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">5 / 6</div>
+  <div class="eyebrow">Pricing</div>
+  <h2>Pay per run.<br/>Agents pay themselves.</h2>
+  <div class="cards">
+    <div class="card"><div class="k">Quick run</div><div class="big">€2</div><p>10 trends · 20 credits</p></div>
+    <div class="card hl"><div class="k">Full-year backtest</div><div class="big">€12</div><p>60 trends · 120 credits</p></div>
+    <div class="card"><div class="k">Funds &amp; enterprise</div><div class="big">Custom</div><p>private benchmarks on your themes</p></div>
+  </div>
+  <div class="foot">Out of credits → HTTP 402 → CREEM checkout → the agent tops itself up · measured cost ≈ $0.01 per question</div>
+</section>
+
+<!-- 6 DEMO -->
+<section class="slide center">
+  <div class="brand">|&lt;&lt; Creemable.ai</div><div class="page">6 / 6</div>
+  <div class="demo">Demo<span class="dot"></span></div>
+</section>
+
+</div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=Math.min(S.length,Math.max(1,parseInt(location.hash.slice(1))||1))-1;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(s=>s.style.transform=`scale(${k})`)}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
+addEventListener('click',()=>show(i+1));addEventListener('resize',fit);fit();show(i);
+</script>
+</body></html>
