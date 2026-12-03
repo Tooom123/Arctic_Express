@@ -1,0 +1,346 @@
+/**
+ * Run service (owner: MONEY): the only way a run is started, billed and finalized. Used by POST /api/v1/runs,
+ * the MCP server and the autopilot. ARCHITECTURE §6.1, §6.3, §9.3.
+ *
+ *   validate (benchmark live, holdout rules) → orchestrator.createRun (HARNESS) → reserve credits (402 if short)
+ *   → execute in the background (src/exec executor → orchestrator.executeRun)
+ *   → on the orchestrator's "report" event: settle credits, sign the certificate, publish the final report, end stream.
+ *
+ * Until HARNESS lands, a clearly-labeled SAMPLE runner stands in (status events carry `sample: true`), so the
+ * billing path and the UI can be tested end to end. It produces no market numbers: equity stays at the starting capital.
+ */
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import type { Account, Benchmark, Report, Run, RunRequest } from "@/contracts/types";
+import * as catalog from "@/bench/catalog";
+import * as orchestrator from "@/bench/orchestrator";
+import { getAccount } from "@/billing/accounts";
+import { signReport } from "@/billing/certificate";
+import { estimateCredits, existingRun, getBalance, reserve, settle, type ReserveResult } from "@/billing/credits";
+import { billingDb, nowIso } from "@/billing/store";
+import { getConfig } from "@/agents/autopilot/configs";
+import { endRunStream, publishRunEvent, subscribeRun, type RunEvent } from "./events";
+
+const isTodo = (e: unknown) => e instanceof Error && /^TODO/.test(e.message);
+
+// ---------- Benchmarks (HARNESS catalog, with a file fallback) ----------
+
+function readBenchmarkFiles(): Benchmark[] {
+  const dir = path.join(process.cwd(), "data/benchmarks");
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(dir, d.name, "benchmark.json")))
+    .map((d) => JSON.parse(fs.readFileSync(path.join(dir, d.name, "benchmark.json"), "utf8")) as Benchmark);
+}
+
+/** Sample benchmark used only while data/benchmarks is empty (labeled as sample in the catalog). */
+const SAMPLE_MINI: Benchmark = {
+  id: "mini",
+  name: "Mini (sample)",
+  kind: "markets",
+  status: "live",
+  tier: "free",
+  description: "SAMPLE — placeholder until the real Mini benchmark lands: 5 assets, 4 weekly steps.",
+  universe: ["NVDA", "AMD", "TSM", "MSFT", "COIN"].map((id) => ({ id, label: id })),
+  dev: { from: "2025-07-01", to: "2025-07-22" },
+  holdout: { from: "2025-10-01", to: "2025-10-22" },
+  stepDays: 7,
+  creditsPerStepItem: 1,
+  startingCapitalUsd: 10000,
+};
+
+export async function listBenchmarks(): Promise<Benchmark[]> {
+  try {
+    return await catalog.listBenchmarks();
+  } catch (e) {
+    if (!isTodo(e)) throw e;
+    const files = readBenchmarkFiles();
+    return files.length ? files : [SAMPLE_MINI];
+  }
+}
+
+export async function getBenchmark(id: string): Promise<Benchmark | null> {
+  try {
+    return await catalog.getBenchmark(id);
+  } catch (e) {
+    if (!isTodo(e)) throw e;
+    return (await listBenchmarks()).find((b) => b.id === id) ?? null;
+  }
+}
+
+/** Public view: no holdout dates (the agent must never see the hidden period). */
+export function publicBenchmark(b: Benchmark) {
+  const { holdout: _hidden, ...rest } = b;
+  return { ...rest, holdout: null };
+}
+
+export function stepDates(from: string, to: string, stepDays: number): string[] {
+  const out: string[] = [];
+  const end = new Date(`${to}T00:00:00Z`).getTime();
+  for (let t = new Date(`${from}T00:00:00Z`).getTime(); t <= end; t += stepDays * 86400000) out.push(new Date(t).toISOString().slice(0, 10));
+  return out;
+}
+
+// ---------- Run store (API side, fed by the event stream) ----------
+
+function ensureTable() {
+  const db = billingDb();
+  db.exec(`CREATE TABLE IF NOT EXISTS api_runs (
+    id TEXT PRIMARY KEY,
+    account_id TEXT NOT NULL,
+    agent_id TEXT NOT NULL,
+    benchmark_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    config_version INTEGER,
+    status TEXT NOT NULL,
+    sample INTEGER NOT NULL DEFAULT 0,
+    run TEXT NOT NULL,
+    report TEXT,
+    created_at TEXT NOT NULL,
+    finished_at TEXT
+  )`);
+  return db;
+}
+
+interface RunRow {
+  id: string;
+  account_id: string;
+  agent_id: string;
+  benchmark_id: string;
+  kind: string;
+  config_version: number | null;
+  status: string;
+  sample: number;
+  run: string;
+  report: string | null;
+}
+
+export function getRunRecord(runId: string): { run: Run; report?: Report; accountId: string; sample: boolean } | null {
+  const r = ensureTable().prepare(`SELECT * FROM api_runs WHERE id = ?`).get(runId) as RunRow | undefined;
+  if (!r) return null;
+  return { run: JSON.parse(r.run), report: r.report ? JSON.parse(r.report) : undefined, accountId: r.account_id, sample: !!r.sample };
+}
+
+function saveRun(run: Run, patch: { sample?: boolean; report?: Report } = {}) {
+  const db = ensureTable();
+  const agentId = run.request.agent.agentId;
+  const cv = run.request.agent.mode === "hosted" ? (run.request.agent.configVersion ?? null) : null;
+  db.prepare(
+    `INSERT INTO api_runs (id, account_id, agent_id, benchmark_id, kind, config_version, status, sample, run, report, created_at, finished_at)
+     VALUES (@id, @account_id, @agent_id, @benchmark_id, @kind, @cv, @status, @sample, @run, @report, @created_at, @finished_at)
+     ON CONFLICT(id) DO UPDATE SET status=excluded.status, run=excluded.run, report=COALESCE(excluded.report, api_runs.report),
+       finished_at=excluded.finished_at, sample=MAX(api_runs.sample, excluded.sample)`,
+  ).run({
+    id: run.id,
+    account_id: run.accountId,
+    agent_id: agentId,
+    benchmark_id: run.request.benchmarkId,
+    kind: run.request.kind,
+    cv,
+    status: run.status,
+    sample: patch.sample ? 1 : 0,
+    run: JSON.stringify(run),
+    report: patch.report ? JSON.stringify(patch.report) : null,
+    created_at: run.createdAt,
+    finished_at: run.finishedAt ?? null,
+  });
+}
+
+/** Dev runs of a lineage (agentId × benchmark), for the attempt penalty and the holdout rule. */
+export function lineage(agentId: string, benchmarkId: string) {
+  return ensureTable()
+    .prepare(`SELECT id, kind, config_version, status FROM api_runs WHERE agent_id = ? AND benchmark_id = ? ORDER BY created_at`)
+    .all(agentId, benchmarkId) as { id: string; kind: string; config_version: number | null; status: string }[];
+}
+
+export function runsOfAccount(accountId: string, limit = 50) {
+  return (
+    ensureTable().prepare(`SELECT run, report, sample FROM api_runs WHERE account_id = ? ORDER BY created_at DESC LIMIT ?`).all(accountId, limit) as {
+      run: string;
+      report: string | null;
+      sample: number;
+    }[]
+  ).map((r) => ({ run: JSON.parse(r.run) as Run, score: r.report ? (JSON.parse(r.report) as Report).score : undefined, sample: !!r.sample }));
+}
+
+// ---------- Start ----------
+
+export type StartResult =
+  | { status: 202; runId: string; reserved: number; existing: boolean; sample: boolean }
+  | { status: 402; body: Extract<ReserveResult, { ok: false; payment: unknown }>["payment"] }
+  | { status: 400 | 404 | 409 | 429; body: { error: string; detail?: unknown } };
+
+export async function startRun(account: Account, req: RunRequest): Promise<StartResult> {
+  // Same caller key = same run, never charged twice.
+  const prior = existingRun(account.id, req.idempotencyKey);
+  if (prior) return { status: 202, runId: prior, reserved: 0, existing: true, sample: !!getRunRecord(prior)?.sample };
+
+  const b = await getBenchmark(req.benchmarkId);
+  if (!b) return { status: 404, body: { error: "unknown_benchmark" } };
+  if (b.status !== "live") return { status: 409, body: { error: "benchmark_not_live" } };
+
+  if (req.agent.mode === "hosted") {
+    const cfg = getConfig(req.agent.agentId, req.agent.configVersion);
+    if (!cfg) return { status: 404, body: { error: "unknown_agent_config" } };
+    req = { ...req, agent: { ...req.agent, configVersion: cfg.version } };
+  }
+
+  const runs = lineage(req.agent.agentId, b.id);
+  const cv = req.agent.mode === "hosted" ? req.agent.configVersion : undefined;
+  if (req.kind === "holdout") {
+    const existingHoldout = runs.find((r) => r.kind === "holdout" && (r.config_version ?? undefined) === cv && r.status !== "failed");
+    if (existingHoldout) return { status: 202, runId: existingHoldout.id, reserved: 0, existing: true, sample: !!getRunRecord(existingHoldout.id)?.sample };
+    const devDone = runs.some((r) => r.kind === "dev" && (r.config_version ?? undefined) === cv && r.status === "done");
+    if (!devDone) return { status: 409, body: { error: "holdout_requires_finished_dev_run" } };
+  }
+
+  const period = req.kind === "holdout" ? b.holdout : b.dev;
+  const steps = stepDates(period.from, period.to, b.stepDays);
+  const credits = estimateCredits(b, steps.length);
+
+  let run: Run;
+  let sample = false;
+  try {
+    run = await orchestrator.createRun(account.id, req);
+  } catch (e) {
+    if (!isTodo(e)) throw e;
+    sample = true;
+    run = {
+      id: `run_${crypto.randomBytes(6).toString("hex")}`,
+      accountId: account.id,
+      request: req,
+      status: "reserved",
+      period,
+      steps,
+      currentStep: 0,
+      creditsReserved: 0,
+      creditsCharged: 0,
+      attempt: runs.filter((r) => r.kind === "dev").length + (req.kind === "dev" ? 1 : 0),
+      createdAt: nowIso(),
+    };
+  }
+
+  const r = await reserve(account, req.idempotencyKey, run.id, credits);
+  if (!r.ok) {
+    if ("payment" in r) return { status: 402, body: r.payment };
+    return { status: 429, body: { error: "daily_cap_reached", detail: r.dailyCap } };
+  }
+  run = { ...run, creditsReserved: r.reserved };
+  saveRun(run, { sample });
+  publishRunEvent(run.id, { type: "billing", data: { reserved: r.reserved, balance: await getBalance(account).catch(() => undefined) } });
+  watchRun(run.id, b);
+  void execute(run, b, sample);
+  return { status: 202, runId: run.id, reserved: r.reserved, existing: false, sample };
+}
+
+// ---------- Execute and finalize ----------
+
+async function execute(run: Run, b: Benchmark, sample: boolean) {
+  try {
+    if (sample) return await sampleRunner(run, b);
+    let started = false;
+    try {
+      const { getExecutor } = await import("@/exec");
+      await getExecutor().startRun(run.id);
+      started = true;
+    } catch (e) {
+      if (!isTodo(e)) throw e;
+    }
+    if (!started) await orchestrator.executeRun(run.id);
+  } catch (e) {
+    publishRunEvent(run.id, { type: "status", data: { status: "failed", currentStep: run.currentStep, error: String((e as Error).message ?? e) } });
+  }
+}
+
+/** Follows the stream: keeps the stored run up to date, settles and signs once on report / failure. */
+function watchRun(runId: string, b: Benchmark) {
+  let finalized = false;
+  const unsub = subscribeRun(
+    runId,
+    (e: RunEvent) => {
+      const rec = getRunRecord(runId);
+      if (!rec) return;
+      let run = rec.run;
+      if (e.type === "status") {
+        run = { ...run, status: e.data.status, currentStep: e.data.currentStep ?? run.currentStep, error: e.data.error ?? run.error };
+        saveRun(run);
+        if (e.data.status === "failed" && !finalized) {
+          finalized = true;
+          void finalize(runId, b, undefined).finally(() => unsub());
+        }
+      } else if (e.type === "report" && !finalized && !e.data.certificate?.signature) {
+        finalized = true;
+        void finalize(runId, b, e.data).finally(() => unsub());
+      }
+    },
+    () => {},
+  );
+}
+
+async function finalize(runId: string, b: Benchmark, report: Report | undefined) {
+  const rec = getRunRecord(runId);
+  if (!rec) return;
+  const account = getAccount(rec.accountId);
+  let run = rec.run;
+  try {
+    if (!account) throw new Error("account vanished");
+    const stepsPlayed = report ? run.steps.length : run.currentStep;
+    const s = await settle(account, { id: run.id, status: report ? "done" : "failed", currentStep: stepsPlayed }, b, stepsPlayed);
+    run = { ...run, status: report ? "done" : "failed", currentStep: stepsPlayed, creditsCharged: s.charged, finishedAt: nowIso() };
+    publishRunEvent(runId, {
+      type: "billing",
+      data: { reserved: run.creditsReserved, charged: s.charged, refunded: s.refunded, balance: await getBalance(account).catch(() => undefined) },
+    });
+    if (report) {
+      const { certificate: _c, ...body } = report;
+      const unsigned = { ...body, creditsCharged: s.charged };
+      const final: Report = { ...unsigned, certificate: signReport(unsigned) };
+      saveRun(run, { report: final });
+      publishRunEvent(runId, { type: "report", data: final });
+    } else {
+      saveRun(run);
+    }
+    publishRunEvent(runId, { type: "status", data: { status: run.status, currentStep: run.currentStep, sample: rec.sample || undefined } });
+  } catch (e) {
+    console.error("[runs] finalize failed", runId, e);
+  } finally {
+    endRunStream(runId);
+  }
+}
+
+// ---------- Sample runner (until HARNESS lands) ----------
+
+async function sampleRunner(run: Run, b: Benchmark) {
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  publishRunEvent(run.id, { type: "status", data: { status: "running", currentStep: 0, simDate: run.steps[0], sample: true } });
+  for (let i = 0; i < run.steps.length; i++) {
+    await sleep(400);
+    publishRunEvent(run.id, { type: "status", data: { status: "running", currentStep: i + 1, simDate: run.steps[i], sample: true } });
+    publishRunEvent(run.id, { type: "equity", data: { simDate: run.steps[i], rawUsd: b.startingCapitalUsd, provenUsd: b.startingCapitalUsd } });
+  }
+  publishRunEvent(run.id, { type: "status", data: { status: "scoring", currentStep: run.steps.length, sample: true } });
+  const report: Report = {
+    runId: run.id,
+    benchmarkId: b.id,
+    kind: run.request.kind,
+    agentId: run.request.agent.agentId,
+    configVersion: run.request.agent.mode === "hosted" ? run.request.agent.configVersion : undefined,
+    period: run.period,
+    equity: run.steps.map((d) => ({ simDate: d, rawUsd: b.startingCapitalUsd, provenUsd: b.startingCapitalUsd })),
+    rawReturnPct: 0,
+    provenReturnPct: 0,
+    score: 0,
+    attemptPenalty: 0,
+    counters: { decisions: 0, hits: 0, provenDecisions: 0, lookedIntoFuture: 0, cheated: 0, memoryOnly: 0, invented: 0 },
+    bySource: [],
+    calibration: [],
+    diagnosis: [],
+    recommendations: [],
+    cost: { keenableUsd: 0, llmUsd: 0, totalUsd: 0 },
+    creditsCharged: 0,
+    certificate: { runId: run.id, summaryHash: "", signature: "", issuedAt: "" },
+  };
+  publishRunEvent(run.id, { type: "report", data: report });
+}
