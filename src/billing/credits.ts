@@ -36,8 +36,29 @@ function addSpend(accountId: string, credits: number) {
     .run(accountId, today(), credits);
 }
 
+/**
+ * The origin CREEM should send the buyer back to. Only the origin of `returnUrl` is kept (the path is always
+ * /wallet?checkout=success), and only when it is APP_URL's origin or a localhost origin; anything else falls back
+ * to APP_URL. This keeps the wallet key (stored per origin in the browser) reachable after checkout without
+ * opening a redirect to arbitrary sites.
+ */
+export function returnOrigin(returnUrl: string | undefined, appUrl: string = config.APP_URL): string {
+  const fallback = appUrl.replace(/\/$/, "");
+  if (!returnUrl) return fallback;
+  try {
+    const u = new URL(returnUrl);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return fallback;
+    const app = new URL(fallback);
+    if (u.origin === app.origin) return u.origin;
+    if (u.hostname === "localhost" || u.hostname === "127.0.0.1") return u.origin;
+  } catch {
+    /* not a URL */
+  }
+  return fallback;
+}
+
 /** A CREEM checkout for a pack, tied to the account through metadata (the webhook credits it). */
-export async function checkoutFor(a: Account, pack: PackDef): Promise<string> {
+export async function checkoutFor(a: Account, pack: PackDef, returnUrl?: string): Promise<string> {
   const productId = productIdOf(pack);
   if (!productId) throw new Error(`${pack.envVar} is not set (run npm run creem:bootstrap)`);
   const requestId = `co_${a.id}_${pack.id}_${Date.now()}`;
@@ -45,7 +66,7 @@ export async function checkoutFor(a: Account, pack: PackDef): Promise<string> {
     productId,
     requestId,
     metadata: { account_id: a.id, pack: pack.id },
-    successUrl: `${config.APP_URL.replace(/\/$/, "")}/wallet?checkout=success`,
+    successUrl: `${returnOrigin(returnUrl)}/wallet?checkout=success`,
     customer: a.creemCustomerId ? { id: a.creemCustomerId } : undefined,
   });
   billingDb()

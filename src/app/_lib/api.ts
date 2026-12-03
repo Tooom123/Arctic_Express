@@ -120,8 +120,12 @@ export async function getWalletEntries(): Promise<ApiResult<WalletEntry[]>> {
 }
 
 export type PackId = "credits_100" | "credits_1000" | "fund_monthly";
+/** Sends the page's origin so CREEM returns the buyer to the origin where their key is stored (localhost vs tunnel). */
 export const createCheckout = (pack: PackId) =>
-  apiFetch<{ checkout_url: string }>("/api/v1/checkout", { method: "POST", body: JSON.stringify({ pack }) });
+  apiFetch<{ checkout_url: string }>("/api/v1/checkout", {
+    method: "POST",
+    body: JSON.stringify({ pack, returnUrl: typeof window === "undefined" ? undefined : `${window.location.origin}/wallet?checkout=success` }),
+  });
 
 export const verifyCertificateUrl = (runId: string) => `/api/v1/certificates/${encodeURIComponent(runId)}`;
 
