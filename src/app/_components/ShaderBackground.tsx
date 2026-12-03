@@ -121,7 +121,7 @@ export function ShaderBackground() {
       gl.uniform1f(u.t, seconds);
       gl.uniform3f(u.ink, dark ? 1 : 0.06, dark ? 1 : 0.06, dark ? 1 : 0.06);
       gl.uniform1f(u.lineA, dark ? 0.07 : 0.085);
-      gl.uniform1f(u.limeA, dark ? 0.1 : 0.16);
+      gl.uniform1f(u.limeA, dark ? 0.12 : 0.24);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
 
