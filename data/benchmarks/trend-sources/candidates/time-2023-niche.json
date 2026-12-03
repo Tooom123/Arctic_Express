@@ -1,0 +1,118 @@
+[
+ {
+  "id": "hive-social",
+  "label": "Hive Social",
+  "article": "Hive_Social",
+  "domain": "social",
+  "tech": true
+ },
+ {
+  "id": "cohost",
+  "label": "Cohost",
+  "article": "Cohost",
+  "domain": "social",
+  "tech": true
+ },
+ {
+  "id": "nostr",
+  "label": "Nostr",
+  "article": "Nostr",
+  "domain": "social",
+  "tech": true
+ },
+ {
+  "id": "damus",
+  "label": "Damus Nostr client",
+  "article": "Damus",
+  "domain": "social",
+  "tech": true
+ },
+ {
+  "id": "gleam-lang",
+  "label": "Gleam language",
+  "article": "Gleam_(programming_language)",
+  "domain": "dev",
+  "tech": true
+ },
+ {
+  "id": "opentofu",
+  "label": "OpenTofu",
+  "article": "OpenTofu",
+  "domain": "dev",
+  "tech": true
+ },
+ {
+  "id": "llama-cpp",
+  "label": "llama.cpp",
+  "article": "Llama.cpp",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "mamba-arch",
+  "label": "Mamba state space model",
+  "article": "Mamba_(deep_learning_architecture)",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "arm-ipo",
+  "label": "Arm IPO",
+  "article": "Arm_Holdings",
+  "domain": "finance"
+ },
+ {
+  "id": "zuranolone",
+  "label": "zuranolone Zurzuvae",
+  "article": "Zuranolone",
+  "domain": "health"
+ },
+ {
+  "id": "nirsevimab",
+  "label": "nirsevimab Beyfortus",
+  "article": "Nirsevimab",
+  "domain": "health"
+ },
+ {
+  "id": "wild-hearts",
+  "label": "Wild Hearts game",
+  "article": "Wild_Hearts_(video_game)",
+  "domain": "games"
+ },
+ {
+  "id": "crime-boss",
+  "label": "Crime Boss Rockay City",
+  "article": "Crime_Boss:_Rockay_City",
+  "domain": "games"
+ },
+ {
+  "id": "settlers-new-allies",
+  "label": "Settlers New Allies",
+  "article": "The_Settlers:_New_Allies",
+  "domain": "games"
+ },
+ {
+  "id": "witchfire",
+  "label": "Witchfire",
+  "article": "Witchfire",
+  "domain": "games"
+ },
+ {
+  "id": "jagged-alliance-3",
+  "label": "Jagged Alliance 3",
+  "article": "Jagged_Alliance_3",
+  "domain": "games"
+ },
+ {
+  "id": "sons-of-the-forest",
+  "label": "Sons of the Forest",
+  "article": "Sons_of_the_Forest",
+  "domain": "games"
+ },
+ {
+  "id": "disney-speedstorm",
+  "label": "Disney Speedstorm",
+  "article": "Disney_Speedstorm",
+  "domain": "games"
+ }
+]

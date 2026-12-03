@@ -1,0 +1,97 @@
+[
+ {
+  "id": "ladybird",
+  "label": "Ladybird browser",
+  "article": "Ladybird_(web_browser)",
+  "domain": "dev",
+  "tech": true
+ },
+ {
+  "id": "valkey",
+  "label": "Valkey Redis fork",
+  "article": "Valkey",
+  "domain": "dev",
+  "tech": true
+ },
+ {
+  "id": "gemma",
+  "label": "Google Gemma",
+  "article": "Gemma_(language_model)",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "luma-ai",
+  "label": "Luma Dream Machine",
+  "article": "Dream_Machine_(text-to-video_model)",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "playdate",
+  "label": "Playdate console",
+  "article": "Playdate_(console)",
+  "domain": "hardware",
+  "tech": true
+ },
+ {
+  "id": "donanemab",
+  "label": "donanemab Kisunla",
+  "article": "Donanemab",
+  "domain": "health"
+ },
+ {
+  "id": "nightingale-game",
+  "label": "Nightingale game",
+  "article": "Nightingale_(video_game)",
+  "domain": "games"
+ },
+ {
+  "id": "dustborn",
+  "label": "Dustborn",
+  "article": "Dustborn",
+  "domain": "games"
+ },
+ {
+  "id": "kunitsu-gami",
+  "label": "Kunitsu-Gami",
+  "article": "Kunitsu-Gami:_Path_of_the_Goddess",
+  "domain": "games"
+ },
+ {
+  "id": "visions-of-mana",
+  "label": "Visions of Mana",
+  "article": "Visions_of_Mana",
+  "domain": "games"
+ },
+ {
+  "id": "funko-fusion",
+  "label": "Funko Fusion",
+  "article": "Funko_Fusion",
+  "domain": "games"
+ },
+ {
+  "id": "unknown-9",
+  "label": "Unknown 9 Awakening",
+  "article": "Unknown_9:_Awakening",
+  "domain": "games"
+ },
+ {
+  "id": "south-park-snow-day",
+  "label": "South Park Snow Day",
+  "article": "South_Park:_Snow_Day!",
+  "domain": "games"
+ },
+ {
+  "id": "banishers",
+  "label": "Banishers Ghosts of New Eden",
+  "article": "Banishers:_Ghosts_of_New_Eden",
+  "domain": "games"
+ },
+ {
+  "id": "pacific-drive",
+  "label": "Pacific Drive",
+  "article": "Pacific_Drive",
+  "domain": "games"
+ }
+]

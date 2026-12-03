@@ -37,6 +37,7 @@ _Updated {now} by `scripts/sources-status.py` from the shard files._
 - Place types: {", ".join(f"{k} {v}" for k, v in sorted(types.items(), key=lambda x: -x[1]))}; early-community types (hn, reddit, github, forum, blog, paper): {early} ({early/max(1,len(P)):.0%}).
 - Error rate, **agent-checked** (Verda Flash, stricter independent re-judge of every place): {rejected}/{checked} rejected → **{rejected/max(1,checked):.1%}**.
 - Error rate, **human-checked**: {human}.
+- For scoring (HARNESS): every SOURCES place carries `agentCheck` ("ok" | "rejected"); exclude or down-weight "rejected" places. Trends flagged `sourcesFlags: ["year-start-boundary"]` were already mainstream when their year began, and `["low-pageviews"]` marks weak label evidence (e.g. an article renamed after the year).
 - Cost (measured, build + check): **${cost:.2f}**; a first batch attempt that crashed on Wikimedia rate limits was not metered.
 - Method and per-shard counts: each shard's README.md. Pipeline: `scripts/sources-candidates.py` → `scripts/sources-lane.sh` (HARNESS's builder, one run per trend, via `scripts/sources-build.ts` cost meter) → `scripts/sources-merge.py` → `scripts/sources-finish.ts` (typing v2, agent check, README) → `scripts/sources-human-check.py`.
 """

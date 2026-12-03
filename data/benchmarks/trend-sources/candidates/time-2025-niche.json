@@ -1,0 +1,100 @@
+[
+ {
+  "id": "chatgpt-atlas",
+  "label": "ChatGPT Atlas browser",
+  "article": "ChatGPT_Atlas",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "genspark",
+  "label": "Genspark",
+  "article": "Genspark",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "lost-soul-aside",
+  "label": "Lost Soul Aside",
+  "article": "Lost_Soul_Aside",
+  "domain": "games"
+ },
+ {
+  "id": "mafia-old-country",
+  "label": "Mafia The Old Country",
+  "article": "Mafia:_The_Old_Country",
+  "domain": "games"
+ },
+ {
+  "id": "atomfall",
+  "label": "Atomfall",
+  "article": "Atomfall",
+  "domain": "games"
+ },
+ {
+  "id": "south-of-midnight",
+  "label": "South of Midnight",
+  "article": "South_of_Midnight",
+  "domain": "games"
+ },
+ {
+  "id": "khazan",
+  "label": "First Berserker Khazan",
+  "article": "The_First_Berserker:_Khazan",
+  "domain": "games"
+ },
+ {
+  "id": "avowed",
+  "label": "Avowed",
+  "article": "Avowed",
+  "domain": "games"
+ },
+ {
+  "id": "civ-7",
+  "label": "Civilization VII",
+  "article": "Civilization_VII",
+  "domain": "games"
+ },
+ {
+  "id": "tempest-rising",
+  "label": "Tempest Rising",
+  "article": "Tempest_Rising",
+  "domain": "games"
+ },
+ {
+  "id": "outer-worlds-2",
+  "label": "Outer Worlds 2",
+  "article": "The_Outer_Worlds_2",
+  "domain": "games"
+ },
+ {
+  "id": "borderlands-4",
+  "label": "Borderlands 4",
+  "article": "Borderlands_4",
+  "domain": "games"
+ },
+ {
+  "id": "doom-dark-ages",
+  "label": "Doom The Dark Ages",
+  "article": "Doom:_The_Dark_Ages",
+  "domain": "games"
+ },
+ {
+  "id": "ninja-gaiden-4",
+  "label": "Ninja Gaiden 4",
+  "article": "Ninja_Gaiden_4",
+  "domain": "games"
+ },
+ {
+  "id": "lost-records",
+  "label": "Lost Records Bloom and Rage",
+  "article": "Lost_Records:_Bloom_&_Rage",
+  "domain": "games"
+ },
+ {
+  "id": "dying-light-beast",
+  "label": "Dying Light The Beast",
+  "article": "Dying_Light:_The_Beast",
+  "domain": "games"
+ }
+]

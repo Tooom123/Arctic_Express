@@ -201,6 +201,40 @@ B["time-2025-more"] = [
   ("qwen","Qwen","Qwen Alibaba","ai",1),("lovable","Lovable_(company)","Lovable AI app builder","ai",1),
   ("tesla-optimus","Optimus_(robot)","Tesla Optimus","hardware",1),
 ]
+# third wave: niche, hyped-but-small topics (likely faded; labels still come only from pageviews)
+B["time-2023-niche"] = [
+  ("hive-social","Hive_Social","Hive Social","social",1),("cohost","Cohost","Cohost","social",1),("nostr","Nostr","Nostr","social",1),
+  ("damus","Damus","Damus Nostr client","social",1),("gleam-lang","Gleam_(programming_language)","Gleam language","dev",1),
+  ("opentofu","OpenTofu","OpenTofu","dev",1),("llama-cpp","Llama.cpp","llama.cpp","ai",1),("mamba-arch","Mamba_(deep_learning_architecture)","Mamba state space model","ai",1),
+  ("stablelm","StableLM","StableLM","ai",1),("pika-labs","Pika_Labs","Pika Labs video","ai",1),("arm-ipo","Arm_Holdings","Arm IPO","finance",0),
+  ("zuranolone","Zuranolone","zuranolone Zurzuvae","health",0),("nirsevimab","Nirsevimab","nirsevimab Beyfortus","health",0),
+  ("wild-hearts","Wild_Hearts_(video_game)","Wild Hearts game","games",0),("crime-boss","Crime_Boss:_Rockay_City","Crime Boss Rockay City","games",0),
+  ("settlers-new-allies","The_Settlers:_New_Allies","Settlers New Allies","games",0),("ravenswatch","Ravenswatch","Ravenswatch","games",0),
+  ("witchfire","Witchfire","Witchfire","games",0),("jagged-alliance-3","Jagged_Alliance_3","Jagged Alliance 3","games",0),
+  ("sons-of-the-forest","Sons_of_the_Forest","Sons of the Forest","games",0),("disney-speedstorm","Disney_Speedstorm","Disney Speedstorm","games",0),
+]
+B["time-2024-niche"] = [
+  ("ghostty","Ghostty","Ghostty terminal","dev",1),("ladybird","Ladybird_(web_browser)","Ladybird browser","dev",1),
+  ("valkey","Valkey","Valkey Redis fork","dev",1),("gemma","Gemma_(language_model)","Google Gemma","ai",1),
+  ("luma-ai","Luma_AI","Luma Dream Machine","ai",1),("meta-orion","Orion_(glasses)","Meta Orion glasses","hardware",1),
+  ("playdate","Playdate_(console)","Playdate console","hardware",1),("donanemab","Donanemab","donanemab Kisunla","health",0),
+  ("nightingale-game","Nightingale_(video_game)","Nightingale game","games",0),("dustborn","Dustborn","Dustborn","games",0),
+  ("kunitsu-gami","Kunitsu-Gami:_Path_of_the_Goddess","Kunitsu-Gami","games",0),("visions-of-mana","Visions_of_Mana","Visions of Mana","games",0),
+  ("funko-fusion","Funko_Fusion","Funko Fusion","games",0),("unknown-9","Unknown_9:_Awakening","Unknown 9 Awakening","games",0),
+  ("south-park-snow-day","South_Park:_Snow_Day!","South Park Snow Day","games",0),("banishers","Banishers:_Ghosts_of_New_Eden","Banishers Ghosts of New Eden","games",0),
+  ("pacific-drive","Pacific_Drive","Pacific Drive","games",0),
+]
+B["time-2025-niche"] = [
+  ("chatgpt-atlas","ChatGPT_Atlas","ChatGPT Atlas browser","ai",1),
+  ("genspark","Genspark","Genspark","ai",1),("lost-soul-aside","Lost_Soul_Aside","Lost Soul Aside","games",0),
+  ("mafia-old-country","Mafia:_The_Old_Country","Mafia The Old Country","games",0),("atomfall","Atomfall","Atomfall","games",0),
+  ("south-of-midnight","South_of_Midnight","South of Midnight","games",0),("khazan","The_First_Berserker:_Khazan","First Berserker Khazan","games",0),
+  ("avowed","Avowed","Avowed","games",0),("civ-7","Sid_Meier's_Civilization_VII","Civilization VII","games",0),
+  ("tempest-rising","Tempest_Rising","Tempest Rising","games",0),("outer-worlds-2","The_Outer_Worlds_2","Outer Worlds 2","games",0),
+  ("borderlands-4","Borderlands_4","Borderlands 4","games",0),("doom-dark-ages","Doom:_The_Dark_Ages","Doom The Dark Ages","games",0),
+  ("ninja-gaiden-4","Ninja_Gaiden_4","Ninja Gaiden 4","games",0),("lost-records","Lost_Records:_Bloom_&_Rage","Lost Records Bloom and Rage","games",0),
+  ("dying-light-beast","Dying_Light:_The_Beast","Dying Light The Beast","games",0),("berachain","Berachain","Berachain","crypto",1),
+]
 
 def existing_ids():
     ids = set(re.findall(r'\{ id: "([^"]+)"', open("scripts/build-trend-sources.ts").read()))
