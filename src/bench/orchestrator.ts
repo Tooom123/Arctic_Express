@@ -35,6 +35,7 @@ import type {
   ToolName,
 } from "@/contracts/types";
 import { config } from "@/lib/config";
+import { costFromError, measureCost } from "@/lib/cache/cost";
 import { getBenchmarkSync, getPrices } from "./catalog";
 import { stepDates } from "./dates";
 import { emit as emitLocal, history, type EmittedEvent, type RunEventInput } from "./events";
@@ -335,6 +336,8 @@ async function checkStepProofs(s: RunState, sandbox: Sandbox, simDate: string) {
         if (!sandbox.emitsEvents) emit(s.run.id, { type: "proof_check", data: c });
       }
     } catch (e) {
+      const failedCost = costFromError(e);
+      if (failedCost) addCost(s, failedCost);
       stepError(s, simDate, `proof check failed: ${(e as Error).message}`, d.itemId);
     }
   });
@@ -529,8 +532,12 @@ async function finish(s: RunState, b: Benchmark, opts: ExecuteOptions): Promise<
   if (s.run.request.kind === "dev") {
     try {
       const d = await import("./diagnose");
-      diagnosis = await withTimeout(d.diagnose(s.run), 90_000, "diagnosis");
+      const measured = await measureCost(() => withTimeout(d.diagnose(s.run), 90_000, "diagnosis"));
+      diagnosis = measured.value;
+      addCost(s, measured.cost);
     } catch (e) {
+      const failedCost = costFromError(e);
+      if (failedCost) addCost(s, failedCost);
       if (!isTodo(e)) stepError(s, s.run.steps[s.run.steps.length - 1]!, `diagnosis failed: ${(e as Error).message}`);
     }
   }
@@ -559,13 +566,18 @@ async function finish(s: RunState, b: Benchmark, opts: ExecuteOptions): Promise<
   if (s.run.request.kind === "dev") {
     try {
       const r = await import("./recommend");
-      recommendations = await withTimeout(r.recommend(s.config!, { ...body, certificate: emptyCert(s.run.id) }), 90_000, "recommendations");
+      const measured = await measureCost(() => withTimeout(r.recommend(s.config!, { ...body, certificate: emptyCert(s.run.id) }), 90_000, "recommendations"));
+      recommendations = measured.value;
+      addCost(s, measured.cost);
     } catch (e) {
+      const failedCost = costFromError(e);
+      if (failedCost) addCost(s, failedCost);
       if (!isTodo(e)) stepError(s, s.run.steps[s.run.steps.length - 1]!, `recommendations failed: ${(e as Error).message}`);
       recommendations = ruleBasedRecommendations(s.config, sc);
     }
   }
   body.recommendations = recommendations.slice(0, 3);
+  body.cost = { keenableUsd: round6(s.stats.keenableUsd), llmUsd: round6(s.stats.llmUsd), totalUsd: round6(s.stats.keenableUsd + s.stats.llmUsd) };
   const summary = {
     runId: body.runId,
     benchmarkId: body.benchmarkId,
@@ -633,6 +645,8 @@ export async function resumeRuns(opts: ExecuteOptions = {}): Promise<string[]> {
 // ---------- external agents: pull mode (§6.2) ----------
 
 const stepTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const stepControllers = new Map<string, AbortController>();
+const closingSteps = new Map<string, Promise<{ ok: true; closedStep: string; done: boolean }>>();
 
 function externalState(runId: string): RunState {
   const s = getRunState(runId);
@@ -644,6 +658,8 @@ function externalState(runId: string): RunState {
 export async function nextStep(
   runId: string,
 ): Promise<{ simDate: string; universe: { id: string; label: string; theme?: string }[]; remainingToolCalls: number; stepIndex: number; totalSteps: number } | { done: true; report?: Report }> {
+  const closing = closingSteps.get(runId);
+  if (closing) await closing;
   const s = externalState(runId);
   const b = getBenchmarkSync(s.run.request.benchmarkId)!;
   if (s.run.status === "done" || s.run.status === "scoring") return { done: true, report: s.report };
@@ -656,6 +672,7 @@ export async function nextStep(
       return { done: true, report: s.report };
     }
     ext.openStep = idx;
+    stepControllers.set(runId, new AbortController());
     ext.openedAt = Date.now();
     ext.remaining = Object.fromEntries(b.universe.map((i) => [i.id, EXTERNAL_BUDGET]));
     s.run = { ...s.run, currentStep: idx };
@@ -688,9 +705,17 @@ export async function callTool(runId: string, tool: string, args: Record<string,
   const ext = s.external!;
   if (ext.openStep == null) throw new Error("no open step: call next_step first");
   const b = getBenchmarkSync(s.run.request.benchmarkId)!;
-  const simDate = s.run.steps[ext.openStep]!;
-  const ctx: SandboxCtx = { runId, simDate, universe: b.universe.map((i) => i.id), ...(keenableKey ? { keenableKey } : {}) };
+  const openStep = ext.openStep;
+  const simDate = s.run.steps[openStep]!;
+  const controller = stepControllers.get(runId) ?? new AbortController();
+  stepControllers.set(runId, controller);
+  const assertActive = () => {
+    controller.signal.throwIfAborted();
+    if (ext.openStep !== openStep || s.run.status !== "running") throw new Error("step_closed");
+  };
+  const ctx: SandboxCtx = { runId, simDate, universe: b.universe.map((i) => i.id), signal: controller.signal, assertActive, ...(keenableKey ? { keenableKey } : {}) };
   const sandbox = await resolveSandbox();
+  assertActive();
   const total = () => Object.values(ext.remaining).reduce((a, x) => a + x, 0);
   const spend = () => {
     // budget is pooled over the items of the step for external agents
@@ -703,13 +728,17 @@ export async function callTool(runId: string, tool: string, args: Record<string,
 
   switch (tool) {
     case "now":
+      spend();
       log("now", {}, [], 0, mkCost(0));
-      return { simDate };
+      persist(s);
+      return { simDate, remainingToolCalls: total() };
     case "search": {
       spend();
       const q = String(args.query ?? "");
       if (!q) throw new Error("query is required");
-      const out = await sandbox.search(ctx, q, Math.min(10, Math.max(1, Number(args.maxResults) || 10)));
+      persist(s);
+      const out = await sandbox.search({ ...ctx, remainingToolCalls: total() + 1 }, q, Math.min(10, Math.max(1, Number(args.maxResults) || 10)));
+      assertActive();
       for (const p of out.pages) if (!s.seen[p.url]) s.seen[p.url] = p;
       addCost(s, out.cost);
       if (out.toolCall) recordToolCall(s, out.toolCall, true);
@@ -719,7 +748,9 @@ export async function callTool(runId: string, tool: string, args: Record<string,
     case "fetch": {
       spend();
       const url = String(args.url ?? "");
-      const out = await sandbox.fetch(ctx, url);
+      persist(s);
+      const out = await sandbox.fetch({ ...ctx, remainingToolCalls: total() + 1 }, url);
+      assertActive();
       addCost(s, out.cost);
       if (out.page) s.seen[url] = out.page;
       if (out.toolCall) recordToolCall(s, out.toolCall, true);
@@ -737,7 +768,8 @@ export async function callTool(runId: string, tool: string, args: Record<string,
       );
       if (!n.ok) throw new Error(n.error);
       if (s.decisions.some((x) => x.simDate === simDate && x.itemId === itemId)) throw new Error("decision_already_submitted for this item and step");
-      const sub = await sandbox.submit(ctx, n.d);
+      const sub = await sandbox.submit({ ...ctx, remainingToolCalls: 1 }, n.d);
+      assertActive();
       if (sub.toolCall) recordToolCall(s, sub.toolCall, true);
       else log("submit_decision", { itemId, side: n.d.side, confidence: n.d.confidence }, [], 0, mkCost(0));
       const d = recordDecision(s, simDate, n.d, { id: sub.id, alreadyEmitted: sandbox.emitsEvents });
@@ -749,13 +781,23 @@ export async function callTool(runId: string, tool: string, args: Record<string,
   }
 }
 
-export async function endStep(runId: string): Promise<{ ok: true; closedStep: string; done: boolean }> {
+export function endStep(runId: string): Promise<{ ok: true; closedStep: string; done: boolean }> {
+  const existing = closingSteps.get(runId);
+  if (existing) return existing;
+  const closing = closeStep(runId).finally(() => closingSteps.delete(runId));
+  closingSteps.set(runId, closing);
+  return closing;
+}
+
+async function closeStep(runId: string): Promise<{ ok: true; closedStep: string; done: boolean }> {
   const s = externalState(runId);
   const ext = s.external!;
   if (ext.openStep == null) throw new Error("no open step");
   const b = getBenchmarkSync(s.run.request.benchmarkId)!;
   const simDate = s.run.steps[ext.openStep]!;
   ext.openStep = null;
+  stepControllers.get(runId)?.abort(new Error("step_closed"));
+  stepControllers.delete(runId);
   clearTimeout(stepTimers.get(runId));
   stepTimers.delete(runId);
   const sandbox = await resolveSandbox();
@@ -771,6 +813,11 @@ export async function endStep(runId: string): Promise<{ ok: true; closedStep: st
 
 /** Tests only. `reload` = forget memory and reload persisted runs from disk (simulates a process restart). */
 export function __resetForTests(reload = false) {
+  for (const controller of stepControllers.values()) controller.abort(new Error("reset"));
+  for (const timer of stepTimers.values()) clearTimeout(timer);
+  stepControllers.clear();
+  stepTimers.clear();
+  closingSteps.clear();
   mem.runs.clear();
   mem.idem.clear();
   mem.loaded = !reload;

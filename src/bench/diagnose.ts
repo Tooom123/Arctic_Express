@@ -1,5 +1,5 @@
-﻿import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { getBenchmarkSync, getPrices } from "./catalog";
+import { itemReturn } from "./score";
 import { z } from "zod";
 import type {
   Decision,
@@ -9,7 +9,7 @@ import type {
   ToolCall,
 } from "../contracts/types";
 import { config } from "../lib/config";
-import { chat } from "../lib/llm/client";
+import { trackedChat as chat } from "../sandbox/judge";
 import { timeMachineSearch } from "../lib/keenable/client";
 import { records, available, boundary } from "../sandbox/store";
 
@@ -69,46 +69,14 @@ export function statistics(
   };
 }
 async function losses(run: Run, decisions: Decision[]) {
-  if (!/^[a-z0-9-]+$/i.test(run.request.benchmarkId))
-    throw new Error("invalid_benchmark_id");
-  const folder = resolve("data/benchmarks", run.request.benchmarkId);
-  const definition = JSON.parse(
-    await readFile(resolve(folder, "benchmark.json"), "utf8"),
-  );
-  if (definition.kind !== "markets")
-    throw new Error("Diagnosis currently requires market prices");
-  const lines = (await readFile(resolve(folder, "prices.csv"), "utf8"))
-    .trim()
-    .split(/\r?\n/)
-    .slice(1);
-  const prices = lines.map((line) => {
-    const [date, itemId, close] = line.split(",");
-    return { date, itemId, close: Number(close) };
-  });
-  return decisions
-    .filter((d) => d.side !== "flat")
-    .map((d) => {
-      const i = run.steps.indexOf(d.simDate);
-      const end =
-        run.steps[i + 1] ??
-        new Date(Date.parse(d.simDate) + definition.stepDays * 86400000)
-          .toISOString()
-          .slice(0, 10);
-      const price = (date: string) =>
-        prices
-          .filter((p) => p.itemId === d.itemId && p.date <= date)
-          .sort((a, b) => b.date.localeCompare(a.date))[0]?.close;
-      const start = price(d.simDate),
-        finish = price(end);
-      if (!start || !finish) throw new Error("missing_diagnosis_prices");
-      return {
-        decision: d,
-        loss: (finish / start - 1) * (d.side === "long" ? 1 : -1),
-      };
-    })
-    .filter((x) => x.loss < 0)
-    .sort((a, b) => a.loss - b.loss)
-    .slice(0, 10);
+  const benchmark = getBenchmarkSync(run.request.benchmarkId);
+  if (!benchmark || benchmark.kind !== "markets") throw new Error("Diagnosis requires a markets benchmark");
+  const prices = getPrices(benchmark.id);
+  return decisions.filter(d => d.side !== "flat" && run.steps.includes(d.simDate)).map(d => {
+    const measuredReturn = itemReturn(prices, d.itemId, d.simDate, benchmark.stepDays);
+    if (measuredReturn === null) throw new Error("missing_diagnosis_prices");
+    return {decision:d, measuredReturn, loss:measuredReturn*(d.side === "long" ? 1 : -1)*d.confidence};
+  }).filter(x => x.loss < 0).sort((a,b) => a.loss-b.loss).slice(0,10);
 }
 export async function diagnose(run: Run): Promise<DiagnosisEntry[]> {
   if (run.request.kind === "holdout") return [];
@@ -120,7 +88,7 @@ export async function diagnose(run: Run): Promise<DiagnosisEntry[]> {
     (c) => c.runId === run.id,
   );
   const result: DiagnosisEntry[] = [];
-  for (const { decision: d } of await losses(run, decisions)) {
+  for (const { decision: d, measuredReturn } of await losses(run, decisions)) {
     const base = { decisionId: d.id, itemId: d.itemId, simDate: d.simDate };
     const proofs = checks.filter((c) => c.decisionId === d.id);
     if (

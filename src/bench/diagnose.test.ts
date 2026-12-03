@@ -1,11 +1,5 @@
-﻿import { beforeEach, expect, it, vi } from "vitest";
-vi.mock("node:fs/promises", () => ({
-  readFile: vi.fn(async (path: string) =>
-    path.endsWith("benchmark.json")
-      ? '{"kind":"markets","stepDays":7}'
-      : "date,itemId,close\n2025-03-01,NVDA,100\n2025-03-08,NVDA,80",
-  ),
-}));
+import { beforeEach, expect, it, vi } from "vitest";
+vi.mock("./catalog",()=>({getBenchmarkSync:()=>({id:"mini",kind:"markets",stepDays:7}),getPrices:()=>new Map([["2025-03-01",new Map([["NVDA",100]])],["2025-03-08",new Map([["NVDA",80]])]])}));
 vi.mock("../lib/config", () => ({
   config: { LLM_MODEL_FAST: "deepseek-4-1-flash-1017" },
 }));

@@ -4,7 +4,7 @@ import { database } from "../lib/cache";
 import { emit } from "../bench/events";
 import { config } from "../lib/config";
 import * as api from "../lib/keenable/client";
-import { chat } from "../lib/llm/client";
+import { trackedChat as chat } from "./judge";
 import { bornAfter } from "./first-seen";
 import { available, boundary, evidence, saveEvidence } from "./store";
 
@@ -22,7 +22,7 @@ export async function checkDecision(d: Decision): Promise<ProofCheck[]> {
     let page = evidence(d.runId, d.simDate, proof.url);
     let status: ProofCheck["status"] = "ok";
     let detail: string | undefined;
-    if (!page) {
+    if (!page || (!page.content && config.KEENABLE_TIME_MACHINE_ENABLED && available(page, d.simDate))) {
       if (config.KEENABLE_TIME_MACHINE_ENABLED) {
         const result = await api.timeMachineFetch(
           [proof.url],
@@ -35,6 +35,7 @@ export async function checkDecision(d: Decision): Promise<ProofCheck[]> {
             .filter((v) => Number.isFinite(Date.parse(v)))
             .sort();
           if (
+            versions.complete !== false &&
             dates.length &&
             dates.every((v) => Date.parse(v) > Date.parse(boundary(d.simDate)))
           ) {

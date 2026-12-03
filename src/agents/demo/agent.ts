@@ -280,6 +280,8 @@ export async function runItem(
         signal: ctx.signal,
         maxTokens: 1500,
       });
+      ctx.signal?.throwIfAborted();
+      ctx.assertActive?.();
       r.llmCalls++;
       r.llmUsd += res.usd;
       if (res.latencyMs != null) r.llmLatencyMs.push(res.latencyMs);
@@ -296,6 +298,8 @@ export async function runItem(
       }
 
       for (const call of calls) {
+        ctx.signal?.throwIfAborted();
+        ctx.assertActive?.();
         const name = call.function?.name as ToolName | string;
         const args = parseArgs(call.function?.arguments);
         const reply = (content: unknown) =>
@@ -334,7 +338,9 @@ export async function runItem(
             const max = Math.min(10, Math.max(1, Number(args.maxResults) || 8));
             let out: Awaited<ReturnType<Sandbox["search"]>>;
             try {
-              out = await sandbox.search(ctx, q, max);
+              out = await sandbox.search({ ...ctx, remainingToolCalls: budget + 1 }, q, max);
+              ctx.signal?.throwIfAborted();
+              ctx.assertActive?.();
             } catch (e) {
               if (ctx.signal?.aborted) throw e;
               const msg = `search failed: ${errMsg(e)}`;
@@ -355,7 +361,9 @@ export async function runItem(
             const url = String(args.url ?? "").trim();
             let out: Awaited<ReturnType<Sandbox["fetch"]>>;
             try {
-              out = url ? await sandbox.fetch(ctx, url) : { page: null, blockedFuture: 0, cost: mkCost(0) };
+              out = url ? await sandbox.fetch({ ...ctx, remainingToolCalls: budget + 1 }, url) : { page: null, blockedFuture: 0, cost: mkCost(0) };
+              ctx.signal?.throwIfAborted();
+              ctx.assertActive?.();
             } catch (e) {
               if (ctx.signal?.aborted) throw e;
               const msg = `fetch failed: ${errMsg(e)}`;
@@ -378,7 +386,9 @@ export async function runItem(
               continue;
             }
             try {
-              const sub = await sandbox.submit(ctx, n.d);
+              const sub = await sandbox.submit({ ...ctx, remainingToolCalls: 1 }, n.d);
+              ctx.signal?.throwIfAborted();
+              ctx.assertActive?.();
               if (!logged(sub.toolCall)) log("submit_decision", { side: n.d.side, confidence: n.d.confidence, proofs: n.d.proofs.length }, [], 0, mkCost(0));
               decisionMeta = { id: sub.id, alreadyEmitted: sandbox.emitsEvents };
             } catch (e) {

@@ -11,6 +11,7 @@
 import type { Cost, Decision, ProofCheck, SandboxPage, Side, ToolCall } from "@/contracts/types";
 import { config } from "@/lib/config";
 import { randomUUID } from "node:crypto";
+import { measureCost } from "@/lib/cache/cost";
 
 export interface SandboxCtx {
   runId: string;
@@ -18,6 +19,8 @@ export interface SandboxCtx {
   universe: string[];
   keenableKey?: string; // external agent's own key (never stored or logged)
   signal?: AbortSignal;
+  remainingToolCalls?: number;
+  assertActive?: () => void;
 }
 
 /** `toolCall` set = the sandbox already logged AND emitted this call (time backend). */
@@ -174,11 +177,15 @@ export async function minimalProofCheck(
 type TimeTools = typeof import("@/sandbox/tools");
 
 function timeCtx(ctx: SandboxCtx, sink: { tc?: ToolCall }): Parameters<TimeTools["search"]>[0] {
+  ctx.signal?.throwIfAborted();
+  ctx.assertActive?.();
   return {
     runId: ctx.runId,
     simDate: ctx.simDate,
     universe: ctx.universe,
-    remainingToolCalls: 1_000, // the harness enforces the per-item budget
+    remainingToolCalls: ctx.remainingToolCalls ?? 1,
+    signal: ctx.signal,
+    assertActive: ctx.assertActive,
     ...(ctx.keenableKey ? { keenableKey: ctx.keenableKey } : {}),
     onToolCall: (e: ToolCall) => {
       sink.tc = e;
@@ -223,7 +230,8 @@ export const timeSandbox: Sandbox = {
   async checkProofs(d, seen) {
     const p = await import("@/sandbox/proofs");
     try {
-      return { checks: await p.checkDecision(d), cost: ZERO_COST };
+      const measured = await measureCost(() => p.checkDecision(d));
+      return { checks: measured.value, cost: measured.cost };
     } catch (e) {
       if (!isTodo(e)) throw e;
       return minimalProofCheck(keenableSandbox, d, seen);

@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { SandboxPage } from "../../contracts/types";
 import { config } from "../config";
 import { cached } from "../cache";
+import { recordCost } from "../cache/cost";
 
 export interface KeenableUsage {
   credits: number;
@@ -95,6 +96,7 @@ async function request(path: string, body: object, apiKey?: string) {
     ]),
   });
   const usd = paid ? usageSchema.parse(data).usage : 0;
+  recordCost("keenableUsd", usd);
   return { data, usage: { usd, credits: usd / 0.004 } };
 }
 async function pages(path: string, body: object, key?: string) {
@@ -161,18 +163,23 @@ export async function timeMachineVersions(
   url: string,
   from?: string,
   opts: Options = {},
-) {
-  const { data } = await request(
-    "time-machine/versions",
-    { url, from },
-    opts.apiKey,
-  );
-  return {
-    versions: z
-      .object({ versions: z.array(z.object({ acquired_at: z.string() })) })
-      .parse(data)
-      .versions.map((v) => v.acquired_at),
-  };
+): Promise<{ versions: string[]; complete?: boolean }> {
+  const versions: string[] = [];
+  let cursor: string | undefined;
+  const visited = new Set<string>();
+  for (let pageIndex = 0; pageIndex < 20; pageIndex++) {
+    const { data } = await request("time-machine/versions", { url, from, cursor }, opts.apiKey);
+    const parsed = z.object({
+      versions:z.array(z.object({acquired_at:z.string()})),
+      has_more:z.boolean().optional(),next_cursor:z.string().nullish()
+    }).parse(data);
+    versions.push(...parsed.versions.map(v=>v.acquired_at));
+    if (!parsed.has_more) return {versions, complete:true};
+    if (!parsed.next_cursor || visited.has(parsed.next_cursor)) return {versions, complete:false};
+    visited.add(parsed.next_cursor);
+    cursor = parsed.next_cursor;
+  }
+  return {versions, complete:false};
 }
 export async function fetchLive(
   urls: string[],

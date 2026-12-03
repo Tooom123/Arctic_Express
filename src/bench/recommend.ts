@@ -1,7 +1,7 @@
 ﻿import { z } from "zod";
 import type { AgentConfig, Recommendation, Report } from "../contracts/types";
 import { config } from "../lib/config";
-import { chat } from "../lib/llm/client";
+import { trackedChat as chat } from "../sandbox/judge";
 
 const domains = z
   .array(

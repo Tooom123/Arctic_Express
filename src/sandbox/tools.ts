@@ -18,6 +18,8 @@ export interface RunContext {
   universe: string[];
   remainingToolCalls: number;
   keenableKey?: string;
+  signal?: AbortSignal;
+  assertActive?: () => void;
   closed?: boolean;
   onToolCall?: (event: ToolCall) => void;
 }
@@ -29,13 +31,18 @@ export class SandboxError extends Error {
     super(message);
   }
 }
+function assertActive(ctx: RunContext) {
+  ctx.signal?.throwIfAborted();
+  ctx.assertActive?.();
+  if (ctx.closed) throw new SandboxError(409, "step_closed");
+}
 function begin(
   ctx: RunContext,
   tool: ToolName,
   args: Record<string, unknown>,
 ): ToolCall {
   boundary(ctx.simDate);
-  if (ctx.closed) throw new SandboxError(409, "step_closed");
+  assertActive(ctx);
   if (ctx.remainingToolCalls <= 0)
     throw new SandboxError(429, "step_budget_exhausted");
   ctx.remainingToolCalls--;
@@ -97,6 +104,7 @@ export async function search(
       });
     }
     charge(event, response.usage.usd);
+    assertActive(ctx);
     const pages = response.results
       .filter((p) => available(p, ctx.simDate))
       .map(({ content, ...p }) => p);
@@ -139,6 +147,7 @@ export async function fetch(
       const saved = evidence(ctx.runId, ctx.simDate, url);
       if (saved) page = { ...saved, content: saved.snippet };
     }
+    assertActive(ctx);
     if (!page || !available(page, ctx.simDate)) {
       event.blockedFuture++;
       throw new SandboxError(404, "page_unavailable_at_simulated_date");

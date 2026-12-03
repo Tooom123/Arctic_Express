@@ -1,9 +1,9 @@
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 // persistence is isolated by vitest.config.ts (HARNESS_RUNS_DIR, DATABASE_PATH in a temp dir)
 import type { AgentConfig } from "@/contracts/types";
 import { setTransport, LlmError, type RawCompletion, type Transport } from "@/lib/llm/client";
 import { fakeSandbox, type Sandbox } from "@/agents/demo/sandbox";
-import { inlineToolCalls, parseArgs } from "@/agents/demo/agent";
+import { inlineToolCalls, parseArgs, runItem } from "@/agents/demo/agent";
 import { createRun, executeRun, history, nextStep, callTool, endStep, RunError, __resetForTests, getRunState, resumeRuns } from "./orchestrator";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -59,6 +59,23 @@ const req = (kind: "dev" | "holdout", key: string, agentId = cfg.agentId) => ({
 });
 
 describe("orchestrator (hosted)", () => {
+  it("includes provider spend incurred before a proof evaluation fails exactly once", async () => {
+    restore = setTransport(scripted());
+    let failed = false;
+    const sb: Sandbox = {...fakeSandbox, async checkProofs(d, seen) {
+      if (!failed) {
+        failed = true;
+        throw Object.assign(new Error("judge failed after retrieval"), {evaluationCost:{keenableUsd:0.004,llmUsd:0,totalUsd:0.004}});
+      }
+      return fakeSandbox.checkProofs(d, seen);
+    }};
+    const agentId="agent-proof-cost";
+    const run=await createRun("acc_t",req("dev","proof-cost",agentId),{config:{...cfg,agentId}});
+    const report=await executeRun(run.id,{sandbox:sb,stepParallelism:1});
+    expect(report!.cost.keenableUsd).toBe(0.004);
+    expect(getRunState(run.id)!.stats.keenableUsd).toBe(0.004);
+    expect(history(run.id).filter(e=>e.type==="step_error"&&JSON.stringify(e.data).includes("judge failed after retrieval"))).toHaveLength(1);
+  });
   it("runs mini end to end: 4 steps × 5 items, two curves, every event type", async () => {
     restore = setTransport(scripted());
     const run = await createRun("acc_t", req("dev", "k1"), { config: cfg });
@@ -186,6 +203,41 @@ describe("orchestrator (crash and resume)", () => {
 });
 
 describe("orchestrator (external, pull mode)", () => {
+  it("counts now against the external research budget", async () => {
+    const run = await createRun("acc_x", { benchmarkId: "mini", kind: "dev", agent: { mode: "external", agentId: "ext-budget" }, idempotencyKey: "x-budget" });
+    const step = await nextStep(run.id);
+    if ("done" in step) throw new Error("expected an open step");
+    for (let i=0;i<step.remainingToolCalls;i++) await callTool(run.id,"now");
+    await expect(callTool(run.id,"now")).rejects.toThrow("step_budget_exhausted");
+    await endStep(run.id);
+  });
+
+  it("rejects an in-flight response after its step closes without changing the new step", async () => {
+    const run = await createRun("acc_x", { benchmarkId: "mini", kind: "dev", agent: { mode: "external", agentId: "ext-late" }, idempotencyKey: "x-late" });
+    await nextStep(run.id);
+    let release!: () => void;
+    let started!: () => void;
+    const waiting = new Promise<void>(r=>{started=r;});
+    const delayed: Sandbox = {...fakeSandbox, async search(ctx,q,m) {
+      started();
+      await new Promise<void>(r=>{release=r;});
+      return fakeSandbox.search(ctx,q,m);
+    }};
+    const module = await import("@/agents/demo/sandbox");
+    const spy = vi.spyOn(module,"resolveSandbox").mockResolvedValue(delayed);
+    try {
+      const request=callTool(run.id,"search",{query:"late response"});
+      const rejected=expect(request).rejects.toThrow("step_closed");
+      await waiting;
+      await endStep(run.id);
+      const next=await nextStep(run.id);
+      expect("done" in next).toBe(false);
+      release();
+      await rejected;
+      expect(Object.keys(getRunState(run.id)!.seen)).toHaveLength(0);
+      await endStep(run.id);
+    } finally {spy.mockRestore();}
+  });
   it("next_step → tools → submit → end_step until done", async () => {
     const run = await createRun("acc_x", { benchmarkId: "mini", kind: "dev", agent: { mode: "external", agentId: "ext-1" }, idempotencyKey: "x1" });
     // force the fake sandbox for this process
@@ -214,6 +266,22 @@ describe("orchestrator (external, pull mode)", () => {
 });
 
 describe("tool-call parsing", () => {
+  it("stops a multi-tool response after cancellation before it can submit", async () => {
+    const controller=new AbortController();
+    const submit=vi.fn(fakeSandbox.submit);
+    const sb:Sandbox={...fakeSandbox,submit,async search(ctx,q,m){
+      controller.abort(new Error("step timeout"));
+      return fakeSandbox.search(ctx,q,m);
+    }};
+    restore=setTransport(async()=>({choices:[{message:{role:"assistant",content:"",tool_calls:[
+      {id:"search",type:"function",function:{name:"search",arguments:'{"query":"news"}'}},
+      {id:"submit",type:"function",function:{name:"submit_decision",arguments:'{"itemId":"NVDA","side":"long","confidence":1,"proofs":[],"rationale":"late"}'}}
+    ]}}],usage:{prompt_tokens:1,completion_tokens:1}}));
+    const result=await runItem(cfg,{id:"NVDA",label:"Nvidia"},{runId:"cancel",simDate:"2025-03-01",universe:["NVDA"],signal:controller.signal},sb,{seen:new Map(),onToolCall:()=>{},onDecision:()=>{}});
+    expect(result.submitted).toBe(false);
+    expect(result.decision.side).toBe("flat");
+    expect(submit).not.toHaveBeenCalled();
+  });
   it("repairs lenient JSON", () => {
     expect(parseArgs("{query: 'nvda',}")).toEqual({ query: "nvda" });
     expect(parseArgs('```json\n{"url":"https://a.b"}\n```')).toEqual({ url: "https://a.b" });
