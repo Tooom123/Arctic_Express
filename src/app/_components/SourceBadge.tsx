@@ -1,0 +1,20 @@
+import type { DataSource } from "../_lib/useRunStream";
+
+/** Shows where the numbers on screen come from. Rule: no made-up numbers presented as real. */
+export function SourceBadge({ source, what }: { source: DataSource; what?: string }) {
+  if (source === "loading") return <span className="pill">Connecting…</span>;
+  if (source === "live")
+    return (
+      <span className="live-badge" title="Data from the HINDSIGHT API">
+        <span className="dot pulse" /> LIVE API
+      </span>
+    );
+  return (
+    <span
+      className="sample-badge"
+      title={`The API is not reachable yet: ${what ?? "these numbers"} are generated sample data, not a recorded run.`}
+    >
+      SAMPLE DATA
+    </span>
+  );
+}
