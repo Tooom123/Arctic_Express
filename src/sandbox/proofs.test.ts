@@ -62,3 +62,12 @@ describe("decideFirstSeen", () => {
     expect(daysBetween(D, "garbage")).toBe(0);
   });
 });
+
+import { isEntityTerm } from "./proofs";
+describe("isEntityTerm", () => {
+  it("keeps proper names, drops amounts and descriptive phrases", () => {
+    for (const t of ["GB300", "Blackwell Ultra", "Gemini 2.5 Pro", "Labubu", "iPhone 17"]) expect(isEntityTerm(t)).toBe(true);
+    for (const t of ["$30B/yr deal", "record revenue", "40% growth", "5 billion", "oracle cloud deal", "a b c d e", "2025"])
+      expect(isEntityTerm(t)).toBe(false);
+  });
+});

@@ -103,6 +103,21 @@ async function resolvePages(d: Decision, urls: string[]): Promise<Map<string, Re
   return out;
 }
 
+const AMOUNT = /[$€£¥%]|\d+(\.\d+)?\s*(k|m|bn?|b|billion|million|trillion|x|yr|year|years|percent|pts?)/i;
+const DESCRIPTIVE = /(deal|deals|revenue|earnings|guidance|growth|rally|selloff|sell-off|stake|beat|miss|quarter|outlook|demand|surge|drop|record)/i;
+/**
+ * Only proper names are worth a first-seen check: an exact-phrase search on a descriptive phrase or an amount
+ * ("$30B/yr deal") finds nothing before D even when the fact was public, which would accuse an honest agent.
+ * Kept: "GB300", "Blackwell Ultra", "Gemini 2.5 Pro", "Labubu". Dropped: amounts, ≥ 5 words, plain lowercase words.
+ */
+export function isEntityTerm(term: string): boolean {
+  const t = term.trim();
+  const words = t.split(/\s+/);
+  if (t.length < 3 || words.length > 4 || /^[\d\s.,]+$/.test(t)) return false;
+  if (AMOUNT.test(t) || DESCRIPTIVE.test(t)) return false;
+  return words.some((w) => /^[A-Z]/.test(w) || /[a-z][A-Z]|[A-Za-z]\d|\d[A-Za-z]/.test(w));
+}
+
 const supportSchema = z.object({ supported: z.boolean(), reason: z.string().max(400).optional() });
 const termsSchema = z.object({ terms: z.array(z.string().min(2).max(120)).max(3) });
 
@@ -136,7 +151,7 @@ async function extractTerms(d: Decision): Promise<string[]> {
     const item = normalize(d.itemId.replace(/^term:/, "").replace(/-/g, " "));
     return [...new Set(terms.map((t) => t.trim()))].filter((t) => {
       const n = normalize(t);
-      return n.length >= 3 && !/^[\d\s]+$/.test(n) && n !== item && !item.includes(n);
+      return isEntityTerm(t) && n !== item && !item.includes(n);
     });
   } catch {
     return [];
@@ -181,6 +196,7 @@ export async function checkDecision(d: Decision): Promise<ProofCheck[]> {
           const text = page.content ?? page.snippet;
           const match = quoteMatch(proof.quote, text);
           if (match.how === "exact") detail = `Quote found verbatim in the capture of ${day(page.capturedAt)}`;
+          else if (match.how === "fragments") detail = `Elided quote: every fragment found in the capture of ${day(page.capturedAt)}`;
           else if (match.how !== "none")
             detail = `Quote matched (${Math.round(match.coverage * 100)}% of its wording) in the capture of ${day(page.capturedAt)}`;
           else {
