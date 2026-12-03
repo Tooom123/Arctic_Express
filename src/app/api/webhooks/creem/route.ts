@@ -8,6 +8,6 @@ export async function POST(req: Request): Promise<Response> {
     return new Response("invalid signature", { status: 401 });
   }
   const event = JSON.parse(raw) as CreemEvent;
-  await handleCreemEvent(event); // TODO(M3): idempotent (table webhook_events)
+  await handleCreemEvent(event); // TODO(MONEY): idempotent (table webhook_events)
   return new Response("ok");
 }

@@ -1,6 +1,6 @@
 /**
- * SHARED CONTRACTS — HINDSIGHT. Single source of truth between M1 (sandbox), M2 (benchmarks, score,
- * diagnosis) and M3 (money, API, UI, autopilot). Spec: docs/ARCHITECTURE.md.
+ * SHARED CONTRACTS — HINDSIGHT. Single source of truth between the 4 tracks
+ * (TIME, HARNESS, MONEY, SHOW — see docs/TRACKS.md). Spec: docs/ARCHITECTURE.md.
  * Team rule: adding an optional field = OK; renaming or removing = agreement of all 3 + Discord message.
  * Dates: ISO 8601. Simulated dates (`simDate`) are days "YYYY-MM-DD"; real time (`at`) is a full timestamp.
  */
@@ -13,7 +13,7 @@ export interface Cost {
   totalUsd: number;
 }
 
-// ---------- Benchmark catalog (M2) ----------
+// ---------- Benchmark catalog (HARNESS) ----------
 
 export type BenchmarkKind = "markets" | "trends" | "prediction" | "startups";
 
@@ -64,7 +64,7 @@ export interface AgentConfig {
 
 export type AgentConfigPatch = Partial<Omit<AgentConfig, "agentId" | "version">>;
 
-// ---------- Run (M2 orchestrates, M3 bills) ----------
+// ---------- Run (HARNESS orchestrates, MONEY bills) ----------
 
 export type RunKind = "dev" | "holdout";
 export type RunStatus = "reserved" | "running" | "scoring" | "done" | "failed";
@@ -94,7 +94,7 @@ export interface Run {
   error?: string;
 }
 
-// ---------- Sandbox (M1) ----------
+// ---------- Sandbox (TIME) ----------
 
 export type ToolName = "search" | "fetch" | "now" | "submit_decision";
 
@@ -153,7 +153,7 @@ export interface ProofCheck {
   detail?: string; // e.g. "first capture 2025-02-18"
 }
 
-// ---------- Score and report (M2) ----------
+// ---------- Score and report (HARNESS; diagnosis by TIME) ----------
 
 export interface EquityPoint {
   simDate: string;
@@ -223,7 +223,7 @@ export interface Certificate {
   issuedAt: string;
 }
 
-// ---------- Autopilot (M3) ----------
+// ---------- Autopilot (MONEY) ----------
 
 export interface AutopilotIteration {
   configVersion: number;
@@ -247,7 +247,7 @@ export interface AutopilotSession {
   finalHoldout?: Report; // best version on the hidden period
 }
 
-// ---------- Money (M3, CREEM) ----------
+// ---------- Money (MONEY, CREEM) ----------
 
 export interface Account {
   id: string;

@@ -1,5 +1,5 @@
 /**
- * CREEM webhooks (owner: M3). Header creem-signature = HMAC-SHA256 (hex) of the RAW body.
+ * CREEM webhooks (owner: track MONEY). Header creem-signature = HMAC-SHA256 (hex) of the RAW body.
  * Idempotent handler (events are retried up to 5 times): dedup by event id (table webhook_events), answer 200 fast.
  * Events: checkout.completed (→ credit the pack to metadata.account_id), subscription.paid (→ monthly credits),
  * subscription.canceled, refund.created.
@@ -21,6 +21,6 @@ export interface CreemEvent {
 }
 
 export async function handleCreemEvent(_e: CreemEvent): Promise<void> {
-  // TODO(M3): checkout.completed → credit(pack) with idempotency_key checkout_<checkoutId> (ARCHITECTURE §9.3)
-  throw new Error("TODO(M3)");
+  // TODO(MONEY): checkout.completed → credit(pack) with idempotency_key checkout_<checkoutId> (ARCHITECTURE §9.3)
+  throw new Error("TODO(MONEY)");
 }

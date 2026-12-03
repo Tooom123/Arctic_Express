@@ -4,6 +4,7 @@
 | --- | --- |
 | [IDEA.md](IDEA.md) | **Project description** (HINDSIGHT): report, diagnosis, agent self-improvement, benchmark catalog, audiences, CREEM, demo, risks |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | **Technical spec**: modules, contracts, algorithms, API, money flow, UI, schedule |
+| [TRACKS.md](TRACKS.md) | **The 4 parallel tracks** (TIME, HARNESS, MONEY, SHOW): owned files and a ready-to-paste brief for each coding agent |
 | [QUESTIONS.md](QUESTIONS.md) | Settled and open questions (sponsors, team) |
 | [hackathon-official.md](hackathon-official.md) | Official Hackiterate page (schedule, rules, judging, credits) |
 | [ui/creem-ui.md](ui/creem-ui.md), [ui/keenable-ui.md](ui/keenable-ui.md) | Sponsor UI building blocks, visual identity, **Keenable terms of use** |

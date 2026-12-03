@@ -1,5 +1,5 @@
 /**
- * LLM client (owner: M1, shared). Verda Inference, OpenAI-compatible: POST {VERDA_BASE_URL}/chat/completions
+ * LLM client (owner: track HARNESS). Verda Inference, OpenAI-compatible: POST {VERDA_BASE_URL}/chat/completions
  * with Authorization: Bearer VERDA_INFERENCE_API_KEY. Supports tool calling (used by the demo agent).
  * Always return the cost (tokens × price) for the cost panel.
  * Prices per 1M tokens (input / output): deepseek-4-1-flash-1017 $0.075 / $0.30; glm-5-4 $0.98 / $3.08;
@@ -28,5 +28,5 @@ export async function chat(_p: {
   tools?: ToolSpec[];
   json?: boolean;
 }): Promise<{ message: ChatMessage; usd: number }> {
-  throw new Error("TODO(M1): fetch Verda /chat/completions");
+  throw new Error("TODO(HARNESS): fetch Verda /chat/completions");
 }

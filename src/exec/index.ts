@@ -1,5 +1,5 @@
 /**
- * Executor (owner: M4). Where a run executes. ARCHITECTURE §16.2.
+ * Executor (owner: track SHOW). Where a run executes. ARCHITECTURE §16.2.
  * EXECUTOR=local (default, always works) | boat (one isolated VM per run, forks for parallel branches).
  */
 import { config } from "@/lib/config";

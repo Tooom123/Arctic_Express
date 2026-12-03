@@ -32,6 +32,8 @@
 
 ## 2. Modules and owners
 
+> **Ownership is now defined in [TRACKS.md](TRACKS.md)**: 4 parallel tracks (TIME, HARNESS, MONEY, SHOW) with balanced work and ready-to-paste briefs. Mapping from the old labels: M1 → TIME, M2 → HARNESS (plus the demo agent and `lib/llm`), M3 → MONEY (CREEM, API, MCP, autopilot), UI + M4 → SHOW. The "Module" column below is kept for the file list only.
+
 | Path | Content | Module |
 | --- | --- | --- |
 | `src/contracts/types.ts` | Contracts | All 3 |
@@ -326,6 +328,8 @@ Our own identity: no Keenable logo without written consent, a text mention in th
 - Final README: pitch, diagram, install in under 5 commands, demo walkthrough, **Credits** (Keenable, CREEM, Verda, price source, libraries).
 
 ## 14. Schedule (EET)
+
+> Superseded by the 4-track timeline in [TRACKS.md](TRACKS.md): all four tracks run in parallel from now. The table below is kept for reference.
 
 **Team of 3**: Emile = **M2 (harness) + M4 (boat, Verda arena)**. The two other members take M1 and M3.
 

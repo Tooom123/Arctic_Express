@@ -1,4 +1,4 @@
-# boat worker image (owner: M4)
+# boat worker image (owner: track SHOW)
 
 Spec: [ARCHITECTURE.md §16.3](../../docs/ARCHITECTURE.md).
 

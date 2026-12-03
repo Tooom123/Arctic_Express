@@ -1,5 +1,5 @@
 /**
- * Autopilot (owner: M3). ARCHITECTURE §10. The agent improves itself THROUGH THE PUBLIC API like any customer:
+ * Autopilot (owner: track MONEY). ARCHITECTURE §10. The agent improves itself THROUGH THE PUBLIC API like any customer:
  * dev run (pays) → report → apply the first untried recommendation (update_config) → repeat, within
  * maxIterations / maxCredits; stop after two runs without gain; then holdout(v1) and holdout(best), once each.
  */
@@ -12,5 +12,5 @@ export async function startAutopilot(_p: {
   maxIterations?: number;
   maxCredits?: number;
 }): Promise<AutopilotSession> {
-  throw new Error("TODO(M3)");
+  throw new Error("TODO(MONEY)");
 }
