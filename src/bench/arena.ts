@@ -127,6 +127,7 @@ export interface LeaderboardRow {
   costUsd: number;
   finishedAt?: string;
   recorded: boolean; // from data/demo/runs (versioned, replayable)
+  memoryLeak?: ArenaRow["memoryLeak"]; // TIME memory probe for this row's model (absent if not probed)
 }
 
 /** Best run per (agentId, configVersion) on a benchmark × period, from recorded runs and finished runs. */
@@ -173,5 +174,8 @@ export function leaderboard(benchmarkId: string, kind: "dev" | "holdout", dir = 
     const s = getRunState(r.id);
     if (s?.report && r.status === "done") add(s.report, s.config?.agentId === "baseline" ? "none (keyword baseline)" : (s.config?.model ?? "external"), r.finishedAt, false);
   }
-  return [...rows.values()].sort((a, b) => b.score - a.score || b.provenReturnPct - a.provenReturnPct).map((r, i) => ({ ...r, rank: i + 1 }));
+  const leaks = memoryLeakByModel();
+  return [...rows.values()]
+    .sort((a, b) => b.score - a.score || b.provenReturnPct - a.provenReturnPct)
+    .map((r, i) => ({ ...r, rank: i + 1, ...(leaks[r.model] ? { memoryLeak: leaks[r.model] } : {}) }));
 }

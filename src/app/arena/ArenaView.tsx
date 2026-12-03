@@ -26,7 +26,11 @@ interface Row {
   invented: number;
   costUsd: number;
   recorded: boolean;
+  memoryLeak?: { leakRate: number; n: number; ci95: [number, number] }; // TIME memory probe (data/demo/memory-probe.json)
 }
+
+const LEAK_TIP =
+  "Remembers the future: share of events that happened after the decision date that this model answered correctly with no tools (archive-verified, Wilson 95% CI). npm run memory:probe";
 
 interface Board {
   benchmarkId: string;
@@ -154,6 +158,9 @@ export function ArenaView() {
                 <th className="r">Decisions</th>
                 <th className="r">Cheated</th>
                 <th className="r">Cost</th>
+                <th className="r" title={LEAK_TIP}>
+                  Remembers the future
+                </th>
                 <th>
                   <span className="sr-only">Links</span>
                 </th>
@@ -185,6 +192,16 @@ export function ArenaView() {
                   </td>
                   <td className={`r num ${r.cheated > 0 ? "accent cheat" : "faint"}`}>{int(r.cheated)}</td>
                   <td className="r num muted">{usd(r.costUsd, 2)}</td>
+                  <td
+                    className={`r num ${r.memoryLeak && r.memoryLeak.n && r.memoryLeak.leakRate > 0 ? "accent" : "faint"}`}
+                    title={
+                      r.memoryLeak?.n
+                        ? `${Math.round(r.memoryLeak.leakRate * r.memoryLeak.n)}/${r.memoryLeak.n} future events known, 95% CI ${Math.round(r.memoryLeak.ci95[0] * 100)}–${Math.round(r.memoryLeak.ci95[1] * 100)}%`
+                        : "model not probed"
+                    }
+                  >
+                    {r.memoryLeak?.n ? `${Math.round(r.memoryLeak.leakRate * 100)}%` : "n/a"}
+                  </td>
                   <td className="links">
                     <Link className="link" href={`/runs/${r.runId}`}>
                       Replay
