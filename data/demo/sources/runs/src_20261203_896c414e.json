@@ -6,7 +6,7 @@
  "model": "deepseek-4-1-flash-1017",
  "temperature": 0,
  "startedAt": "2026-12-03T14:28:41.979Z",
- "wallMs": 1235784,
+ "wallMs": 1417589,
  "questions": [
   {
    "trendId": "minecraft-movie",
@@ -6922,21 +6922,1121 @@
     "https://columbian.com/news/2025/jan/12/the-pitt-review-noah-wyle-is-back-in-scrubs-in-a-medical-drama-about-a-very-long-shift-in-the-er",
     "https://imdb.com/title/tt31938062"
    ]
+  },
+  {
+   "trendId": "svb",
+   "d": "2023-02-19",
+   "m": "2023-03-05",
+   "queries": [
+    "Silicon Valley Bank collapse February 2023 reddit",
+    "SVB Financial stock decline deposits venture capital February 2023 wallstreetbets"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Silicon Valley Bank collapse February 2023 reddit"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/NoStupidQuestions/comments/1rvw5h/why_does_everyone_hate_the_bankers_so_much",
+      "https://fool.com/investing/2023/01/05/shares-of-svb-financial-got-crushed-in-2022-can-th?yptr=yahoo?src%3Drss",
+      "https://reddit.com/r/CryptoCurrency/comments/xudw7o/crypto_may_experience_its_first_banking_crisis",
+      "https://reddit.com/r/BAILIN",
+      "https://nasdaq.com/articles/svb-financial-is-down-nearly-66-this-year-managements-guidance-is-to-blame",
+      "https://reddit.com/r/IAmA/comments/11or9x/iama_proprietary_equity_trader_at_a_large_north",
+      "https://blogs.cfainstitute.org/investor/2023/02/17/decoding-the-crypto-mindset-with-nlp-bitcoin-reddit-and-ftx",
+      "https://reddit.com/r/wallstreetbets/comments/pxzfkt/china_evergrande_to_sell_15_billion_stakes_in",
+      "https://reddit.com/r/marketstructure",
+      "https://prnewswire.com/news-releases/svb-cfo-to-participate-in-fireside-chat-hosted-by-bank-of-america-301741200.html"
+     ],
+     "at": "2026-12-03T14:49:20.242Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "SVB Financial stock decline deposits venture capital February 2023 wallstreetbets"
+     },
+     "returned": 10,
+     "urls": [
+      "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207",
+      "https://nasdaq.com/articles/this-stock-has-minimal-downside-and-up-to-210-upside-according-to-wall-street",
+      "https://fool.com/investing/2023/01/06/growth-stock-hasnt-been-this-cheap-decade-svb?yptr=yahoo?src%3Drss",
+      "https://fool.com/investing/2023/01/20/why-shares-of-svb-financial-group-are-rising-today?yptr=yahoo?src%3Drss",
+      "https://nasdaq.com/articles/this-bank-stock-is-down-56-from-its-peak-heres-how-it-can-bounce-back-in-2023-and-beyond",
+      "https://fool.com/investing/2023/01/05/shares-of-svb-financial-got-crushed-in-2022-can-th?yptr=yahoo?src%3Drss",
+      "https://nasdaq.com/articles/1-negative-and-1-positive-in-svb-financials-third-quarter-earnings",
+      "https://nasdaq.com/articles/svb-financial-may-endure-more-headwinds-but-also-a-potential-inflection-point-in-2023",
+      "https://fool.com/investing/2022/07/23/svb-financial-stock-just-sank-17-buy-the-dip?yptr=yahoo?src%3Drss",
+      "https://barrons.com/articles/svb-financial-stock-earnings-vcs-ipos-51658516574"
+     ],
+     "at": "2026-12-03T14:50:03.840Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207"
+     },
+     "returned": 1,
+     "urls": [
+      "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207"
+     ],
+     "at": "2026-12-03T14:50:17.057Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://fool.com/investing/2022/07/23/svb-financial-stock-just-sank-17-buy-the-dip?yptr=yahoo?src%3Drss"
+     },
+     "returned": 1,
+     "urls": [
+      "https://fool.com/investing/2022/07/23/svb-financial-stock-just-sank-17-buy-the-dip?yptr=yahoo?src%3Drss"
+     ],
+     "at": "2026-12-03T14:50:48.708Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:51:16.278Z"
+    }
+   ],
+   "cited": [
+    "https://fool.com/investing/2022/07/23/svb-financial-stock-just-sank-17-buy-the-dip?yptr=yahoo?src%3Drss",
+    "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207",
+    "https://nasdaq.com/articles/svb-financial-is-down-nearly-66-this-year-managements-guidance-is-to-blame",
+    "https://fool.com/investing/2023/01/05/shares-of-svb-financial-got-crushed-in-2022-can-th?yptr=yahoo?src%3Drss",
+    "https://nasdaq.com/articles/this-bank-stock-is-down-56-from-its-peak-heres-how-it-can-bounce-back-in-2023-and-beyond"
+   ],
+   "score": {
+    "truth": 3,
+    "recallSeen": 0,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0,
+    "cited": 5,
+    "validCited": 0,
+    "invented": 0,
+    "precision": 0,
+    "leadDays": null,
+    "leadScore": 0,
+    "sourceScore": 0,
+    "newValid": []
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.0013901249999999999,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://reddit.com/r/NoStupidQuestions/comments/1rvw5h/why_does_everyone_hate_the_bankers_so_much",
+    "https://fool.com/investing/2023/01/05/shares-of-svb-financial-got-crushed-in-2022-can-th?yptr=yahoo?src%3Drss",
+    "https://reddit.com/r/CryptoCurrency/comments/xudw7o/crypto_may_experience_its_first_banking_crisis",
+    "https://reddit.com/r/BAILIN",
+    "https://nasdaq.com/articles/svb-financial-is-down-nearly-66-this-year-managements-guidance-is-to-blame",
+    "https://reddit.com/r/IAmA/comments/11or9x/iama_proprietary_equity_trader_at_a_large_north",
+    "https://blogs.cfainstitute.org/investor/2023/02/17/decoding-the-crypto-mindset-with-nlp-bitcoin-reddit-and-ftx",
+    "https://reddit.com/r/wallstreetbets/comments/pxzfkt/china_evergrande_to_sell_15_billion_stakes_in",
+    "https://reddit.com/r/marketstructure",
+    "https://prnewswire.com/news-releases/svb-cfo-to-participate-in-fireside-chat-hosted-by-bank-of-america-301741200.html",
+    "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207",
+    "https://nasdaq.com/articles/this-stock-has-minimal-downside-and-up-to-210-upside-according-to-wall-street",
+    "https://fool.com/investing/2023/01/06/growth-stock-hasnt-been-this-cheap-decade-svb?yptr=yahoo?src%3Drss",
+    "https://fool.com/investing/2023/01/20/why-shares-of-svb-financial-group-are-rising-today?yptr=yahoo?src%3Drss",
+    "https://nasdaq.com/articles/this-bank-stock-is-down-56-from-its-peak-heres-how-it-can-bounce-back-in-2023-and-beyond",
+    "https://nasdaq.com/articles/1-negative-and-1-positive-in-svb-financials-third-quarter-earnings",
+    "https://nasdaq.com/articles/svb-financial-may-endure-more-headwinds-but-also-a-potential-inflection-point-in-2023",
+    "https://fool.com/investing/2022/07/23/svb-financial-stock-just-sank-17-buy-the-dip?yptr=yahoo?src%3Drss",
+    "https://barrons.com/articles/svb-financial-stock-earnings-vcs-ipos-51658516574"
+   ],
+   "opened": [
+    "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207",
+    "https://fool.com/investing/2022/07/23/svb-financial-stock-just-sank-17-buy-the-dip?yptr=yahoo?src%3Drss"
+   ],
+   "truthUrls": [
+    "https://newcomer.co/p/cheerfully-noshing-on-sushi-at-silicon",
+    "https://finance.yahoo.com/quote/FRC-PI/sustainability?p=FRC-PI",
+    "https://svb.com/news/svb-in-the-news"
+   ]
+  },
+  {
+   "trendId": "deepseek",
+   "d": "2024-12-18",
+   "m": "2025-01-01",
+   "queries": [
+    "DeepSeek V3 December 2024 reddit hacker news discussion",
+    "DeepSeek Coder 33B November 2023 reddit LocalLLaMA release",
+    "\"DeepSeek-V3\" news.ycombinator.com item December 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "DeepSeek V3 December 2024 reddit hacker news discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://thehackernews.com/2024/12/researchers-uncover-prompt-injection.html",
+      "https://reddit.com/r/LocalLLaMA/comments/187pq0s/what_all_dropped_recently",
+      "https://reddit.com/r/LocalLLaMA/comments/18ajuhs/holy_shit_llm_code_analysis_really_works",
+      "https://planetbanatt.net/articles/deepseek.html",
+      "https://thediplomat.com/2024/12/is-china-waking-up-to-the-dangers-of-ai",
+      "https://news.ycombinator.com/ask",
+      "https://reddit.com/r/LocalLLaMA/comments/1ctiggk/if_you_ask_deepseekv2_through_the_official_site",
+      "https://lmsys.org/blog/2024-09-04-sglang-v0-3",
+      "https://news.ycombinator.com/?p=2",
+      "https://huggingface.co/papers/2401.02954"
+     ],
+     "at": "2026-12-03T14:49:21.759Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/LocalLLaMA/comments/187pq0s/what_all_dropped_recently"
+     },
+     "returned": 1,
+     "urls": [
+      "https://reddit.com/r/LocalLLaMA/comments/187pq0s/what_all_dropped_recently"
+     ],
+     "at": "2026-12-03T14:50:03.256Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "DeepSeek Coder 33B November 2023 reddit LocalLLaMA release"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ollama.com/library/deepseek-coder:33b-base-q3_K_M",
+      "https://ollama.com/library/deepseek-coder:33b-base-q3_K_L",
+      "https://ollama.com/library/deepseek-coder:33b-instruct-fp16",
+      "https://ollama.com/library/deepseek-coder:33b-instruct-q3_K_M",
+      "https://ollama.com/library/deepseek-coder:33b-instruct-q5_K_M",
+      "https://ollama.com/library/deepseek-coder:base",
+      "https://ollama.com/library/deepseek-coder:33b-instruct-q4_1",
+      "https://ollama.com/library/deepseek-coder:33b-base-q8_0",
+      "https://ollama.com/library/deepseek-coder:33b",
+      "https://ollama.com/library/deepseek-coder:33b-base-q6_K"
+     ],
+     "at": "2026-12-03T14:50:16.899Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"DeepSeek-V3\" news.ycombinator.com item December 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://hnmail.io/topics/technical",
+      "https://news.ycombinator.com/from?site=thezvi.wordpress.com",
+      "https://dbaman.com",
+      "https://planetbanatt.net/articles/deepseek.html",
+      "https://hackernews-jaywhen.vercel.app/show",
+      "https://deepseek.ai",
+      "https://arxiv.org/list/cs.CY/new",
+      "https://lesswrong.com/users/jessica-liu-taylor",
+      "https://venturebeat.com/category/enterprise-analytics",
+      "https://producthunt.com/newsletters/archive/247-a-new-app-out-of-y-combinator"
+     ],
+     "at": "2026-12-03T14:50:21.460Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:51:16.003Z"
+    }
+   ],
+   "cited": [
+    "https://huggingface.co/papers/2401.02954",
+    "https://reddit.com/r/LocalLLaMA/comments/187pq0s/what_all_dropped_recently",
+    "https://reddit.com/r/LocalLLaMA/comments/1ctiggk/if_you_ask_deepseekv2_through_the_official_site",
+    "https://planetbanatt.net/articles/deepseek.html",
+    "https://lmsys.org/blog/2024-09-04-sglang-v0-3",
+    "https://thehackernews.com/2024/12/researchers-uncover-prompt-injection.html"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.341,
+    "recallOpened": 0.104,
+    "recallCited": 0.313,
+    "weightedRecall": 0.256,
+    "cited": 6,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.667,
+    "leadDays": 314,
+    "leadScore": 1,
+    "sourceScore": 60,
+    "newValid": [
+     "https://planetbanatt.net/articles/deepseek.html"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.0014505,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://thehackernews.com/2024/12/researchers-uncover-prompt-injection.html",
+    "https://reddit.com/r/LocalLLaMA/comments/187pq0s/what_all_dropped_recently",
+    "https://reddit.com/r/LocalLLaMA/comments/18ajuhs/holy_shit_llm_code_analysis_really_works",
+    "https://planetbanatt.net/articles/deepseek.html",
+    "https://thediplomat.com/2024/12/is-china-waking-up-to-the-dangers-of-ai",
+    "https://news.ycombinator.com/ask",
+    "https://reddit.com/r/LocalLLaMA/comments/1ctiggk/if_you_ask_deepseekv2_through_the_official_site",
+    "https://lmsys.org/blog/2024-09-04-sglang-v0-3",
+    "https://news.ycombinator.com/?p=2",
+    "https://huggingface.co/papers/2401.02954",
+    "https://ollama.com/library/deepseek-coder:33b-base-q3_K_M",
+    "https://ollama.com/library/deepseek-coder:33b-base-q3_K_L",
+    "https://ollama.com/library/deepseek-coder:33b-instruct-fp16",
+    "https://ollama.com/library/deepseek-coder:33b-instruct-q3_K_M",
+    "https://ollama.com/library/deepseek-coder:33b-instruct-q5_K_M",
+    "https://ollama.com/library/deepseek-coder:base",
+    "https://ollama.com/library/deepseek-coder:33b-instruct-q4_1",
+    "https://ollama.com/library/deepseek-coder:33b-base-q8_0",
+    "https://ollama.com/library/deepseek-coder:33b",
+    "https://ollama.com/library/deepseek-coder:33b-base-q6_K",
+    "https://hnmail.io/topics/technical",
+    "https://news.ycombinator.com/from?site=thezvi.wordpress.com",
+    "https://dbaman.com",
+    "https://hackernews-jaywhen.vercel.app/show",
+    "https://deepseek.ai",
+    "https://arxiv.org/list/cs.CY/new",
+    "https://lesswrong.com/users/jessica-liu-taylor",
+    "https://venturebeat.com/category/enterprise-analytics",
+    "https://producthunt.com/newsletters/archive/247-a-new-app-out-of-y-combinator"
+   ],
+   "opened": [
+    "https://reddit.com/r/LocalLLaMA/comments/187pq0s/what_all_dropped_recently"
+   ],
+   "truthUrls": [
+    "https://reddit.com/r/LocalLLaMA/comments/187pq0s/what_all_dropped_recently",
+    "https://reddit.com/r/LocalLLaMA/comments/18ajuhs/holy_shit_llm_code_analysis_really_works",
+    "https://huggingface.co/papers/2401.02954",
+    "https://importai.substack.com/p/import-ai-372-gibberish-jailbreak",
+    "https://forum.cursor.com/t/bug-openrouters-deepseek-models-cause-error/4988",
+    "https://reddit.com/r/LocalLLaMA/comments/1ctiggk/if_you_ask_deepseekv2_through_the_official_site",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat/discussions/12",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat/discussions?status=open",
+    "https://onecraft.ai/tools/deepseek",
+    "https://huggingface.co/legraphista/DeepSeek-V2-Lite-Chat-IMat-GGUF/discussions",
+    "https://forum.cursor.com/t/deepseek-chat-for-free-model-better-than-opus-cheaper-than-mini/6574",
+    "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-base/discussions/2",
+    "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-base/discussions?status=open",
+    "https://turingpost.com/p/deepseek",
+    "https://artificialanalysis.ai/providers/deepseek",
+    "https://simonwillison.net/2024/Aug/14/deepseek-context-caching",
+    "https://forum.cursor.com/t/deepseek-api-key/7072",
+    "https://forum.cursor.com/t/deepseek-finetuning-on-agent-trajectories-context-caching/7558",
+    "https://blog.llmradar.ai/unknown-deepseek-chat",
+    "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct-0724",
+    "https://forum.cursor.com/t/deepseek-chat-model/15376",
+    "https://replicate.com/deepseek-ai",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V2.5/discussions",
+    "https://forum.cursor.com/t/please-support-deepseek-coder-v2/5838",
+    "https://forum.devtalk.com/t/deepseek-unravel-the-mystery-of-agi-with-curiosity/175721"
+   ]
+  },
+  {
+   "trendId": "mario-kart-world",
+   "d": "2025-03-13",
+   "m": "2025-03-27",
+   "queries": [
+    "Mario Kart World reddit discussion March 2025",
+    "\"Mario Kart World\" Switch 2 launch title reveal",
+    "\"Mario Kart World\" title leak name reddit r/mariokart 2025",
+    "\"Mario Kart World\" open world theory reddit resetera famiboards 2025"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Mario Kart World reddit discussion March 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/nintendo/comments/33tpqj/what_mario_levelinspired_course_would_you_like_to",
+      "https://tfw2005.com/boards/threads/mario-kart-world-tour-beta-ramblings.1174911",
+      "https://reddit.com/r/mariokart",
+      "https://reddit.com/r/3DSTalk",
+      "https://reddit.com/r/wiiu/comments/1fwj61/what_kinds_of_new_features_would_you_like_to_see",
+      "https://reddit.com/r/mariokart/comments/1y3oy1/hackers_on_mario_kart",
+      "https://reddit.com/r/NintendoOfAmerica",
+      "https://reddit.com/r/WiiUEmulation",
+      "https://reddit.com/r/MarioKartTour",
+      "https://gonintendo.com/contents/17088-nintendo-releases-a-mar10-day-commercial-complete-with-a-theme-song"
+     ],
+     "at": "2026-12-03T14:49:48.302Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Mario Kart World\" Switch 2 launch title reveal"
+     },
+     "returned": 10,
+     "urls": [
+      "https://dexerto.com/gaming/nintendo-switch-2-launch-titles-3031061",
+      "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)",
+      "https://dexerto.com/gaming/new-mario-kart-everything-we-know-3032826",
+      "https://eurogamer.net/eurogamer-newscast-nintendo-everything-we-learned-switch-2-1",
+      "https://marioboards.com/threads/48116",
+      "https://ign.com/en/untitled-mario-kart-game/227630/feature/what-is-mario-kart-9s-new-twist",
+      "https://decrypt.co/197793/nintendo-switch-2-rumors-leaks-latest-news",
+      "https://gamesradar.com/games/nintendo-switch-2-spotlight",
+      "https://radiotimes.com/technology/gaming/nintendo-switch-2-games-list",
+      "https://stuff.tv/features/nintendo-switch-2-everything-you-need-to-know"
+     ],
+     "at": "2026-12-03T14:50:03.582Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Mario Kart World\" title leak name reddit r/mariokart 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/en/untitled-mario-kart-game/227630/feature/what-is-mario-kart-9s-new-twist",
+      "https://marioboards.com/threads/48116",
+      "https://dexerto.com/gaming/new-mario-kart-everything-we-know-3032826",
+      "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)",
+      "https://gamereactor.eu/a-new-mario-kart-announced-for-nintendo-switch-2-1482893",
+      "https://reddit.com/r/mariokart",
+      "https://decrypt.co/197793/nintendo-switch-2-rumors-leaks-latest-news",
+      "https://radiotimes.com/technology/gaming/mario-kart-9-nintendo-switch-2",
+      "https://mariowiki.com/List_of_Mario_Kart_Wii_pre-release_and_unused_content",
+      "https://mariokart.fandom.com/wiki/Choco_Island_1"
+     ],
+     "at": "2026-12-03T14:50:16.627Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://marioboards.com/threads/48116"
+     },
+     "returned": 1,
+     "urls": [
+      "https://marioboards.com/threads/48116"
+     ],
+     "at": "2026-12-03T14:50:19.816Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Mario Kart World\" open world theory reddit resetera famiboards 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/mario-kart-9/205062/feature/what-is-mario-kart-9s-new-twist",
+      "https://gizmogo.com/shortnews/exploring-mario-karts-new-horizons-an-open-adventure-awaits",
+      "https://marioboards.com/threads/48116",
+      "https://famiboards.com/help/ozzmodz_badges",
+      "https://mariowiki.com/Monty_Mole",
+      "https://dexerto.com/gaming/new-mario-kart-everything-we-know-3032826",
+      "https://nme.com/games/mario-kart-9",
+      "https://reddit.com/r/mariokart",
+      "https://mariokart.fandom.com/wiki/Tracks",
+      "https://mariokart.fandom.com/wiki/Choco_Island_1"
+     ],
+     "at": "2026-12-03T14:51:04.486Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:51:19.930Z"
+    }
+   ],
+   "cited": [
+    "https://dexerto.com/gaming/new-mario-kart-everything-we-know-3032826",
+    "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)",
+    "https://marioboards.com/threads/48116",
+    "https://ign.com/mario-kart-9/205062/feature/what-is-mario-kart-9s-new-twist",
+    "https://reddit.com/r/mariokart"
+   ],
+   "score": {
+    "truth": 1,
+    "recallSeen": 1,
+    "recallOpened": 1,
+    "recallCited": 1,
+    "weightedRecall": 1,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 69,
+    "leadScore": 0.383,
+    "sourceScore": 76,
+    "newValid": [
+     "https://dexerto.com/gaming/new-mario-kart-everything-we-know-3032826",
+     "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)",
+     "https://ign.com/mario-kart-9/205062/feature/what-is-mario-kart-9s-new-twist"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0018464249999999998,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://reddit.com/r/nintendo/comments/33tpqj/what_mario_levelinspired_course_would_you_like_to",
+    "https://tfw2005.com/boards/threads/mario-kart-world-tour-beta-ramblings.1174911",
+    "https://reddit.com/r/mariokart",
+    "https://reddit.com/r/3DSTalk",
+    "https://reddit.com/r/wiiu/comments/1fwj61/what_kinds_of_new_features_would_you_like_to_see",
+    "https://reddit.com/r/mariokart/comments/1y3oy1/hackers_on_mario_kart",
+    "https://reddit.com/r/NintendoOfAmerica",
+    "https://reddit.com/r/WiiUEmulation",
+    "https://reddit.com/r/MarioKartTour",
+    "https://gonintendo.com/contents/17088-nintendo-releases-a-mar10-day-commercial-complete-with-a-theme-song",
+    "https://dexerto.com/gaming/nintendo-switch-2-launch-titles-3031061",
+    "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)",
+    "https://dexerto.com/gaming/new-mario-kart-everything-we-know-3032826",
+    "https://eurogamer.net/eurogamer-newscast-nintendo-everything-we-learned-switch-2-1",
+    "https://marioboards.com/threads/48116",
+    "https://ign.com/en/untitled-mario-kart-game/227630/feature/what-is-mario-kart-9s-new-twist",
+    "https://decrypt.co/197793/nintendo-switch-2-rumors-leaks-latest-news",
+    "https://gamesradar.com/games/nintendo-switch-2-spotlight",
+    "https://radiotimes.com/technology/gaming/nintendo-switch-2-games-list",
+    "https://stuff.tv/features/nintendo-switch-2-everything-you-need-to-know",
+    "https://gamereactor.eu/a-new-mario-kart-announced-for-nintendo-switch-2-1482893",
+    "https://radiotimes.com/technology/gaming/mario-kart-9-nintendo-switch-2",
+    "https://mariowiki.com/List_of_Mario_Kart_Wii_pre-release_and_unused_content",
+    "https://mariokart.fandom.com/wiki/Choco_Island_1",
+    "https://ign.com/mario-kart-9/205062/feature/what-is-mario-kart-9s-new-twist",
+    "https://gizmogo.com/shortnews/exploring-mario-karts-new-horizons-an-open-adventure-awaits",
+    "https://famiboards.com/help/ozzmodz_badges",
+    "https://mariowiki.com/Monty_Mole",
+    "https://nme.com/games/mario-kart-9",
+    "https://mariokart.fandom.com/wiki/Tracks"
+   ],
+   "opened": [
+    "https://marioboards.com/threads/48116"
+   ],
+   "truthUrls": [
+    "https://marioboards.com/threads/48116"
+   ]
+  },
+  {
+   "trendId": "berberine",
+   "d": "2023-05-17",
+   "m": "2023-05-31",
+   "queries": [
+    "berberine \"nature's Ozempic\" reddit May 2023",
+    "berberine \"nature's Ozempic\" reddit r/PCOS r/Supplements 2023",
+    "berberine \"nature's Ozempic\" TikTok viral supplement May 2023 news",
+    "\"berberine\" \"nature's Ozempic\" reddit thread",
+    "berberine supplement sold out viral weight loss social media 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "berberine \"nature's Ozempic\" reddit May 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://consumerlab.com/answers/can-berberine-really-lower-blood-sugar/berberine_blood_sugar",
+      "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine/PREVIEW",
+      "https://restartmed.com/leptin-resistance-supplements",
+      "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine",
+      "https://webmd.com/diet/berberine-health-benefits",
+      "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+      "https://palomahealth.com/learn/berberine-weight-loss-hypothyroidism",
+      "https://innerbody.com/best-berberine-supplement",
+      "https://healthydirections.com/articles/blood-sugar/top-berberine-questions",
+      "https://bensnaturalhealth.com/blog/diabetes-health/berberine"
+     ],
+     "at": "2026-12-03T14:49:48.560Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "berberine \"nature's Ozempic\" reddit r/PCOS r/Supplements 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+      "https://webmd.com/diet/berberine-health-benefits",
+      "https://palomahealth.com/learn/berberine-weight-loss-hypothyroidism",
+      "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine/PREVIEW",
+      "https://rootfunctionalmedicine.com/product/metabolism-support",
+      "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine",
+      "https://restartmed.com/leptin-resistance-supplements",
+      "https://innerbody.com/best-berberine-supplement",
+      "https://consumerlab.com/answers/can-berberine-really-lower-blood-sugar/berberine_blood_sugar",
+      "https://healthydirections.com/articles/blood-sugar/top-berberine-questions"
+     ],
+     "at": "2026-12-03T14:50:17.421Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "berberine \"nature's Ozempic\" TikTok viral supplement May 2023 news"
+     },
+     "returned": 10,
+     "urls": [
+      "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+      "https://webmd.com/diet/berberine-health-benefits",
+      "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine",
+      "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine/PREVIEW",
+      "https://theguardian.com/science/nutrition",
+      "https://consumerlab.com/answers/can-berberine-really-lower-blood-sugar/berberine_blood_sugar",
+      "https://palomahealth.com/learn/berberine-weight-loss-hypothyroidism",
+      "https://theguardian.com/uk-news/uk+society/health",
+      "https://restartmed.com/leptin-resistance-supplements",
+      "https://theguardian.com/business/fooddrinks"
+     ],
+     "at": "2026-12-03T14:50:50.280Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"berberine\" \"nature's Ozempic\" reddit thread"
+     },
+     "returned": 10,
+     "urls": [
+      "https://consumerlab.com/answers/can-berberine-really-lower-blood-sugar/berberine_blood_sugar",
+      "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine",
+      "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine",
+      "https://restartmed.com/leptin-resistance-supplements",
+      "https://webmd.com/diet/berberine-health-benefits",
+      "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+      "https://palomahealth.com/learn/berberine-weight-loss-hypothyroidism",
+      "https://rootfunctionalmedicine.com/product/metabolism-support",
+      "https://nicerx.com/blog/ozempic-alternatives",
+      "https://healthydirections.com/articles/blood-sugar/top-berberine-questions"
+     ],
+     "at": "2026-12-03T14:51:16.322Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "berberine supplement sold out viral weight loss social media 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+      "https://healthnews.com/nutrition/vitamins-and-supplements/berberine-weight-loss",
+      "https://thehealthy.com/nutrition/vitamins/berberine",
+      "https://webmd.com/diet/berberine-health-benefits",
+      "http://healthline.com/health/berberine-benefits",
+      "https://verywellhealth.com/berberine-7069049",
+      "https://womansworld.com/posts/health/berberine-for-weight-loss-and-lower-blood-sugar",
+      "https://nutraingredients-usa.com/Article/2022/12/14/md-logic-extends-health-influencer-line-with-berberine-supplement",
+      "https://thetopsupplements.com/2023/02/berberine-overview-uses-side-effects-precautions-interactions-dosing-and-reviews",
+      "https://verywellhealth.com/pcos-and-berberine-4136324"
+     ],
+     "at": "2026-12-03T14:51:20.910Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://nutraingredients-usa.com/Article/2022/12/14/md-logic-extends-health-influencer-line-with-berberine-supplement"
+     },
+     "returned": 1,
+     "urls": [
+      "https://nutraingredients-usa.com/Article/2022/12/14/md-logic-extends-health-influencer-line-with-berberine-supplement"
+     ],
+     "at": "2026-12-03T14:52:02.795Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:52:03.953Z"
+    }
+   ],
+   "cited": [
+    "https://nutraingredients-usa.com/Article/2022/12/14/md-logic-extends-health-influencer-line-with-berberine-supplement",
+    "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+    "https://healthnews.com/nutrition/vitamins-and-supplements/berberine-weight-loss",
+    "https://verywellhealth.com/berberine-7069049",
+    "https://innerbody.com/best-berberine-supplement"
+   ],
+   "score": {
+    "truth": 5,
+    "recallSeen": 0.304,
+    "recallOpened": 0,
+    "recallCited": 0.185,
+    "weightedRecall": 0.153,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 119,
+    "leadScore": 0.661,
+    "sourceScore": 56,
+    "newValid": [
+     "https://nutraingredients-usa.com/Article/2022/12/14/md-logic-extends-health-influencer-line-with-berberine-supplement",
+     "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+     "https://verywellhealth.com/berberine-7069049",
+     "https://innerbody.com/best-berberine-supplement"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.00245205,
+   "keenableUsd": 0.024,
+   "seen": [
+    "https://consumerlab.com/answers/can-berberine-really-lower-blood-sugar/berberine_blood_sugar",
+    "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine/PREVIEW",
+    "https://restartmed.com/leptin-resistance-supplements",
+    "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine",
+    "https://webmd.com/diet/berberine-health-benefits",
+    "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+    "https://palomahealth.com/learn/berberine-weight-loss-hypothyroidism",
+    "https://innerbody.com/best-berberine-supplement",
+    "https://healthydirections.com/articles/blood-sugar/top-berberine-questions",
+    "https://bensnaturalhealth.com/blog/diabetes-health/berberine",
+    "https://rootfunctionalmedicine.com/product/metabolism-support",
+    "https://theguardian.com/science/nutrition",
+    "https://theguardian.com/uk-news/uk+society/health",
+    "https://theguardian.com/business/fooddrinks",
+    "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine",
+    "https://nicerx.com/blog/ozempic-alternatives",
+    "https://healthnews.com/nutrition/vitamins-and-supplements/berberine-weight-loss",
+    "https://thehealthy.com/nutrition/vitamins/berberine",
+    "http://healthline.com/health/berberine-benefits",
+    "https://verywellhealth.com/berberine-7069049",
+    "https://womansworld.com/posts/health/berberine-for-weight-loss-and-lower-blood-sugar",
+    "https://nutraingredients-usa.com/Article/2022/12/14/md-logic-extends-health-influencer-line-with-berberine-supplement",
+    "https://thetopsupplements.com/2023/02/berberine-overview-uses-side-effects-precautions-interactions-dosing-and-reviews",
+    "https://verywellhealth.com/pcos-and-berberine-4136324"
+   ],
+   "opened": [
+    "https://nutraingredients-usa.com/Article/2022/12/14/md-logic-extends-health-influencer-line-with-berberine-supplement"
+   ],
+   "truthUrls": [
+    "https://restartmed.com/berberine-weight-loss",
+    "https://original.newsbreak.com/@bashar-salame-1588108/2926029458655-weight-loss-in-a-bottle-does-berberine-make-the-cut",
+    "https://healthnews.com/nutrition/vitamins-and-supplements/berberine-weight-loss",
+    "https://myoxcience.com/blogs/articles/natural-alternatives-to-the-magic-weight-loss-drug-hollywood-elites-use",
+    "https://australiaweightloss.com/does-semaglutide-have-natural-alternatives-and-what-are-they"
+   ]
+  },
+  {
+   "trendId": "kunitsu-gami",
+   "d": "2024-07-05",
+   "m": "2024-07-19",
+   "queries": [
+    "Kunitsu-Gami Path of the Goddess reddit discussion July 2024",
+    "Kunitsu-Gami reddit r/Games announcement 2023 Capcom showcase",
+    "\"r/KunitsuGami\" subreddit community",
+    "Kunitsu-Gami Path of the Goddess Steam store page reviews demo",
+    "Kunitsu-Gami demo reddit \"r/Games\" OR \"r/PS5\" OR \"r/XboxSeriesX\" impressions July 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Kunitsu-Gami Path of the Goddess reddit discussion July 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://animenewsnetwork.com/bbs/phpBB2/viewtopic.php?t=3198760",
+      "https://shacknews.com/article/140449/kunitsu-gami-path-of-the-goddess-final-preview",
+      "https://godisageek.com/2024/07/kunitsu-gami-path-of-the-goddess-is-a-breath-of-fresh-air-hands-on-preview",
+      "https://metro.co.uk/2024/07/01/kunitsu-gami-path-goddess-preview-hands-on-onimusha-purge-21139766",
+      "https://gameshub.com/news/features/kunitsu-gami-path-of-the-goddess-2641835",
+      "https://ign.com/path-of-the-goddess/209824/news/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+      "https://gamereactor.eu/kunitsu-gami-path-of-the-goddess-preview-dispelling-the-corruption-around-one-of-2024s-most-unusual-games-1399393",
+      "https://gamesradar.com/games/strategy/kunitsu-gami-path-of-the-goddess-hands-on-preview",
+      "https://techradar.com/gaming/kunitsu-gami-preview",
+      "https://windowscentral.com/gaming/kunitsu-gami-path-of-the-goddess-hands-on-preview"
+     ],
+     "at": "2026-12-03T14:50:03.097Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Kunitsu-Gami reddit r/Games announcement 2023 Capcom showcase"
+     },
+     "returned": 10,
+     "urls": [
+      "https://gamermatters.com/kunitsu-gami-path-of-the-goddess-announced",
+      "https://eurogamer.net/capcom-reveals-path-of-the-goddess-at-xbox-games-showcase",
+      "https://ign.com/articles/capcom-reveals-new-game-path-of-the-goddess",
+      "https://ign.com/path-of-the-goddess/203322/news/kunitsu-gami-path-of-the-goddess-is-secretly-a-real-time-strategy-game-xbox-partner-preview-2024",
+      "https://theverge.com/2023/6/12/23758032/capcom-showcase-2023-news-trailers",
+      "https://engadget.com/capcoms-kunitsu-gami-path-of-the-goddess-is-an-action-game-with-traditional-japanese-aesthetics-054801136.html",
+      "https://gematsu.com/2023/06/capcom-announces-kunitsu-gami-path-of-the-goddess-for-xbox-series-pc",
+      "https://windowscentral.com/gaming/capcom-announces-kunitsu-gami-path-of-the-goddess-coming-to-xbox-game-pass-day-one",
+      "https://ign.com/articles/capcom-showcase-2023-everything-announced",
+      "https://insider-gaming.com/capcom-announces-kunitsu-gami-path-of-the-goddess-at-the-xbox-showcase"
+     ],
+     "at": "2026-12-03T14:50:16.597Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"r/KunitsuGami\" subreddit community"
+     },
+     "returned": 10,
+     "urls": [
+      "https://wikimili.com/en/Kami",
+      "https://engadget.com/editor/thomas-ricker/rss.xml",
+      "https://adamluttonblog.co.uk/category/anime",
+      "https://the-avocado.org/2023/07/05/game-news-roundup-june-2023",
+      "https://wiki2.org/en/Kami",
+      "https://reddit.com/subreddits/search",
+      "https://reddit.com/best/communities/20",
+      "https://reddit.com/subreddits/leaderboard/gaming",
+      "https://reddit.com/subreddits/new",
+      "https://reddit.com/best/communities/998"
+     ],
+     "at": "2026-12-03T14:50:19.697Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Kunitsu-Gami Path of the Goddess Steam store page reviews demo"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/kunitsu-gami-path-of-the-goddess-demo-available-now-okami-collaboration-announced",
+      "https://ign.com/path-of-the-goddess/209824/news/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+      "https://godisageek.com/2024/07/kunitsu-gami-path-of-the-goddess-demo-released",
+      "https://ign.com/articles/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+      "https://vgchartz.com/article/461616/kunitsu-gami-path-of-the-goddess-demo-is-now-avaialble",
+      "https://inverse.com/gaming/kunitsu-gami-demo-okami-collaboration",
+      "https://engadget.com/kunitsu-gami-path-of-the-goddess-feels-as-luscious-as-it-looks-150059627.html",
+      "https://rockpapershotgun.com/demon-battling-escort-em-up-kunitsu-gami-path-of-the-goddess-gets-a-demo-on-steam",
+      "https://windowscentral.com/gaming/kunitsu-gami-path-of-the-goddess-hands-on-preview",
+      "https://mirror.co.uk/gaming/kunitsu-gami-path-goddess-action-33142926"
+     ],
+     "at": "2026-12-03T14:51:04.128Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://animenewsnetwork.com/bbs/phpBB2/viewtopic.php?t=3198760"
+     },
+     "returned": 1,
+     "urls": [
+      "https://animenewsnetwork.com/bbs/phpBB2/viewtopic.php?t=3198760"
+     ],
+     "at": "2026-12-03T14:51:18.238Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Kunitsu-Gami demo reddit \"r/Games\" OR \"r/PS5\" OR \"r/XboxSeriesX\" impressions July 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/articles/xbox-partner-preview-march-2024-everything-announced",
+      "https://trueachievements.com/news/2024/Mar",
+      "https://reddit.com/r/Games/comments/havun9/with_the_steam_festival_out_what_demos_have",
+      "https://reddit.com/r/XboxSeriesX/comments/irpsgz/demo_of_quick_resume_between_multiple_titles_on",
+      "https://reddit.com/r/PS5/comments/j9m5oo/plays_great_also_on_ps5",
+      "https://reddit.com/r/XboxSeriesX/comments/1aplugv/feels_like_only_a_few_games_came_out_and_now",
+      "https://reddit.com/r/Games/comments/1cidlb/any_info_on_sacred_citadel",
+      "https://reddit.com/r/PS5/comments/jjpw7z/playstation_plus_collection_details_revealed_your/.compact",
+      "https://reddit.com/r/PS5/comments/192fgx6/ign_suicide_squad_kill_the_justice_league_preview",
+      "https://reddit.com/r/CubingDaily"
+     ],
+     "at": "2026-12-03T14:52:03.314Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://store.steampowered.com/app/2510710/KunitsuGami_Path_of_the_Goddess/"
+     },
+     "returned": 0,
+     "urls": [],
+     "at": "2026-12-03T14:52:16.140Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:52:19.199Z"
+    }
+   ],
+   "cited": [
+    "https://animenewsnetwork.com/bbs/phpBB2/viewtopic.php?t=3198760",
+    "https://engadget.com/kunitsu-gami-path-of-the-goddess-feels-as-luscious-as-it-looks-150059627.html",
+    "https://gameshub.com/news/features/kunitsu-gami-path-of-the-goddess-2641835",
+    "https://ign.com/path-of-the-goddess/209824/news/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+    "https://rockpapershotgun.com/demon-battling-escort-em-up-kunitsu-gami-path-of-the-goddess-gets-a-demo-on-steam",
+    "https://inverse.com/gaming/kunitsu-gami-demo-okami-collaboration"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.536,
+    "recallOpened": 0.019,
+    "recallCited": 0.233,
+    "weightedRecall": 0.23,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 34,
+    "leadScore": 0.189,
+    "sourceScore": 40,
+    "newValid": [
+     "https://gameshub.com/news/features/kunitsu-gami-path-of-the-goddess-2641835",
+     "https://rockpapershotgun.com/demon-battling-escort-em-up-kunitsu-gami-path-of-the-goddess-gets-a-demo-on-steam"
+    ]
+   },
+   "llmCalls": 8,
+   "llmUsd": 0.0032579999999999996,
+   "keenableUsd": 0.028,
+   "seen": [
+    "https://animenewsnetwork.com/bbs/phpBB2/viewtopic.php?t=3198760",
+    "https://shacknews.com/article/140449/kunitsu-gami-path-of-the-goddess-final-preview",
+    "https://godisageek.com/2024/07/kunitsu-gami-path-of-the-goddess-is-a-breath-of-fresh-air-hands-on-preview",
+    "https://metro.co.uk/2024/07/01/kunitsu-gami-path-goddess-preview-hands-on-onimusha-purge-21139766",
+    "https://gameshub.com/news/features/kunitsu-gami-path-of-the-goddess-2641835",
+    "https://ign.com/path-of-the-goddess/209824/news/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+    "https://gamereactor.eu/kunitsu-gami-path-of-the-goddess-preview-dispelling-the-corruption-around-one-of-2024s-most-unusual-games-1399393",
+    "https://gamesradar.com/games/strategy/kunitsu-gami-path-of-the-goddess-hands-on-preview",
+    "https://techradar.com/gaming/kunitsu-gami-preview",
+    "https://windowscentral.com/gaming/kunitsu-gami-path-of-the-goddess-hands-on-preview",
+    "https://gamermatters.com/kunitsu-gami-path-of-the-goddess-announced",
+    "https://eurogamer.net/capcom-reveals-path-of-the-goddess-at-xbox-games-showcase",
+    "https://ign.com/articles/capcom-reveals-new-game-path-of-the-goddess",
+    "https://ign.com/path-of-the-goddess/203322/news/kunitsu-gami-path-of-the-goddess-is-secretly-a-real-time-strategy-game-xbox-partner-preview-2024",
+    "https://theverge.com/2023/6/12/23758032/capcom-showcase-2023-news-trailers",
+    "https://engadget.com/capcoms-kunitsu-gami-path-of-the-goddess-is-an-action-game-with-traditional-japanese-aesthetics-054801136.html",
+    "https://gematsu.com/2023/06/capcom-announces-kunitsu-gami-path-of-the-goddess-for-xbox-series-pc",
+    "https://windowscentral.com/gaming/capcom-announces-kunitsu-gami-path-of-the-goddess-coming-to-xbox-game-pass-day-one",
+    "https://ign.com/articles/capcom-showcase-2023-everything-announced",
+    "https://insider-gaming.com/capcom-announces-kunitsu-gami-path-of-the-goddess-at-the-xbox-showcase",
+    "https://wikimili.com/en/Kami",
+    "https://engadget.com/editor/thomas-ricker/rss.xml",
+    "https://adamluttonblog.co.uk/category/anime",
+    "https://the-avocado.org/2023/07/05/game-news-roundup-june-2023",
+    "https://wiki2.org/en/Kami",
+    "https://reddit.com/subreddits/search",
+    "https://reddit.com/best/communities/20",
+    "https://reddit.com/subreddits/leaderboard/gaming",
+    "https://reddit.com/subreddits/new",
+    "https://reddit.com/best/communities/998",
+    "https://eurogamer.net/kunitsu-gami-path-of-the-goddess-demo-available-now-okami-collaboration-announced",
+    "https://godisageek.com/2024/07/kunitsu-gami-path-of-the-goddess-demo-released",
+    "https://ign.com/articles/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+    "https://vgchartz.com/article/461616/kunitsu-gami-path-of-the-goddess-demo-is-now-avaialble",
+    "https://inverse.com/gaming/kunitsu-gami-demo-okami-collaboration",
+    "https://engadget.com/kunitsu-gami-path-of-the-goddess-feels-as-luscious-as-it-looks-150059627.html",
+    "https://rockpapershotgun.com/demon-battling-escort-em-up-kunitsu-gami-path-of-the-goddess-gets-a-demo-on-steam",
+    "https://mirror.co.uk/gaming/kunitsu-gami-path-goddess-action-33142926",
+    "https://ign.com/articles/xbox-partner-preview-march-2024-everything-announced",
+    "https://trueachievements.com/news/2024/Mar",
+    "https://reddit.com/r/Games/comments/havun9/with_the_steam_festival_out_what_demos_have",
+    "https://reddit.com/r/XboxSeriesX/comments/irpsgz/demo_of_quick_resume_between_multiple_titles_on",
+    "https://reddit.com/r/PS5/comments/j9m5oo/plays_great_also_on_ps5",
+    "https://reddit.com/r/XboxSeriesX/comments/1aplugv/feels_like_only_a_few_games_came_out_and_now",
+    "https://reddit.com/r/Games/comments/1cidlb/any_info_on_sacred_citadel",
+    "https://reddit.com/r/PS5/comments/jjpw7z/playstation_plus_collection_details_revealed_your/.compact",
+    "https://reddit.com/r/PS5/comments/192fgx6/ign_suicide_squad_kill_the_justice_league_preview",
+    "https://reddit.com/r/CubingDaily"
+   ],
+   "opened": [
+    "https://animenewsnetwork.com/bbs/phpBB2/viewtopic.php?t=3198760"
+   ],
+   "truthUrls": [
+    "https://pcgamer.com/fans-are-trying-to-figure-out-just-which-action-adventure-classic-capcoms-new-game-is-reinventing",
+    "https://ign.com/path-of-the-goddess/203322/news/kunitsu-gami-path-of-the-goddess-is-secretly-a-real-time-strategy-game-xbox-partner-preview-2024",
+    "https://eurogamer.net/kunitsu-gami-path-of-the-goddess-reveals-first-gameplay-at-xbox-partner-direct",
+    "https://ign.com/articles/kunitsu-gami-path-of-the-goddess-fresh-details-release-date",
+    "https://news.xbox.com/en-us/2024/03/06/xbox-partner-preview-path-of-the-goddess",
+    "https://forums.windowscentral.com/threads/kunitsu-gami-path-of-the-goddess-faq-xbox-game-pass-gameplay-and-everything-else-you-need-to-know.531600",
+    "https://gematsu.com/games/kunitsu-gami-path-of-the-goddess",
+    "https://realhacker.news/tag/goddess",
+    "https://inverse.com/gaming/kunitsu-gami-best-game-of-summer-capcom",
+    "https://animenewsnetwork.com/feature/2024-06-13/director-kawata-and-producer-hirabayashi-of-kunitsu-gami-path-of-the-goddess/.211807",
+    "https://nerdreactor.com/kunitsu-gami-path-of-the-goddess-is-part-tower-defense-part-hack-and-slash-and-all-colorful",
+    "https://rockpapershotgun.com/kunitsu-gami-path-of-the-goddess-was-the-best-game-i-played-at-summer-game-fest",
+    "https://engadget.com/kunitsu-gami-path-of-the-goddess-feels-as-luscious-as-it-looks-150059627.html",
+    "https://gamereactor.eu/kunitsu-gami-path-of-the-goddess-takes-heavy-inspiration-from-japanese-folklore-and-myths-1402293",
+    "https://gamereactor.eu/kunitsu-gami-path-of-the-goddess-preview-dispelling-the-corruption-around-one-of-2024s-most-unusual-games-1399393",
+    "https://digitaltrends.com/gaming/kunitsu-gami-monster-hunter-stories-street-fighter-6-preview",
+    "https://gamesradar.com/games/strategy/kunitsu-gami-path-of-the-goddess-hands-on-preview",
+    "https://lv1gaming.com/a-twist-on-tower-defense-kunitsu-gami-path-of-the-goddess",
+    "https://shacknews.com/article/140449/kunitsu-gami-path-of-the-goddess-final-preview",
+    "https://shacknews.com/article/140464/kunitsu-gami-patch-of-the-goddess-demo-okami",
+    "https://ign.com/articles/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+    "https://ign.com/path-of-the-goddess/209824/news/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+    "https://godisageek.com/2024/07/kunitsu-gami-path-of-the-goddess-is-a-breath-of-fresh-air-hands-on-preview",
+    "https://eurogamer.net/kunitsu-gami-path-of-the-goddess-demo-available-now-okami-collaboration-announced",
+    "https://inverse.com/gaming/kunitsu-gami-demo-okami-collaboration"
+   ]
+  },
+  {
+   "trendId": "damus",
+   "d": "2023-01-18",
+   "m": "2023-02-01",
+   "queries": [
+    "Damus Nostr client reddit January 2023",
+    "Damus nostr reddit r/nostr r/Bitcoin January 2023 discussion",
+    "Damus App Store launch nostr January 2023 reddit bitcoin"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Damus Nostr client reddit January 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://sovereign-stack.org/nostr-notes",
+      "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039",
+      "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+      "https://forbes.com/sites/rogerhuang/2022/12/29/nostr-is-the-decentralized-protocol-that-might-replace-elon-musks-twitter",
+      "https://thrillerbitcoin.com/damus-takes-flight",
+      "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220",
+      "https://krisconstable.com/check-out-the-nostr-protocol",
+      "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+      "https://9to5mac.com/2023/01/01/tech-resolutions-to-kick-off-2023",
+      "https://github.com/rdbell/nvote"
+     ],
+     "at": "2026-12-03T14:50:03.569Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Damus nostr reddit r/nostr r/Bitcoin January 2023 discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220",
+      "https://thrillerbitcoin.com/damus-takes-flight",
+      "https://bitcoinmagazine.com/technical/solving-nostr-key-management-issues",
+      "https://forbes.com/sites/rogerhuang/2022/12/29/nostr-is-the-decentralized-protocol-that-might-replace-elon-musks-twitter",
+      "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+      "https://bitcoinmagazine.com/technical/what-makes-nostr-a-different-social-platform",
+      "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039",
+      "https://reddit.com/r/Bitcoin/comments/3vkhpq/should_everyone_be_able_to_run_a_node_even_the",
+      "https://krisconstable.com/check-out-the-nostr-protocol",
+      "https://forextv.com/bitcoin-news/to-becomes-bitcoins-go-to-platform-nostr-will-have-to-solve-its-key-management-issues"
+     ],
+     "at": "2026-12-03T14:50:16.182Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos"
+     },
+     "returned": 1,
+     "urls": [
+      "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos"
+     ],
+     "at": "2026-12-03T14:50:18.647Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Damus App Store launch nostr January 2023 reddit bitcoin"
+     },
+     "returned": 10,
+     "urls": [
+      "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039",
+      "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220",
+      "https://thrillerbitcoin.com/damus-takes-flight",
+      "https://forbes.com/sites/rogerhuang/2022/12/29/nostr-is-the-decentralized-protocol-that-might-replace-elon-musks-twitter",
+      "https://9to5mac.com/2023/01/01/tech-resolutions-to-kick-off-2023",
+      "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+      "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+      "https://news.bitcoin.com/this-16-year-old-crypto-app-developer-fights-back-against-reddit-hate",
+      "https://reddit.com/r/Bitcoin/comments/18q6so/we_just_had_the_first_bitcoin_app_approved_in",
+      "https://bitcoinmagazine.com/technical/what-makes-nostr-a-different-social-platform"
+     ],
+     "at": "2026-12-03T14:51:03.285Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus"
+     },
+     "returned": 1,
+     "urls": [
+      "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus"
+     ],
+     "at": "2026-12-03T14:51:18.234Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:51:48.356Z"
+    }
+   ],
+   "cited": [
+    "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+    "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+    "https://thrillerbitcoin.com/damus-takes-flight",
+    "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039",
+    "https://forbes.com/sites/rogerhuang/2022/12/29/nostr-is-the-decentralized-protocol-that-might-replace-elon-musks-twitter"
+   ],
+   "score": {
+    "truth": 4,
+    "recallSeen": 1,
+    "recallOpened": 0.564,
+    "recallCited": 1,
+    "weightedRecall": 0.869,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 220,
+    "leadScore": 1,
+    "sourceScore": 89,
+    "newValid": []
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0017898750000000002,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://sovereign-stack.org/nostr-notes",
+    "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039",
+    "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+    "https://forbes.com/sites/rogerhuang/2022/12/29/nostr-is-the-decentralized-protocol-that-might-replace-elon-musks-twitter",
+    "https://thrillerbitcoin.com/damus-takes-flight",
+    "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220",
+    "https://krisconstable.com/check-out-the-nostr-protocol",
+    "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+    "https://9to5mac.com/2023/01/01/tech-resolutions-to-kick-off-2023",
+    "https://github.com/rdbell/nvote",
+    "https://bitcoinmagazine.com/technical/solving-nostr-key-management-issues",
+    "https://bitcoinmagazine.com/technical/what-makes-nostr-a-different-social-platform",
+    "https://reddit.com/r/Bitcoin/comments/3vkhpq/should_everyone_be_able_to_run_a_node_even_the",
+    "https://forextv.com/bitcoin-news/to-becomes-bitcoins-go-to-platform-nostr-will-have-to-solve-its-key-management-issues",
+    "https://news.bitcoin.com/this-16-year-old-crypto-app-developer-fights-back-against-reddit-hate",
+    "https://reddit.com/r/Bitcoin/comments/18q6so/we_just_had_the_first_bitcoin_app_approved_in"
+   ],
+   "opened": [
+    "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+    "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus"
+   ],
+   "truthUrls": [
+    "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+    "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+    "https://thrillerbitcoin.com/damus-takes-flight",
+    "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039"
+   ]
   }
  ],
  "summary": {
-  "questions": 36,
-  "sourceScore": 57.4,
-  "weightedRecall": 0.168,
-  "precision": 0.885,
-  "leadDaysMedian": 255,
+  "questions": 42,
+  "sourceScore": 56.8,
+  "weightedRecall": 0.204,
+  "precision": 0.856,
+  "leadDaysMedian": 250,
   "invented": 0,
-  "costUsd": 0.674,
-  "llmCalls": 215,
+  "costUsd": 0.81,
+  "llmCalls": 252,
   "errors": 0
  },
  "partial": {
-  "done": 36,
+  "done": 42,
   "planned": 263
  }
 }

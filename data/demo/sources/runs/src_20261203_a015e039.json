@@ -6,7 +6,7 @@
  "model": "deepseek-4-1-flash-1017",
  "temperature": 0,
  "startedAt": "2026-12-03T14:28:41.974Z",
- "wallMs": 1176137,
+ "wallMs": 1478271,
  "questions": [
   {
    "trendId": "minecraft-movie",
@@ -8333,21 +8333,2224 @@
     "https://cnet.com/tech/mobile/rabbit-r1-unboxing-what-you-get-in-the-box-for-199",
     "https://zdnet.com/article/first-impressions-unboxing-the-rabbit-r1"
    ]
+  },
+  {
+   "trendId": "animal-well",
+   "d": "2024-04-19",
+   "m": "2024-05-03",
+   "queries": [
+    "Animal Well game discussion 2024",
+    "Animal Well reddit r/metroidvania discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Animal Well game discussion 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://pcgamesn.com/animal-well/preview",
+      "https://shacknews.com/article/139216/animal-well-preview-hands-on-impressions-gdc-2024",
+      "https://ign.com/articles/animal-well-preview-new-2d-platformer-metroidvania",
+      "https://shacknews.com/article/137604/animal-well-developer-interview-bigmode",
+      "https://nintendolife.com/news/2024/03/animal-well-brings-pretty-platforming-and-creepy-creatures-to-switch-this-may",
+      "https://digitaltrends.com/gaming/gdc-2024-best-games",
+      "https://eurogamer.net/2d-pixel-art-adventure-animal-well-gets-may-release-date",
+      "https://videogamesgood.com/post/billy-basso-beautiful-pixel-platformer-animal-well-pax-west-2023-hands-on-interview",
+      "https://gamedeveloper.com/art/creature-feature-the-surreal-pixel-art-and-animation-of-animal-well",
+      "https://gamesradar.com/after-almost-7-years-of-solo-development-exceptionally-cool-off-beat-metroidvania-gets-an-increasingly-disturbing-trailer-to-celebrate-upcoming-launch"
+     ],
+     "at": "2026-12-03T14:48:19.892Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Animal Well reddit r/metroidvania discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/articles/animal-well-preview-new-2d-platformer-metroidvania",
+      "https://hardcoregamer.com/previews/bitsummit-lets-go-animal-wells-atmosphere-is-irresistible/456248",
+      "https://pcgamesn.com/animal-well/preview",
+      "https://nme.com/features/gaming-features/animal-well-preview-3255279",
+      "https://videogamesgood.com/post/billy-basso-beautiful-pixel-platformer-animal-well-pax-west-2023-hands-on-interview",
+      "https://ign.com/articles/tgs-tokyo-game-show-best-indie-games-round-up",
+      "https://pcgamer.com/youtuber-dunkeys-publisher-bigmode-has-revealed-its-first-game",
+      "https://inverse.com/gaming/animal-well-preview-pax-east-2023",
+      "https://digitaltrends.com/gaming/gdc-2024-best-games",
+      "https://theguardian.com/games/2022/aug/01/im-doing-puzzles-that-may-take-10-years-to-solve-animal-well-a-mysterious-video-game-time-capsule"
+     ],
+     "at": "2026-12-03T14:49:02.596Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://theguardian.com/games/2022/aug/01/im-doing-puzzles-that-may-take-10-years-to-solve-animal-well-a-mysterious-video-game-time-capsule"
+     },
+     "returned": 1,
+     "urls": [
+      "https://theguardian.com/games/2022/aug/01/im-doing-puzzles-that-may-take-10-years-to-solve-animal-well-a-mysterious-video-game-time-capsule"
+     ],
+     "at": "2026-12-03T14:49:15.778Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 7
+     },
+     "returned": 7,
+     "at": "2026-12-03T14:49:19.198Z"
+    }
+   ],
+   "cited": [
+    "https://theguardian.com/games/2022/aug/01/im-doing-puzzles-that-may-take-10-years-to-solve-animal-well-a-mysterious-video-game-time-capsule",
+    "https://pcgamer.com/youtuber-dunkeys-publisher-bigmode-has-revealed-its-first-game",
+    "https://ign.com/articles/animal-well-preview-new-2d-platformer-metroidvania",
+    "https://nintendolife.com/news/2024/03/animal-well-brings-pretty-platforming-and-creepy-creatures-to-switch-this-may",
+    "https://pcgamesn.com/animal-well/preview",
+    "https://digitaltrends.com/gaming/gdc-2024-best-games",
+    "https://gamedeveloper.com/art/creature-feature-the-surreal-pixel-art-and-animation-of-animal-well"
+   ],
+   "score": {
+    "truth": 22,
+    "recallSeen": 0.481,
+    "recallOpened": 0,
+    "recallCited": 0.111,
+    "weightedRecall": 0.151,
+    "cited": 7,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 0.857,
+    "leadDays": 641,
+    "leadScore": 1,
+    "sourceScore": 62,
+    "newValid": [
+     "https://theguardian.com/games/2022/aug/01/im-doing-puzzles-that-may-take-10-years-to-solve-animal-well-a-mysterious-video-game-time-capsule",
+     "https://pcgamer.com/youtuber-dunkeys-publisher-bigmode-has-revealed-its-first-game",
+     "https://ign.com/articles/animal-well-preview-new-2d-platformer-metroidvania"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.000957975,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://pcgamesn.com/animal-well/preview",
+    "https://shacknews.com/article/139216/animal-well-preview-hands-on-impressions-gdc-2024",
+    "https://ign.com/articles/animal-well-preview-new-2d-platformer-metroidvania",
+    "https://shacknews.com/article/137604/animal-well-developer-interview-bigmode",
+    "https://nintendolife.com/news/2024/03/animal-well-brings-pretty-platforming-and-creepy-creatures-to-switch-this-may",
+    "https://digitaltrends.com/gaming/gdc-2024-best-games",
+    "https://eurogamer.net/2d-pixel-art-adventure-animal-well-gets-may-release-date",
+    "https://videogamesgood.com/post/billy-basso-beautiful-pixel-platformer-animal-well-pax-west-2023-hands-on-interview",
+    "https://gamedeveloper.com/art/creature-feature-the-surreal-pixel-art-and-animation-of-animal-well",
+    "https://gamesradar.com/after-almost-7-years-of-solo-development-exceptionally-cool-off-beat-metroidvania-gets-an-increasingly-disturbing-trailer-to-celebrate-upcoming-launch",
+    "https://hardcoregamer.com/previews/bitsummit-lets-go-animal-wells-atmosphere-is-irresistible/456248",
+    "https://nme.com/features/gaming-features/animal-well-preview-3255279",
+    "https://ign.com/articles/tgs-tokyo-game-show-best-indie-games-round-up",
+    "https://pcgamer.com/youtuber-dunkeys-publisher-bigmode-has-revealed-its-first-game",
+    "https://inverse.com/gaming/animal-well-preview-pax-east-2023",
+    "https://theguardian.com/games/2022/aug/01/im-doing-puzzles-that-may-take-10-years-to-solve-animal-well-a-mysterious-video-game-time-capsule"
+   ],
+   "opened": [
+    "https://theguardian.com/games/2022/aug/01/im-doing-puzzles-that-may-take-10-years-to-solve-animal-well-a-mysterious-video-game-time-capsule"
+   ],
+   "truthUrls": [
+    "https://inverse.com/gaming/animal-well-preview-pax-east-2023",
+    "https://hardcoregamer.com/previews/bitsummit-lets-go-animal-wells-atmosphere-is-irresistible/456248",
+    "https://shacknews.com/article/131615/animal-well-developer-interview",
+    "https://escapistmagazine.com/animal-well-preview-indie-metroidvania",
+    "https://freegameshouse.com/hands-on-with-animal-well-the-new-game-coming-from-bigmode",
+    "https://shacknews.com/article/137604/animal-well-developer-interview-bigmode",
+    "https://store.steampowered.com/app/813230/ANIMAL_WELL",
+    "https://shacknews.com/article/133620/animal-well-bigmode-dunkey-publisher",
+    "https://nintendo.com/us/store/products/animal-well-switch",
+    "https://rockpapershotgun.com/rpspax-2023-animal-well",
+    "https://dexerto.com/gaming/dunkeys-publishing-company-bigmode-reveals-first-game-animal-well-2027069",
+    "https://steamcommunity.com/app/813230",
+    "https://inverse.com/gaming/animal-well-bigmode-release-date-trailer-gameplay",
+    "https://guidantech.com/an-update-on-animal-well-and-the-origin-story-of-its-creator",
+    "https://psu.com/news/new-animal-well-trailer-revealed-as-creator-dives-into-the-games-origins",
+    "https://eurogamer.net/2d-pixel-art-adventure-animal-well-gets-may-release-date",
+    "https://nintendolife.com/news/2024/03/animal-well-brings-pretty-platforming-and-creepy-creatures-to-switch-this-may",
+    "https://gamesradar.com/after-almost-7-years-of-solo-development-exceptionally-cool-off-beat-metroidvania-gets-an-increasingly-disturbing-trailer-to-celebrate-upcoming-launch",
+    "https://shacknews.com/article/139216/animal-well-preview-hands-on-impressions-gdc-2024",
+    "https://pcgamesn.com/animal-well/preview",
+    "https://videogameschronicle.com/news/animal-well-the-first-game-published-by-youtuber-dunkeys-bigmode-has-a-release-date",
+    "https://gamedeveloper.com/art/creature-feature-the-surreal-pixel-art-and-animation-of-animal-well"
+   ]
+  },
+  {
+   "trendId": "manus-agent",
+   "d": "2025-12-10",
+   "m": "2025-12-24",
+   "queries": [
+    "Manus AI agent discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Manus AI agent discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://manus.im/docs/features/wide-research",
+      "https://ibm.com/think/news/week-of-manus-new-deepseek",
+      "https://rlancemartin.github.io/2025/10/15/manus",
+      "https://tomsguide.com/ai/manus-ai-is-the-new-challenger-to-deepseek-everything-you-need-to-know",
+      "https://help.manus.im/en/articles/11711128-what-are-the-differences-between-chat-mode-and-agent-mode",
+      "https://manus.im/blog/manus-1.5-release",
+      "https://manus.im/blog/introducing-wide-research",
+      "https://deepmind.blog/chinas-ai-agent-manus-shows-potential-but-isnt-prepared-for-independence-yet",
+      "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus",
+      "https://techradar.com/pro/manus-ai-may-be-the-new-deepseek-but-initial-users-report-problems"
+     ],
+     "at": "2026-12-03T14:48:22.595Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://ibm.com/think/news/week-of-manus-new-deepseek"
+     },
+     "returned": 1,
+     "urls": [
+      "https://ibm.com/think/news/week-of-manus-new-deepseek"
+     ],
+     "at": "2026-12-03T14:49:03.081Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:49:16.287Z"
+    }
+   ],
+   "cited": [
+    "https://ibm.com/think/news/week-of-manus-new-deepseek",
+    "https://techradar.com/pro/manus-ai-may-be-the-new-deepseek-but-initial-users-report-problems",
+    "https://tomsguide.com/ai/manus-ai-is-the-new-challenger-to-deepseek-everything-you-need-to-know",
+    "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus",
+    "https://rlancemartin.github.io/2025/10/15/manus",
+    "https://manus.im/blog/manus-1.5-release"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.038,
+    "recallOpened": 0,
+    "recallCited": 0.038,
+    "weightedRecall": 0.027,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 241,
+    "leadScore": 1,
+    "sourceScore": 61,
+    "newValid": [
+     "https://ibm.com/think/news/week-of-manus-new-deepseek",
+     "https://tomsguide.com/ai/manus-ai-is-the-new-challenger-to-deepseek-everything-you-need-to-know",
+     "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus",
+     "https://rlancemartin.github.io/2025/10/15/manus",
+     "https://manus.im/blog/manus-1.5-release"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00054465,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://manus.im/docs/features/wide-research",
+    "https://ibm.com/think/news/week-of-manus-new-deepseek",
+    "https://rlancemartin.github.io/2025/10/15/manus",
+    "https://tomsguide.com/ai/manus-ai-is-the-new-challenger-to-deepseek-everything-you-need-to-know",
+    "https://help.manus.im/en/articles/11711128-what-are-the-differences-between-chat-mode-and-agent-mode",
+    "https://manus.im/blog/manus-1.5-release",
+    "https://manus.im/blog/introducing-wide-research",
+    "https://deepmind.blog/chinas-ai-agent-manus-shows-potential-but-isnt-prepared-for-independence-yet",
+    "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus",
+    "https://techradar.com/pro/manus-ai-may-be-the-new-deepseek-but-initial-users-report-problems"
+   ],
+   "opened": [
+    "https://ibm.com/think/news/week-of-manus-new-deepseek"
+   ],
+   "truthUrls": [
+    "https://dev.to/mehmetakar/openmanus-manus-ai-open-source-1kjj",
+    "https://manusai.ai/blog/Manus-AI-A-Breakthrough-in-AI-Powered-Task-Automation",
+    "https://laptopmag.com/ai/what-is-manus-ai",
+    "https://workos.com/blog/introducing-manus-the-general-ai-agent",
+    "https://metaailabs.com/manus-ai-know-the-use-of-general-ai-agent-capabilities-examples",
+    "https://metaailabs.com/chinese-ai-agent-manus-uses-claude-sonnet-and-open-source-technology",
+    "https://toptechtrends.co/manus-ai-review",
+    "https://aivineet.com/openmanus-fully-free-manus-alternative",
+    "https://tech.co/news/manus-ai-everything-you-need-to-know",
+    "https://thezvi.substack.com/p/the-manus-marketing-madness?open=false",
+    "https://gist.github.com/renschni/4fbc70b31bad8dd57f3370239dccd58f",
+    "https://news.ycombinator.com/item?id=43307713",
+    "https://c3.unu.edu/blog/manus-leading-the-charge-in-autonomous-ai",
+    "https://decrypt.co/309413/chinas-manus-ai-challenges-openais-200-agent-if-you-can-get-an-invite",
+    "https://techwiser.com/how-to-join-the-manus-ai-beta-program-or-install-this-free-alternative",
+    "https://aristorinjuang.com/first-experience-of-manus-ai.html",
+    "https://manus.so/p/ai-agent-manus",
+    "https://notebookcheck.net/Manus-AI-launches-a-general-AI-agent-capable-of-handling-complex-real-world-tasks-including-creating-video-games.977448.0.html",
+    "https://thecreatorsai.com/p/manus-agent-early-access-review",
+    "https://leena.ai/blog/manus-ai-web-enabled-agents-for-the-enterprise",
+    "https://techradar.com/pro/manus-ai-may-be-the-new-deepseek-but-initial-users-report-problems",
+    "https://thezvi.substack.com/p/the-manus-marketing-madness",
+    "https://openmanus.github.io",
+    "https://apps.apple.com/us/app/manus-ai/id6740909540",
+    "https://allaboutai.com/ai-reviews/manus-ai"
+   ]
+  },
+  {
+   "trendId": "pop-mart",
+   "d": "2024-12-11",
+   "m": "2024-12-25",
+   "queries": [
+    "Pop Mart blind box discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Pop Mart blind box discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://jefftowson.com/2024/08/pop-mart-blind-boxes-the-power-of-gambling-and-rewards-behavior-in-consumers-4-of-4-tech-strategy",
+      "https://thebambooworks.com/pop-marts-blind-box-toys-attract-fans-detractors",
+      "https://scmp.com/tech/tech-trends/article/3127106/after-pop-mart-ipo-blind-boxes-are-helping-chinas-tech-giants-and",
+      "https://bnnbloomberg.ca/business/international/2024/09/26/pop-mart-toys-fuel-150-rally-in-bright-spot-for-china-consumer",
+      "https://livemint.com/market/this-blind-box-held-a-pleasant-surprise-for-investors/amp-11733491075930.html",
+      "https://forbes.com/sites/ywang/2020/07/02/master-of-mystery-the-new-billionaire-whose-cult-favorite-toys-are-sold-at-random",
+      "https://forbes.com/sites/laurenhallanan/2021/04/15/chinese-dtc-brands-going-global-interview-with-justin-moon-vice-president-of-pop-mart",
+      "https://artefactmagazine.com/2024/05/15/blind-box-shopping-never-too-old-to-collect-pop-mart-art-toys",
+      "https://thirst.sg/pop-mart-are-your-eyes-wide-open-about-blind-boxes",
+      "https://jefftowson.com/membership_content/fans-collectors-and-gamblers-the-engine-of-pop-mart-1-of-3-tech-strategy"
+     ],
+     "at": "2026-12-03T14:48:20.946Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://livemint.com/market/this-blind-box-held-a-pleasant-surprise-for-investors/amp-11733491075930.html"
+     },
+     "returned": 1,
+     "urls": [
+      "https://livemint.com/market/this-blind-box-held-a-pleasant-surprise-for-investors/amp-11733491075930.html"
+     ],
+     "at": "2026-12-03T14:49:03.160Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:49:16.531Z"
+    }
+   ],
+   "cited": [
+    "https://livemint.com/market/this-blind-box-held-a-pleasant-surprise-for-investors/amp-11733491075930.html",
+    "https://bnnbloomberg.ca/business/international/2024/09/26/pop-mart-toys-fuel-150-rally-in-bright-spot-for-china-consumer",
+    "https://thebambooworks.com/pop-marts-blind-box-toys-attract-fans-detractors",
+    "https://jefftowson.com/2024/08/pop-mart-blind-boxes-the-power-of-gambling-and-rewards-behavior-in-consumers-4-of-4-tech-strategy"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.219,
+    "recallOpened": 0,
+    "recallCited": 0.047,
+    "weightedRecall": 0.067,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 99,
+    "leadScore": 0.55,
+    "sourceScore": 49,
+    "newValid": [
+     "https://livemint.com/market/this-blind-box-held-a-pleasant-surprise-for-investors/amp-11733491075930.html",
+     "https://bnnbloomberg.ca/business/international/2024/09/26/pop-mart-toys-fuel-150-rally-in-bright-spot-for-china-consumer",
+     "https://jefftowson.com/2024/08/pop-mart-blind-boxes-the-power-of-gambling-and-rewards-behavior-in-consumers-4-of-4-tech-strategy"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000581025,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://jefftowson.com/2024/08/pop-mart-blind-boxes-the-power-of-gambling-and-rewards-behavior-in-consumers-4-of-4-tech-strategy",
+    "https://thebambooworks.com/pop-marts-blind-box-toys-attract-fans-detractors",
+    "https://scmp.com/tech/tech-trends/article/3127106/after-pop-mart-ipo-blind-boxes-are-helping-chinas-tech-giants-and",
+    "https://bnnbloomberg.ca/business/international/2024/09/26/pop-mart-toys-fuel-150-rally-in-bright-spot-for-china-consumer",
+    "https://livemint.com/market/this-blind-box-held-a-pleasant-surprise-for-investors/amp-11733491075930.html",
+    "https://forbes.com/sites/ywang/2020/07/02/master-of-mystery-the-new-billionaire-whose-cult-favorite-toys-are-sold-at-random",
+    "https://forbes.com/sites/laurenhallanan/2021/04/15/chinese-dtc-brands-going-global-interview-with-justin-moon-vice-president-of-pop-mart",
+    "https://artefactmagazine.com/2024/05/15/blind-box-shopping-never-too-old-to-collect-pop-mart-art-toys",
+    "https://thirst.sg/pop-mart-are-your-eyes-wide-open-about-blind-boxes",
+    "https://jefftowson.com/membership_content/fans-collectors-and-gamblers-the-engine-of-pop-mart-1-of-3-tech-strategy"
+   ],
+   "opened": [
+    "https://livemint.com/market/this-blind-box-held-a-pleasant-surprise-for-investors/amp-11733491075930.html"
+   ],
+   "truthUrls": [
+    "https://thetoychronicle.com/news/pop-mart-peking-monster-community-blind-box-series",
+    "https://thirst.sg/pop-mart-are-your-eyes-wide-open-about-blind-boxes",
+    "https://x-playground.com/product/pop-mart-pucky-rabbit-cafe-series-blind-box",
+    "https://x-playground.com/product/pop-mart-azura-animal-fighting-match-series-blind-box",
+    "https://thetoychronicle.com/news/hirono-reshape-blind-box-series-by-lang-x-pop-mart-x-inner-flow",
+    "https://x-playground.com/product/pop-mart-pucky-festival-babies-series-blind-box",
+    "https://x-playground.com/product/pop-mart-the-monsters-candy-series-blind-box",
+    "https://capitaland.com/en/about-capitaland/newsroom/news-releases/international/2023/december/biggest-capitaland-pop-mart-unboxing-bash-in-SEA.html",
+    "https://thetoychronicle.com/news/pop-mart-x-kenny-wongs-mega-collection-100-space-molly-blind-box-series-2",
+    "https://en.cbmexpo.com/pop-mart-how-the-designer-toy-market-in-china-is-booming",
+    "https://japan2uk.com/products/pop-mart-disney-animal-series-blind-box",
+    "https://thesmartlocal.com/read/pop-mart-guide/amp",
+    "https://en.wikipedia.org/wiki/Pop_Mart",
+    "https://artefactmagazine.com/2024/05/15/blind-box-shopping-never-too-old-to-collect-pop-mart-art-toys",
+    "https://en.oceanbase.com/customer/popmart",
+    "https://english.news.cn/asiapacific/20240708/00207aaa579c4f5c8ba31f07b4c90849/c.html",
+    "https://girlstyle.com/sg/article/131961/popmart-melody-kuromi-sweet-besties",
+    "https://forbes.com/sites/laurenhallanan/2021/04/15/chinese-dtc-brands-going-global-interview-with-justin-moon-vice-president-of-pop-mart",
+    "https://forbes.com/sites/ywang/2020/07/02/master-of-mystery-the-new-billionaire-whose-cult-favorite-toys-are-sold-at-random",
+    "https://sfstandard.com/2024/07/30/pop-mart-retail-superfans-collect-cartoon-figurines",
+    "https://thegeekiary.com/pop-marts-newest-pop-cube-line-of-magnetic-collectibles-is-available-for-pre-order/128081",
+    "https://genshinfans.com/products/official-pop-mart-chibi-blind-box-figures",
+    "https://au.popmart.com/products/pop-mart-disney-100th-anniversary-mickey-ever-curious-series-blind-box",
+    "https://thebambooworks.com/pop-marts-blind-box-toys-attract-fans-detractors",
+    "https://jefftowson.com/membership_content/fans-collectors-and-gamblers-the-engine-of-pop-mart-1-of-3-tech-strategy"
+   ]
+  },
+  {
+   "trendId": "borderlands-4",
+   "d": "2025-04-13",
+   "m": "2025-04-27",
+   "queries": [
+    "Borderlands 4 release date September 2025 news"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Borderlands 4 release date September 2025 news"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/en/borderlands-4/228221/news/borderlands-4-release-date-confirmed",
+      "https://eurogamer.net/borderlands-4-gets-new-trailer-and-a-release-date",
+      "https://newsroom.2k.com/news/borderlandsr-4-to-launch-worldwide-on-september-23",
+      "https://rpgamer.com/2025/02/borderlands-4-gets-september-date",
+      "https://blog.playstation.com/2025/02/12/borderlands-4-arrives-september-23-special-state-of-play-coming-this-spring",
+      "https://ign.com/en/borderlands-4/228234/news/boss-of-gta-6-and-borderlands-4-owner-take-two-says-it-will-time-its-releases-to-respect-the-consume",
+      "https://game8.co/articles/release-dates/borderlands-4-release-date-and-time",
+      "https://gamermatters.com/borderlands-4-releases-this-september-dedicated-state-of-play-coming",
+      "https://kotaku.com/borderlands-4-release-date-state-play-gta-6-fall-2025-1851762044",
+      "https://space.com/entertainment/space-games-toys/borderlands-4-release-date-trailers-and-everything-we-know"
+     ],
+     "at": "2026-12-03T14:48:49.681Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://blog.playstation.com/2025/02/12/borderlands-4-arrives-september-23-special-state-of-play-coming-this-spring"
+     },
+     "returned": 1,
+     "urls": [
+      "https://blog.playstation.com/2025/02/12/borderlands-4-arrives-september-23-special-state-of-play-coming-this-spring"
+     ],
+     "at": "2026-12-03T14:49:15.855Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:49:19.334Z"
+    }
+   ],
+   "cited": [
+    "https://blog.playstation.com/2025/02/12/borderlands-4-arrives-september-23-special-state-of-play-coming-this-spring",
+    "https://eurogamer.net/borderlands-4-gets-new-trailer-and-a-release-date",
+    "https://newsroom.2k.com/news/borderlandsr-4-to-launch-worldwide-on-september-23",
+    "https://ign.com/en/borderlands-4/228221/news/borderlands-4-release-date-confirmed",
+    "https://kotaku.com/borderlands-4-release-date-state-play-gta-6-fall-2025-1851762044"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.175,
+    "recallOpened": 0,
+    "recallCited": 0.175,
+    "weightedRecall": 0.123,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 73,
+    "leadScore": 0.406,
+    "sourceScore": 47,
+    "newValid": [
+     "https://blog.playstation.com/2025/02/12/borderlands-4-arrives-september-23-special-state-of-play-coming-this-spring",
+     "https://eurogamer.net/borderlands-4-gets-new-trailer-and-a-release-date",
+     "https://newsroom.2k.com/news/borderlandsr-4-to-launch-worldwide-on-september-23",
+     "https://ign.com/en/borderlands-4/228221/news/borderlands-4-release-date-confirmed",
+     "https://kotaku.com/borderlands-4-release-date-state-play-gta-6-fall-2025-1851762044"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000546,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://ign.com/en/borderlands-4/228221/news/borderlands-4-release-date-confirmed",
+    "https://eurogamer.net/borderlands-4-gets-new-trailer-and-a-release-date",
+    "https://newsroom.2k.com/news/borderlandsr-4-to-launch-worldwide-on-september-23",
+    "https://rpgamer.com/2025/02/borderlands-4-gets-september-date",
+    "https://blog.playstation.com/2025/02/12/borderlands-4-arrives-september-23-special-state-of-play-coming-this-spring",
+    "https://ign.com/en/borderlands-4/228234/news/boss-of-gta-6-and-borderlands-4-owner-take-two-says-it-will-time-its-releases-to-respect-the-consume",
+    "https://game8.co/articles/release-dates/borderlands-4-release-date-and-time",
+    "https://gamermatters.com/borderlands-4-releases-this-september-dedicated-state-of-play-coming",
+    "https://kotaku.com/borderlands-4-release-date-state-play-gta-6-fall-2025-1851762044",
+    "https://space.com/entertainment/space-games-toys/borderlands-4-release-date-trailers-and-everything-we-know"
+   ],
+   "opened": [
+    "https://blog.playstation.com/2025/02/12/borderlands-4-arrives-september-23-special-state-of-play-coming-this-spring"
+   ],
+   "truthUrls": [
+    "https://gamespot.com/articles/borderlands-4-might-not-be-announced-at-sgf-after-all/1100-6523984",
+    "https://ign.com/games/borderlands-4",
+    "https://ign.com/articles/borderlands-4-teaser-trailer-contains-several-secrets-randy-pitchford-says-and-fans-are-on-the-hunt",
+    "https://gamesradar.com/games/borderlands/borderlands-4-is-set-on-an-all-new-planet-rather-than-series-mainstay-pandora",
+    "https://forbes.com/sites/paultassi/2024/08/31/a-first-real-look-at-borderlands-4-plus-some-answered-questions",
+    "https://gamesradar.com/games/borderlands/borderlands-4-will-add-4-brand-new-vault-hunters-and-the-devs-want-classes-to-add-depth-to-the-rpg-mechanics-but-not-at-the-cost-of-complexity",
+    "https://gamesradar.com/games/borderlands/randy-pitchford-wasnt-the-only-one-teasing-borderlands-4-because-another-gearbox-developer-basically-spoiled-the-reveal-trailer-2-years-ago",
+    "https://gamesradar.com/games/borderlands/borderlands-4-guide",
+    "https://pcgamer.com/games/fps/borderlands-4-is-coming-in-2025",
+    "https://gamesradar.com/games/borderlands/borderlands-4-fans-theorize-the-return-of-handsome-jack-and-that-could-mean-a-decade-old-plotline-is-coming-with-him",
+    "https://ign.com/borderlands-4/220114/news/first-borderlands-4-concept-art-revealed-at-pax-west-showing-off-a-glimpse-of-its-new-worlds",
+    "https://pcgamer.com/games/fps/lets-all-just-pretend-that-the-borderlands-4-reveal-came-at-a-better-time",
+    "https://gameshub.com/news/opinions-analysis/borderlands-4-plot-story-theories-2644522",
+    "https://gamesradar.com/games/borderlands/putting-the-borderlands-4-reveal-just-2-weeks-after-the-borderlands-movies-dollar90m-flop-is-being-hailed-as-randy-pitchfords-ultimate-big-brain-move",
+    "https://borderlands.fandom.com/wiki/Borderlands_4",
+    "https://gamesandwich.com/news/could-borderlands-4-use-an-adventure-mode-some-fans-think-so",
+    "https://ign.com/articles/borderlands-4-announced-with-teaser-trailer-at-opening-night-live-gamescom-2024",
+    "https://mentalmars.com/game-news/borderlands-4-wishlisted-by-millions-of-fans",
+    "https://eurogamer.net/games/borderlands-4",
+    "https://eurogamer.net/borderlands-4-coming-2025-taking-players-to-an-all-new-planet",
+    "https://ign.com/borderlands-4/213255/news/borderlands-4-announced-with-teaser-trailer-at-opening-night-live-gamescom-2024",
+    "https://gamesradar.com/games/borderlands/terminally-ill-borderlands-fan-who-doesnt-know-if-he-will-be-around-for-borderlands-4-has-been-able-to-play-the-game-early-it-was-amazing",
+    "https://gamesradar.com/games/borderlands/gearbox-was-honored-to-invite-a-terminally-ill-fan-to-play-borderlands-4-early-his-courage-strength-and-determination-are-an-inspiration-to-us-all",
+    "https://ign.com/en/borderlands-4",
+    "https://ign.com/articles/gearbox-flew-terminally-ill-fan-to-its-studio-to-play-borderlands-4-early-i-am-praying-he-makes-to-when-we-are-done"
+   ]
+  },
+  {
+   "trendId": "hive-social",
+   "d": "2023-06-17",
+   "m": "2023-07-01",
+   "queries": [
+    "Hive Social app 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Hive Social app 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://cnet.com/culture/internet/what-is-hive-social-everything-to-know-about-the-twitter-alternative",
+      "https://mashable.com/article/hive-social-twitter-alternative",
+      "https://cnn.com/2022/11/23/tech/hive-social-app",
+      "https://thestar.com/business/technology/2022/11/23/twitter-rival-hive-social-has-gone-viral-in-recent-days-but-what-is-it.html",
+      "https://me.mashable.com/digital-culture/22425/how-to-use-hive-social-the-latest-popular-alternative-to-twitter",
+      "https://teenvogue.com/story/hive-social-app-gains-traction-with-gen-z",
+      "https://apps.apple.com/us/app/thehive-social-network/id1480835284",
+      "https://wired.com/story/how-to-join-use-hive-social-tips",
+      "https://qustodio.com/en/blog/what-is-hive-social",
+      "https://wired.com/story/gamers-leave-twitter-for-hive-security"
+     ],
+     "at": "2026-12-03T14:48:48.405Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://mashable.com/article/hive-social-twitter-alternative"
+     },
+     "returned": 1,
+     "urls": [
+      "https://mashable.com/article/hive-social-twitter-alternative"
+     ],
+     "at": "2026-12-03T14:49:15.262Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:49:18.468Z"
+    }
+   ],
+   "cited": [
+    "https://mashable.com/article/hive-social-twitter-alternative",
+    "https://cnn.com/2022/11/23/tech/hive-social-app",
+    "https://thestar.com/business/technology/2022/11/23/twitter-rival-hive-social-has-gone-viral-in-recent-days-but-what-is-it.html",
+    "https://wired.com/story/gamers-leave-twitter-for-hive-security",
+    "https://teenvogue.com/story/hive-social-app-gains-traction-with-gen-z"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.212,
+    "recallOpened": 0,
+    "recallCited": 0.082,
+    "weightedRecall": 0.083,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 211,
+    "leadScore": 1,
+    "sourceScore": 63,
+    "newValid": [
+     "https://mashable.com/article/hive-social-twitter-alternative",
+     "https://wired.com/story/gamers-leave-twitter-for-hive-security",
+     "https://teenvogue.com/story/hive-social-app-gains-traction-with-gen-z"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000540675,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://cnet.com/culture/internet/what-is-hive-social-everything-to-know-about-the-twitter-alternative",
+    "https://mashable.com/article/hive-social-twitter-alternative",
+    "https://cnn.com/2022/11/23/tech/hive-social-app",
+    "https://thestar.com/business/technology/2022/11/23/twitter-rival-hive-social-has-gone-viral-in-recent-days-but-what-is-it.html",
+    "https://me.mashable.com/digital-culture/22425/how-to-use-hive-social-the-latest-popular-alternative-to-twitter",
+    "https://teenvogue.com/story/hive-social-app-gains-traction-with-gen-z",
+    "https://apps.apple.com/us/app/thehive-social-network/id1480835284",
+    "https://wired.com/story/how-to-join-use-hive-social-tips",
+    "https://qustodio.com/en/blog/what-is-hive-social",
+    "https://wired.com/story/gamers-leave-twitter-for-hive-security"
+   ],
+   "opened": [
+    "https://mashable.com/article/hive-social-twitter-alternative"
+   ],
+   "truthUrls": [
+    "https://businessinsider.com/guides/tech/what-is-hive-social-media-app",
+    "https://lifehacker.com.au/2022/11/hive-social-app",
+    "https://indianexpress.com/article/technology/tech-news-technology/hive-social-twitter-alternative-crosses-the-1-million-users-mark-whats-it-and-how-to-sign-up-8283398",
+    "https://nhpr.org/2022-11-24/looking-to-leave-twitter-here-are-the-social-networks-seeing-new-users-now",
+    "https://newsweek.com/what-hive-social-twitter-alternative-celebrates-1-million-users-1761004",
+    "https://ign.com/articles/best-twitter-alternatives-for-social-media",
+    "https://news.yahoo.com/hive-social-media-app-blown-102547946.html",
+    "https://thespec.com/ts/business/technology/2022/11/23/twitter-rival-hive-social-has-gone-viral-in-recent-days-but-what-is-it.html",
+    "https://syracuse.com/business/2022/11/what-is-hive-social-app-hits-2m-users-as-buzzy-alternative-to-twitter.html",
+    "https://cnet.com/culture/internet/what-is-hive-social-everything-to-know-about-the-twitter-alternative",
+    "https://arstechnica.com/information-technology/2022/12/hive-social-turns-off-servers-after-researchers-warn-hackers-can-access-all-data",
+    "https://thestar.com/business/technology/2022/11/23/twitter-rival-hive-social-has-gone-viral-in-recent-days-but-what-is-it.html",
+    "https://opb.org/article/2022/11/24/looking-to-leave-twitter-here-are-the-social-networks-seeing-new-users-now",
+    "https://commonsensemedia.org/app-reviews/hive-social",
+    "https://cnn.com/2022/11/23/tech/hive-social-app",
+    "https://newsweek.com/hive-meet-raluca-pop-social-media-app-musk-twitter-1761406",
+    "https://zdnet.com/article/hive-social-is-not-a-viable-twitter-alternative-yet",
+    "https://hivesocial.app/help-center/what-is-hive",
+    "https://businessinsider.com/twitter-competitor-hive-social-run-by-24-year-old-founder-2022-11",
+    "https://dexerto.com/entertainment/twitter-killer-hive-social-disappears-from-app-store-over-security-concerns-2010227",
+    "https://blog.hubspot.com/marketing/twitter-alternatives",
+    "https://qustodio.com/en/blog/what-is-hive-social",
+    "https://cnet.com/tech/services-and-software/hive-social-temporarily-shuts-down-servers-amid-security-concerns",
+    "https://me.mashable.com/digital-culture/22425/how-to-use-hive-social-the-latest-popular-alternative-to-twitter",
+    "https://indianexpress.com/article/technology/tech-news-technology/hive-social-twitter-alternative-crosses-the-1-million-users-mark-whats-it-and-how-to-sign-up-8283398/lite"
+   ]
+  },
+  {
+   "trendId": "sea-of-stars",
+   "d": "2023-08-08",
+   "m": "2023-08-22",
+   "queries": [
+    "Sea of Stars game discussion August 2023",
+    "Sea of Stars Sabotage Studio subreddit community discussion August 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Sea of Stars game discussion August 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/sea-of-stars-has-a-demo-available-and-its-brilliant",
+      "https://escapistmagazine.com/sea-of-stars-demo-preview",
+      "https://gameinformer.com/exclusive/2023/04/10/sea-of-stars-new-gameplay-today",
+      "https://nintendolife.com/news/2023/04/sea-of-stars-wears-snes-rpg-inspirations-proudly-in-new-gameplay-showcase",
+      "https://rpgfan.com/2023/02/14/sea-of-stars-hands-on-preview",
+      "https://gamesradar.com/sea-of-stars-and-inscryption-lead-lineup-of-games-coming-to-ps5-and-ps4",
+      "https://nintendolife.com/features/from-chrono-trigger-to-super-mario-rpg-the-varied-influences-of-sea-of-stars",
+      "https://rpgfan.com/2023/02/09/sea-of-stars-august-29th-switch-demo",
+      "https://hardcoregamer.com/previews/sea-of-stars-hearkens-back-to-the-golden-age-of-rpgs/456875",
+      "https://thethirstymage.com/2023/02/12/sea-of-stars-debating-demos-debuted-during-a-direct"
+     ],
+     "at": "2026-12-03T14:49:02.590Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Sea of Stars Sabotage Studio subreddit community discussion August 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://escapistmagazine.com/sea-of-stars-demo-preview",
+      "https://linuxgameconsortium.com/sea-of-stars-turn-based-rpg-aims-at-deck",
+      "https://discord.com/blog/pushing-the-boundaries-of-discord-sabotage-studios-server-experience",
+      "https://gonintendo.com/contents/16186-sea-of-stars-dev-show-off-demo-gameplay-and-answer-fan-questions",
+      "https://gematsu.com/2022/06/sea-of-stars-delayed-to-2023",
+      "https://eurogamer.net/sea-of-stars-has-a-demo-available-and-its-brilliant",
+      "https://godisageek.com/2023/03/sea-of-stars-demo-will-be-coming-to-other-platforms",
+      "https://gamesradar.com/sea-of-stars-release-date-august-2023",
+      "https://rpgamer.com/2023/02/sea-of-stars-gets-august-launch-date",
+      "https://rpgfan.com/2023/03/20/sea-of-stars-adds-xbox-for-launch"
+     ],
+     "at": "2026-12-03T14:49:16.534Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://hardcoregamer.com/previews/sea-of-stars-hearkens-back-to-the-golden-age-of-rpgs/456875"
+     },
+     "returned": 1,
+     "urls": [
+      "https://hardcoregamer.com/previews/sea-of-stars-hearkens-back-to-the-golden-age-of-rpgs/456875"
+     ],
+     "at": "2026-12-03T14:49:19.423Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:50:03.968Z"
+    }
+   ],
+   "cited": [
+    "https://hardcoregamer.com/previews/sea-of-stars-hearkens-back-to-the-golden-age-of-rpgs/456875",
+    "https://discord.com/blog/pushing-the-boundaries-of-discord-sabotage-studios-server-experience",
+    "https://eurogamer.net/sea-of-stars-has-a-demo-available-and-its-brilliant",
+    "https://rpgfan.com/2023/02/09/sea-of-stars-august-29th-switch-demo",
+    "https://gameinformer.com/exclusive/2023/04/10/sea-of-stars-new-gameplay-today"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.266,
+    "recallOpened": 0,
+    "recallCited": 0.098,
+    "weightedRecall": 0.102,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 193,
+    "leadScore": 1,
+    "sourceScore": 58,
+    "newValid": [
+     "https://hardcoregamer.com/previews/sea-of-stars-hearkens-back-to-the-golden-age-of-rpgs/456875",
+     "https://gameinformer.com/exclusive/2023/04/10/sea-of-stars-new-gameplay-today"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.000922125,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://eurogamer.net/sea-of-stars-has-a-demo-available-and-its-brilliant",
+    "https://escapistmagazine.com/sea-of-stars-demo-preview",
+    "https://gameinformer.com/exclusive/2023/04/10/sea-of-stars-new-gameplay-today",
+    "https://nintendolife.com/news/2023/04/sea-of-stars-wears-snes-rpg-inspirations-proudly-in-new-gameplay-showcase",
+    "https://rpgfan.com/2023/02/14/sea-of-stars-hands-on-preview",
+    "https://gamesradar.com/sea-of-stars-and-inscryption-lead-lineup-of-games-coming-to-ps5-and-ps4",
+    "https://nintendolife.com/features/from-chrono-trigger-to-super-mario-rpg-the-varied-influences-of-sea-of-stars",
+    "https://rpgfan.com/2023/02/09/sea-of-stars-august-29th-switch-demo",
+    "https://hardcoregamer.com/previews/sea-of-stars-hearkens-back-to-the-golden-age-of-rpgs/456875",
+    "https://thethirstymage.com/2023/02/12/sea-of-stars-debating-demos-debuted-during-a-direct",
+    "https://linuxgameconsortium.com/sea-of-stars-turn-based-rpg-aims-at-deck",
+    "https://discord.com/blog/pushing-the-boundaries-of-discord-sabotage-studios-server-experience",
+    "https://gonintendo.com/contents/16186-sea-of-stars-dev-show-off-demo-gameplay-and-answer-fan-questions",
+    "https://gematsu.com/2022/06/sea-of-stars-delayed-to-2023",
+    "https://godisageek.com/2023/03/sea-of-stars-demo-will-be-coming-to-other-platforms",
+    "https://gamesradar.com/sea-of-stars-release-date-august-2023",
+    "https://rpgamer.com/2023/02/sea-of-stars-gets-august-launch-date",
+    "https://rpgfan.com/2023/03/20/sea-of-stars-adds-xbox-for-launch"
+   ],
+   "opened": [
+    "https://hardcoregamer.com/previews/sea-of-stars-hearkens-back-to-the-golden-age-of-rpgs/456875"
+   ],
+   "truthUrls": [
+    "https://pcgamer.com/the-messengers-retro-rpg-prequel-sea-of-stars-has-been-delayed-into-2023",
+    "https://destructoid.com/sea-of-stars-delay-to-2023-sabotage-studio-rpg",
+    "https://shacknews.com/topic/sabotage",
+    "https://reddit.com/r/seaofstars",
+    "https://shacknews.com/article/117486/sea-of-stars-kickstarter-hits-final-dlc-stretch-goal-before-its-announced",
+    "https://blog.playstation.com/author/tboulanger",
+    "https://shacknews.com/article/117055/sea-of-stars-hits-kickstarter-goal-after-just-six-hours",
+    "https://destructoid.com/sea-of-stars-is-a-prequel-to-the-messenger-and-its-an-snes-like-rpg-without-any-of-the-tedium",
+    "https://shacknews.com/article/117012/sea-of-stars-is-a-new-rpg-from-the-makers-of-the-messenger",
+    "https://eurogamer.net/sea-of-stars-has-a-demo-available-and-its-brilliant",
+    "https://laptopmag.com/news/sea-of-stars",
+    "https://rpgfan.com/2023/02/09/sea-of-stars-august-29th-switch-demo",
+    "https://rpgfan.com/2023/02/14/sea-of-stars-hands-on-preview",
+    "https://howlongtobeat.com/game/76454/lists",
+    "https://sabotagestudio.com/press-release/highly-anticipated-turn-based-rpg-sea-of-stars-recruits-xbox-consoles-into-party-of-launch-platforms-for-august-release",
+    "https://rpgamer.com/2023/02/sea-of-stars-gets-august-launch-date",
+    "https://nintendoeverything.com/preview-sea-of-stars-the-past-can-be-brought-to-modern-times",
+    "https://joyfreak.com/threads/sea-of-stars-retro-rpg-from-sabotage-studio-news-and-development-thread.5878",
+    "https://thisweekinvideogames.com/2023/01/29/sea-of-stars-one-to-watch-for-2023",
+    "https://gematsu.com/2022/07/sea-of-stars-adds-ps5-ps4-versions",
+    "https://shacknews.com/topic/sea-of-stars",
+    "https://digitaltrends.com/gaming/sea-of-stars-hands-on-impressions",
+    "https://escapistmagazine.com/sea-of-stars-demo-preview",
+    "https://gematsu.com/2022/12/sea-of-stars-launches-in-summer-2023",
+    "https://linuxgameconsortium.com/sea-of-stars-turn-based-rpg-aims-at-deck"
+   ]
+  },
+  {
+   "trendId": "stephen-nedoroscik",
+   "d": "2024-07-08",
+   "m": "2024-07-22",
+   "queries": [
+    "Stephen Nedoroscik pommel horse",
+    "Nedoroscik Paris 2024 Olympic team named pommel horse June 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Stephen Nedoroscik pommel horse"
+     },
+     "returned": 10,
+     "urls": [
+      "https://usagym.org/pages/athletes/athleteListDetailPrint2.html?id=256464",
+      "https://usagym.org/nedoroscik-earns-u-s-first-pommel-horse-world-championship-title-yoder-takes-fifth",
+      "https://olympics.nbcsports.com/2021/10/23/stephen-nedoroscik-wins-usa-first-pommel-horse-world-title?msg=fail&shared=email",
+      "https://psu.edu/news/athletics/story/nedoroscik-captures-ncaa-pommel-horse-title",
+      "https://usagym.org/penn-states-stephen-nedoroscik-named-nissen-emery-winner-as-nations-top-mens-gymnast",
+      "https://washingtonpost.com/sports/olympics/2021/10/24/stephen-nedoroscik-gymnastics-gold",
+      "https://flogymnastics.com/articles/6880292-what-goes-into-stephen-nedorosciks-winning-formula",
+      "https://bostonglobe.com/2021/06/20/sports/with-his-trademark-goggles-pommel-horse-worcesters-stephen-nedoroscik-is-one-routine-an-olympic-dream",
+      "https://usagym.org/carey-nedoroscik-win-gold-at-2020-world-cup-in-melbourne",
+      "https://bostonglobe.com/2021/06/26/sports/worcesters-stephen-nedoroscik-shines-pommel-horse-fails-make-olympic-team-trials"
+     ],
+     "at": "2026-12-03T14:50:17.679Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Nedoroscik Paris 2024 Olympic team named pommel horse June 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://latimes.com/sports/olympics/story/2024-06-29/us-olympic-gymnastics-trials-fred-richard-brody-malone",
+      "https://sports.yahoo.com/news/why-team-usas-male-gymnasts-004546237.html",
+      "https://insidegymnastics.com/news-features/richard-malone-lead-team-usa-to-paris",
+      "https://apnews.com/article/gymnastics-paris-olympics-1a7e791d35b7636e8d96800151d8fac8",
+      "https://nbcsports.com/watch/olympics/u-s-olympic-mens-gymnastics-team-named-for-2024-paris-olympics",
+      "https://kstp.com/associated-press/ap-national-sports/fred-richard-and-brody-malone-headline-the-u-s-olympic-mens-gymnastics-team",
+      "https://olympics.nbcsports.com/2022/10/05/gymnastics-world-championships-team-roster-usa-men",
+      "https://cbssports.com/olympics/news/2024-u-s-olympic-gymnastics-trials-simone-biles-brody-malone-will-headline-roster-at-paris-games",
+      "https://sports.yahoo.com/news/whether-math-adds-us-mens-004846631.html",
+      "https://usagym.org/malone-takes-third-career-all-around-title-senior-mens-national-team-named-at-xfinity-u-s-gymnastics-championships"
+     ],
+     "at": "2026-12-03T14:51:03.379Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://kstp.com/associated-press/ap-national-sports/fred-richard-and-brody-malone-headline-the-u-s-olympic-mens-gymnastics-team"
+     },
+     "returned": 1,
+     "urls": [
+      "https://kstp.com/associated-press/ap-national-sports/fred-richard-and-brody-malone-headline-the-u-s-olympic-mens-gymnastics-team"
+     ],
+     "at": "2026-12-03T14:51:18.512Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:52:03.008Z"
+    }
+   ],
+   "cited": [
+    "https://kstp.com/associated-pat-national-sports/fred-richard-and-brody-malone-headline-the-u-s-olympic-mens-gymnastics-team",
+    "https://insidegymnastics.com/news-features/richard-malone-lead-team-usa-to-paris",
+    "https://nbcsports.com/watch/olympics/u-s-olympic-mens-gymnastics-team-named-for-2024-paris-olympics",
+    "https://usagym.org/malone-takes-third-career-all-around-title-senior-mens-national-team-named-at-xfinity-u-s-gymnastics-championships"
+   ],
+   "score": {
+    "truth": 4,
+    "recallSeen": 0.607,
+    "recallOpened": 0,
+    "recallCited": 0.155,
+    "weightedRecall": 0.199,
+    "cited": 4,
+    "validCited": 0,
+    "invented": 1,
+    "precision": 0,
+    "leadDays": null,
+    "leadScore": 0,
+    "sourceScore": 8,
+    "newValid": []
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.0009624,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://usagym.org/pages/athletes/athleteListDetailPrint2.html?id=256464",
+    "https://usagym.org/nedoroscik-earns-u-s-first-pommel-horse-world-championship-title-yoder-takes-fifth",
+    "https://olympics.nbcsports.com/2021/10/23/stephen-nedoroscik-wins-usa-first-pommel-horse-world-title?msg=fail&shared=email",
+    "https://psu.edu/news/athletics/story/nedoroscik-captures-ncaa-pommel-horse-title",
+    "https://usagym.org/penn-states-stephen-nedoroscik-named-nissen-emery-winner-as-nations-top-mens-gymnast",
+    "https://washingtonpost.com/sports/olympics/2021/10/24/stephen-nedoroscik-gymnastics-gold",
+    "https://flogymnastics.com/articles/6880292-what-goes-into-stephen-nedorosciks-winning-formula",
+    "https://bostonglobe.com/2021/06/20/sports/with-his-trademark-goggles-pommel-horse-worcesters-stephen-nedoroscik-is-one-routine-an-olympic-dream",
+    "https://usagym.org/carey-nedoroscik-win-gold-at-2020-world-cup-in-melbourne",
+    "https://bostonglobe.com/2021/06/26/sports/worcesters-stephen-nedoroscik-shines-pommel-horse-fails-make-olympic-team-trials",
+    "https://latimes.com/sports/olympics/story/2024-06-29/us-olympic-gymnastics-trials-fred-richard-brody-malone",
+    "https://sports.yahoo.com/news/why-team-usas-male-gymnasts-004546237.html",
+    "https://insidegymnastics.com/news-features/richard-malone-lead-team-usa-to-paris",
+    "https://apnews.com/article/gymnastics-paris-olympics-1a7e791d35b7636e8d96800151d8fac8",
+    "https://nbcsports.com/watch/olympics/u-s-olympic-mens-gymnastics-team-named-for-2024-paris-olympics",
+    "https://kstp.com/associated-press/ap-national-sports/fred-richard-and-brody-malone-headline-the-u-s-olympic-mens-gymnastics-team",
+    "https://olympics.nbcsports.com/2022/10/05/gymnastics-world-championships-team-roster-usa-men",
+    "https://cbssports.com/olympics/news/2024-u-s-olympic-gymnastics-trials-simone-biles-brody-malone-will-headline-roster-at-paris-games",
+    "https://sports.yahoo.com/news/whether-math-adds-us-mens-004846631.html",
+    "https://usagym.org/malone-takes-third-career-all-around-title-senior-mens-national-team-named-at-xfinity-u-s-gymnastics-championships"
+   ],
+   "opened": [
+    "https://kstp.com/associated-press/ap-national-sports/fred-richard-and-brody-malone-headline-the-u-s-olympic-mens-gymnastics-team"
+   ],
+   "truthUrls": [
+    "https://insidegymnastics.com/news-features/2022-world-championshipsquotes",
+    "https://flogymnastics.com/articles/6880292-what-goes-into-stephen-nedorosciks-winning-formula",
+    "https://teamusa.com/news/2021/october/23/stephen-nedoroscik-makes-history-with-victory-at-artistic-gymnastics-worlds",
+    "https://latimes.com/sports/olympics/story/2024-06-29/us-olympic-gymnastics-trials-fred-richard-brody-malone"
+   ]
+  },
+  {
+   "trendId": "party-animals",
+   "d": "2023-09-01",
+   "m": "2023-09-15",
+   "queries": [
+    "Party Animals game discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Party Animals game discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/our-happy-experience-playing-party-animals",
+      "https://ign.com/party-animals/186102/preview/party-animals-the-first-preview",
+      "https://gamesradar.com/party-animals-preview-hands-on-gamescom-2023",
+      "https://eurogamer.net/viva-pinata-party-animals-review",
+      "https://theguardian.com/games/2023/aug/29/party-animals-saturday-night-video-game-recreate-games",
+      "https://cnet.com/reviews/viva-pinata-party-animals-review",
+      "https://gamernode.com/e3-07-viva-pinata-party-animals",
+      "https://videogamer.com/reviews/viva-pinata-party-animals-review",
+      "https://vg247.com/party-animals-xbox-game-pass-winner",
+      "https://ign.com/articles/2007/07/12/e3-2007-viva-pinata-party-animals-hands-on"
+     ],
+     "at": "2026-12-03T14:50:18.996Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://theguardian.com/games/2023/aug/29/party-animals-saturday-night-video-game-recreate-games"
+     },
+     "returned": 1,
+     "urls": [
+      "https://theguardian.com/games/2023/aug/29/party-animals-saturday-night-video-game-recreate-games"
+     ],
+     "at": "2026-12-03T14:51:03.030Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:51:16.883Z"
+    }
+   ],
+   "cited": [
+    "https://theguardian.com/games/2023/aug/29/party-animals-saturday-night-video-game-recreate-games",
+    "https://vg247.com/party-animals-xbox-game-pass-winner",
+    "https://gamesradar.com/party-animals-preview-hands-on-gamescom-2023",
+    "https://ign.com/party-animals/186102/preview/party-animals-the-first-preview",
+    "https://eurogamer.net/our-happy-experience-playing-party-animals"
+   ],
+   "score": {
+    "truth": 15,
+    "recallSeen": 0.32,
+    "recallOpened": 0.053,
+    "recallCited": 0.32,
+    "weightedRecall": 0.24,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 98,
+    "leadScore": 0.544,
+    "sourceScore": 56,
+    "newValid": []
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005364,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://eurogamer.net/our-happy-experience-playing-party-animals",
+    "https://ign.com/party-animals/186102/preview/party-animals-the-first-preview",
+    "https://gamesradar.com/party-animals-preview-hands-on-gamescom-2023",
+    "https://eurogamer.net/viva-pinata-party-animals-review",
+    "https://theguardian.com/games/2023/aug/29/party-animals-saturday-night-video-game-recreate-games",
+    "https://cnet.com/reviews/viva-pinata-party-animals-review",
+    "https://gamernode.com/e3-07-viva-pinata-party-animals",
+    "https://videogamer.com/reviews/viva-pinata-party-animals-review",
+    "https://vg247.com/party-animals-xbox-game-pass-winner",
+    "https://ign.com/articles/2007/07/12/e3-2007-viva-pinata-party-animals-hands-on"
+   ],
+   "opened": [
+    "https://theguardian.com/games/2023/aug/29/party-animals-saturday-night-video-game-recreate-games"
+   ],
+   "truthUrls": [
+    "https://pcgamer.com/party-animals-is-gang-beasts-but-with-adorable-fuzzy-animals",
+    "https://pcgamer.com/one-of-steams-most-wishlisted-games-has-a-chaotic-new-trailer-and-is-coming-early-next-year",
+    "https://pcgamer.com/party-animals",
+    "https://pcgamesn.com/party-animals/release-date",
+    "https://store.steampowered.com/app/1260320/Party_Animals",
+    "https://nyxgameawards.com/winner-info.php?id=151",
+    "https://gamesradar.com/party-animals-release-date",
+    "https://ign.com/party-animals/186102/preview/party-animals-the-first-preview",
+    "https://eurogamer.net/our-happy-experience-playing-party-animals",
+    "https://massivelyop.com/2023/07/27/cutesy-multiplayer-brawler-party-animals-discusses-testing-plans-shows-off-custom-colors-and-plans-a-tutorial-remake",
+    "https://gamesradar.com/party-animals-preview-hands-on-gamescom-2023",
+    "https://windowscentral.com/gaming/xbox/preorders-for-party-animals-are-now-live-with-3-closed-betas-planned-before-september-release",
+    "https://bleedingcool.com/games/party-animals-opens-pre-orders-with-three-closed-beta-weekends",
+    "https://theguardian.com/games/2023/aug/29/party-animals-saturday-night-video-game-recreate-games",
+    "https://vg247.com/party-animals-xbox-game-pass-winner"
+   ]
+  },
+  {
+   "trendId": "fnaf-film",
+   "d": "2023-03-17",
+   "m": "2023-03-31",
+   "queries": [
+    "Five Nights at Freddy's movie 2023 release date discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Five Nights at Freddy's movie 2023 release date discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://looper.com/1047542/five-nights-at-freddys-movie-what-we-know-so-far",
+      "https://ign.com/five-nights-at-freddys/191080/news/five-nights-at-freddys-movie-finds-new-director-starting-pre-production-in-2023",
+      "https://variety.com/2023/film/news/mary-stuart-masterson-blumhouse-video-game-five-nights-at-freddys-1235505044",
+      "https://comicbook.com/gaming/news/five-nights-at-freddys-fnaf-movie-director-filming-date-blumhouse-emma-tammi",
+      "https://hollywoodreporter.com/movies/movie-news/five-nights-at-freddys-movie-set-for-2023-start-1235234292",
+      "https://deadline.com/2022/10/emma-tammi-five-nights-at-freddys-film-1235136192",
+      "https://collider.com/five-nights-at-freddys-movie-being-made",
+      "https://gamesradar.com/five-nights-at-freddys-movie-filming-begins",
+      "https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s",
+      "https://slashfilm.com/1140747/the-five-nights-at-freddys-movie-is-on-the-move-casts-matthew-lillard-and-josh-hutcherson"
+     ],
+     "at": "2026-12-03T14:50:18.193Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://gamesradar.com/five-nights-at-freddys-movie-filming-begins"
+     },
+     "returned": 1,
+     "urls": [
+      "https://gamesradar.com/five-nights-at-freddys-movie-filming-begins"
+     ],
+     "at": "2026-12-03T14:51:02.610Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:51:15.860Z"
+    }
+   ],
+   "cited": [
+    "https://deadline.com/2022/10/emma-tammi-five-nights-at-freddys-film-1235136192",
+    "https://hollywoodreporter.com/movies/movie-news/five-nights-at-freddys-movie-set-for-2023-start-1235234292",
+    "https://variety.com/2023/film/news/mary-stuart-masterson-blumhouse-video-game-five-nights-at-freddys-1235505044",
+    "https://gamesradar.com/five-nights-at-freddys-movie-filming-begins"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.301,
+    "recallOpened": 0,
+    "recallCited": 0.095,
+    "weightedRecall": 0.108,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 176,
+    "leadScore": 0.978,
+    "sourceScore": 64,
+    "newValid": [
+     "https://variety.com/2023/film/news/mary-stuart-masterson-blumhouse-video-game-five-nights-at-freddys-1235505044",
+     "https://gamesradar.com/five-nights-at-freddys-movie-filming-begins"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000543225,
+   "keenableUsd": 0,
+   "seen": [
+    "https://looper.com/1047542/five-nights-at-freddys-movie-what-we-know-so-far",
+    "https://ign.com/five-nights-at-freddys/191080/news/five-nights-at-freddys-movie-finds-new-director-starting-pre-production-in-2023",
+    "https://variety.com/2023/film/news/mary-stuart-masterson-blumhouse-video-game-five-nights-at-freddys-1235505044",
+    "https://comicbook.com/gaming/news/five-nights-at-freddys-fnaf-movie-director-filming-date-blumhouse-emma-tammi",
+    "https://hollywoodreporter.com/movies/movie-news/five-nights-at-freddys-movie-set-for-2023-start-1235234292",
+    "https://deadline.com/2022/10/emma-tammi-five-nights-at-freddys-film-1235136192",
+    "https://collider.com/five-nights-at-freddys-movie-being-made",
+    "https://gamesradar.com/five-nights-at-freddys-movie-filming-begins",
+    "https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s",
+    "https://slashfilm.com/1140747/the-five-nights-at-freddys-movie-is-on-the-move-casts-matthew-lillard-and-josh-hutcherson"
+   ],
+   "opened": [
+    "https://gamesradar.com/five-nights-at-freddys-movie-filming-begins"
+   ],
+   "truthUrls": [
+    "https://freddy-fazbears-pizza.fandom.com/wiki/Five_Nights_at_Freddy%27s_(Film)",
+    "https://triple-a-fazbear.fandom.com/wiki/FNaF_Movie",
+    "https://comicbook.com/gaming/news/five-nights-at-freddys-movie-filming-date",
+    "https://deadentertainment.com/2018/11/13/five-nights-at-freddys-movie-delayed-new-game-in-the-works",
+    "https://collider.com/five-nights-at-freddys-image-jason-blum",
+    "https://pcgamesn.com/five-nights-at-freddys/movie",
+    "https://warrenisweird.wordpress.com/2017/03/29/is-blumhouse-making-the-five-nights-at-freddys-movie",
+    "https://warrenisweird.wordpress.com/tag/movies",
+    "https://warrenisweird.wordpress.com/tag/five-nights-at-freddys",
+    "https://denofgeek.com/games/five-nights-at-freddys-creator-movie-adaptation-screenplay",
+    "https://variety.com/2018/gaming/news/five-night-at-freddys-movie-delay-1203026536",
+    "https://deadline.com/2022/10/emma-tammi-five-nights-at-freddys-film-1235136192",
+    "https://popculture.com/movies/news/five-nights-at-freddys-movie-emma-tammi-directing-blumhouse",
+    "https://vulture.com/2022/10/blumhouse-five-nights-at-freddys-movie-details.html",
+    "https://collider.com/five-nights-at-freddys-emma-tammi-directing-blumhouse",
+    "https://fnafinsider.com/games/fnaf-movie",
+    "https://looper.com/1047542/five-nights-at-freddys-movie-what-we-know-so-far",
+    "https://ign.com/articles/five-nights-at-freddys-movie-blumhouse-update-not-quite-figured-out",
+    "https://hollywoodreporter.com/movies/movie-news/five-nights-at-freddys-movie-set-for-2023-start-1235234292",
+    "https://ign.com/five-nights-at-freddys/191080/news/five-nights-at-freddys-movie-finds-new-director-starting-pre-production-in-2023",
+    "https://pcgamer.com/five-nights-at-freddys-movie-starts-filming-in-spring-2021",
+    "https://collider.com/five-nights-at-freddys-movie-cast-matthew-lillard-josh-hutcherson",
+    "https://syfy.com/syfy-wire/blumhouse-five-nights-at-freddys-matthew-lillard-josh-hutcherson",
+    "https://collider.com/five-nights-at-freddys-movie-being-made",
+    "https://bleedingcool.com/movies/five-nights-at-freddys-movie-update"
+   ]
+  },
+  {
+   "trendId": "repo-game",
+   "d": "2025-04-16",
+   "m": "2025-04-30",
+   "queries": [
+    "R.E.P.O. game"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "R.E.P.O. game"
+     },
+     "returned": 10,
+     "urls": [
+      "https://store.steampowered.com/app/3241660/REPO",
+      "https://pcgamer.com/games/horror/r-e-p-o-is-my-new-favourite-co-op-horror-game-which-combines-lethal-companys-looting-loop-with-content-warnings-zany-monsters",
+      "https://pcgamer.com/games/horror/an-usd8-cooperative-horror-game-is-rocketing-up-steams-top-sellers-list-never-occurred-to-me-lethal-company-was-missing-physics-until-i-played-this",
+      "https://vice.com/en/article/r-e-p-o-is-6-player-chaos-in-the-greatest-way-possible-and-i-cant-get-enough",
+      "https://gamesradar.com/games/horror/lethal-company-creator-shouts-out-another-viral-co-op-hit-that-already-has-28-000-steam-reviews-says-it-has-the-most-funny-objective-for-a-horror-game",
+      "https://comicbook.com/gaming/news/r-e-p-o-update-new-maps-official-discord",
+      "https://dotesports.com/indies/news/how-many-people-can-play-r-e-p-o",
+      "https://gamepressure.com/games/repo/z36c6d",
+      "https://gamer.org/should-you-play-r-e-p-o-game-review",
+      "https://dotesports.com/indies/news/does-r-e-p-o-have-an-ending-answered"
+     ],
+     "at": "2026-12-03T14:50:19.395Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://pcgamer.com/games/horror/an-usd8-cooperative-horror-game-is-rocketing-up-steams-top-sellers-list-never-occurred-to-me-lethal-company-was-missing-physics-until-i-played-this"
+     },
+     "returned": 1,
+     "urls": [
+      "https://pcgamer.com/games/horror/an-usd8-cooperative-horror-game-is-rocketing-up-steams-top-sellers-list-never-occurred-to-me-lethal-company-was-missing-physics-until-i-played-this"
+     ],
+     "at": "2026-12-03T14:51:03.321Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:51:19.566Z"
+    }
+   ],
+   "cited": [
+    "https://store.steampowered.com/app/3241660/REPO",
+    "https://pcgamer.com/games/horror/an-usd8-cooperative-horror-game-is-rocketing-up-steams-top-sellers-list-never-occurred-to-me-lethal-company-was-missing-physics-until-i-played-this",
+    "https://pcgamer.com/games/horror/r-e-p-o-is-my-new-favourite-co-op-horror-game-which-combines-lethal-companys-looting-loop-with-content-warnings-zany-monsters",
+    "https://vice.com/en/article/r-e-p-o-is-6-player-chaos-in-the-greatest-way-possible-and-i-cant-get-enough",
+    "https://gamesradar.com/games/horror/lethal-company-creator-shouts-out-another-viral-co-op-hit-that-already-has-28-000-steam-reviews-says-it-has-the-most-funny-objective-for-a-horror-game",
+    "https://comicbook.com/gaming/news/r-e-p-o-update-new-maps-official-discord"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.359,
+    "recallOpened": 0,
+    "recallCited": 0.106,
+    "weightedRecall": 0.125,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 58,
+    "leadScore": 0.322,
+    "sourceScore": 45,
+    "newValid": [
+     "https://pcgamer.com/games/horror/an-usd8-cooperative-horror-game-is-rocketing-up-steams-top-sellers-list-never-occurred-to-me-lethal-company-was-missing-physics-until-i-played-this",
+     "https://pcgamer.com/games/horror/r-e-p-o-is-my-new-favourite-co-op-horror-game-which-combines-lethal-companys-looting-loop-with-content-warnings-zany-monsters",
+     "https://gamesradar.com/games/horror/lethal-company-creator-shouts-out-another-viral-co-op-hit-that-already-has-28-000-steam-reviews-says-it-has-the-most-funny-objective-for-a-horror-game",
+     "https://comicbook.com/gaming/news/r-e-p-o-update-new-maps-official-discord"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000649575,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://store.steampowered.com/app/3241660/REPO",
+    "https://pcgamer.com/games/horror/r-e-p-o-is-my-new-favourite-co-op-horror-game-which-combines-lethal-companys-looting-loop-with-content-warnings-zany-monsters",
+    "https://pcgamer.com/games/horror/an-usd8-cooperative-horror-game-is-rocketing-up-steams-top-sellers-list-never-occurred-to-me-lethal-company-was-missing-physics-until-i-played-this",
+    "https://vice.com/en/article/r-e-p-o-is-6-player-chaos-in-the-greatest-way-possible-and-i-cant-get-enough",
+    "https://gamesradar.com/games/horror/lethal-company-creator-shouts-out-another-viral-co-op-hit-that-already-has-28-000-steam-reviews-says-it-has-the-most-funny-objective-for-a-horror-game",
+    "https://comicbook.com/gaming/news/r-e-p-o-update-new-maps-official-discord",
+    "https://dotesports.com/indies/news/how-many-people-can-play-r-e-p-o",
+    "https://gamepressure.com/games/repo/z36c6d",
+    "https://gamer.org/should-you-play-r-e-p-o-game-review",
+    "https://dotesports.com/indies/news/does-r-e-p-o-have-an-ending-answered"
+   ],
+   "opened": [
+    "https://pcgamer.com/games/horror/an-usd8-cooperative-horror-game-is-rocketing-up-steams-top-sellers-list-never-occurred-to-me-lethal-company-was-missing-physics-until-i-played-this"
+   ],
+   "truthUrls": [
+    "https://vice.com/en/article/r-e-p-o-is-6-player-chaos-in-the-greatest-way-possible-and-i-cant-get-enough",
+    "https://escapistmagazine.com/all-monsters-how-to-kill-or-escape-them-in-r-e-p-o",
+    "https://hardcoregamer.com/repo-best-early-upgrades",
+    "https://dotesports.com/indies/news/all-r-e-p-o-mods-so-far-and-how-to-install-them",
+    "https://dotesports.com/indies/news/r-e-p-o-devs-heard-your-feedback-matchmaking-lobbies-are-on-the-way",
+    "https://steamcommunity.com/app/3241660",
+    "https://gamer.org/should-you-play-r-e-p-o-game-review",
+    "https://mrantifun.net/threads/r-e-p-o-trainer.25751",
+    "https://comicbook.com/gaming/news/lethal-company-creator-zeekerss-repo-thoughts",
+    "https://escapistmagazine.com/how-to-extract-items-in-repo",
+    "https://store.steampowered.com/app/3241660/REPO",
+    "https://escapistmagazine.com/what-does-repos-title-stand-for",
+    "https://escapistmagazine.com/will-repo-come-to-consoles",
+    "https://gamehypes.com/resources/r-e-p-o",
+    "https://thegameslayer.com/guides/r-e-p-o-lobbies-how-to-create-join-max-size",
+    "https://dotesports.com/indies/news/how-to-extract-in-r-e-p-o",
+    "https://dotesports.com/indies/news/all-controls-in-r-e-p-o",
+    "https://itemlevel.net/repo-complete-beginners-guide",
+    "https://dotesports.com/indies/news/r-e-p-o-discord-youtube-and-official-links",
+    "https://gamepressure.com/games/repo/z36c6d",
+    "https://escapistmagazine.com/how-to-save-your-game-in-r-e-p-o",
+    "https://dotesports.com/indies/news/how-to-revive-your-teammates-in-r-e-p-o",
+    "https://dotesports.com/indies/news/does-r-e-p-o-have-an-ending-answered",
+    "https://purexbox.com/news/2025/03/repo-explodes-in-popularity-on-pc-leading-to-calls-for-an-xbox-version",
+    "https://dotesports.com/indies/news/how-to-deal-with-reaper-in-r-e-p-o"
+   ]
+  },
+  {
+   "trendId": "golden-huntrix",
+   "d": "2025-11-10",
+   "m": "2025-11-24",
+   "queries": [
+    "\"Golden Huntrix\""
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Golden Huntrix\""
+     },
+     "returned": 10,
+     "urls": [
+      "https://latimes.com/entertainment-arts/tv/story/2025-10-08/kpop-demon-hunters-trio-huntrix-golden-tonight-show",
+      "https://nbc.com/nbc-insider/ejae-rei-ami-audrey-nuna-sing-golden-jimmy-fallon-watch",
+      "https://shop.yamino.art/collections/kpop-demon-hunters",
+      "https://timesnownews.com/entertainment-news/web-series/kpop-demon-hunters-golden-huntrix-grabs-no-1-on-billboard-hot-100-finally-seal-honmoon-deja-vu-from-netflix-animation-article-152450854",
+      "https://shiningawards.com/top-global-covers-of-huntrixs-golden",
+      "https://kpopdemon.com/music/huntrix-album",
+      "https://lirik.my/lirik-lagu-golden-huntrix",
+      "https://ghfalcon.com/20126/features/contenders-for-the-2026-grammys",
+      "https://kpopdemon.com/blog/huntrix-lyrics",
+      "https://fingerstyle-guitar-today.com/golden-ukulele-tab.html"
+     ],
+     "at": "2026-12-03T14:50:18.875Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://kpopdemon.com/music/huntrix-album"
+     },
+     "returned": 1,
+     "urls": [
+      "https://kpopdemon.com/music/huntrix-album"
+     ],
+     "at": "2026-12-03T14:51:03.272Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:51:17.036Z"
+    }
+   ],
+   "cited": [
+    "https://kpopdemon.com/music/huntrix-album",
+    "https://timesnownews.com/entertainment-news/web-series/kpop-demon-hunters-golden-huntrix-grabs-no-1-on-billboard-hot-100-finally-seal-honmoon-deja-vu-from-netflix-animation-article-152450854",
+    "https://latimes.com/entertainment-arts/tv/story/2025-10-08/kpop-demon-hunters-trio-huntrix-golden-tonight-show",
+    "https://ghfalcon.com/20126/features/contenders-for-the-2026-grammys"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.138,
+    "recallOpened": 0.078,
+    "recallCited": 0.078,
+    "weightedRecall": 0.09,
+    "cited": 4,
+    "validCited": 3,
+    "invented": 0,
+    "precision": 0.75,
+    "leadDays": 103,
+    "leadScore": 0.572,
+    "sourceScore": 43,
+    "newValid": [
+     "https://kpopdemon.com/music/huntrix-album",
+     "https://timesnownews.com/entertainment-news/web-series/kpop-demon-hunters-golden-huntrix-grabs-no-1-on-billboard-hot-100-finally-seal-honmoon-deja-vu-from-netflix-animation-article-152450854",
+     "https://latimes.com/entertainment-arts/tv/story/2025-10-08/kpop-demon-hunters-trio-huntrix-golden-tonight-show"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005765999999999999,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://latimes.com/entertainment-arts/tv/story/2025-10-08/kpop-demon-hunters-trio-huntrix-golden-tonight-show",
+    "https://nbc.com/nbc-insider/ejae-rei-ami-audrey-nuna-sing-golden-jimmy-fallon-watch",
+    "https://shop.yamino.art/collections/kpop-demon-hunters",
+    "https://timesnownews.com/entertainment-news/web-series/kpop-demon-hunters-golden-huntrix-grabs-no-1-on-billboard-hot-100-finally-seal-honmoon-deja-vu-from-netflix-animation-article-152450854",
+    "https://shiningawards.com/top-global-covers-of-huntrixs-golden",
+    "https://kpopdemon.com/music/huntrix-album",
+    "https://lirik.my/lirik-lagu-golden-huntrix",
+    "https://ghfalcon.com/20126/features/contenders-for-the-2026-grammys",
+    "https://kpopdemon.com/blog/huntrix-lyrics",
+    "https://fingerstyle-guitar-today.com/golden-ukulele-tab.html"
+   ],
+   "opened": [
+    "https://kpopdemon.com/music/huntrix-album"
+   ],
+   "truthUrls": [
+    "https://koreaherald.com/article/10531946",
+    "https://koreaherald.com/article/10541560",
+    "http://en.koreaportal.com/articles/53697/20250729/netflixs-k-pop-demon-hunters-makes-history-virtual-group-huntrix.htm",
+    "https://telegraphindia.com/entertainment/song-from-netflixs-fantasy-animated-film-tops-billboard-global-chart/cid/2113470",
+    "https://koreaherald.com/article/10552366",
+    "https://allkpop.com/article/2025/08/the-best-covers-of-huntrixs-golden-from-around-the-world",
+    "https://lavishlife.net/how-kpop-demon-hunters-created-the-years-catchiest-soundtrack",
+    "https://kpopdemon.com/blog/exploring-golden-by-huntrix-the-heart-of-kpop-demon-hunters",
+    "https://kpopdemon.com/blog/huntrix-lyrics",
+    "https://sportskeeda.com/us/k-pop/news-that-count-internet-divided-kpop-demon-hunters-girl-group-huntrix-hits-billboard-hot-100-1-fueling-virtual-vs-real-idol-debate",
+    "https://allkpop.com/article/2025/07/k-pop-demon-hunters-ost-makes-billboard-history-with-8-songs-on-hot-100",
+    "https://kpoppost.com/kpop-demon-hunters-soundtrack-huntrix-golden-covers",
+    "https://pinkvilla.com/entertainment/kpop-demon-hunters-huntrix-beats-newjeans-and-bts-with-656-perfect-all-kills-chart-for-golden-1395445",
+    "https://en.koreaportal.com/articles/53697/20250729/netflixs-k-pop-demon-hunters-makes-history-virtual-group-huntrix.htm",
+    "https://pinkvilla.com/entertainment/kpop-demon-hunters-golden-debuts-at-no-1-on-billboard-hot-100-chart-but-fans-call-out-asian-erasure-demand-correction-1395481",
+    "https://entertainment.inquirer.net/623373/golden-from-kpop-demon-hunters-tops-billboard-hot-100-charts",
+    "https://shiningawards.com/top-global-covers-of-huntrixs-golden",
+    "https://timesofindia.indiatimes.com/web-series/news/korean/kpop-demon-hunters-takes-the-world-by-storm-myth-tradition-and-fandom-behind-global-blockbuster/articleshow/124178774.cms",
+    "https://happymag.tv/huntrix-first-live-performance-is-about-to-go-golden",
+    "https://tenasia.com/music/2025090927094",
+    "https://pluggedin.com/track-reviews/huntrix-golden",
+    "https://timesofindia.indiatimes.com/entertainment/k-pop/music/news/red-velvets-wendy-reveals-why-she-didnt-cover-golden-i-almost-passed-out/articleshow/123652621.cms",
+    "https://pixigonal.com/post/huntrix-songs-ranked-kpop-demon-hunters",
+    "https://kpopdemon.com/blog/huntrix-vs-saja-boys-ultimate-music-battle-analysis",
+    "https://kpopdemon.com/gallery"
+   ]
+  },
+  {
+   "trendId": "europa-clipper",
+   "d": "2024-09-17",
+   "m": "2024-10-01",
+   "queries": [
+    "Europa Clipper launch October 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Europa Clipper launch October 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://science.nasa.gov/mission/europa-clipper",
+      "https://nasa.gov/news-release/nasa-to-preview-europa-clipper-mission-to-jupiter-moon",
+      "https://science.nasa.gov/jupiter/moons/europa/exploration",
+      "https://jpl.nasa.gov/missions/europa-clipper",
+      "https://en.wikipedia.org/wiki/Europa_Clipper",
+      "https://blogs.nasa.gov/europaclipper",
+      "https://jpl.nasa.gov/news/nasa-awards-launch-services-contract-for-the-europa-clipper-mission",
+      "https://space.com/nasa-europa-clipper-cleared-oct-2024-launch",
+      "https://nasa.gov/news-release/nasa-invites-media-to-view-launch-of-jupiter-moon-mission",
+      "https://space.com/europa-clipper-mission-explained"
+     ],
+     "at": "2026-12-03T14:50:18.212Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://nasa.gov/news-release/nasa-to-preview-europa-clipper-mission-to-jupiter-moon"
+     },
+     "returned": 1,
+     "urls": [
+      "https://nasa.gov/news-release/nasa-to-preview-europa-clipper-mission-to-jupiter-moon"
+     ],
+     "at": "2026-12-03T14:51:01.986Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:51:17.033Z"
+    }
+   ],
+   "cited": [
+    "https://nasa.gov/news-release/nasa-to-preview-europa-clipper-mission-to-jupiter-moon",
+    "https://nasa.gov/news-release/nasa-invites-media-to-view-launch-of-jupiter-moon-mission",
+    "https://space.com/nasa-europa-clipper-cleared-oct-2024-launch",
+    "https://blogs.nasa.gov/europaclipper",
+    "https://science.nasa.gov/mission/europa-clipper"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.274,
+    "recallOpened": 0.124,
+    "recallCited": 0.216,
+    "weightedRecall": 0.2,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 78,
+    "leadScore": 0.433,
+    "sourceScore": 51,
+    "newValid": [
+     "https://nasa.gov/news-release/nasa-to-preview-europa-clipper-mission-to-jupiter-moon",
+     "https://nasa.gov/news-release/nasa-invites-media-to-view-launch-of-jupiter-moon-mission",
+     "https://space.com/nasa-europa-clipper-cleared-oct-2024-launch",
+     "https://blogs.nasa.gov/europaclipper",
+     "https://science.nasa.gov/mission/europa-clipper"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00052125,
+   "keenableUsd": 0,
+   "seen": [
+    "https://science.nasa.gov/mission/europa-clipper",
+    "https://nasa.gov/news-release/nasa-to-preview-europa-clipper-mission-to-jupiter-moon",
+    "https://science.nasa.gov/jupiter/moons/europa/exploration",
+    "https://jpl.nasa.gov/missions/europa-clipper",
+    "https://en.wikipedia.org/wiki/Europa_Clipper",
+    "https://blogs.nasa.gov/europaclipper",
+    "https://jpl.nasa.gov/news/nasa-awards-launch-services-contract-for-the-europa-clipper-mission",
+    "https://space.com/nasa-europa-clipper-cleared-oct-2024-launch",
+    "https://nasa.gov/news-release/nasa-invites-media-to-view-launch-of-jupiter-moon-mission",
+    "https://space.com/europa-clipper-mission-explained"
+   ],
+   "opened": [
+    "https://nasa.gov/news-release/nasa-to-preview-europa-clipper-mission-to-jupiter-moon"
+   ],
+   "truthUrls": [
+    "https://nasa.gov/centers-and-facilities/jpl/nasas-europa-probe-gets-a-hotline-to-earth",
+    "https://europa.nasa.gov/news/98/time-is-running-out-to-add-your-name-to-nasas-europa-clipper",
+    "https://forums.livescience.com/threads/nasa%E2%80%99s-europa-probe-gets-a-hotline-to-earth.17895",
+    "https://nasa.gov/missions/europa-clipper/new-video-series-captures-team-working-on-nasas-europa-clipper",
+    "https://europa.nasa.gov/mission/about",
+    "https://nasa.gov/missions/europa-clipper/poised-for-science-nasas-europa-clipper-instruments-are-all-aboard",
+    "https://space.stackexchange.com/questions/49817/why-is-nasa-proposing-an-emej-mega-trajectory-for-europa-clipper-instead-of-ee?noredirect=1",
+    "https://jpl.nasa.gov/news/poised-for-science-nasas-europa-clipper-instruments-are-all-aboard",
+    "https://europa.nasa.gov/news/99/poised-for-science-nasas-europa-clipper-instruments-are-all-aboard",
+    "https://europa.nasa.gov/mission/the-team/overview",
+    "https://europa.nasa.gov/participate/ways-to-participate",
+    "https://europa.nasa.gov/spacecraft/vault-plate",
+    "https://europa.nasa.gov/spacecraft/assembly",
+    "https://blogs.nasa.gov/kennedy/category/jet-propulsion-lab",
+    "https://blogs.nasa.gov/kennedy/tag/payload-hazardous-servicing-facility",
+    "https://jpl.nasa.gov/videos/spacecraft-makers-europa-clippers-instrument-integration",
+    "https://r-weld.vercel.app/r/Europa",
+    "https://nasa.gov/missions/europa-clipper/nasas-europa-clipper-survives-and-thrives-in-outer-space-on-earth",
+    "https://space.com/europa-clipper-science-algorithm.html",
+    "https://jpl.nasa.gov/news/nasas-europa-clipper-survives-and-thrives-in-outer-space-on-earth",
+    "https://europa.nasa.gov/message-in-a-bottle-summary",
+    "https://space.com/europa-clipper-mission-launch-private-rocket",
+    "https://science.nasa.gov/mission/europa-clipper/stories",
+    "https://nasa.gov/missions/europa-clipper/how-nasa-is-protecting-europa-clipper-from-space-radiation",
+    "https://nasa.gov/missions/europa-clipper/media-get-close-up-of-nasas-jupiter-bound-europa-clipper"
+   ]
+  },
+  {
+   "trendId": "italian-brainrot",
+   "d": "2025-04-08",
+   "m": "2025-04-22",
+   "queries": [
+    "Italian brainrot Tralalero Tralala meme"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Italian brainrot Tralalero Tralala meme"
+     },
+     "returned": 10,
+     "urls": [
+      "https://knowyourmeme.com/memes/tralalero-tralala",
+      "https://mid-day.com/news/world-news/article/mama-mia-che-brainrot-23513987",
+      "https://knowyourmeme.com",
+      "https://tiktok.com",
+      "https://wikihow.com/Category:Internet-Memes",
+      "https://vinesauce.fandom.com/wiki/Terminal_7",
+      "https://instagram.com/9gag",
+      "https://vinesauce.fandom.com/wiki/Memes",
+      "https://surrealmemes.fandom.com/wiki/History_of_Surreal_Memes",
+      "https://soundboardguys.com/sound/lethimcook"
+     ],
+     "at": "2026-12-03T14:52:03.453Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://knowyourmeme.com/memes/tralalero-tralala"
+     },
+     "returned": 1,
+     "urls": [
+      "https://knowyourmeme.com/memes/tralalero-tralala"
+     ],
+     "at": "2026-12-03T14:52:17.476Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 2
+     },
+     "returned": 2,
+     "at": "2026-12-03T14:52:19.704Z"
+    }
+   ],
+   "cited": [
+    "https://knowyourmeme.com/memes/tralalero-tralala",
+    "https://mid-day.com/news/world-news/article/mama-mia-che-brainrot-23513987"
+   ],
+   "score": {
+    "truth": 8,
+    "recallSeen": 0.47,
+    "recallOpened": 0.323,
+    "recallCited": 0.413,
+    "weightedRecall": 0.397,
+    "cited": 2,
+    "validCited": 2,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 34,
+    "leadScore": 0.189,
+    "sourceScore": 52,
+    "newValid": []
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005023499999999999,
+   "keenableUsd": 0,
+   "seen": [
+    "https://knowyourmeme.com/memes/tralalero-tralala",
+    "https://mid-day.com/news/world-news/article/mama-mia-che-brainrot-23513987",
+    "https://knowyourmeme.com",
+    "https://tiktok.com",
+    "https://wikihow.com/Category:Internet-Memes",
+    "https://vinesauce.fandom.com/wiki/Terminal_7",
+    "https://instagram.com/9gag",
+    "https://vinesauce.fandom.com/wiki/Memes",
+    "https://surrealmemes.fandom.com/wiki/History_of_Surreal_Memes",
+    "https://soundboardguys.com/sound/lethimcook"
+   ],
+   "opened": [
+    "https://knowyourmeme.com/memes/tralalero-tralala"
+   ],
+   "truthUrls": [
+    "https://knowyourmeme.com/memes/brain-rot-brainrot/photos",
+    "https://knowyourmeme.com/editorials/guides/whats-the-brain-rot-meme-about-the-internet-slang-term-for-the-chronically-online-and-its-memes-explained",
+    "https://dailydot.com/memes/barella-nutella-cucurella-is-peak-tiktok-brainrot",
+    "https://knowyourmeme.com/memes/brain-rot-brainrot",
+    "https://tiktok.com/@littlest.brainrot",
+    "https://forum.rec.net/t/brainrot-is-becoming-a-problem-in-rec-room/5177",
+    "https://knowyourmeme.com/memes/tralalero-tralala",
+    "https://mid-day.com/news/world-news/article/mama-mia-che-brainrot-23513987"
+   ]
+  },
+  {
+   "trendId": "mojo",
+   "d": "2024-01-28",
+   "m": "2024-02-11",
+   "queries": [
+    "Mojo programming language discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Mojo programming language discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://discuss.python.org/t/mojo-python-with-c-gpu-performance/26993",
+      "https://infoworld.com/article/3697739/a-first-look-at-the-mojo-language.html",
+      "https://infoworld.com/article/3695588/mojo-language-marries-python-and-mlir-for-ai-development.html",
+      "https://cacm.acm.org/news/278143-revamping-python-for-an-ai-world/fulltext",
+      "https://users.rust-lang.org/t/rust-vs-mojo-the-new-llvm-language/93548",
+      "https://mojodojo.dev/mojo-team-answers",
+      "https://theregister.com/2023/05/05/modular_struts_its_mojo_a",
+      "https://infoq.com/news/2023/07/mojo-programming-language",
+      "https://thenewstack.io/python-gets-its-mojo-working-for-ai",
+      "https://kdnuggets.com/2023/05/mojo-lang-new-programming-language.html"
+     ],
+     "at": "2026-12-03T14:52:19.766Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://discuss.python.org/t/mojo-python-with-c-gpu-performance/26993"
+     },
+     "returned": 1,
+     "urls": [
+      "https://discuss.python.org/t/mojo-python-with-c-gpu-performance/26993"
+     ],
+     "at": "2026-12-03T14:53:02.035Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:53:16.715Z"
+    }
+   ],
+   "cited": [
+    "https://discuss.python.org/t/mojo-python-with-c-gpu-performance/26993",
+    "https://users.rust-lang.org/t/rust-vs-mojo-the-new-llvm-language/93548",
+    "https://mojodojo.dev/mojo-team-answers",
+    "https://theregister.com/2023/05/05/modular_struts_its_mojo_a",
+    "https://cacm.acm.org/news/278143-revamping-python-for-an-ai-world/fulltext"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.408,
+    "recallOpened": 0.051,
+    "recallCited": 0.203,
+    "weightedRecall": 0.198,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 257,
+    "leadScore": 1,
+    "sourceScore": 68,
+    "newValid": [
+     "https://users.rust-lang.org/t/rust-vs-mojo-the-new-llvm-language/93548"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000545175,
+   "keenableUsd": 0,
+   "seen": [
+    "https://discuss.python.org/t/mojo-python-with-c-gpu-performance/26993",
+    "https://infoworld.com/article/3697739/a-first-look-at-the-mojo-language.html",
+    "https://infoworld.com/article/3695588/mojo-language-marries-python-and-mlir-for-ai-development.html",
+    "https://cacm.acm.org/news/278143-revamping-python-for-an-ai-world/fulltext",
+    "https://users.rust-lang.org/t/rust-vs-mojo-the-new-llvm-language/93548",
+    "https://mojodojo.dev/mojo-team-answers",
+    "https://theregister.com/2023/05/05/modular_struts_its_mojo_a",
+    "https://infoq.com/news/2023/07/mojo-programming-language",
+    "https://thenewstack.io/python-gets-its-mojo-working-for-ai",
+    "https://kdnuggets.com/2023/05/mojo-lang-new-programming-language.html"
+   ],
+   "opened": [
+    "https://discuss.python.org/t/mojo-python-with-c-gpu-performance/26993"
+   ],
+   "truthUrls": [
+    "https://simonwillison.net/2023/May/4/mojo",
+    "https://discuss.python.org/t/mojo-python-with-c-gpu-performance/26993",
+    "https://fast.ai/posts/2023-05-03-mojo-launch.html",
+    "https://kdnuggets.com/2023/05/mojo-lang-new-programming-language.html",
+    "https://mjtsai.com/blog/2023/05/04/mojo-programming-language",
+    "https://forum.crystal-lang.org/t/mojo/5627",
+    "https://blog.logrocket.com/getting-started-mojo",
+    "https://reddit.com/r/programming/comments/15sk9v8/making_python_up_to_35000_times_faster",
+    "https://codingscape.com/blog/modular-mojo-write-all-your-code-for-ai-in-one-language",
+    "https://theregister.com/2023/05/05/modular_struts_its_mojo_a",
+    "https://infoworld.com/article/3697739/a-first-look-at-the-mojo-language.html",
+    "https://infoworld.com/article/3695588/mojo-language-marries-python-and-mlir-for-ai-development.html",
+    "https://infoq.com/news/2023/07/mojo-programming-language",
+    "https://fortran-lang.discourse.group/t/fast-ai-mojo-may-be-the-biggest-programming-language-advance-in-decades/5737",
+    "https://blog.adafruit.com/2023/06/12/a-first-look-at-the-mojo-language-programming-infoworld",
+    "https://thenewstack.io/python-gets-its-mojo-working-for-ai",
+    "https://blog.logrocket.com/getting-started-mojo-programming-language",
+    "https://freecodecamp.org/news/new-mojo-programming-language-for-ai-developers",
+    "https://codeconfessions.substack.com/p/mojo-the-future-of-ai-programming",
+    "https://cacm.acm.org/news/278143-revamping-python-for-an-ai-world/fulltext",
+    "https://opensource.stackexchange.com/questions/13958/what-is-the-license-of-mojo",
+    "https://mojodojo.dev/this-week-in-mojo/2023-08-11.html",
+    "https://mojodojo.dev/mojo-team-answers",
+    "https://mojodojo.dev/this-week-in-mojo/2023-05-26.html",
+    "https://mojodojo.dev/this-week-in-mojo/2023-06-09.html"
+   ]
+  },
+  {
+   "trendId": "trump-coin",
+   "d": "2024-12-31",
+   "m": "2025-01-14",
+   "queries": [
+    "$TRUMP memecoin",
+    "official Trump memecoin launch January 2025 Truth Social"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "$TRUMP memecoin"
+     },
+     "returned": 10,
+     "urls": [
+      "https://coinbase.com/how-to-buy/trumpmemetoken",
+      "https://coingecko.com/en/coins/freetrump",
+      "https://coinmarketcap.com/currencies/trump",
+      "https://coingecko.com/en/coins/maga/usd",
+      "https://benzinga.com/markets/cryptocurrency/24/01/36752075/donald-trumps-maga-coin-stash-reaches-1m-scores-15-000-return",
+      "https://decrypt.co/214170/biggest-donald-trump-joe-biden-us-election-crypto-projects",
+      "https://coinmarketcap.com/currencies/trumpcoin-solana",
+      "https://coingecko.com/en/coins/maga",
+      "https://decrypt.co/233310/trump-ethereum-meme-coin-price-new-high",
+      "https://livecoinwatch.com/price/TRUMP-_________________TRUMP"
+     ],
+     "at": "2026-12-03T14:52:16.090Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "official Trump memecoin launch January 2025 Truth Social"
+     },
+     "returned": 10,
+     "urls": [
+      "https://foxbusiness.com/markets/trump-launching-crypto-token-industry-scrutinizes-trump-coin",
+      "https://beincrypto.com/donald-trump-unveils-defiant-ones-meme-coin",
+      "https://decrypt.co/245930/donald-trump-promotes-the-defiant-ones-on-truth-social",
+      "https://blockworks.co/news/empire-newsletter-trump-kraken-drama",
+      "https://newrepublic.com/post/182900/martin-shkreli-joins-trump-crypto-meme-weirdest",
+      "https://benzinga.com/markets/cryptocurrency/24/01/36752075/donald-trumps-maga-coin-stash-reaches-1m-scores-15-000-return",
+      "https://independent.co.uk/tech/trump-crypto-defiant-maga-bitcoin-b2600823.html",
+      "https://benzinga.com/markets/cryptocurrency/24/01/36727044/crypto-craze-meets-politics-how-a-donald-trump-memecoin-soared-to-an-astounding-96m-market",
+      "https://crypto.news/is-donald-trump-actually-launching-an-official-coin",
+      "https://decrypt.co/214170/biggest-donald-trump-joe-biden-us-election-crypto-projects"
+     ],
+     "at": "2026-12-03T14:52:19.852Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://decrypt.co/214170/biggest-donald-trump-joe-biden-us-election-crypto-projects"
+     },
+     "returned": 1,
+     "urls": [
+      "https://decrypt.co/214170/biggest-donald-trump-joe-biden-us-election-crypto-projects"
+     ],
+     "at": "2026-12-03T14:53:02.444Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:53:16.863Z"
+    }
+   ],
+   "cited": [
+    "https://decrypt.co/214170/biggest-donald-trump-joe-biden-us-election-crypto-projects",
+    "https://coingecko.com/en/coins/maga",
+    "https://coinmarketcap.com/currencies/trump",
+    "https://blockworks.co/news/empire-newsletter-trump-kraken-drama",
+    "https://benzinga.com/markets/cryptocurrency/24/01/36752075/donald-trumps-maga-coin-stash-reaches-1m-scores-15-000-return"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.209,
+    "recallOpened": 0,
+    "recallCited": 0.168,
+    "weightedRecall": 0.126,
+    "cited": 5,
+    "validCited": 2,
+    "invented": 0,
+    "precision": 0.4,
+    "leadDays": 356,
+    "leadScore": 1,
+    "sourceScore": 47,
+    "newValid": [
+     "https://coinmarketcap.com/currencies/trump"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.0009811499999999999,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://coinbase.com/how-to-buy/trumpmemetoken",
+    "https://coingecko.com/en/coins/freetrump",
+    "https://coinmarketcap.com/currencies/trump",
+    "https://coingecko.com/en/coins/maga/usd",
+    "https://benzinga.com/markets/cryptocurrency/24/01/36752075/donald-trumps-maga-coin-stash-reaches-1m-scores-15-000-return",
+    "https://decrypt.co/214170/biggest-donald-trump-joe-biden-us-election-crypto-projects",
+    "https://coinmarketcap.com/currencies/trumpcoin-solana",
+    "https://coingecko.com/en/coins/maga",
+    "https://decrypt.co/233310/trump-ethereum-meme-coin-price-new-high",
+    "https://livecoinwatch.com/price/TRUMP-_________________TRUMP",
+    "https://foxbusiness.com/markets/trump-launching-crypto-token-industry-scrutinizes-trump-coin",
+    "https://beincrypto.com/donald-trump-unveils-defiant-ones-meme-coin",
+    "https://decrypt.co/245930/donald-trump-promotes-the-defiant-ones-on-truth-social",
+    "https://blockworks.co/news/empire-newsletter-trump-kraken-drama",
+    "https://newrepublic.com/post/182900/martin-shkreli-joins-trump-crypto-meme-weirdest",
+    "https://independent.co.uk/tech/trump-crypto-defiant-maga-bitcoin-b2600823.html",
+    "https://benzinga.com/markets/cryptocurrency/24/01/36727044/crypto-craze-meets-politics-how-a-donald-trump-memecoin-soared-to-an-astounding-96m-market",
+    "https://crypto.news/is-donald-trump-actually-launching-an-official-coin"
+   ],
+   "opened": [
+    "https://decrypt.co/214170/biggest-donald-trump-joe-biden-us-election-crypto-projects"
+   ],
+   "truthUrls": [
+    "https://benzinga.com/markets/cryptocurrency/24/01/36727044/crypto-craze-meets-politics-how-a-donald-trump-memecoin-soared-to-an-astounding-96m-market",
+    "https://benzinga.com/markets/cryptocurrency/24/01/36752075/donald-trumps-maga-coin-stash-reaches-1m-scores-15-000-return",
+    "https://nasdaq.com/articles/donald-trumps-maga-coin-stash-reaches-$1m-scores-15000-return",
+    "https://benzinga.com/markets/cryptocurrency/24/02/36980560/trumps-maga-coin-stash-is-up-50-in-2-weeks-fans-say-its-just-getting-warmed-up",
+    "https://nasdaq.com/articles/first-memecoin-ive-seen-that-can-rival-doge-shib:-crypto-fund-buys-trump-token",
+    "https://ourbitcoinnews.com/the-value-of-meme-coin-trump-in-trumps-wallet-exceeds-1-million-coindesk-japan",
+    "https://sistine.ai/research/trump",
+    "https://blockonomi.com/trump-linked-crypto-wallet-accrues-1m-in-unsolicited-meme-coins",
+    "https://dailycoin.com/trumps-maga-coin-blows-up-1054-as-big-fund-makes-brave-bet",
+    "https://trumpethcoin.com",
+    "https://protos.com/trump-advisor-roger-stone-endorses-trump-memecoin",
+    "https://coinex.com/en/blog/7093-trump-memecoin-makes-waves-in-the-market-next-big-hit-after-pepe",
+    "https://tonresear.ch/t/trump-memecoin-battle-for-open-league/23518",
+    "https://benzinga.com/markets/cryptocurrency/24/05/38630548/exclusive-trump-themed-maga-memecoin-plans-to-rival-dogecoin-and-shiba-inu-with-four-more-",
+    "https://coinmarketcap.com/academy/article/donald-trumps-crypto-holdings-momentarily-surpass-dollar10m-led-by-trump-token",
+    "https://fxstreet.com/cryptocurrencies/news/trump-token-dumps-31-despite-doubts-hes-behind-the-djt-token-202406190130",
+    "https://coinmarketcap.com/academy/article/trump-memecoin-whale-nets-dollar37-million-profit-amid-market-sell-off",
+    "https://trumpvictorycoin.com",
+    "https://thedefiant.io/news/defi/analyst-pins-martin-shkreli-as-the-potential-creator-of-the-donald-trump-memecoin",
+    "https://luckytrader.com/news/morning-minute-new-trump-token-dominates-causes-chaos",
+    "https://beincrypto.com/trump-crypto-maga-surges-us-elections",
+    "https://trumppepe.com",
+    "https://bitcoinist.com/solana-based-trump-memecoin-djt-is-fake",
+    "https://coinmarketcap.com/academy/article/trump-inspired-memecoins-surge-after-biden-drops-re-election-bid",
+    "https://uk.investing.com/news/cryptocurrency-news/donald-trumps-crypto-portfolio-surpasses-20-million-after-being-gifted-85m-in-this-memecoin-3533799"
+   ]
+  },
+  {
+   "trendId": "grimace-shake",
+   "d": "2024-08-13",
+   "m": "2024-08-27",
+   "queries": [
+    "Grimace shake McDonald's trend"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Grimace shake McDonald's trend"
+     },
+     "returned": 10,
+     "urls": [
+      "https://fortune.com/2023/07/27/tiktok-grimace-shake-trend-boost-mcdonalds-sales-earnings",
+      "https://cnn.com/2023/06/28/business/mcdonalds-grimace-shake-tiktok-cec",
+      "https://forbes.com/sites/conormurray/2023/06/28/the-mcdonalds-grimace-shakes-viral-and-gruesome-tiktok-trend-explained",
+      "https://insider.com/inventor-grimace-shake-trend-reveals-how-thought-idea-2023-7",
+      "https://forbes.com/sites/conormurray/2023/07/12/mcdonalds-credits-peak-absurdist-gen-z-humor-for-grimace-shake-tiktok-trend",
+      "https://mashed.com/1325800/viral-mcdonalds-grimace-shake-trend-feral",
+      "https://mashed.com/1340125/grimace-trend-bigger-than-anyone-imagine-mcdonalds-social-media",
+      "https://entrepreneur.com/business-news/mcdonalds-grimace-shake-is-taking-over-tiktok/455024",
+      "https://foodinstitute.com/focus/the-grimace-effect",
+      "https://today.com/food/trends/mcdonalds-grimace-shake-tiktok-trend-rcna91373"
+     ],
+     "at": "2026-12-03T14:52:15.380Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://cnn.com/2023/06/28/business/mcdonalds-grimace-shake-tiktok-cec"
+     },
+     "returned": 1,
+     "urls": [
+      "https://cnn.com/2023/06/28/business/mcdonalds-grimace-shake-tiktok-cec"
+     ],
+     "at": "2026-12-03T14:52:19.769Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:53:03.251Z"
+    }
+   ],
+   "cited": [
+    "https://cnn.com/2023/06/28/business/mcdonalds-grimace-shake-tiktok-cec",
+    "https://forbes.com/sites/conormurray/2023/06/28/the-mcdonalds-grimace-shakes-viral-and-gruesome-tiktok-trend-explained",
+    "https://insider.com/inventor-grimace-shake-trend-reveals-how-thought-idea-2023-7",
+    "https://fortune.com/2023/07/27/tiktok-grimace-shake-trend-boost-mcdonalds-sales-earnings"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.131,
+    "recallOpened": 0,
+    "recallCited": 0.053,
+    "weightedRecall": 0.053,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 425,
+    "leadScore": 1,
+    "sourceScore": 62,
+    "newValid": [
+     "https://cnn.com/2023/06/28/business/mcdonalds-grimace-shake-tiktok-cec",
+     "https://forbes.com/sites/conormurray/2023/06/28/the-mcdonalds-grimace-shakes-viral-and-gruesome-tiktok-trend-explained",
+     "https://fortune.com/2023/07/27/tiktok-grimace-shake-trend-boost-mcdonalds-sales-earnings"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005785499999999999,
+   "keenableUsd": 0,
+   "seen": [
+    "https://fortune.com/2023/07/27/tiktok-grimace-shake-trend-boost-mcdonalds-sales-earnings",
+    "https://cnn.com/2023/06/28/business/mcdonalds-grimace-shake-tiktok-cec",
+    "https://forbes.com/sites/conormurray/2023/06/28/the-mcdonalds-grimace-shakes-viral-and-gruesome-tiktok-trend-explained",
+    "https://insider.com/inventor-grimace-shake-trend-reveals-how-thought-idea-2023-7",
+    "https://forbes.com/sites/conormurray/2023/07/12/mcdonalds-credits-peak-absurdist-gen-z-humor-for-grimace-shake-tiktok-trend",
+    "https://mashed.com/1325800/viral-mcdonalds-grimace-shake-trend-feral",
+    "https://mashed.com/1340125/grimace-trend-bigger-than-anyone-imagine-mcdonalds-social-media",
+    "https://entrepreneur.com/business-news/mcdonalds-grimace-shake-is-taking-over-tiktok/455024",
+    "https://foodinstitute.com/focus/the-grimace-effect",
+    "https://today.com/food/trends/mcdonalds-grimace-shake-tiktok-trend-rcna91373"
+   ],
+   "opened": [
+    "https://cnn.com/2023/06/28/business/mcdonalds-grimace-shake-tiktok-cec"
+   ],
+   "truthUrls": [
+    "https://dailydot.com/news/grimace-birthday-over",
+    "https://today.com/food/trends/mcdonalds-grimace-shake-tiktok-trend-rcna91373",
+    "https://polygon.com/23777288/tiktok-grimace-shake-videos-trend",
+    "https://stndigital.com/blog/the-viral-mcdonalds-grimace-shake",
+    "https://insider.com/inventor-grimace-shake-trend-reveals-how-thought-idea-2023-7",
+    "https://thezillennialzine.com/2023/07/04/grimace-shake-trend-explained",
+    "https://thelostgamer.com/tiktok-users-turn-mcdonalds-grimace-shake-into-a-viral-darkly-comical-trend",
+    "https://today.com/food/trends/mcdonalds-head-of-social-media-on-grimace-shake-trend-rcna94159",
+    "https://empireweekly.com/bidding-goodbye-to-the-viral-grimace-shake",
+    "https://theblast.com/507622/grimace-is-being-framed-mcdonalds-responds-to-popular-tiktok-trend",
+    "https://thehustle.co/how-grimace-horror-became-a-mcdonald-s-win",
+    "https://edinburghnews.scotsman.com/read-this/the-grimace-shake-mcdonalds-tik-tok-trend-explained-can-you-get-it-in-the-uk-ingredients-who-is-grimace-4232066",
+    "https://businessinsider.com/inventor-grimace-shake-trend-reveals-how-thought-idea-2023-7",
+    "https://businessinsider.com/mcdonalds-grimace-shake-tiktok-trend-genz-passed-out-random-spots-2023-6",
+    "https://inews.co.uk/news/technology/grimace-shake-what-in-uk-mcdonalds-meme-tiktok-explained-2440351",
+    "https://brooklynactivemama.com/viral-purple-mcdonalds-grimace-shake-recipe",
+    "https://elitedaily.com/lifestyle/grimace-shake-mcdonalds-tiktok-review",
+    "https://uproxx.com/life/tiktok-grimace-shake-explained",
+    "https://knowyourmeme.com/memes/grimace-shake-trend",
+    "https://dailydot.com/unclick/grimace-shake-memes",
+    "https://dexerto.com/entertainment/grimace-shake-trend-inventor-breaks-silence-as-its-taken-over-the-internet-2199919",
+    "https://cbsnews.com/news/grimace-shake-mcdonalds-tiktok-meme",
+    "https://livemint.com/opinion/what-is-grimace-shake-trend-and-why-it-is-viral-on-social-media-platforms-11687968847580.html",
+    "https://nationalworld.com/business/consumer/the-grimace-shake-mcdonalds-tik-tok-trend-explained-can-you-get-it-in-the-uk-ingredients-who-is-grimace-4231252",
+    "https://knowyourmeme.com/memes/grimace"
+   ]
+  },
+  {
+   "trendId": "hawk-tuah",
+   "d": "2024-06-21",
+   "m": "2024-07-05",
+   "queries": [
+    "Hawk Tuah girl viral video"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Hawk Tuah girl viral video"
+     },
+     "returned": 10,
+     "urls": [
+      "https://dexerto.com/tiktok/hawk-tuah-girl-becomes-tiktok-sensation-as-catchphrase-spawns-merch-and-memes-2788924",
+      "https://indy100.com/tiktok/hawk-tuah-girl-tiktok",
+      "https://dailydot.com/memes/spit-on-that-thing-girl-meme",
+      "https://dailydot.com/memes/indian-outlaw-meme",
+      "https://dailydot.com/memes/blue-sweatpants-girl",
+      "https://news18.com/viral/watch-hawk-interrupts-girls-guitar-practice-heroic-dog-steps-in-8245153.html",
+      "https://legit.ng/people/family-relationship/1516303-boys-buy-curvy-lady-dressed-tight-jumpsuit-sell-agbalumo-video-turns-heads-viral",
+      "https://legit.ng/people/1546653-hustle-pay-nigerian-woman-relocated-europe-begins-hawking-water-video-viral",
+      "https://youtube.com/feed/trending?gl=BR",
+      "https://dnaindia.com/viral/report-after-dancing-video-of-pakistani-girl-ayesha-lip-syncing-to-lata-mangeshkar-s-mera-dil-ye-pukare-goes-viral-3007411"
+     ],
+     "at": "2026-12-03T14:52:15.907Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://dailydot.com/memes/spit-on-that-thing-girl-meme"
+     },
+     "returned": 1,
+     "urls": [
+      "https://dailydot.com/memes/spit-on-that-thing-girl-meme"
+     ],
+     "at": "2026-12-03T14:52:19.769Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 3
+     },
+     "returned": 3,
+     "at": "2026-12-03T14:53:02.459Z"
+    }
+   ],
+   "cited": [
+    "https://dailydot.com/memes/spit-on-that-thing-girl-meme",
+    "https://indy100.com/tiktok/hawk-tuah-girl-tiktok",
+    "https://dexerto.com/tiktok/hawk-tuah-girl-becomes-tiktok-sensation-as-catchphrase-spawns-merch-and-memes-2788924"
+   ],
+   "score": {
+    "truth": 1,
+    "recallSeen": 1,
+    "recallOpened": 0,
+    "recallCited": 1,
+    "weightedRecall": 0.7,
+    "cited": 3,
+    "validCited": 3,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 17,
+    "leadScore": 0.094,
+    "sourceScore": 61,
+    "newValid": [
+     "https://dailydot.com/memes/spit-on-that-thing-girl-meme",
+     "https://indy100.com/tiktok/hawk-tuah-girl-tiktok"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00054735,
+   "keenableUsd": 0,
+   "seen": [
+    "https://dexerto.com/tiktok/hawk-tuah-girl-becomes-tiktok-sensation-as-catchphrase-spawns-merch-and-memes-2788924",
+    "https://indy100.com/tiktok/hawk-tuah-girl-tiktok",
+    "https://dailydot.com/memes/spit-on-that-thing-girl-meme",
+    "https://dailydot.com/memes/indian-outlaw-meme",
+    "https://dailydot.com/memes/blue-sweatpants-girl",
+    "https://news18.com/viral/watch-hawk-interrupts-girls-guitar-practice-heroic-dog-steps-in-8245153.html",
+    "https://legit.ng/people/family-relationship/1516303-boys-buy-curvy-lady-dressed-tight-jumpsuit-sell-agbalumo-video-turns-heads-viral",
+    "https://legit.ng/people/1546653-hustle-pay-nigerian-woman-relocated-europe-begins-hawking-water-video-viral",
+    "https://youtube.com/feed/trending?gl=BR",
+    "https://dnaindia.com/viral/report-after-dancing-video-of-pakistani-girl-ayesha-lip-syncing-to-lata-mangeshkar-s-mera-dil-ye-pukare-goes-viral-3007411"
+   ],
+   "opened": [
+    "https://dailydot.com/memes/spit-on-that-thing-girl-meme"
+   ],
+   "truthUrls": [
+    "https://dexerto.com/tiktok/hawk-tuah-girl-becomes-tiktok-sensation-as-catchphrase-spawns-merch-and-memes-2788924"
+   ]
+  },
+  {
+   "trendId": "foamstars",
+   "d": "2024-08-12",
+   "m": "2024-08-26",
+   "queries": [
+    "Foamstars discussion 2024",
+    "Foamstars free to play October 2024 announcement"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Foamstars discussion 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://videogameschronicle.com/features/2024-preview-foamstars-could-be-squares-surprise-hit-if-it-can-soak-up-copycat-claims",
+      "https://kotaku.com.au/2024/01/square-enix-can-yall-stop-comparing-foamstars-and-splatoon",
+      "https://eurogamer.net/foamstars-review",
+      "https://gamerescape.com/2024/02/22/review-foamstars",
+      "https://techradar.com/gaming/foamstars-review",
+      "https://ggrecon.com/reviews/foamstars-review",
+      "https://kotaku.com.au/2024/01/foamstars-preview",
+      "https://nbp-info.org/2024/02/10/foamstars-is-nothing-but-trapped-gaas",
+      "https://ign.com/foamstar/220828/preview/foamstars-the-final-preview",
+      "https://ign.com/articles/square-enix-apologises-for-foamstars-matchmaking-errors-but-doesnt-mention-fix-in-incoming-patch"
+     ],
+     "at": "2026-12-03T14:52:19.768Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Foamstars free to play October 2024 announcement"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/heres-when-youll-get-to-try-foamstars-ahead-of-its-2024-release",
+      "https://ign.com/foamstar/205911/news/new-foamstars-state-of-play-trailer-reveals-open-beta",
+      "https://blog.playstation.com/2023/09/14/foamstars-open-beta-party-launches-this-month-heres-everything-you-need-to-know",
+      "https://dotesports.com/general/news/foamstars-price-is-it-free-to-play",
+      "https://videogamer.com/news/foamstars-release-date",
+      "https://gamingbolt.com/foamstars-launches-in-early-2024-ps5-open-beta-announced-for-september-29th",
+      "https://square-enix.com/asia/newsportal/en/topics/foamstars/post05.html",
+      "https://ign.com/foamstars/119846/video/foamstars-official-launch-trailer",
+      "https://primagames.com/tips/is-foamstars-included-with-playstation-price-explained",
+      "https://toylogic.com/news/news_details.php?dat=game-20240117"
+     ],
+     "at": "2026-12-03T14:53:02.967Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:53:17.380Z"
+    }
+   ],
+   "cited": [
+    "https://blog.playstation.com/2023/09/14/foamstars-open-beta-party-launches-this-month-heres-everything-you-need-to-know",
+    "https://videogameschronicle.com/features/2024-preview-foamstars-could-be-squares-surprise-hit-if-it-can-soak-up-copycat-claims",
+    "https://kotaku.com.au/2024/01/square-enix-can-yall-stop-comparing-foamstars-and-splatoon",
+    "https://eurogamer.net/foamstars-review",
+    "https://ign.com/articles/square-enix-apologises-for-foamstars-matchmaking-errors-but-doesnt-mention-fix-in-incoming-patch",
+    "https://techradar.com/gaming/foamstars-review"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.203,
+    "recallOpened": 0,
+    "recallCited": 0.126,
+    "weightedRecall": 0.104,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 339,
+    "leadScore": 1,
+    "sourceScore": 64,
+    "newValid": [
+     "https://videogameschronicle.com/features/2024-preview-foamstars-could-be-squares-surprise-hit-if-it-can-soak-up-copycat-claims",
+     "https://kotaku.com.au/2024/01/square-enix-can-yall-stop-comparing-foamstars-and-splatoon",
+     "https://ign.com/articles/square-enix-apologises-for-foamstars-matchmaking-errors-but-doesnt-mention-fix-in-incoming-patch",
+     "https://techradar.com/gaming/foamstars-review"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000596475,
+   "keenableUsd": 0,
+   "seen": [
+    "https://videogameschronicle.com/features/2024-preview-foamstars-could-be-squares-surprise-hit-if-it-can-soak-up-copycat-claims",
+    "https://kotaku.com.au/2024/01/square-enix-can-yall-stop-comparing-foamstars-and-splatoon",
+    "https://eurogamer.net/foamstars-review",
+    "https://gamerescape.com/2024/02/22/review-foamstars",
+    "https://techradar.com/gaming/foamstars-review",
+    "https://ggrecon.com/reviews/foamstars-review",
+    "https://kotaku.com.au/2024/01/foamstars-preview",
+    "https://nbp-info.org/2024/02/10/foamstars-is-nothing-but-trapped-gaas",
+    "https://ign.com/foamstar/220828/preview/foamstars-the-final-preview",
+    "https://ign.com/articles/square-enix-apologises-for-foamstars-matchmaking-errors-but-doesnt-mention-fix-in-incoming-patch",
+    "https://eurogamer.net/heres-when-youll-get-to-try-foamstars-ahead-of-its-2024-release",
+    "https://ign.com/foamstar/205911/news/new-foamstars-state-of-play-trailer-reveals-open-beta",
+    "https://blog.playstation.com/2023/09/14/foamstars-open-beta-party-launches-this-month-heres-everything-you-need-to-know",
+    "https://dotesports.com/general/news/foamstars-price-is-it-free-to-play",
+    "https://videogamer.com/news/foamstars-release-date",
+    "https://gamingbolt.com/foamstars-launches-in-early-2024-ps5-open-beta-announced-for-september-29th",
+    "https://square-enix.com/asia/newsportal/en/topics/foamstars/post05.html",
+    "https://ign.com/foamstars/119846/video/foamstars-official-launch-trailer",
+    "https://primagames.com/tips/is-foamstars-included-with-playstation-price-explained",
+    "https://toylogic.com/news/news_details.php?dat=game-20240117"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://blog.playstation.com/2023/09/14/foamstars-open-beta-party-launches-this-month-heres-everything-you-need-to-know",
+    "https://n-cryptech.com/foamstars-looks-like-a-splatoon-clone-but-its-more-interesting-than-that",
+    "https://kotaku.com/foamstars-square-enix-party-game-splatoon-overwatch-1850525119",
+    "https://butwhytho.net/2023/06/co-op-preview-foamstars-multiplayer-is-something-to-look-forward-to",
+    "https://foamstars.square-enix-games.com/en-us/letters",
+    "https://eurogamer.net/foamstars-debuts-on-playstation-plus-next-month-season-pass-detailed",
+    "https://dotesports.com/foamstars/news/all-foamstars-game-modes-explained",
+    "https://gamesradar.com/foamstars-friends-invite-multiplayer",
+    "https://dotesports.com/foamstars/news/how-to-play-foamstars-multiplayer",
+    "https://radiotimes.com/technology/gaming/foamstars-reviews-round-up",
+    "https://eurogamer.net/foamstars-review",
+    "https://gamereactor.eu/foamstars-1357003",
+    "https://pledgetimes.com/foamstars-review-fun-ish-bathtime-splatoon-lacking-commitment-to-the-bit",
+    "https://techraptor.net/gaming/reviews/foamstars-review-partys-over",
+    "https://technologistmag.com/foamstars-review-square-enixs-fun-splatoon-shooter-puts-its-worst-foot-forward",
+    "https://shacknews.com/article/138681/foamstars-review-score",
+    "https://destructoid.com/foamstars-is-nothing-but-trapped-gaas",
+    "https://ign.com/en/ps5/217922/preview/foamstars-review-in-progress",
+    "https://thetechbloom.com/news/the-tech-that-made-its-dynamic-persistent-foam-possible-playstation-blog",
+    "https://press.uk.square-enix.com/en-GB/FOAMSTARS-AVAILABLE-NOW-ON-PLAYSTATIONPLUS",
+    "https://press.uk.square-enix.com/SQUARE-ENIX-TO-LAUNCH-FOAMSTARS-4V4-FOAM-PARTY-SHOOTER---FEBRUARY-6-ON",
+    "https://nbp-info.org/2024/02/10/foamstars-is-nothing-but-trapped-gaas",
+    "https://square-enix-games.com/es_ES/news/foamstars-release-date",
+    "https://metacritic.com/game/foamstars",
+    "https://theverge.com/2024/1/16/24040124/square-enix-foamstars-ai-art-midjourney"
+   ]
   }
  ],
  "summary": {
-  "questions": 66,
-  "sourceScore": 52.7,
-  "weightedRecall": 0.149,
-  "precision": 0.924,
+  "questions": 84,
+  "sourceScore": 52.8,
+  "weightedRecall": 0.154,
+  "precision": 0.914,
   "leadDaysMedian": 132,
-  "invented": 1,
-  "costUsd": 0.403,
-  "llmCalls": 214,
+  "invented": 2,
+  "costUsd": 0.503,
+  "llmCalls": 272,
   "errors": 0
  },
  "partial": {
-  "done": 66,
+  "done": 84,
   "planned": 263
  }
 }
