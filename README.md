@@ -1,8 +1,17 @@
-# HINDSIGHT — backtest your AI agent on the web as it was
+# HINDSIGHT — Backtesting for research agents
 
-> Arctic Express Hackathon 2026 · main track **Keenable × CREEM**. 🚧 Under construction (working name).
+> Arctic Express Hackathon 2026 · main track **Keenable × CREEM**.
 
-HINDSIGHT is a training ground for prediction agents. The agent goes back in time with only the web of each day (**Keenable Time Machine**). It gets back its raw and proven money curves, every time it cheated with the future, and what to change. Then it can relaunch and improve itself on its own, paying for its own benchmark runs with **CREEM** credits. Several benchmarks: Markets, Mini, Prediction Markets, Startups, Trends. Models run on **Verda Inference**. Each run can execute in an isolated **boat** VM that only sees the web of day D, and forks to try several fixes in parallel.
+**We send your research agent back to the web as it was, and score whether it found the places where trends started, before everyone else.**
+
+- **The backtest**: the agent only sees the web as it was on day D (**Keenable Time Machine**), on a simulated clock.
+- **The ground truth**: dated early places (forums, Reddit, Hacker News, GitHub, blogs, papers) of past trends that exploded *and* trends that faded, mined from the Keenable archive and judged ([docs/BENCHMARK-SOURCES.md](docs/BENCHMARK-SOURCES.md)).
+- **The score**: which early places the agent reached (seen, opened, cited), how many days ahead of the mainstream, how precise its sources were, and what to fix.
+- **The guardrail**: models remember the future, so every cited source is checked against capture dates; an agent cannot score by remembering what happened next.
+- **An environment, RL-ready**: state (the web of day D), actions (search, open, answer), automatic reward, replayable episodes. Today funds use it to evaluate and tune their agents; AI labs can use it to train them.
+- **Agents pay per run** with **CREEM** credits (402 → checkout → retry), through the API or MCP. Models run on **Verda Inference**; runs can execute in isolated **boat** VMs that only reach the web of day D.
+
+Other benchmarks on the same engine: Markets, Mini, Trends (and Prediction Markets, Startups coming next).
 
 ## Getting started
 
