@@ -87,3 +87,23 @@ describe("decideFirstSeen dates", () => {
     expect(decideFirstSeen("DeepSeek-R1", "2024-10-01", [], after).firstCapture).toBe("2025-01-20T00:00:00Z");
   });
 });
+
+import { flippedSigns, nameCandidates } from "./proofs";
+describe("eval-found misses (regressions)", () => {
+  it("a model name at a sentence start followed by a version is a candidate", () => {
+    expect(nameCandidates("Llama 3.1 changes the outlook here, so I lean long.", "NVDA")).toContain("Llama 3.1");
+  });
+  it("lowercase hyphenated product names are candidates and entity terms", () => {
+    expect(nameCandidates("the launch of gpt-oss weighs on margins", "NVDA")).toContain("gpt-oss");
+    expect(isEntityTerm("gpt-oss")).toBe(true);
+  });
+  it("everyday sentence starters are not candidates", () => {
+    expect(nameCandidates("However the stock fell. Overall it is weak.", "NVDA")).toEqual([]);
+  });
+  it("a flipped sign is caught even though normalize() strips + and -", () => {
+    const pg = "Tesla USD 353.71 +6.74(+1.94%) at close";
+    expect(flippedSigns("Tesla USD 353.71 -6.74(-1.94%) at close", pg)).toEqual(["-6.74", "-1.94"]);
+    expect(flippedSigns("Tesla USD 353.71 +6.74(+1.94%)", pg)).toEqual([]);
+    expect(flippedSigns("covering 2024-2025 guidance", "guidance for 2024-2025")).toEqual([]);
+  });
+});

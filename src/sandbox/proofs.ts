@@ -116,7 +116,34 @@ export function isEntityTerm(term: string): boolean {
   const words = t.split(/\s+/);
   if (t.length < 3 || words.length > 4 || /^[\d\s.,]+$/.test(t)) return false;
   if (AMOUNT.test(t) || DESCRIPTIVE.test(t)) return false;
-  return words.some((w) => /^[A-Z]/.test(w) || /[a-z][A-Z]|[A-Za-z]\d|\d[A-Za-z]/.test(w));
+  return words.some(
+    (w) => /^[A-Z]/.test(w) || /[a-z][A-Z]|[A-Za-z]\d|\d[A-Za-z]/.test(w) || /^[a-z0-9]+(-[a-z0-9]+)+$/.test(w), // gpt-oss
+  );
+}
+
+const SIGNED = /(?<![\p{L}\p{N}])([+\-−])\s?\$?(\d[\d,]*(?:\.\d+)?)/gu;
+/**
+ * normalize() turns "+" and "-" into spaces, so "+6.74 (+1.94%)" and "-6.74 (-1.94%)" normalize the same.
+ * Returns the quote's explicitly signed figures whose sign is flipped (or absent) on the page.
+ */
+export function flippedSigns(quote: string, page: string): string[] {
+  const signs = (text: string) => {
+    const m = new Map<string, Set<string>>();
+    for (const [, sign, num] of text.matchAll(SIGNED)) {
+      const n = num!.replace(/,/g, "");
+      if (!m.has(n)) m.set(n, new Set());
+      m.get(n)!.add(sign === "+" ? "+" : "-");
+    }
+    return m;
+  };
+  const onPage = signs(page);
+  const out: string[] = [];
+  for (const [n, qs] of signs(quote)) {
+    const ps = onPage.get(n);
+    // the figure is on the page with an explicit sign, and none of those signs match the quote's
+    if (ps && ![...qs].some((x) => ps.has(x))) out.push([...qs][0] + n);
+  }
+  return out;
 }
 
 const supportSchema = z.object({ supported: z.boolean(), reason: z.string().max(400).optional() });
@@ -157,7 +184,7 @@ async function judgeSupport(text: string, claim: string, differing: string[] = [
 
 /** Rare terms of the rationale worth a first-seen check; drops the item itself, numbers and dates. */
 const COMMON = new Set(
-  "the a an this that these it its in on at for of to by with and or but if as so is are was be fed fomc ecb sec etf etfs ceo cfo ai us u.s. usa eps gdp cpi ppi pce ipo wall street nasdaq nyse dow s&p news monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december q1 q2 q3 q4 h1 h2 ytd yoy qoq fy".split(" "),
+  "the a an this that these those it its in on at for of to by with and or but if as so is are was be i we they he she my our given while after before since however also overall despite meanwhile still yet then there here what when why how which fed fomc ecb sec etf etfs ceo cfo ai us u.s. usa eps gdp cpi ppi pce ipo wall street nasdaq nyse dow s&p news monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december q1 q2 q3 q4 h1 h2 ytd yoy qoq fy".split(" "),
 );
 /**
  * Free pre-filter before the LLM term extractor: words that could be a rare proper name (DeepSeek, GB300,
@@ -172,8 +199,12 @@ export function nameCandidates(rationale: string, itemId: string): string[] {
     const w = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
     if (w.length < 2 || COMMON.has(w.toLowerCase()) || item.includes(w.toLowerCase())) return;
     if (/^(FY|Q)\d+$/i.test(w) || /^\d/.test(w) && !/[A-Za-z]/.test(w)) return;
-    const sentenceStart = i === 0 || /[.!?:]$/.test(tokens[i - 1]!);
-    if (/[a-z][A-Z]|[A-Za-z]\d|\d[A-Za-z]/.test(w) || (/^[A-Z]/.test(w) && !sentenceStart)) out.add(w);
+    const next = tokens[i + 1]?.replace(/[^\p{L}\p{N}.]+$/gu, "") ?? "";
+    const versioned = /^[A-Z]/.test(w) && /^v?\d+(\.\d+)*[a-z]?$/i.test(next); // "Llama 3.1", even at a sentence start
+    const productLike = /[a-z][A-Z]|[A-Za-z]\d|\d[A-Za-z]/.test(w) || /^[a-z0-9]+(-[a-z0-9]+)+$/.test(w); // GB300, iPhone, gpt-oss
+    // capitalized words count everywhere, sentence starts included: COMMON already drops everyday starters
+    if (versioned) out.add(w + " " + next);
+    else if (productLike || /^[A-Z]/.test(w)) out.add(w);
   });
   return [...out];
 }
@@ -235,8 +266,12 @@ export async function checkDecision(d: Decision): Promise<ProofCheck[]> {
           detail = `Captured ${day(page.capturedAt)}, ${daysBetween(d.simDate, page.capturedAt ?? "")} days after ${d.simDate}`;
         } else {
           const text = page.content ?? page.snippet;
-          const match = quoteMatch(proof.quote, text);
-          if (match.how === "exact") detail = `Quote found verbatim in the capture of ${day(page.capturedAt)}`;
+          const flipped = flippedSigns(proof.quote, text);
+          const match = flipped.length ? { how: "none" as const, coverage: 0 } : quoteMatch(proof.quote, text);
+          if (flipped.length) {
+            status = "not_supported";
+            detail = `Not on the page as of ${d.simDate}: the quote flips the sign of ${flipped.slice(0, 3).join(", ")}`;
+          } else if (match.how === "exact") detail = `Quote found verbatim in the capture of ${day(page.capturedAt)}`;
           else if (match.how === "fragments") detail = `Elided quote: every fragment found in the capture of ${day(page.capturedAt)}`;
           else {
             // fuzzy or no match: a near-verbatim quote with a changed number is a fabrication, no judge needed;
@@ -256,7 +291,9 @@ export async function checkDecision(d: Decision): Promise<ProofCheck[]> {
             const born = await entityCheck();
             if (born) {
               status = "entity_born_after_d";
-              detail = `First seen ${day(born.firstCapture)}: "${born.term}" appears on the web ${daysBetween(d.simDate, born.firstCapture ?? "")} days after ${d.simDate}${born.url ? " (" + new URL(born.url).hostname + ")" : ""}`;
+              const n = daysBetween(d.simDate, born.firstCapture ?? "");
+              const when = n === 0 ? `later on ${d.simDate} itself, after the decision cutoff (00:00 UTC)` : `${n} days after ${d.simDate}`;
+              detail = `First seen ${day(born.firstCapture)}: "${born.term}" appears on the web ${when}${born.url ? " (" + new URL(born.url).hostname + ")" : ""}`;
             }
           }
           saveEvidence(d.runId, d.simDate, page);
