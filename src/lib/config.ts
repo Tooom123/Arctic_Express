@@ -38,6 +38,16 @@ const schema = z.object({
   LLM_MODEL_FAST: z.string().default("deepseek-4-1-flash-1017"),
   LLM_MODEL_MAIN: z.string().default("kimi-k3-1-pro"),
   VERDA_CLIENT_ID: z.string().default(""),
+  // HARNESS: LLM client tuning and offline provider (Ollama / any OpenAI-compatible local server, pipeline tests only)
+  LLM_PROVIDER: z.enum(["verda", "local"]).default("verda"),
+  LLM_TIMEOUT_MS: int(60000),
+  LLM_MAX_CONCURRENCY: int(16),
+  LLM_LOCAL_BASE_URL: z.string().default("http://localhost:11434/v1"),
+  LLM_LOCAL_MODEL: z.string().default("qwen3:4b"),
+  // HARNESS: orchestrator
+  STEP_TIMEOUT_MS: int(120000),
+  ITEM_CONCURRENCY: int(10),
+  SANDBOX: z.enum(["auto", "time", "keenable", "fake"]).default("auto"),
   VERDA_CLIENT_SECRET: z.string().default(""),
 
   AUTOPILOT_MAX_ITERATIONS: int(4),

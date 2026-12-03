@@ -23,8 +23,8 @@ interface Bus {
   seq: Map<string, number>;
 }
 
-const g = globalThis as unknown as { __hindsightBus?: Bus };
-const bus: Bus = (g.__hindsightBus ??= { listeners: new Map(), history: new Map(), seq: new Map() });
+const g = globalThis as unknown as { __hindsightHarnessBus?: Bus };
+const bus: Bus = (g.__hindsightHarnessBus ??= { listeners: new Map(), history: new Map(), seq: new Map() });
 
 const MAX_HISTORY = 20_000;
 
