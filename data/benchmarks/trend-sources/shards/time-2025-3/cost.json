@@ -1,0 +1,7 @@
+{
+ "keenableUsd": 0.288,
+ "llmUsd": 0.007944075,
+ "totalUsd": 0.29594407500000003,
+ "seconds": 671,
+ "meter": "src/lib/cache/cost measureCost (Keenable usage.cost + Verda token prices), summed over per-trend runs"
+}

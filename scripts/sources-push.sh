@@ -14,7 +14,7 @@ done
 npx tsx --env-file-if-exists=.env scripts/sources-finish.ts --rpm 8 "${new[@]}"
 python3 scripts/sources-status.py > /dev/null
 npx tsx -e 'import { loadTrendSources } from "./src/bench/trend-sources-data"; const r = loadTrendSources(); console.log(`loader ok: ${r.trends.length} trends, ${r.places.length} places`)'
-if npx tsc --noEmit 2>&1 | grep -q "^scripts/sources\|^src/bench"; then echo "tsc errors in SOURCES files"; exit 1; fi
+npx tsc --noEmit || { echo "tsc failed"; exit 1; }
 summary=$(grep -m1 "trends\*\* (" docs/TRACKS.md | sed 's/^- //; s/\*\*//g; s/ in [0-9]* shards.*//')
 git add data/benchmarks/trend-sources/shards data/benchmarks/trend-sources/candidates docs/TRACKS.md scripts/sources-*
 git commit -q -m "SOURCES: shards $(basename -a "${new[@]}" | tr '\n' ' ')— total $summary

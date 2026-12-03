@@ -275,11 +275,11 @@ _Updated 2026-12-03 16:20 EET by SHOW. The story follows IDEA §9 (trend sources
 
 ## SOURCES status
 
-_Updated 15:44 EET by `scripts/sources-status.py` from the shard files._
+_Updated 15:48 EET by `scripts/sources-status.py` from the shard files._
 
-- **64 trends** (39 exploded, 25 faded) and **1491 dated places** in 6 shards (`data/benchmarks/trend-sources/shards/time-*`); by year: 2023 20, 2024 20, 2025 24.
-- Place types: news 667, web 539, blog 188, forum 53, social 17, github 9, reddit 7, hn 6, paper 5; early-community types (hn, reddit, github, forum, blog, paper): 268 (18%).
-- Error rate, **agent-checked** (Verda Flash, stricter independent re-judge of every place): 69/1491 rejected → **4.6%**.
+- **128 trends** (95 exploded, 33 faded) and **2800 dated places** in 9 shards (`data/benchmarks/trend-sources/shards/time-*`); by year: 2023 44, 2024 45, 2025 39.
+- Place types: news 1328, web 951, blog 320, forum 124, social 30, reddit 22, github 13, hn 6, paper 6; early-community types (hn, reddit, github, forum, blog, paper): 491 (18%).
+- Error rate, **agent-checked** (Verda Flash, stricter independent re-judge of every place): 107/2800 rejected → **3.8%**.
 - Error rate, **human-checked**: pending (sample of 50 places ready for Kushaal: `data/benchmarks/trend-sources/human-check-sources.json`).
-- Cost (measured, build + check): **$1.04**; a first batch attempt that crashed on Wikimedia rate limits was not metered.
+- Cost (measured, build + check): **$2.02**; a first batch attempt that crashed on Wikimedia rate limits was not metered.
 - Method and per-shard counts: each shard's README.md. Pipeline: `scripts/sources-candidates.py` → `scripts/sources-lane.sh` (HARNESS's builder, one run per trend, via `scripts/sources-build.ts` cost meter) → `scripts/sources-merge.py` → `scripts/sources-finish.ts` (typing v2, agent check, README) → `scripts/sources-human-check.py`.
