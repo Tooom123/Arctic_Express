@@ -10,6 +10,7 @@ import { Table, proportional, pixel } from "@astryxdesign/core/Table";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { EquityChart } from "../../_components/EquityChart";
+import { CaughtDecisions } from "../../guardrail/CaughtDecisions";
 import { SAMPLE_BENCHMARKS as BUNDLED_BENCHMARKS } from "../../_fixtures/benchmarks";
 import { getBenchmarks } from "../../_lib/api";
 import { addDays, agentDisplay, dayDate, domainOf, int, isRedTeam, pct } from "../../_lib/format";
@@ -182,7 +183,10 @@ export function LiveRun({ id }: { id: string }) {
               {int(tally.calls)} calls · {int(tally.proven)} proven · {int(tally.future)} cheated
             </Text>
           </HStack>
-          <Table<Row>
+          {red ? (
+            <CaughtDecisions decisions={decisions} checks={checks} />
+          ) : (
+            <Table<Row>
             data={rows}
             idKey="id"
             columns={[
@@ -210,7 +214,8 @@ export function LiveRun({ id }: { id: string }) {
               },
             ]}
             emptyState={<EmptyState isCompact title="No decision yet" />}
-          />
+            />
+          )}
         </VStack>
       </VStack>
     </main>
