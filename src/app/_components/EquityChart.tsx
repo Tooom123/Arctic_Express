@@ -33,6 +33,7 @@ function useWidth<T extends HTMLElement>() {
   const [w, setW] = useState(900);
   useEffect(() => {
     if (!ref.current) return;
+    setW(Math.max(320, ref.current.getBoundingClientRect().width));
     const ro = new ResizeObserver((es) => {
       for (const e of es) setW(Math.max(320, e.contentRect.width));
     });

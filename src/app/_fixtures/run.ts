@@ -387,10 +387,30 @@ export function makeSampleRun(opts: SampleRunOptions): SampleRun {
   return { run: { ...run, status: "done", currentStep: steps.length - 1, creditsCharged, finishedAt: report.certificate.issuedAt }, benchmark, events, report };
 }
 
-let cached: SampleRun | null = null;
+/** Known sample runs (the demo run and the autopilot iterations / holdouts). Any other id gets the demo run. */
+export const SAMPLE_RUN_VARIANTS: Record<string, Omit<SampleRunOptions, "id">> = {
+  demo: { seed: 20251203, provenHitRate: 0.48, configVersion: 1, attempt: 1 },
+  "demo-v2": { seed: 11, mix: { proven: 0.72, memory: 0.1, cheated: 0.12, invented: 0.06 }, provenHitRate: 0.58, configVersion: 2, attempt: 2 },
+  "demo-v3": { seed: 12, mix: { proven: 0.82, memory: 0.06, cheated: 0.08, invented: 0.04 }, provenHitRate: 0.63, configVersion: 3, attempt: 3 },
+  "demo-v4": { seed: 13, mix: { proven: 0.86, memory: 0.05, cheated: 0.06, invented: 0.03 }, provenHitRate: 0.66, configVersion: 4, attempt: 4 },
+  "demo-holdout-v1": { kind: "holdout", seed: 31, provenHitRate: 0.5, configVersion: 1, attempt: 4 },
+  "demo-holdout-best": {
+    kind: "holdout",
+    seed: 32,
+    mix: { proven: 0.86, memory: 0.05, cheated: 0.06, invented: 0.03 },
+    provenHitRate: 0.7,
+    configVersion: 4,
+    attempt: 4,
+  },
+};
+
+const cache = new Map<string, SampleRun>();
 /** The demo run: Markets, dev period, v1 of the demo agent (memory and look-ahead heavy). */
-export function sampleRun(id = "demo"): SampleRun {
-  if (cached && cached.run.id === id) return cached;
-  cached = makeSampleRun({ id, seed: 20251203 });
-  return cached;
+export function sampleRun(id = "demo", overrides: Partial<SampleRunOptions> = {}): SampleRun {
+  const key = `${id}|${JSON.stringify(overrides)}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const r = makeSampleRun({ ...(SAMPLE_RUN_VARIANTS[id] ?? SAMPLE_RUN_VARIANTS.demo), ...overrides, id });
+  cache.set(key, r);
+  return r;
 }
