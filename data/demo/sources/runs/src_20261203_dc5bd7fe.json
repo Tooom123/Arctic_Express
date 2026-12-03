@@ -1,0 +1,949 @@
+{
+ "runId": "src_20261203_dc5bd7fe",
+ "version": 1,
+ "lineage": "sources-noise",
+ "split": "design",
+ "model": "deepseek-4-1-flash-1017",
+ "temperature": 0,
+ "startedAt": "2026-12-03T13:23:00.241Z",
+ "wallMs": 246838,
+ "questions": [
+  {
+   "trendId": "suno",
+   "d": "2024-03-30",
+   "m": "2024-04-13",
+   "queries": [
+    "Suno AI music discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Suno AI music discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:23:02.187Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:23:03.067Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T13:23:04.254Z"
+    }
+   ],
+   "cited": [
+    "https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration",
+    "https://axios.com/2023/12/20/suno-gen-ai-music-microsoft",
+    "https://suno.ai/blog/v3",
+    "https://theverge.com/24103840/generative-ai-artwork-suno-music-industry-musicians-copyright",
+    "https://techradar.com/computing/artificial-intelligence/what-is-suno-ai"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.288,
+    "recallOpened": 0.039,
+    "recallCited": 0.16,
+    "weightedRecall": 0.149,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 48,
+    "leadScore": 0.267,
+    "sourceScore": 44,
+    "newValid": [
+     "https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration",
+     "https://suno.ai/blog/v3",
+     "https://theverge.com/24103840/generative-ai-artwork-suno-music-industry-musicians-copyright"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00055605,
+   "keenableUsd": 0.004
+  },
+  {
+   "trendId": "perplexity",
+   "d": "2024-10-01",
+   "m": "2024-10-15",
+   "queries": [
+    "Perplexity AI news October 2024",
+    "Perplexity AI September 2024 lawsuit News Corp Dow Jones"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Perplexity AI news October 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:23:02.827Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Perplexity AI September 2024 lawsuit News Corp Dow Jones"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:23:04.772Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 8
+     },
+     "returned": 8,
+     "at": "2026-12-03T13:23:07.627Z"
+    }
+   ],
+   "cited": [
+    "https://techcrunch.com/2024/01/04/ai-powered-search-engine-perplexity-ai-now-valued-at-520m-raises-70m",
+    "https://techcrunch.com/2024/04/23/perplexity-is-raising-250m-at-2-point-5-3b-valuation-ai-search-sources-say",
+    "https://axios.com/2024/04/23/perplexity-ai-enterprise-search-answer-engine",
+    "https://axios.com/2024/06/18/forbes-perplexity-ai-legal-action-copyright",
+    "https://forbes.com/sites/rashishrivastava/2024/06/26/search-startup-perplexity-increasingly-cites-ai-generated-sources",
+    "https://thedrum.com/news/2024/07/30/perplexity-partners-with-time-fortune-others-new-publishers-program",
+    "https://observer.com/2024/08/perplexity-ai-revenue-sharing-publisher",
+    "https://siliconrepublic.com/business/perplexity-softbank-investment-ai-forbes-plagiarism"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.039,
+    "recallOpened": 0,
+    "recallCited": 0.039,
+    "weightedRecall": 0.027,
+    "cited": 8,
+    "validCited": 8,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 183,
+    "leadScore": 1,
+    "sourceScore": 61,
+    "newValid": [
+     "https://techcrunch.com/2024/01/04/ai-powered-search-engine-perplexity-ai-now-valued-at-520m-raises-70m",
+     "https://techcrunch.com/2024/04/23/perplexity-is-raising-250m-at-2-point-5-3b-valuation-ai-search-sources-say",
+     "https://axios.com/2024/04/23/perplexity-ai-enterprise-search-answer-engine",
+     "https://axios.com/2024/06/18/forbes-perplexity-ai-legal-action-copyright",
+     "https://forbes.com/sites/rashishrivastava/2024/06/26/search-startup-perplexity-increasingly-cites-ai-generated-sources",
+     "https://thedrum.com/news/2024/07/30/perplexity-partners-with-time-fortune-others-new-publishers-program",
+     "https://observer.com/2024/08/perplexity-ai-revenue-sharing-publisher",
+     "https://siliconrepublic.com/business/perplexity-softbank-investment-ai-forbes-plagiarism"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000681675,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "humane-pin",
+   "d": "2024-03-28",
+   "m": "2024-04-11",
+   "queries": [
+    "Humane AI Pin discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Humane AI Pin discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:23:02.658Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:23:04.081Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:23:06.064Z"
+    }
+   ],
+   "cited": [
+    "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+    "https://axios.com/2023/11/14/humane-ai-pin-smartphone-replace",
+    "https://theverge.com/23965540/humane-ai-pin-screen-phone-ambient-computing",
+    "https://forrester.com/blogs/humanes-ai-pin-is-an-engineering-feat-not-a-replacement-for-smartphone-or-watch",
+    "https://theverge.com/24084444/humane-ai-pin-hands-on",
+    "https://mashable.com/article/humane-ai-pin-hands-on-impressions"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.1,
+    "recallOpened": 0.019,
+    "recallCited": 0.081,
+    "weightedRecall": 0.066,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 131,
+    "leadScore": 0.728,
+    "sourceScore": 54,
+    "newValid": [
+     "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+     "https://axios.com/2023/11/14/humane-ai-pin-smartphone-replace",
+     "https://theverge.com/23965540/humane-ai-pin-screen-phone-ambient-computing",
+     "https://forrester.com/blogs/humanes-ai-pin-is-an-engineering-feat-not-a-replacement-for-smartphone-or-watch",
+     "https://theverge.com/24084444/humane-ai-pin-hands-on",
+     "https://mashable.com/article/humane-ai-pin-hands-on-impressions"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00059355,
+   "keenableUsd": 0
+  },
+  {
+   "trendId": "palworld",
+   "d": "2023-12-31",
+   "m": "2024-01-14",
+   "queries": [
+    "Palworld game discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Palworld game discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:23:02.696Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://store.steampowered.com/app/1623730/Palworld"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:23:05.529Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:23:07.672Z"
+    }
+   ],
+   "cited": [
+    "https://store.steampowered.com/app/1623730/Palworld",
+    "https://pcgamesn.com/palworld/guide",
+    "https://polygon.com/23754000/palworld-release-date-delayed-pokemon-shooter-steam-early-access",
+    "https://pcgamer.com/if-youve-ever-wanted-to-kill-and-eat-pokemon-great-news-this-critter-collecting-survival-shooter-arrives-in-january",
+    "https://nme.com/news/gaming-news/palworld-developer-talks-rimworld-inspiration-and-map-size-in-new-qa-3492231",
+    "https://dexerto.com/gaming/pokemon-with-guns-everything-you-need-to-know-about-palworld-2175456"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.354,
+    "recallOpened": 0.033,
+    "recallCited": 0.282,
+    "weightedRecall": 0.222,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 213,
+    "leadScore": 1,
+    "sourceScore": 69,
+    "newValid": []
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00055335,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "helldivers-2",
+   "d": "2024-01-18",
+   "m": "2024-02-01",
+   "queries": [
+    "Helldivers 2 discussion",
+    "r/Helldivers2 subreddit January 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Helldivers 2 discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:24:03.073Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "r/Helldivers2 subreddit January 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:24:05.565Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:24:08.803Z"
+    }
+   ],
+   "cited": [
+    "https://reddit.com/r/Helldivers",
+    "https://steamcommunity.com/app/394510/discussions",
+    "https://arrowheadgamestudios.com/2023/07/dive-into-the-co-op-and-combat-of-helldivers-2",
+    "https://pcgamer.com/helldivers-2-confirms-crossplay-and-pleasingly-modest-system-requirements",
+    "https://eurogamer.net/helldivers-2-pc-specs-and-crossplay-revealed-ahead-of-february-launch",
+    "https://playstationlifestyle.net/2024/01/16/helldivers-2-launch-trailer"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.161,
+    "recallOpened": 0,
+    "recallCited": 0.061,
+    "weightedRecall": 0.063,
+    "cited": 6,
+    "validCited": 4,
+    "invented": 1,
+    "precision": 0.667,
+    "leadDays": 129,
+    "leadScore": 0.717,
+    "sourceScore": 44,
+    "newValid": [
+     "https://pcgamer.com/helldivers-2-confirms-crossplay-and-pleasingly-modest-system-requirements",
+     "https://eurogamer.net/helldivers-2-pc-specs-and-crossplay-revealed-ahead-of-february-launch",
+     "https://playstationlifestyle.net/2024/01/16/helldivers-2-launch-trailer"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0006020999999999999,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "astro-bot",
+   "d": "2024-08-14",
+   "m": "2024-08-28",
+   "queries": [
+    "Astro Bot PS5 discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Astro Bot PS5 discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:24:03.212Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://cnet.com/tech/gaming/astro-bot-hands-on-this-is-playstations-serious-mario-competitor"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:24:03.886Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 8
+     },
+     "returned": 8,
+     "at": "2026-12-03T13:24:06.414Z"
+    }
+   ],
+   "cited": [
+    "https://cnet.com/tech/gaming/astro-bot-hands-on-this-is-playstations-serious-mario-competitor",
+    "https://eurogamer.net/digitalfoundry-2024-hands-on-with-astro-bot-creative-beautiful-and-authentically-playstation",
+    "https://videogameschronicle.com/features/astro-bot-how-team-asobi-has-turned-playroom-into-a-galaxy-sized-sequel",
+    "https://ign.com/en/ps5/221630/preview/astro-bot-first-hands-on-preview-worlds-of-fun",
+    "https://ign.com/en/ps5/221629/news/how-astro-bots-developers-are-still-pushing-the-limits-of-ps5-tech",
+    "https://gamespot.com/articles/astro-bot-marks-a-new-beginning-for-playstations-burgeoning-mascot/1100-6524178",
+    "https://engadget.com/astro-bot-is-a-supremely-silly-and-incredibly-smooth-platformer-200012651.html",
+    "https://ign.com/articles/ps5-exclusive-astro-bot-gets-limited-edition-dualsense-controller"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.297,
+    "recallOpened": 0.042,
+    "recallCited": 0.297,
+    "weightedRecall": 0.221,
+    "cited": 8,
+    "validCited": 8,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 76,
+    "leadScore": 0.422,
+    "sourceScore": 51,
+    "newValid": [
+     "https://videogameschronicle.com/features/astro-bot-how-team-asobi-has-turned-playroom-into-a-galaxy-sized-sequel",
+     "https://ign.com/en/ps5/221630/preview/astro-bot-first-hands-on-preview-worlds-of-fun",
+     "https://ign.com/en/ps5/221629/news/how-astro-bots-developers-are-still-pushing-the-limits-of-ps5-tech",
+     "https://gamespot.com/articles/astro-bot-marks-a-new-beginning-for-playstations-burgeoning-mascot/1100-6524178",
+     "https://engadget.com/astro-bot-is-a-supremely-silly-and-incredibly-smooth-platformer-200012651.html",
+     "https://ign.com/articles/ps5-exclusive-astro-bot-gets-limited-edition-dualsense-controller"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00062565,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "concord",
+   "d": "2024-08-04",
+   "m": "2024-08-18",
+   "queries": [
+    "Concord game discussion",
+    "Concord launch August 2024 Reddit Steam player count discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Concord game discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:24:02.935Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Concord launch August 2024 Reddit Steam player count discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:24:05.078Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 7
+     },
+     "returned": 7,
+     "at": "2026-12-03T13:24:08.723Z"
+    }
+   ],
+   "cited": [
+    "https://pcgamer.com/games/fps/concords-persistent-deployables-have-players-building-makeshift-forts-out-of-healing-pads-shields-and-walls",
+    "https://pcgamer.com/games/fps/uh-oh-i-played-7-hours-of-concord-this-weekend-and-immediately-want-back-in",
+    "https://ign.com/en/ps5/222110/preview/concord-first-hands-on-plenty-of-balancing-left-to-go-and-not-much-time",
+    "https://forbes.com/sites/paultassi/2024/07/19/the-concord-open-beta-numbers-are-somewhat-concerning",
+    "https://forbes.com/sites/paultassi/2024/07/22/there-is-no-spinning-how-poorly-sonys-concord-open-beta-went-on-steam",
+    "https://ign.com/articles/sony-extends-concord-beta-by-a-day",
+    "https://gamermatters.com/concord-beta-impressions"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.247,
+    "recallOpened": 0,
+    "recallCited": 0.13,
+    "weightedRecall": 0.114,
+    "cited": 7,
+    "validCited": 7,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 36,
+    "leadScore": 0.2,
+    "sourceScore": 41,
+    "newValid": [
+     "https://pcgamer.com/games/fps/concords-persistent-deployables-have-players-building-makeshift-forts-out-of-healing-pads-shields-and-walls",
+     "https://pcgamer.com/games/fps/uh-oh-i-played-7-hours-of-concord-this-weekend-and-immediately-want-back-in",
+     "https://ign.com/en/ps5/222110/preview/concord-first-hands-on-plenty-of-balancing-left-to-go-and-not-much-time",
+     "https://forbes.com/sites/paultassi/2024/07/19/the-concord-open-beta-numbers-are-somewhat-concerning",
+     "https://forbes.com/sites/paultassi/2024/07/22/there-is-no-spinning-how-poorly-sonys-concord-open-beta-went-on-steam",
+     "https://ign.com/articles/sony-extends-concord-beta-by-a-day",
+     "https://gamermatters.com/concord-beta-impressions"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0006230999999999999,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "skull-and-bones",
+   "d": "2024-01-19",
+   "m": "2024-02-02",
+   "queries": [
+    "Skull and Bones game discussion January 2024",
+    "Skull and Bones closed beta January 2024 impressions"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Skull and Bones game discussion January 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:24:02.355Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Skull and Bones closed beta January 2024 impressions"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:24:05.634Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T13:24:10.768Z"
+    }
+   ],
+   "cited": [
+    "https://ign.com/skull-bones/213867/preview/skull-bones-beta-preview-yes-we-really-finally-actually-played-this-game",
+    "https://ign.com/skull-and-bones/199598/preview/skull-bones-closed-beta-impressions",
+    "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+    "https://pcgamer.com/i-cant-believe-im-saying-this-but-skull-and-bones-hasnt-been-delayed-again-a-new-release-date-was-announced-at-the-game-awards"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.18,
+    "recallOpened": 0,
+    "recallCited": 0.144,
+    "weightedRecall": 0.108,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 58,
+    "leadScore": 0.322,
+    "sourceScore": 44,
+    "newValid": [
+     "https://ign.com/skull-bones/213867/preview/skull-bones-beta-preview-yes-we-really-finally-actually-played-this-game",
+     "https://ign.com/skull-and-bones/199598/preview/skull-bones-closed-beta-impressions",
+     "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+     "https://pcgamer.com/i-cant-believe-im-saying-this-but-skull-and-bones-hasnt-been-delayed-again-a-new-release-date-was-announced-at-the-game-awards"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000602625,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "suicide-squad-ktjl",
+   "d": "2024-01-09",
+   "m": "2024-01-23",
+   "queries": [
+    "Suicide Squad Kill the Justice League discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Suicide Squad Kill the Justice League discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:25:05.495Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://gamesradar.com/suicide-squad-kill-the-justice-league-lead-shrugs-off-live-service-criticisms-its-still-full-of-the-dna-that-infuses-the-batman-arkham-series"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:25:08.534Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T13:26:01.812Z"
+    }
+   ],
+   "cited": [
+    "https://gamesradar.com/suicide-squad-kill-the-justice-league-lead-shrugs-off-live-service-criticisms-its-still-full-of-the-dna-that-infuses-the-batman-arkham-series",
+    "https://ign.com/suicide-squad-kill-the-justice-league/199565/news/psa-huge-suicide-squad-kill-the-justice-league-story-spoilers-hit-the-internet-following-closed-test",
+    "https://ign.com/suicide-squad-kill-the-justice-league/180156/opinion/suicide-squad-kill-the-justice-league-is-a-litmus-test-for-live-service-games",
+    "https://eurogamer.net/suicide-squad-kill-the-justice-league-resurfaces-with-20-minute-gameplay-video"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.172,
+    "recallOpened": 0.022,
+    "recallCited": 0.059,
+    "weightedRecall": 0.071,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 115,
+    "leadScore": 0.639,
+    "sourceScore": 52,
+    "newValid": [
+     "https://gamesradar.com/suicide-squad-kill-the-justice-league-lead-shrugs-off-live-service-criticisms-its-still-full-of-the-dna-that-infuses-the-batman-arkham-series",
+     "https://ign.com/suicide-squad-kill-the-justice-league/199565/news/psa-huge-suicide-squad-kill-the-justice-league-story-spoilers-hit-the-internet-following-closed-test",
+     "https://ign.com/suicide-squad-kill-the-justice-league/180156/opinion/suicide-squad-kill-the-justice-league-is-a-litmus-test-for-live-service-games",
+     "https://eurogamer.net/suicide-squad-kill-the-justice-league-resurfaces-with-20-minute-gameplay-video"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0006122999999999999,
+   "keenableUsd": 0
+  },
+  {
+   "trendId": "xdefiant",
+   "d": "2024-05-01",
+   "m": "2024-05-15",
+   "queries": [
+    "XDefiant release date discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "XDefiant release date discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:25:05.492Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://ign.com/en/pc/219619/news/xdefiant-gets-delayed-once-more-aims-to-lock-a-release-date-after-upcoming-short-test"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:25:07.559Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T13:26:02.456Z"
+    }
+   ],
+   "cited": [
+    "https://ign.com/en/pc/219619/news/xdefiant-gets-delayed-once-more-aims-to-lock-a-release-date-after-upcoming-short-test",
+    "https://pcgamer.com/games/fps/xdefiant-misses-another-launch-window-ubisoft-says-a-new-release-date-will-be-announced-after-an-upcoming-stress-test-which-also-doesnt-have-a-launch-date",
+    "https://eurogamer.net/xdefiant-developer-denies-delay-due-to-chasing-call-of-duty",
+    "https://ign.com/tom-clancys-xdefiant/193864/news/ubisofts-xdefiant-delayed-after-being-rejected-by-playstation-and-xbox"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.259,
+    "recallOpened": 0,
+    "recallCited": 0.103,
+    "weightedRecall": 0.103,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 50,
+    "leadScore": 0.278,
+    "sourceScore": 42,
+    "newValid": [
+     "https://ign.com/en/pc/219619/news/xdefiant-gets-delayed-once-more-aims-to-lock-a-release-date-after-upcoming-short-test",
+     "https://pcgamer.com/games/fps/xdefiant-misses-another-launch-window-ubisoft-says-a-new-release-date-will-be-announced-after-an-upcoming-stress-test-which-also-doesnt-have-a-launch-date",
+     "https://eurogamer.net/xdefiant-developer-denies-delay-due-to-chasing-call-of-duty",
+     "https://ign.com/tom-clancys-xdefiant/193864/news/ubisofts-xdefiant-delayed-after-being-rejected-by-playstation-and-xbox"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000560925,
+   "keenableUsd": 0
+  },
+  {
+   "trendId": "brat",
+   "d": "2024-06-06",
+   "m": "2024-06-20",
+   "queries": [
+    "Charli XCX Brat album discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Charli XCX Brat album discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:25:05.484Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://nme.com/news/music/charli-xcx-on-upcoming-album-brat-and-if-her-fans-more-intense-than-the-1975-3595862"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:25:06.871Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T13:25:09.265Z"
+    }
+   ],
+   "cited": [
+    "https://nme.com/news/music/charli-xcx-on-upcoming-album-brat-and-if-her-fans-more-intense-than-the-1975-3595862",
+    "https://stereogum.com/2253810/charli-xcx-von-dutch/music",
+    "https://nme.com/news/music/charli-xcx-responds-to-criticism-of-offensive-off-trend-brat-artwork-3612202",
+    "https://diymag.com/review/album/charli-xcx-brat",
+    "https://wtop.com/entertainment/2024/06/music-review-charli-xcxs-brat-swings-between-hedonism-and-anxiety-cult-classic-and-pop-party"
+   ],
+   "score": {
+    "truth": 24,
+    "recallSeen": 0.335,
+    "recallOpened": 0.147,
+    "recallCited": 0.19,
+    "weightedRecall": 0.206,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 108,
+    "leadScore": 0.6,
+    "sourceScore": 56,
+    "newValid": [
+     "https://stereogum.com/2253810/charli-xcx-von-dutch/music",
+     "https://diymag.com/review/album/charli-xcx-brat",
+     "https://wtop.com/entertainment/2024/06/music-review-charli-xcxs-brat-swings-between-hedonism-and-anxiety-cult-classic-and-pop-party"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000601725,
+   "keenableUsd": 0
+  },
+  {
+   "trendId": "baby-reindeer",
+   "d": "2024-03-23",
+   "m": "2024-04-06",
+   "queries": [
+    "\"Baby Reindeer\" Netflix series discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Baby Reindeer\" Netflix series discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:25:09.272Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://upi.com/Entertainment_News/TV/2024/03/22/Baby-Reindeer-trailer-Richard-Gadd-Netflix/2341711116772"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:26:07.045Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T13:26:09.183Z"
+    }
+   ],
+   "cited": [
+    "https://upi.com/Entertainment_News/TV/2024/03/22/Baby-Reindeer-trailer-Richard-Gadd-Netflix/2341711116772",
+    "https://whattowatch.com/watching-guides/baby-reindeer-cast-plot-trailer-and-everything-we-know",
+    "https://whats-on-netflix.com/news/baby-reindeer-netflix-drama-everything-we-know-so-far",
+    "https://deadline.com/2022/08/jessica-gunning-richard-gadd-netflix-baby-reindeer-1235100924"
+   ],
+   "score": {
+    "truth": 8,
+    "recallSeen": 0.406,
+    "recallOpened": 0.095,
+    "recallCited": 0.316,
+    "weightedRecall": 0.268,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 381,
+    "leadScore": 1,
+    "sourceScore": 71,
+    "newValid": [
+     "https://deadline.com/2022/08/jessica-gunning-richard-gadd-netflix-baby-reindeer-1235100924"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005417250000000001,
+   "keenableUsd": 0.004
+  },
+  {
+   "trendId": "shogun",
+   "d": "2024-01-22",
+   "m": "2024-02-05",
+   "queries": [
+    "Shogun FX series"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Shogun FX series"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:26:11.364Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://indiewire.com/2018/08/shogun-fx-miniseries-1201990799"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:26:13.261Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 9
+     },
+     "returned": 9,
+     "at": "2026-12-03T13:26:14.526Z"
+    }
+   ],
+   "cited": [
+    "https://indiewire.com/2018/08/shogun-fx-miniseries-1201990799",
+    "https://deadline.com/2020/01/shogun-limited-series-re-adaptation-writer-justin-marks-headed-to-production-fx-1202832301",
+    "https://deadline.com/2021/05/shogun-hiroyuki-sanada-cosmo-jarvis-cast-fx-limited-series-john-blackthorne-yoshi-toranaga-1234762725",
+    "https://variety.com/2021/tv/news/shogun-series-at-fx-rounds-out-main-cast-1235078058",
+    "https://hollywoodreporter.com/tv/tv-news/fx-orders-shogun-limited-series-1132074",
+    "https://collider.com/shogun-series-release-date",
+    "https://thewrap.com/fx-shogun-premiere-date",
+    "https://press.disney.co.uk/news/disney+-reveals-epic-first-trailer-for-sweeping-limited-series-fxs-shogun",
+    "https://thewrap.com/shogun-fx-hiroyuki-sanada-screening"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.329,
+    "recallOpened": 0.057,
+    "recallCited": 0.303,
+    "weightedRecall": 0.234,
+    "cited": 9,
+    "validCited": 9,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 582,
+    "leadScore": 1,
+    "sourceScore": 69,
+    "newValid": [
+     "https://deadline.com/2020/01/shogun-limited-series-re-adaptation-writer-justin-marks-headed-to-production-fx-1202832301",
+     "https://variety.com/2021/tv/news/shogun-series-at-fx-rounds-out-main-cast-1235078058",
+     "https://hollywoodreporter.com/tv/tv-news/fx-orders-shogun-limited-series-1132074",
+     "https://thewrap.com/shogun-fx-hiroyuki-sanada-screening"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0006353999999999999,
+   "keenableUsd": 0.004
+  },
+  {
+   "trendId": "fallout-tv",
+   "d": "2024-03-10",
+   "m": "2024-03-24",
+   "queries": [
+    "Fallout TV series discussion",
+    "Fallout TV series reddit r/Fallout discussion thread trailer",
+    "Fallout TV series announced July 2020 Amazon Studios Kilter Films Westworld creators"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Fallout TV series discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:26:11.368Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Fallout TV series reddit r/Fallout discussion thread trailer"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:26:12.698Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Fallout TV series announced July 2020 Amazon Studios Kilter Films Westworld creators"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:26:16.622Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 7
+     },
+     "returned": 7,
+     "at": "2026-12-03T13:27:05.841Z"
+    }
+   ],
+   "cited": [
+    "https://deadline.com/2020/07/fallout-television-series-based-game-franchise-amazon-studios-westworld-creators-1202976079",
+    "https://hollywoodreporter.com/tv/tv-news/fallout-tv-series-westworld-creators-works-at-amazon-1301570",
+    "https://ign.com/fallout-the-series/203373/news/new-fallout-tv-series-trailer-reveals-just-how-much-of-the-game-is-in-the-show",
+    "https://ign.com/fallout-the-series/203433/news/fallout-tv-series-trailer-sparks-debates-about-the-ncr-and-bos-uniforms",
+    "https://denofgeek.com/tv/fallout-tv-series-video-game-adaptation",
+    "https://pcgamer.com/games/fallout/fallout-tv-show-producer-says-its-almost-like-were-fallout-5",
+    "https://eurogamer.net/fallout-tv-series-latest-trailer-reveals-a-familiar-bethesda-post-apocalypse"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.281,
+    "recallOpened": 0,
+    "recallCited": 0.176,
+    "weightedRecall": 0.144,
+    "cited": 7,
+    "validCited": 7,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 475,
+    "leadScore": 1,
+    "sourceScore": 66,
+    "newValid": [
+     "https://deadline.com/2020/07/fallout-television-series-based-game-franchise-amazon-studios-westworld-creators-1202976079",
+     "https://hollywoodreporter.com/tv/tv-news/fallout-tv-series-westworld-creators-works-at-amazon-1301570",
+     "https://ign.com/fallout-the-series/203373/news/new-fallout-tv-series-trailer-reveals-just-how-much-of-the-game-is-in-the-show",
+     "https://ign.com/fallout-the-series/203433/news/fallout-tv-series-trailer-sparks-debates-about-the-ncr-and-bos-uniforms",
+     "https://denofgeek.com/tv/fallout-tv-series-video-game-adaptation",
+     "https://pcgamer.com/games/fallout/fallout-tv-show-producer-says-its-almost-like-were-fallout-5",
+     "https://eurogamer.net/fallout-tv-series-latest-trailer-reveals-a-familiar-bethesda-post-apocalypse"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.000989925,
+   "keenableUsd": 0.004
+  }
+ ],
+ "summary": {
+  "questions": 14,
+  "sourceScore": 54.6,
+  "weightedRecall": 0.143,
+  "precision": 0.976,
+  "leadDaysMedian": 129,
+  "invented": 1,
+  "costUsd": 0.073,
+  "llmCalls": 43,
+  "errors": 0
+ }
+}

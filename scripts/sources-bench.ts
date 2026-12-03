@@ -2,6 +2,7 @@
  * Trend-sources benchmark runner and improvement loop (track HARNESS):
  *   npm run sources -- --phase dev       # every version on the design trends: 1 official run + 3 reruns (live, temperature 0)
  *   npm run sources -- --phase heldout   # every version once on the held-out trends (never used to design the fixes)
+ *   npm run sources -- --phase year --versions 1,3   # the demo: 2024 in monthly steps, one question per trend
  *   npm run sources -- --phase report    # data/demo/improvement.json + data/demo/IMPROVEMENT.md (no LLM)
  *
  * Targeted question, for an exploded trend T with mainstream date M: "As of D = M − 14 days, where is T being discussed?
@@ -98,8 +99,11 @@ interface QuestionRun {
   d: string;
   m: string;
   queries: string[];
-  toolCalls: { tool: string; args: Record<string, unknown>; returned: number; at: string }[];
+  toolCalls: { tool: string; args: Record<string, unknown>; returned: number; urls?: string[]; at: string }[];
   cited: string[];
+  seen?: string[]; // every URL returned by a search or fetch (for the UI: light up each ground-truth place at its level)
+  opened?: string[]; // fetched
+  truthUrls?: string[]; // ground-truth places captured before D for this trend
   score: QuestionScore;
   llmCalls: number;
   llmUsd: number;
@@ -107,12 +111,13 @@ interface QuestionRun {
   error?: string;
 }
 
-async function askQuestion(v: Version, t: Trend, truthAll: Place[]): Promise<QuestionRun> {
+async function askQuestion(v: Version, t: Trend, truthAll: Place[], at?: { d: string; m: string }): Promise<QuestionRun> {
   const { chat, parseJsonLoose } = await import("../src/lib/llm/client");
   const { timeMachineSearch, timeMachineFetch } = await import("../src/lib/keenable/client");
   const { judgeJson } = await import("../src/sandbox/judge");
-  const m = t.mainstreamDate!;
-  const d = addDays(m, -LEAD_DAYS);
+  // default: D = M − 14 days; the year-long run passes its own monthly D (and M = reference date for faded trends)
+  const m = at?.m ?? t.mainstreamDate!;
+  const d = at?.d ?? addDays(m, -LEAD_DAYS);
   const asOf = `${d}T00:00:00Z`;
   const truth = truthAll.filter((p) => p.trendId === t.id && p.capturedAt < asOf);
   const trace: Trace = { seen: new Map(), opened: new Set(), cited: [] };
@@ -147,7 +152,7 @@ async function askQuestion(v: Version, t: Trend, truthAll: Place[]): Promise<Que
         const pages = r.results.filter((p) => p.capturedAt && p.capturedAt < asOf);
         for (const p of pages) trace.seen.set(p.url, p.capturedAt);
         out = pages.map((p) => ({ url: p.url, title: p.title, snippet: p.snippet.slice(0, 200), capturedAt: p.capturedAt }));
-        q.toolCalls.push({ tool: "search", args: { query }, returned: pages.length, at: new Date().toISOString() });
+        q.toolCalls.push({ tool: "search", args: { query }, returned: pages.length, urls: pages.map((p) => p.url), at: new Date().toISOString() });
       } else if (tc.function.name === "fetch") {
         const url = String(args.url ?? "");
         try {
@@ -162,7 +167,7 @@ async function askQuestion(v: Version, t: Trend, truthAll: Place[]): Promise<Que
         } catch (e) {
           out = { error: (e as Error).message.slice(0, 120) };
         }
-        q.toolCalls.push({ tool: "fetch", args: { url }, returned: trace.opened.has(url) ? 1 : 0, at: new Date().toISOString() });
+        q.toolCalls.push({ tool: "fetch", args: { url }, returned: trace.opened.has(url) ? 1 : 0, urls: trace.opened.has(url) ? [url] : [], at: new Date().toISOString() });
       } else if (tc.function.name === "submit_sources") {
         const sources = z.array(z.object({ url: z.string() }).passthrough()).catch([]).parse(args.sources);
         q.cited = sources.map((s) => s.url).filter((u) => /^https?:\/\//.test(u)).slice(0, 10);
@@ -191,6 +196,9 @@ async function askQuestion(v: Version, t: Trend, truthAll: Place[]): Promise<Que
     }
   }
   q.score = scoreQuestion(truth, trace, d, m, (u) => verdict.has(u));
+  q.seen = [...trace.seen.keys()];
+  q.opened = [...trace.opened];
+  q.truthUrls = truth.map((p) => p.url);
   return q;
 }
 
@@ -371,7 +379,80 @@ function report() {
   console.log(md.join("\n"));
 }
 
+// ---------- year-long run (the demo): 2024 in monthly steps ----------
+
+/** Monthly steps of 2024 and, for every trend, the step nearest its reference date − 60 days (at least 7 days before it). */
+export function yearPlan(trends: Trend[], year = 2024): { steps: string[]; byStep: Map<string, Trend[]>; skipped: string[] } {
+  const steps = Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, "0")}-01`);
+  const byStep = new Map<string, Trend[]>(steps.map((d) => [d, []]));
+  const skipped: string[] = [];
+  for (const t of trends) {
+    const ref = t.mainstreamDate ?? (t as unknown as { referenceDate: string }).referenceDate;
+    const target = Date.parse(`${addDays(ref, -60)}T00:00:00Z`);
+    const ok = steps.filter((d) => addDays(d, 7) <= ref);
+    if (!ok.length) {
+      skipped.push(t.id);
+      continue;
+    }
+    const best = ok.reduce((b, d) => (Math.abs(Date.parse(`${d}T00:00:00Z`) - target) < Math.abs(Date.parse(`${b}T00:00:00Z`) - target) ? d : b));
+    byStep.get(best)!.push(t);
+  }
+  return { steps, byStep, skipped };
+}
+
+async function yearRun() {
+  const { trends, places } = load();
+  const plan = yearPlan(trends.filter((t) => ((t as unknown as { referenceDate?: string }).referenceDate ?? t.mainstreamDate ?? "").startsWith("2024")));
+  for (const v of versionsToRun()) {
+    const runId = `src_year_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}_${randomBytes(4).toString("hex")}`;
+    const t0 = Date.now();
+    const events: { seq: number; at: string; type: string; data: unknown }[] = [];
+    const push = (type: string, data: unknown) => events.push({ seq: events.length + 1, at: new Date().toISOString(), type, data });
+    const steps: { simDate: string; questions: QuestionRun[] }[] = [];
+    console.log(`[sources] year-long run ${runId} v${v.version}: ${plan.steps.length} monthly steps, ${[...plan.byStep.values()].flat().length} questions (skipped: ${plan.skipped.join(", ") || "none"})`);
+    for (const [i, d] of plan.steps.entries()) {
+      push("status", { status: "running", currentStep: i, simDate: d });
+      const ts = plan.byStep.get(d)!;
+      const qs: QuestionRun[] = [];
+      for (let k = 0; k < ts.length; k += 4)
+        qs.push(...(await Promise.all(ts.slice(k, k + 4).map((t) => askQuestion(v, t, places, { d, m: t.mainstreamDate ?? (t as unknown as { referenceDate: string }).referenceDate })))));
+      for (const q of qs) {
+        for (const c of q.toolCalls) push("tool_call", { simDate: d, trendId: q.trendId, tool: c.tool, args: c.args, returnedUrls: c.urls ?? [] });
+        const t = ts.find((x) => x.id === q.trendId)!;
+        push("sources", { simDate: d, trendId: q.trendId, label: t.label, outcome: t.outcome, referenceDate: q.m, seen: q.seen, opened: q.opened, cited: q.cited, truthUrls: q.truthUrls, score: q.score });
+      }
+      steps.push({ simDate: d, questions: qs });
+      const all = steps.flatMap((s) => s.questions);
+      const avg = all.length ? Math.round((all.reduce((s, q) => s + q.score.sourceScore, 0) / all.length) * 10) / 10 : 0;
+      console.log(`  ${d}: ${qs.length} questions, running source score ${avg}`);
+    }
+    push("status", { status: "done", currentStep: plan.steps.length, simDate: `${plan.steps.at(-1)!.slice(0, 4)}-12-31` });
+    const qsAll = steps.flatMap((s) => s.questions);
+    const mean = (xs: number[]) => xs.reduce((x, y) => x + y, 0) / Math.max(1, xs.length);
+    const leads = qsAll.map((q) => q.score.leadDays).filter((x): x is number => x != null).sort((x, y) => x - y);
+    const summary = {
+      questions: qsAll.length,
+      sourceScore: Math.round(mean(qsAll.map((q) => q.score.sourceScore)) * 10) / 10,
+      weightedRecall: Math.round(mean(qsAll.map((q) => q.score.weightedRecall)) * 1000) / 1000,
+      precision: Math.round(mean(qsAll.map((q) => q.score.precision)) * 1000) / 1000,
+      leadDaysMedian: leads.length ? leads[Math.floor(leads.length / 2)]! : null,
+      invented: qsAll.reduce((x, q) => x + q.score.invented, 0),
+      costUsd: Math.round(qsAll.reduce((x, q) => x + q.llmUsd + q.keenableUsd, 0) * 1000) / 1000,
+      llmCalls: qsAll.reduce((x, q) => x + q.llmCalls, 0),
+    };
+    const dir = join(OUT, "year");
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, `${runId}.json`);
+    writeFileSync(
+      file,
+      JSON.stringify({ runId, kind: "year", year: 2024, version: v.version, change: v.change, model: MODEL, temperature: 0, startedAt: new Date(t0).toISOString(), wallMs: Date.now() - t0, note: "Year-long recorded run: 2024 in monthly steps; one targeted question per trend at about its reference date − 60 days. events = time-lapse (status per month, tool_call per call with returnedUrls, sources per question with its score).", summary, steps, events }, null, 1) + "\n",
+    );
+    console.log(`  ${runId} v${v.version} year: source score ${summary.sourceScore} recall ${summary.weightedRecall} precision ${summary.precision} lead median ${summary.leadDaysMedian} d invented ${summary.invented} $${summary.costUsd} ${((Date.now() - t0) / 1000).toFixed(0)} s → ${file}`);
+  }
+}
+
 async function main() {
+  if (a.phase === "year") await yearRun();
   if (a.phase === "dev") await dev();
   else if (a.phase === "heldout") await heldout();
   report();

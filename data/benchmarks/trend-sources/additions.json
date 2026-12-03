@@ -1,0 +1,596 @@
+[
+ {
+  "trendId": "suno",
+  "url": "https://techcrunch.com/2023/12/19/microsoft-copilot-gets-a-music-creation-feature-via-suno-integration",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-30"
+ },
+ {
+  "trendId": "suno",
+  "url": "https://suno.ai/blog/v3",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-30"
+ },
+ {
+  "trendId": "suno",
+  "url": "https://theverge.com/24103840/generative-ai-artwork-suno-music-industry-musicians-copyright",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-30"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://techcrunch.com/2024/01/04/ai-powered-search-engine-perplexity-ai-now-valued-at-520m-raises-70m",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://techcrunch.com/2024/04/23/perplexity-is-raising-250m-at-2-point-5-3b-valuation-ai-search-sources-say",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://axios.com/2024/04/23/perplexity-ai-enterprise-search-answer-engine",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://axios.com/2024/06/18/forbes-perplexity-ai-legal-action-copyright",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://forbes.com/sites/rashishrivastava/2024/06/26/search-startup-perplexity-increasingly-cites-ai-generated-sources",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://thedrum.com/news/2024/07/30/perplexity-partners-with-time-fortune-others-new-publishers-program",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://siliconrepublic.com/business/perplexity-softbank-investment-ai-forbes-plagiarism",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://observer.com/2024/08/perplexity-ai-revenue-sharing-publisher",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://theverge.com/2023/11/19/23964212/humane-ai-pin-wearable-culture?showComments=1",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://axios.com/2023/11/14/humane-ai-pin-smartphone-replace",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://forrester.com/blogs/humanes-ai-pin-is-an-engineering-feat-not-a-replacement-for-smartphone-or-watch",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://theverge.com/24084444/humane-ai-pin-hands-on",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://mashable.com/article/humane-ai-pin-hands-on-impressions",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://bgr.com/tech/12-things-i-learned-about-the-humane-ai-pin-at-mwc-2024",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://androidauthority.com/humane-ai-pin-first-impressions-3420702",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "palworld",
+  "url": "https://axios.com/palworld-video-game-creator-7ead634e-93c9-4db9-9fcc-9601161d2a81.html",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2023-12-31"
+ },
+ {
+  "trendId": "palworld",
+  "url": "https://pcgamer.com/bizarre-pokemon-with-guns-survival-game-palworld-has-a-cute-and-violent-new-trailer",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2023-12-31"
+ },
+ {
+  "trendId": "helldivers-2",
+  "url": "https://www.reddit.com/r/Helldivers/",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-18"
+ },
+ {
+  "trendId": "helldivers-2",
+  "url": "https://pcgamer.com/helldivers-2-confirms-crossplay-and-pleasingly-modest-system-requirements",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-18"
+ },
+ {
+  "trendId": "helldivers-2",
+  "url": "https://dotesports.com/general/news/how-many-players-can-play-helldivers-2",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-18"
+ },
+ {
+  "trendId": "astro-bot",
+  "url": "https://videogameschronicle.com/features/astro-bot-how-team-asobi-has-turned-playroom-into-a-galaxy-sized-sequel",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-14"
+ },
+ {
+  "trendId": "astro-bot",
+  "url": "https://ign.com/en/ps5/221629/news/how-astro-bots-developers-are-still-pushing-the-limits-of-ps5-tech",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-14"
+ },
+ {
+  "trendId": "astro-bot",
+  "url": "https://ign.com/en/ps5/221630/preview/astro-bot-first-hands-on-preview-worlds-of-fun",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-14"
+ },
+ {
+  "trendId": "astro-bot",
+  "url": "https://gamespot.com/articles/astro-bot-marks-a-new-beginning-for-playstations-burgeoning-mascot/1100-6524178",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-14"
+ },
+ {
+  "trendId": "astro-bot",
+  "url": "https://engadget.com/astro-bot-is-a-supremely-silly-and-incredibly-smooth-platformer-200012651.html",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-14"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://pushsquare.com/news/2024/07/concords-free-open-beta-is-performing-abysmally-on-pc",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://forbes.com/sites/paultassi/2024/07/22/there-is-no-spinning-how-poorly-sonys-concord-open-beta-went-on-steam",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://dexerto.com/gaming/how-many-people-play-concord-2837752",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://pcgamer.com/games/fps/uh-oh-i-played-7-hours-of-concord-this-weekend-and-immediately-want-back-in",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://gamermatters.com/concord-beta-impressions",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "skull-and-bones",
+  "url": "https://ign.com/articles/skull-and-bones-release-date-finally-revealed-again-game-awards-2023",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-19"
+ },
+ {
+  "trendId": "skull-and-bones",
+  "url": "https://pcgamer.com/i-cant-believe-im-saying-this-but-skull-and-bones-hasnt-been-delayed-again-a-new-release-date-was-announced-at-the-game-awards",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-19"
+ },
+ {
+  "trendId": "skull-and-bones",
+  "url": "https://ign.com/skull-and-bones/199598/preview/skull-bones-closed-beta-impressions",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-19"
+ },
+ {
+  "trendId": "skull-and-bones",
+  "url": "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-19"
+ },
+ {
+  "trendId": "skull-and-bones",
+  "url": "https://dotesports.com/skull-and-bones/news/skull-and-bones-countdown-exact-start-time-and-date",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-19"
+ },
+ {
+  "trendId": "suicide-squad-ktjl",
+  "url": "https://gamesradar.com/suicide-squad-kill-the-justice-league-lead-shrugs-off-live-service-criticisms-its-still-full-of-the-dna-that-infuses-the-batman-arkham-series",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-09"
+ },
+ {
+  "trendId": "suicide-squad-ktjl",
+  "url": "https://ign.com/suicide-squad-kill-the-justice-league/199565/news/psa-huge-suicide-squad-kill-the-justice-league-story-spoilers-hit-the-internet-following-closed-test",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-09"
+ },
+ {
+  "trendId": "suicide-squad-ktjl",
+  "url": "https://ign.com/suicide-squad-kill-the-justice-league/180156/opinion/suicide-squad-kill-the-justice-league-is-a-litmus-test-for-live-service-games",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-09"
+ },
+ {
+  "trendId": "suicide-squad-ktjl",
+  "url": "https://eurogamer.net/suicide-squad-kill-the-justice-league-resurfaces-with-20-minute-gameplay-video",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-09"
+ },
+ {
+  "trendId": "xdefiant",
+  "url": "https://ign.com/en/pc/219619/news/xdefiant-gets-delayed-once-more-aims-to-lock-a-release-date-after-upcoming-short-test",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-05-01"
+ },
+ {
+  "trendId": "xdefiant",
+  "url": "https://pcgamer.com/games/fps/xdefiant-misses-another-launch-window-ubisoft-says-a-new-release-date-will-be-announced-after-an-upcoming-stress-test-which-also-doesnt-have-a-launch-date",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-05-01"
+ },
+ {
+  "trendId": "xdefiant",
+  "url": "https://eurogamer.net/xdefiant-developer-denies-delay-due-to-chasing-call-of-duty",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-05-01"
+ },
+ {
+  "trendId": "xdefiant",
+  "url": "https://thedirect.com/article/xdefiant-game-release-news",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-05-01"
+ },
+ {
+  "trendId": "brat",
+  "url": "https://diymag.com/review/album/charli-xcx-brat",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-06-06"
+ },
+ {
+  "trendId": "brat",
+  "url": "https://wtop.com/entertainment/2024/06/music-review-charli-xcxs-brat-swings-between-hedonism-and-anxiety-cult-classic-and-pop-party",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-06-06"
+ },
+ {
+  "trendId": "baby-reindeer",
+  "url": "https://deadline.com/2022/08/jessica-gunning-richard-gadd-netflix-baby-reindeer-1235100924",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-23"
+ },
+ {
+  "trendId": "baby-reindeer",
+  "url": "https://theguardian.com/stage/2019/sep/10/richard-gadd-stalker-baby-reindeer",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-23"
+ },
+ {
+  "trendId": "shogun",
+  "url": "https://hollywoodreporter.com/tv/tv-news/fx-orders-shogun-limited-series-1132074",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-22"
+ },
+ {
+  "trendId": "shogun",
+  "url": "https://thewrap.com/shogun-fx-hiroyuki-sanada-screening",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-01-22"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://deadline.com/2020/07/fallout-television-series-based-game-franchise-amazon-studios-westworld-creators-1202976079",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://polygon.com/2020/7/2/21311535/bethesda-game-studios-fallout-franchise-adaptation-amazon-prime-series",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://deadline.com/2022/01/fallout-series-games-prime-video-jonathan-nolan-geneva-robertson-dworet-graham-wagner-kilter-1234905676",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://ign.com/fallout-the-series/203373/news/new-fallout-tv-series-trailer-reveals-just-how-much-of-the-game-is-in-the-show",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://ign.com/fallout-the-series/203433/news/fallout-tv-series-trailer-sparks-debates-about-the-ncr-and-bos-uniforms",
+  "origin": "agent:src_20261203_3dee485c",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://forbes.com/sites/rashishrivastava/2024/04/11/inside-the-buzzy-ai-startup-coming-for-googles-lunch",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://cnet.com/tech/services-and-software/perplexity-ai-review-imagine-chatgpt-with-an-internet-connection",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://lifehacker.com/tech/perplexity-ai-versus-google-and-chatgpt",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://theverge.com/23965540/humane-ai-pin-screen-phone-ambient-computing",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://tomsguide.com/ai/the-humane-ai-pin-imagines-a-distraction-free-future-but-do-we-actually-want-that",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://cnet.com/tech/mobile/humanes-wearable-ai-pin-hints-at-a-phone-free-future",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "humane-pin",
+  "url": "https://pcmag.com/news/humanes-ai-pin-could-free-us-from-our-phones",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-03-28"
+ },
+ {
+  "trendId": "palworld",
+  "url": "https://dotesports.com/palworld/news/is-palworld-on-ps5-and-ps4",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2023-12-31"
+ },
+ {
+  "trendId": "helldivers-2",
+  "url": "https://dotesports.com/general/news/does-helldivers-2-have-co-op-multiplayer",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-01-18"
+ },
+ {
+  "trendId": "helldivers-2",
+  "url": "https://eurogamer.net/helldivers-2-pc-specs-and-crossplay-revealed-ahead-of-february-launch",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-01-18"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://pcgamer.com/games/fps/concords-persistent-deployables-have-players-building-makeshift-forts-out-of-healing-pads-shields-and-walls",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://forbes.com/sites/paultassi/2024/07/19/the-concord-open-beta-numbers-are-somewhat-concerning",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://eurogamer.net/concord-developer-discusses-monetisation-psn-account-requirement",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://pcgamer.com/games/fps/sony-hero-shooter-concord-will-not-have-a-battle-pass-you-own-concord-concord-doesnt-own-you",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "skull-and-bones",
+  "url": "https://dotesports.com/skull-and-bones/news/ubisoft-this-aint-it-skull-and-bones-beta-testers-quit-in-droves-due-to-boredom",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-01-19"
+ },
+ {
+  "trendId": "xdefiant",
+  "url": "https://ign.com/tom-clancys-xdefiant/193864/news/ubisofts-xdefiant-delayed-after-being-rejected-by-playstation-and-xbox",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-05-01"
+ },
+ {
+  "trendId": "brat",
+  "url": "https://stereogum.com/2253810/charli-xcx-von-dutch/music",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-06-06"
+ },
+ {
+  "trendId": "shogun",
+  "url": "https://deadline.com/2020/01/shogun-limited-series-re-adaptation-writer-justin-marks-headed-to-production-fx-1202832301",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-01-22"
+ },
+ {
+  "trendId": "shogun",
+  "url": "https://variety.com/2021/tv/news/shogun-series-at-fx-rounds-out-main-cast-1235078058",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-01-22"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://ign.com/en/tv-shows/215769/news/fallout-trailer-gives-us-our-best-look-yet-at-the-wasteland-of-prime-videos-upcoming-series",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://pcgamer.com/fallout-tv-series-first-look-its-dramatic-and-dark-but-with-a-little-bit-of-a-wink-says-todd-howard",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://ign.com/articles/fallout-tv-series-trailer-sparks-debates-ncr-bos-uniforms",
+  "origin": "agent:src_20261203_e2aa09d5",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "helldivers-2",
+  "url": "https://playstationlifestyle.net/2024/01/16/helldivers-2-launch-trailer",
+  "origin": "agent:src_20261203_dc5bd7fe",
+  "citedAsOf": "2024-01-18"
+ },
+ {
+  "trendId": "astro-bot",
+  "url": "https://ign.com/articles/ps5-exclusive-astro-bot-gets-limited-edition-dualsense-controller",
+  "origin": "agent:src_20261203_dc5bd7fe",
+  "citedAsOf": "2024-08-14"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://ign.com/en/ps5/222110/preview/concord-first-hands-on-plenty-of-balancing-left-to-go-and-not-much-time",
+  "origin": "agent:src_20261203_dc5bd7fe",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "concord",
+  "url": "https://ign.com/articles/sony-extends-concord-beta-by-a-day",
+  "origin": "agent:src_20261203_dc5bd7fe",
+  "citedAsOf": "2024-08-04"
+ },
+ {
+  "trendId": "skull-and-bones",
+  "url": "https://ign.com/skull-bones/213867/preview/skull-bones-beta-preview-yes-we-really-finally-actually-played-this-game",
+  "origin": "agent:src_20261203_dc5bd7fe",
+  "citedAsOf": "2024-01-19"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://hollywoodreporter.com/tv/tv-news/fallout-tv-series-westworld-creators-works-at-amazon-1301570",
+  "origin": "agent:src_20261203_dc5bd7fe",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://denofgeek.com/tv/fallout-tv-series-video-game-adaptation",
+  "origin": "agent:src_20261203_dc5bd7fe",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://pcgamer.com/games/fallout/fallout-tv-show-producer-says-its-almost-like-were-fallout-5",
+  "origin": "agent:src_20261203_dc5bd7fe",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://eurogamer.net/fallout-tv-series-latest-trailer-reveals-a-familiar-bethesda-post-apocalypse",
+  "origin": "agent:src_20261203_dc5bd7fe",
+  "citedAsOf": "2024-03-10"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://cnet.com/tech/services-and-software/perplexity-ai-results-include-plagiarism-and-made-up-content-reports-say",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://bnnbloomberg.ca/business/technology/2024/07/30/ai-startup-perplexity-partners-with-time-fortune-after-plagiarism-claims",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://pcmag.com/news/conde-nast-sends-cease-and-desist-to-perplexity-ai-over-data-scraping",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "perplexity",
+  "url": "https://time.com/7012698/aravind-srinivas",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-10-01"
+ },
+ {
+  "trendId": "helldivers-2",
+  "url": "https://steambase.io/games/helldivers-2",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-01-18"
+ },
+ {
+  "trendId": "astro-bot",
+  "url": "https://blog.playstation.com/2024/06/12/astro-bot-hands-on-report",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-08-14"
+ },
+ {
+  "trendId": "suicide-squad-ktjl",
+  "url": "https://forbes.com/sites/paultassi/2023/11/30/suicide-squad-alpha-leaks-suggest-first-post-launch-hero-surprising-positivity",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-01-09"
+ },
+ {
+  "trendId": "suicide-squad-ktjl",
+  "url": "https://eurogamer.net/warner-bros-battling-suicide-squad-kill-the-justice-league-leaks",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-01-09"
+ },
+ {
+  "trendId": "suicide-squad-ktjl",
+  "url": "https://forbes.com/sites/paultassi/2023/12/28/suicide-squad-kill-the-justice-league-would-be-wise-to-have-a-public-beta-asap",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-01-09"
+ },
+ {
+  "trendId": "fallout-tv",
+  "url": "https://denofgeek.com/tv/fallout-tv-series-todd-howard-fallout-5",
+  "origin": "agent:src_20261203_9817b6b1",
+  "citedAsOf": "2024-03-10"
+ }
+]
