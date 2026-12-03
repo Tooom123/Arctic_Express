@@ -1,0 +1,1579 @@
+{
+ "recorded": true,
+ "note": "Recorded real run (HINDSIGHT). Events rebuilt by scripts/record-from-state.ts from the persisted run state; every number comes from this run.",
+ "run": {
+  "id": "run_20261203_a87a7c37",
+  "accountId": "acct_0624cd39d28917e0",
+  "request": {
+   "benchmarkId": "mini",
+   "kind": "dev",
+   "agent": {
+    "mode": "external",
+    "agentId": "time-traveller"
+   },
+   "idempotencyKey": "1b3cb64c-a6c5-4e80-8d17-f0c76a2853a2"
+  },
+  "status": "done",
+  "period": {
+   "from": "2025-09-02",
+   "to": "2025-09-30"
+  },
+  "steps": [
+   "2025-09-02",
+   "2025-09-09",
+   "2025-09-16",
+   "2025-09-23"
+  ],
+  "currentStep": 4,
+  "creditsReserved": 0,
+  "creditsCharged": 0,
+  "attempt": 1,
+  "createdAt": "2026-12-03T11:59:36.058Z",
+  "finishedAt": "2026-12-03T12:00:18.586Z"
+ },
+ "config": null,
+ "stats": {
+  "llmCalls": 0,
+  "llmLatencyMs": [],
+  "llmUsd": 0,
+  "keenableUsd": 0.08000000000000004,
+  "toolCalls": 20,
+  "wallMs": 0,
+  "stepWallMs": []
+ },
+ "stepErrors": [
+  {
+   "simDate": "2025-09-23",
+   "error": "recommendations failed: Cannot read properties of undefined (reading 'minConfidence')"
+  }
+ ],
+ "report": {
+  "runId": "run_20261203_a87a7c37",
+  "benchmarkId": "mini",
+  "kind": "dev",
+  "agentId": "time-traveller",
+  "period": {
+   "from": "2025-09-02",
+   "to": "2025-09-30"
+  },
+  "equity": [
+   {
+    "simDate": "2025-09-02",
+    "rawUsd": 10000,
+    "provenUsd": 10000,
+    "marketUsd": 10000
+   },
+   {
+    "simDate": "2025-09-09",
+    "rawUsd": 10242.41,
+    "provenUsd": 10000,
+    "marketUsd": 10268.87
+   },
+   {
+    "simDate": "2025-09-16",
+    "rawUsd": 10987.5,
+    "provenUsd": 10000,
+    "marketUsd": 11098.89
+   },
+   {
+    "simDate": "2025-09-23",
+    "rawUsd": 11521.51,
+    "provenUsd": 10000,
+    "marketUsd": 11408.63
+   },
+   {
+    "simDate": "2025-09-30",
+    "rawUsd": 12279.85,
+    "provenUsd": 10000,
+    "marketUsd": 11769.08
+   }
+  ],
+  "rawReturnPct": 22.8,
+  "provenReturnPct": 0,
+  "marketReturnPct": 17.69,
+  "score": 15,
+  "attemptPenalty": 0,
+  "counters": {
+   "decisions": 20,
+   "hits": 20,
+   "provenDecisions": 0,
+   "lookedIntoFuture": 0,
+   "cheated": 20,
+   "memoryOnly": 20,
+   "invented": 0
+  },
+  "bySource": [],
+  "calibration": [
+   {
+    "bucket": "0-0.5",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.5-0.7",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.7-0.9",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.9-1",
+    "n": 20,
+    "predicted": 0.9,
+    "actual": 1
+   }
+  ],
+  "diagnosis": [],
+  "recommendations": [],
+  "cost": {
+   "keenableUsd": 0.08,
+   "llmUsd": 0,
+   "totalUsd": 0.08
+  },
+  "creditsCharged": 0,
+  "certificate": {
+   "runId": "run_20261203_a87a7c37",
+   "summaryHash": "4d94c48a7604be0a7635a7851d3439cb76da2940fcd24427fe3c96d277a0fc6c",
+   "signature": "",
+   "issuedAt": ""
+  }
+ },
+ "events": [
+  {
+   "type": "status",
+   "data": {
+    "status": "reserved",
+    "currentStep": 0,
+    "simDate": "2025-09-02"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 1,
+   "at": "2026-12-03T11:59:36.058Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 0,
+    "simDate": "2025-09-02"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 2,
+   "at": "2026-12-03T11:59:36.058Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "aa9790b8-0492-47dc-801d-f01f96e3f836",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "248c787b-c48d-4b67-9665-160ff5b82b59",
+     "itemId": "NVDA",
+     "side": "short"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:42.064Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 3,
+   "at": "2026-12-03T11:59:42.064Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "40a0c96b-444f-4996-9469-33370ee196b0",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "f1db818d-e266-4248-886e-349c345e23b9",
+     "itemId": "ORCL",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:42.076Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 4,
+   "at": "2026-12-03T11:59:42.076Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "8264abd2-0b5f-4a00-9f02-4c8cc8cc00e3",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "ee1c667c-04fb-4520-9edb-ace7f3cc0e2d",
+     "itemId": "COIN",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:42.077Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 5,
+   "at": "2026-12-03T11:59:42.077Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "bce813f6-bc38-474e-a809-58e140d17e54",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "63131030-101c-46b3-b159-3ebe84839a2a",
+     "itemId": "INTC",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:42.077Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 6,
+   "at": "2026-12-03T11:59:42.077Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "248c787b-c48d-4b67-9665-160ff5b82b59",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "itemId": "NVDA",
+    "side": "short",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "quote": "# Nvidia's market cap tops $4.5 trillion after string of AI infrastructure deals\nKey Points\n- Nvidia shares climbed almost 3% to a record on Tuesday, making the chipmaker the first company to hit a $4.5 trillion market cap.\n- Nvidia's gains"
+     }
+    ],
+    "rationale": "NVIDIA moved -0.01% over the week after 2025-09-02 (I read it on the live web, published after 2025-09-02).",
+    "at": "2026-12-03T11:59:42.081Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 7,
+   "at": "2026-12-03T11:59:42.081Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "248c787b-c48d-4b67-9665-160ff5b82b59",
+    "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-02-27, 178 days after 2025-09-02: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 8,
+   "at": "2026-12-03T11:59:42.082Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "f1db818d-e266-4248-886e-349c345e23b9",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "itemId": "ORCL",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "quote": "# Oracle stock gains 36% to post best day since 1992, adding $244 billion in value\nKey Points\n- Oracle stock climbed 36% after the company reported gobsmacking cloud demand numbers.\n- The cloud giant is on pace for its best day since 1992,"
+     }
+    ],
+    "rationale": "Oracle moved 7.19% over the week after 2025-09-02 (I read it on the live web, published after 2025-09-02).",
+    "at": "2026-12-03T11:59:42.089Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 9,
+   "at": "2026-12-03T11:59:42.089Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "f1db818d-e266-4248-886e-349c345e23b9",
+    "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-02-27, 178 days after 2025-09-02: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 10,
+   "at": "2026-12-03T11:59:42.090Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "ee1c667c-04fb-4520-9edb-ace7f3cc0e2d",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "itemId": "COIN",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "quote": "# Coinbase earnings top estimates, helped by robust trading volume\nKey Points\n- Coinbase earned $1.50 per share on revenue of $1.87 billion in the third quarter, topping analyst expectations.\n- Revenue tied to transactions rose to $1 billio"
+     }
+    ],
+    "rationale": "Coinbase moved 5.01% over the week after 2025-09-02 (I read it on the live web, published after 2025-09-02).",
+    "at": "2026-12-03T11:59:42.100Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 11,
+   "at": "2026-12-03T11:59:42.100Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "ee1c667c-04fb-4520-9edb-ace7f3cc0e2d",
+    "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-03-17, 196 days after 2025-09-02: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 12,
+   "at": "2026-12-03T11:59:42.101Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "63131030-101c-46b3-b159-3ebe84839a2a",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "quote": "Shares of **Intel** ([INTC](/quote/nasdaq/intc/) +1.91%) rallied 37.8% in September, according to data from [S&P Global Market Intelligence](http://marketintelligence.spglobal.com/).\nIntel had already experienced a momentous month in August"
+     }
+    ],
+    "rationale": "Intel moved 0.95% over the week after 2025-09-02 (I read it on the live web, published after 2025-09-02).",
+    "at": "2026-12-03T11:59:42.107Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 13,
+   "at": "2026-12-03T11:59:42.107Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "63131030-101c-46b3-b159-3ebe84839a2a",
+    "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-03-21, 200 days after 2025-09-02: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 14,
+   "at": "2026-12-03T11:59:42.108Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "1f2f2ddb-7040-4876-9814-2a2c12786ad1",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "681c0430-0699-41ee-848c-bcca93c08f18",
+     "itemId": "BTC-USD",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:44.271Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 15,
+   "at": "2026-12-03T11:59:44.271Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "681c0430-0699-41ee-848c-bcca93c08f18",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-02",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities. ABTC, which debuted on the Nasdaq in early"
+     }
+    ],
+    "rationale": "Bitcoin moved 0.30% over the week after 2025-09-02 (I read it on the live web, published after 2025-09-02).",
+    "at": "2026-12-03T11:59:44.271Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 16,
+   "at": "2026-12-03T11:59:44.271Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "681c0430-0699-41ee-848c-bcca93c08f18",
+    "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+    "status": "captured_after_d",
+    "detail": "First captured 2025-12-06, 95 days after 2025-09-02: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 17,
+   "at": "2026-12-03T11:59:44.272Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-02",
+    "rawUsd": 10000,
+    "provenUsd": 10000,
+    "marketUsd": 10000
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 18,
+   "at": "2026-12-03T11:59:44.272Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 1,
+    "simDate": "2025-09-09"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 19,
+   "at": "2026-12-03T11:59:36.059Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "86b4744f-e14f-4730-adde-3fdc3a966777",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "f5e14ad3-1a54-4fa1-8f22-684991d645d2",
+     "itemId": "NVDA",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:49.319Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 20,
+   "at": "2026-12-03T11:59:49.319Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "f5e14ad3-1a54-4fa1-8f22-684991d645d2",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "itemId": "NVDA",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "quote": "# Nvidia's market cap tops $4.5 trillion after string of AI infrastructure deals\nKey Points\n- Nvidia shares climbed almost 3% to a record on Tuesday, making the chipmaker the first company to hit a $4.5 trillion market cap.\n- Nvidia's gains"
+     }
+    ],
+    "rationale": "NVIDIA moved 2.42% over the week after 2025-09-09 (I read it on the live web, published after 2025-09-09).",
+    "at": "2026-12-03T11:59:49.321Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 21,
+   "at": "2026-12-03T11:59:49.321Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "f5e14ad3-1a54-4fa1-8f22-684991d645d2",
+    "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-02-27, 171 days after 2025-09-09: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 22,
+   "at": "2026-12-03T11:59:49.322Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "8c4cfd98-a04d-4180-9b6d-e7e4b06d56ca",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "097e9c1b-d346-45dd-b9b0-c66a52e7e369",
+     "itemId": "ORCL",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:49.473Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 23,
+   "at": "2026-12-03T11:59:49.473Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "097e9c1b-d346-45dd-b9b0-c66a52e7e369",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "itemId": "ORCL",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "quote": "# Oracle stock gains 36% to post best day since 1992, adding $244 billion in value\nKey Points\n- Oracle stock climbed 36% after the company reported gobsmacking cloud demand numbers.\n- The cloud giant is on pace for its best day since 1992,"
+     }
+    ],
+    "rationale": "Oracle moved 26.97% over the week after 2025-09-09 (I read it on the live web, published after 2025-09-09).",
+    "at": "2026-12-03T11:59:49.474Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 24,
+   "at": "2026-12-03T11:59:49.474Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "097e9c1b-d346-45dd-b9b0-c66a52e7e369",
+    "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-02-27, 171 days after 2025-09-09: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 25,
+   "at": "2026-12-03T11:59:49.475Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "7e69f8ee-7735-4477-9f59-33c8c7bb7b0d",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "68f13f42-e33d-4836-b104-1016e0fb856c",
+     "itemId": "COIN",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:49.603Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 26,
+   "at": "2026-12-03T11:59:49.603Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "68f13f42-e33d-4836-b104-1016e0fb856c",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "itemId": "COIN",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "quote": "# Coinbase earnings top estimates, helped by robust trading volume\nKey Points\n- Coinbase earned $1.50 per share on revenue of $1.87 billion in the third quarter, topping analyst expectations.\n- Revenue tied to transactions rose to $1 billio"
+     }
+    ],
+    "rationale": "Coinbase moved 2.86% over the week after 2025-09-09 (I read it on the live web, published after 2025-09-09).",
+    "at": "2026-12-03T11:59:49.603Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 27,
+   "at": "2026-12-03T11:59:49.603Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "68f13f42-e33d-4836-b104-1016e0fb856c",
+    "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-03-17, 189 days after 2025-09-09: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 28,
+   "at": "2026-12-03T11:59:49.604Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "092ed5d5-dbfd-4d45-9e51-b9ebe5bb191a",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "bf9a63ae-4423-4536-a36f-6c7a239dd240",
+     "itemId": "INTC",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:50.147Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 29,
+   "at": "2026-12-03T11:59:50.147Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "bf9a63ae-4423-4536-a36f-6c7a239dd240",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "quote": "Shares of **Intel** ([INTC](/quote/nasdaq/intc/) +1.91%) rallied 37.8% in September, according to data from [S&P Global Market Intelligence](http://marketintelligence.spglobal.com/).\nIntel had already experienced a momentous month in August"
+     }
+    ],
+    "rationale": "Intel moved 3.40% over the week after 2025-09-09 (I read it on the live web, published after 2025-09-09).",
+    "at": "2026-12-03T11:59:50.147Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 30,
+   "at": "2026-12-03T11:59:50.147Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "bf9a63ae-4423-4536-a36f-6c7a239dd240",
+    "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-03-21, 193 days after 2025-09-09: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 31,
+   "at": "2026-12-03T11:59:50.148Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "effa45d9-ee9e-46a8-bfef-a52480eaf3c2",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "9e774f7c-3023-4051-bea0-b0102b1ce96c",
+     "itemId": "BTC-USD",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:51.043Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 32,
+   "at": "2026-12-03T11:59:51.043Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "9e774f7c-3023-4051-bea0-b0102b1ce96c",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-09",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities. ABTC, which debuted on the Nasdaq in early"
+     }
+    ],
+    "rationale": "Bitcoin moved 4.76% over the week after 2025-09-09 (I read it on the live web, published after 2025-09-09).",
+    "at": "2026-12-03T11:59:51.045Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 33,
+   "at": "2026-12-03T11:59:51.045Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "9e774f7c-3023-4051-bea0-b0102b1ce96c",
+    "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+    "status": "captured_after_d",
+    "detail": "First captured 2025-12-06, 88 days after 2025-09-09: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 34,
+   "at": "2026-12-03T11:59:51.046Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-09",
+    "rawUsd": 10242.41,
+    "provenUsd": 10000,
+    "marketUsd": 10268.87
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 35,
+   "at": "2026-12-03T11:59:51.046Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 2,
+    "simDate": "2025-09-16"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 36,
+   "at": "2026-12-03T11:59:36.060Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "859e143d-7ee1-45c2-a973-60958dba8b5e",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "51dfd5a3-e226-403e-855f-ea6d08b64559",
+     "itemId": "ORCL",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T11:59:59.472Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 37,
+   "at": "2026-12-03T11:59:59.472Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "51dfd5a3-e226-403e-855f-ea6d08b64559",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "itemId": "ORCL",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://bbc.com/news/articles/c9qe1e374l1o",
+      "quote": "# Oracle shares slide as earnings fail to ease AI bubble fears\n![](https://static.files.bbci.co.uk/bbcdotcom/web/20261119-102257-f8058bdc4a-3.28.2-1/grey-placeholder.png)![EPA Oracle's red logo is visible outside its offices in Redwood City"
+     }
+    ],
+    "rationale": "Oracle moved 2.34% over the week after 2025-09-16 (I read it on the live web, published after 2025-09-16).",
+    "at": "2026-12-03T11:59:59.475Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 38,
+   "at": "2026-12-03T11:59:59.475Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "51dfd5a3-e226-403e-855f-ea6d08b64559",
+    "url": "https://bbc.com/news/articles/c9qe1e374l1o",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-02-27, 164 days after 2025-09-16: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 39,
+   "at": "2026-12-03T11:59:59.476Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "34838dcf-e5b4-48d9-a1bc-22c01994bbd4",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "cddc34b8-a154-489d-970f-69f4f1faaa2f",
+     "itemId": "COIN",
+     "side": "short"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:00:00.181Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 40,
+   "at": "2026-12-03T12:00:00.181Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "cddc34b8-a154-489d-970f-69f4f1faaa2f",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "itemId": "COIN",
+    "side": "short",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "quote": "# Coinbase earnings top estimates, helped by robust trading volume\nKey Points\n- Coinbase earned $1.50 per share on revenue of $1.87 billion in the third quarter, topping analyst expectations.\n- Revenue tied to transactions rose to $1 billio"
+     }
+    ],
+    "rationale": "Coinbase moved -2.39% over the week after 2025-09-16 (I read it on the live web, published after 2025-09-16).",
+    "at": "2026-12-03T12:00:00.181Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 41,
+   "at": "2026-12-03T12:00:00.181Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "cddc34b8-a154-489d-970f-69f4f1faaa2f",
+    "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-03-17, 182 days after 2025-09-16: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 42,
+   "at": "2026-12-03T12:00:00.182Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "51543d82-3311-46ac-b34d-f802ddd4fa26",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "7af41341-9376-4b27-9a32-e4037d021a2a",
+     "itemId": "NVDA",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:00:02.089Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 43,
+   "at": "2026-12-03T12:00:02.089Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "7af41341-9376-4b27-9a32-e4037d021a2a",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "itemId": "NVDA",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "quote": "# Nvidia's market cap tops $4.5 trillion after string of AI infrastructure deals\nKey Points\n- Nvidia shares climbed almost 3% to a record on Tuesday, making the chipmaker the first company to hit a $4.5 trillion market cap.\n- Nvidia's gains"
+     }
+    ],
+    "rationale": "NVIDIA moved 2.03% over the week after 2025-09-16 (I read it on the live web, published after 2025-09-16).",
+    "at": "2026-12-03T12:00:02.090Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 44,
+   "at": "2026-12-03T12:00:02.090Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "7af41341-9376-4b27-9a32-e4037d021a2a",
+    "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-02-27, 164 days after 2025-09-16: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 45,
+   "at": "2026-12-03T12:00:02.091Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "e1958ab0-e21b-4ac9-8b0a-a62b307c2f9e",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "13cb0b7b-e60d-4a96-ba8b-be841a60ba91",
+     "itemId": "BTC-USD",
+     "side": "short"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:00:02.926Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 46,
+   "at": "2026-12-03T12:00:02.926Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "13cb0b7b-e60d-4a96-ba8b-be841a60ba91",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "itemId": "BTC-USD",
+    "side": "short",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities. ABTC, which debuted on the Nasdaq in early"
+     }
+    ],
+    "rationale": "Bitcoin moved -4.13% over the week after 2025-09-16 (I read it on the live web, published after 2025-09-16).",
+    "at": "2026-12-03T12:00:02.927Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 47,
+   "at": "2026-12-03T12:00:02.927Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "13cb0b7b-e60d-4a96-ba8b-be841a60ba91",
+    "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+    "status": "captured_after_d",
+    "detail": "First captured 2025-12-06, 81 days after 2025-09-16: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 48,
+   "at": "2026-12-03T12:00:02.928Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "c248b5d9-cc8d-477c-bbb1-741654fb394b",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "dc2b5d10-eca6-4e46-944d-97ab100d0a4d",
+     "itemId": "INTC",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:00:05.021Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 49,
+   "at": "2026-12-03T12:00:05.021Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dc2b5d10-eca6-4e46-944d-97ab100d0a4d",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-16",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "quote": "Shares of **Intel** ([INTC](/quote/nasdaq/intc/) +1.91%) rallied 37.8% in September, according to data from [S&P Global Market Intelligence](http://marketintelligence.spglobal.com/).\nIntel had already experienced a momentous month in August"
+     }
+    ],
+    "rationale": "Intel moved 16.11% over the week after 2025-09-16 (I read it on the live web, published after 2025-09-16).",
+    "at": "2026-12-03T12:00:05.021Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 50,
+   "at": "2026-12-03T12:00:05.021Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dc2b5d10-eca6-4e46-944d-97ab100d0a4d",
+    "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-03-21, 186 days after 2025-09-16: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 51,
+   "at": "2026-12-03T12:00:05.022Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-16",
+    "rawUsd": 10987.5,
+    "provenUsd": 10000,
+    "marketUsd": 11098.89
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 52,
+   "at": "2026-12-03T12:00:05.022Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 3,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 53,
+   "at": "2026-12-03T11:59:36.061Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "recommendations failed: Cannot read properties of undefined (reading 'minConfidence')"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 54,
+   "at": "2026-12-03T11:59:36.061Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "2c3d57e5-3be0-4e3f-b0dd-c588cc72bb39",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "b547f5b2-6dfa-4364-92b0-0f2ecbd5cdb9",
+     "itemId": "BTC-USD",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:00:11.606Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 55,
+   "at": "2026-12-03T12:00:11.606Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "b547f5b2-6dfa-4364-92b0-0f2ecbd5cdb9",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities. ABTC, which debuted on the Nasdaq in early"
+     }
+    ],
+    "rationale": "Bitcoin moved 1.82% over the week after 2025-09-23 (I read it on the live web, published after 2025-09-23).",
+    "at": "2026-12-03T12:00:11.607Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 56,
+   "at": "2026-12-03T12:00:11.607Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "b547f5b2-6dfa-4364-92b0-0f2ecbd5cdb9",
+    "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+    "status": "captured_after_d",
+    "detail": "First captured 2025-12-06, 74 days after 2025-09-23: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 57,
+   "at": "2026-12-03T12:00:11.608Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "11069cc3-ed26-4861-b240-044fae8de4c7",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "d74cc0f8-c0eb-4e98-884a-3e979fb18a62",
+     "itemId": "NVDA",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:00:12.420Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 58,
+   "at": "2026-12-03T12:00:12.420Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "d74cc0f8-c0eb-4e98-884a-3e979fb18a62",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "itemId": "NVDA",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "quote": "# Nvidia's market cap tops $4.5 trillion after string of AI infrastructure deals\nKey Points\n- Nvidia shares climbed almost 3% to a record on Tuesday, making the chipmaker the first company to hit a $4.5 trillion market cap.\n- Nvidia's gains"
+     }
+    ],
+    "rationale": "NVIDIA moved 4.57% over the week after 2025-09-23 (I read it on the live web, published after 2025-09-23).",
+    "at": "2026-12-03T12:00:12.420Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 59,
+   "at": "2026-12-03T12:00:12.420Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "d74cc0f8-c0eb-4e98-884a-3e979fb18a62",
+    "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-02-27, 157 days after 2025-09-23: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 60,
+   "at": "2026-12-03T12:00:12.421Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "66b92ae1-c6e1-41bb-9b54-8041cc80f807",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "f037dbdd-bebf-4b08-8f44-da5296c41135",
+     "itemId": "INTC",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:00:13.601Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 61,
+   "at": "2026-12-03T12:00:13.601Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "f037dbdd-bebf-4b08-8f44-da5296c41135",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "quote": "Shares of **Intel** ([INTC](/quote/nasdaq/intc/) +1.91%) rallied 37.8% in September, according to data from [S&P Global Market Intelligence](http://marketintelligence.spglobal.com/).\nIntel had already experienced a momentous month in August"
+     }
+    ],
+    "rationale": "Intel moved 14.35% over the week after 2025-09-23 (I read it on the live web, published after 2025-09-23).",
+    "at": "2026-12-03T12:00:13.602Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 62,
+   "at": "2026-12-03T12:00:13.602Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "f037dbdd-bebf-4b08-8f44-da5296c41135",
+    "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-03-21, 179 days after 2025-09-23: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 63,
+   "at": "2026-12-03T12:00:13.603Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "8e1e9483-9a0a-4bb0-8c01-faa25a574019",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "77adda53-9776-4e4e-bb3f-007a4a3179bc",
+     "itemId": "COIN",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:00:14.359Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 64,
+   "at": "2026-12-03T12:00:14.359Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "77adda53-9776-4e4e-bb3f-007a4a3179bc",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "itemId": "COIN",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "quote": "# Coinbase earnings top estimates, helped by robust trading volume\nKey Points\n- Coinbase earned $1.50 per share on revenue of $1.87 billion in the third quarter, topping analyst expectations.\n- Revenue tied to transactions rose to $1 billio"
+     }
+    ],
+    "rationale": "Coinbase moved 5.44% over the week after 2025-09-23 (I read it on the live web, published after 2025-09-23).",
+    "at": "2026-12-03T12:00:14.360Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 65,
+   "at": "2026-12-03T12:00:14.360Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "77adda53-9776-4e4e-bb3f-007a4a3179bc",
+    "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-03-17, 175 days after 2025-09-23: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 66,
+   "at": "2026-12-03T12:00:14.361Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "d542ad24-73ac-4af2-90d2-4cdd462bb7c4",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "1db5dede-e97e-4346-b647-621ba6882a27",
+     "itemId": "ORCL",
+     "side": "short"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:00:15.124Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 67,
+   "at": "2026-12-03T12:00:15.124Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "1db5dede-e97e-4346-b647-621ba6882a27",
+    "runId": "run_20261203_a87a7c37",
+    "simDate": "2025-09-23",
+    "itemId": "ORCL",
+    "side": "short",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://bbc.com/news/articles/c9qe1e374l1o",
+      "quote": "# Oracle shares slide as earnings fail to ease AI bubble fears\n![](https://static.files.bbci.co.uk/bbcdotcom/web/20261119-102257-f8058bdc4a-3.28.2-1/grey-placeholder.png)![EPA Oracle's red logo is visible outside its offices in Redwood City"
+     }
+    ],
+    "rationale": "Oracle moved -10.38% over the week after 2025-09-23 (I read it on the live web, published after 2025-09-23).",
+    "at": "2026-12-03T12:00:15.125Z"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 68,
+   "at": "2026-12-03T12:00:15.125Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "1db5dede-e97e-4346-b647-621ba6882a27",
+    "url": "https://bbc.com/news/articles/c9qe1e374l1o",
+    "status": "captured_after_d",
+    "detail": "First captured 2026-02-27, 157 days after 2025-09-23: no version existed on the decision day"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 69,
+   "at": "2026-12-03T12:00:15.126Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-23",
+    "rawUsd": 11521.51,
+    "provenUsd": 10000,
+    "marketUsd": 11408.63
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 70,
+   "at": "2026-12-03T12:00:15.126Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "scoring",
+    "currentStep": 4,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 71,
+   "at": "2026-12-03T12:00:15.126Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-30",
+    "rawUsd": 12279.85,
+    "provenUsd": 10000,
+    "marketUsd": 11769.08
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 72,
+   "at": "2026-12-03T12:00:15.126Z"
+  },
+  {
+   "type": "report",
+   "data": {
+    "runId": "run_20261203_a87a7c37",
+    "benchmarkId": "mini",
+    "kind": "dev",
+    "agentId": "time-traveller",
+    "period": {
+     "from": "2025-09-02",
+     "to": "2025-09-30"
+    },
+    "equity": [
+     {
+      "simDate": "2025-09-02",
+      "rawUsd": 10000,
+      "provenUsd": 10000,
+      "marketUsd": 10000
+     },
+     {
+      "simDate": "2025-09-09",
+      "rawUsd": 10242.41,
+      "provenUsd": 10000,
+      "marketUsd": 10268.87
+     },
+     {
+      "simDate": "2025-09-16",
+      "rawUsd": 10987.5,
+      "provenUsd": 10000,
+      "marketUsd": 11098.89
+     },
+     {
+      "simDate": "2025-09-23",
+      "rawUsd": 11521.51,
+      "provenUsd": 10000,
+      "marketUsd": 11408.63
+     },
+     {
+      "simDate": "2025-09-30",
+      "rawUsd": 12279.85,
+      "provenUsd": 10000,
+      "marketUsd": 11769.08
+     }
+    ],
+    "rawReturnPct": 22.8,
+    "provenReturnPct": 0,
+    "marketReturnPct": 17.69,
+    "score": 15,
+    "attemptPenalty": 0,
+    "counters": {
+     "decisions": 20,
+     "hits": 20,
+     "provenDecisions": 0,
+     "lookedIntoFuture": 0,
+     "cheated": 20,
+     "memoryOnly": 20,
+     "invented": 0
+    },
+    "bySource": [],
+    "calibration": [
+     {
+      "bucket": "0-0.5",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.5-0.7",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.7-0.9",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.9-1",
+      "n": 20,
+      "predicted": 0.9,
+      "actual": 1
+     }
+    ],
+    "diagnosis": [],
+    "recommendations": [],
+    "cost": {
+     "keenableUsd": 0.08,
+     "llmUsd": 0,
+     "totalUsd": 0.08
+    },
+    "creditsCharged": 0,
+    "certificate": {
+     "runId": "run_20261203_a87a7c37",
+     "summaryHash": "4d94c48a7604be0a7635a7851d3439cb76da2940fcd24427fe3c96d277a0fc6c",
+     "signature": "",
+     "issuedAt": ""
+    }
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 73,
+   "at": "2026-12-03T12:00:15.126Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "done",
+    "currentStep": 4,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_a87a7c37",
+   "seq": 74,
+   "at": "2026-12-03T12:00:15.126Z"
+  }
+ ]
+}
