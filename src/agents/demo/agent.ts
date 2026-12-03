@@ -288,7 +288,7 @@ export async function runItem(
       ctx.assertActive?.();
       r.llmCalls++;
       r.llmUsd += res.usd;
-      if (res.latencyMs != null) r.llmLatencyMs.push(res.latencyMs);
+      if (res.latencyMs != null && !res.fromCache) r.llmLatencyMs.push(res.latencyMs); // cache hits are not Verda latency
       let calls = res.message.tool_calls ?? [];
       if (!calls.length && res.message.content) calls = inlineToolCalls(res.message.content);
       messages.push({ role: "assistant", content: res.message.content ?? "", ...(calls.length ? { tool_calls: calls } : {}) });
