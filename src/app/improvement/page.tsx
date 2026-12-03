@@ -1,169 +1,120 @@
 /**
- * Improvement (owner: SHOW): trend-sources source score per agent version, with 95% error bars from repeated live runs
- * and the held-out score. Reads data/demo/improvement.json (written by `npm run sources -- --phase report`). Every number
- * comes from that file; significance is stated as measured.
+ * Improvement (owner: SHOW): does fixing the agent actually help? One headline computed from the recorded runs (best
+ * version with ≥ 2 runs vs v1, with its test), the source score per version with 95% error bars and held-out diamonds,
+ * and one trend before/after. Every number comes from data/demo/improvement.json and the run files (see ./data.ts).
  */
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
-import { listRuns } from "../sources/load";
+import { loadImprovement, type BeforeAfter, type Headline, type Version } from "./data";
 import css from "./Improvement.module.css";
 
 export const metadata = { title: "Improvement — HINDSIGHT" };
 export const dynamic = "force-dynamic";
 
-interface Point {
-  version: string;
-  label: string;
-  devMean: number | null;
-  devCiLow: number | null;
-  devCiHigh: number | null;
-  devScores: number[];
-  hoMean: number | null;
-  hoCiLow: number | null;
-  hoCiHigh: number | null;
-  hoScores: number[];
-  devRunId: string | null;
-  hoRunId: string | null;
-  n: number;
-  hoN: number;
-}
-interface Sig {
-  compared?: string;
-  deltaMean?: number;
-  p?: number;
-  pName: string;
-  significantAt05?: boolean;
-  trendsBetter?: number;
-  trendsWorse?: number;
-}
-
-const num = (x: unknown): number | null => (typeof x === "number" && Number.isFinite(x) ? x : null);
-const nums = (x: unknown): number[] => (Array.isArray(x) ? x.filter((v): v is number => typeof v === "number" && Number.isFinite(v)) : []);
-type Obj = Record<string, unknown>;
-const obj = (x: unknown): Obj => (x && typeof x === "object" ? (x as Obj) : {});
-
-function load(): { points: Point[]; dev: Sig | null; heldout: Sig | null; generatedAt: string | null } | null {
-  const file = join(process.cwd(), "data/demo/improvement.json");
-  if (!existsSync(file)) return null;
-  let raw: Obj;
-  try {
-    raw = obj(JSON.parse(readFileSync(file, "utf8")));
-  } catch {
-    return null;
-  }
-  const rows = Array.isArray(raw.rows) ? raw.rows.map(obj) : [];
-  const series = Array.isArray(raw.series) ? raw.series.map(obj) : [];
-  const known = new Set(listRuns().map((r) => r.runId));
-  const points: Point[] = series.map((s) => {
-    const vn = Number(String(s.version ?? "").replace(/^v/, ""));
-    const row = rows.find((r) => r.version === vn) ?? {};
-    const dev = obj(row.dev);
-    const ho = obj(row.heldout);
-    const devRuns = Array.isArray(dev.runs) ? dev.runs.map(obj) : [];
-    const hoRuns = Array.isArray(ho.runs) ? ho.runs.map(obj) : [];
-    const devRun = (devRuns.find((r) => r.lineage === "sources") ?? devRuns[0])?.runId;
-    const hoRun = typeof ho.runId === "string" ? ho.runId : hoRuns[0]?.runId;
-    const hoScoreOld = num(s.heldoutScore);
-    return {
-      version: String(s.version ?? `v${vn}`),
-      label: String(s.label ?? row.change ?? ""),
-      devMean: num(s.devMean),
-      devCiLow: num(s.devCiLow),
-      devCiHigh: num(s.devCiHigh),
-      devScores: nums(s.devScores),
-      hoMean: num(s.heldoutMean) ?? hoScoreOld,
-      hoCiLow: num(s.heldoutCiLow),
-      hoCiHigh: num(s.heldoutCiHigh),
-      hoScores: nums(s.heldoutScores),
-      devRunId: typeof devRun === "string" && known.has(devRun) ? devRun : null,
-      hoRunId: typeof hoRun === "string" && known.has(hoRun) ? hoRun : null,
-      n: num(dev.n) ?? nums(s.devScores).length,
-      hoN: num(ho.n) ?? (hoScoreOld != null ? 1 : nums(s.heldoutScores).length),
-    };
-  });
-  const sig = obj(raw.significance);
-  const d = obj(sig.dev);
-  const h = obj(sig.heldout);
-  const toSig = (o: Obj, pKey: string, pName: string): Sig | null =>
-    Object.keys(o).length
-      ? { compared: typeof o.compared === "string" ? o.compared : undefined, deltaMean: num(o.deltaMean) ?? undefined, p: num(o[pKey]) ?? undefined, pName, significantAt05: typeof o.significantAt05 === "boolean" ? o.significantAt05 : undefined, trendsBetter: num(o.trendsBetter) ?? undefined, trendsWorse: num(o.trendsWorse) ?? undefined }
-      : null;
-  return {
-    points,
-    dev: toSig(d, "pExactPermutation", "exact permutation test"),
-    heldout: toSig(h, "pPairedSignFlip", "paired sign-flip test"),
-    generatedAt: typeof raw.generatedAt === "string" ? raw.generatedAt : null,
-  };
-}
-
-const signed = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)} pts`;
-const pStr = (p: number) => (p < 0.01 ? "p < 0.01" : `p = ${p.toFixed(2)}`);
-
-function sigSentence(s: Sig, where: string): string {
-  const parts = [`${s.compared ?? where}: ${s.deltaMean != null ? signed(s.deltaMean) : "no difference measured"}`];
-  if (s.trendsBetter != null && s.trendsWorse != null) parts.push(`better on ${s.trendsBetter} trends, worse on ${s.trendsWorse}`);
-  if (s.p != null) parts.push(`${pStr(s.p)} (${s.pName})`);
-  const verdict = s.significantAt05 == null ? "" : s.significantAt05 ? " Significant at 5%." : " Not significant at 5%.";
-  return `${parts.join(", ")}.${verdict}`;
-}
+const f1 = (x: number) => x.toFixed(1);
+const signed = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}`;
+const pStr = (p: number) => (p < 0.001 ? "p < 0.001" : `p = ${p < 0.1 ? p.toFixed(3) : p.toFixed(2)}`);
+const ciStr = (s: { mean: number; ci: number | null }) => (s.ci != null ? `95% CI ${f1(s.mean - s.ci)}–${f1(s.mean + s.ci)}` : "no CI yet");
+const runs = (n: number) => `${n} run${n === 1 ? "" : "s"}`;
 
 export default function ImprovementPage() {
-  const data = load();
-  if (!data || !data.points.length) {
+  const data = loadImprovement();
+  if (!data || !data.versions.length) {
     return (
       <main className="shell">
-        <EmptyState title="The improvement runs are in progress" description="Each agent version is run several times on the design trends, then once on held-out trends. The chart appears as soon as the first report is recorded." headingLevel={1} />
+        <EmptyState title="The improvement runs are in progress" description="Each agent version is run several times on the same trends, then on trends never used to design it. The results appear as soon as the first report is recorded." headingLevel={1} />
       </main>
     );
   }
+  const { versions, headline, single, beforeAfter } = data;
+  const hoTrends = versions.find((v) => v.ho?.trends != null)?.ho?.trends ?? null;
   return (
     <main className="shell">
       <header className={css.head}>
         <Text type="supporting" color="secondary">
-          Trend sources · improvement loop
+          Improvement loop · trend sources
         </Text>
-        <Heading level={1}>Source score per version</Heading>
-        <Text color="secondary">
-          Each dot is the mean of repeated live runs on the design trends, with its 95% confidence interval; faint dots are the single runs. The lime diamond is the score on held-out trends, never used to design a change.
-        </Text>
+        {headline ? <Hero h={headline} /> : <Heading level={1}>Source score per agent version</Heading>}
+        {single ? (
+          <Text color="secondary">
+            <span className={css.num}>
+              v{single.v}: {f1(single.dev.mean)}, 1 run so far
+            </span>{" "}
+            — reruns pending before it can be compared.
+          </Text>
+        ) : null}
       </header>
+
       <section className={`aura ${css.stage}`}>
         <div className={`glass ${css.panel}`}>
-          <Chart points={data.points} />
+          <div className={css.legend}>
+            <span>
+              <i className={css.kMean} /> mean of the live runs
+            </span>
+            <span>
+              <i className={css.kBar} /> 95% confidence interval
+            </span>
+            <span>
+              <i className={css.kRun} /> single run
+            </span>
+            {hoTrends != null ? (
+              <span>
+                <i className={css.kHo} /> judged on {hoTrends} trends never used to design the fixes
+              </span>
+            ) : null}
+            <span className={css.legendNote}>Source score, 0–100{data.designTrends ? `, same ${data.designTrends} trends for every version` : ""}</span>
+          </div>
+          <Chart versions={versions} highlight={headline?.best ?? null} />
         </div>
       </section>
-      <div className={css.sig}>
-        {data.heldout ? <Text weight="semibold">{sigSentence(data.heldout, "Held-out trends")}</Text> : null}
-        {data.dev ? <Text>{sigSentence(data.dev, "Design trends")}</Text> : null}
-        {!data.dev && !data.heldout ? (
-          <Text color="secondary">{data.points.length < 2 ? `Only ${data.points[0]!.version} is recorded so far: no comparison yet.` : "No significance test in the report yet."}</Text>
-        ) : null}
-      </div>
+
+      {beforeAfter ? <Before ba={beforeAfter} /> : null}
     </main>
   );
 }
 
-function Chart({ points }: { points: Point[] }) {
+function Hero({ h }: { h: Headline }) {
+  const where = h.split === "heldout" ? `on ${h.trends ?? "the"} trends never used to design the fixes` : `on the same ${h.trends ?? ""} trends`.replace("  ", " ");
+  const sig = h.p < 0.05;
+  return (
+    <>
+      <h1 className={css.hero}>
+        <span className={css.heroNum}>{signed(h.delta)} points</span> {where}
+      </h1>
+      <p className={css.heroSub}>
+        <b>
+          v{h.best} {f1(h.bestStats.mean)}
+        </b>{" "}
+        ({ciStr(h.bestStats)}, {runs(h.bestStats.n)}) vs{" "}
+        <b>
+          v{h.base} {f1(h.baseStats.mean)}
+        </b>{" "}
+        ({ciStr(h.baseStats)}, {runs(h.baseStats.n)}) · {pStr(h.p)}, {h.test} ·{" "}
+        <span className={sig ? css.sigYes : css.sigNo}>{sig ? "significant at 5%" : "not significant at 5%"}</span>
+      </p>
+    </>
+  );
+}
+
+function Chart({ versions, highlight }: { versions: Version[]; highlight: number | null }) {
   const W = 1000;
-  const H = 440;
-  const L = 56;
+  const H = 420;
+  const L = 48;
   const R = 16;
-  const T = 20;
-  const B = 112;
-  const vals = points.flatMap((p) => [p.devMean, p.devCiLow, p.devCiHigh, p.hoMean, p.hoCiLow, p.hoCiHigh, ...p.devScores, ...p.hoScores]).filter((v): v is number => v != null);
+  const T = 24;
+  const B = 92;
+  const vals = versions.flatMap((v) => [v.dev.mean, ...v.dev.runs.map((r) => r.score), ...(v.dev.ci != null ? [v.dev.mean - v.dev.ci, v.dev.mean + v.dev.ci] : []), ...(v.ho ? [v.ho.mean, ...v.ho.runs.map((r) => r.score), ...(v.ho.ci != null ? [v.ho.mean - v.ho.ci, v.ho.mean + v.ho.ci] : [])] : [])]);
   const lo = Math.max(0, Math.floor((Math.min(...vals) - 4) / 5) * 5);
   const hi = Math.min(100, Math.ceil((Math.max(...vals) + 4) / 5) * 5);
   const span = Math.max(5, hi - lo);
   const step = span > 40 ? 10 : 5;
   const y = (v: number) => T + (1 - (v - lo) / span) * (H - T - B);
-  const slot = (W - L - R) / points.length;
+  const slot = (W - L - R) / versions.length;
   const cx = (i: number) => L + slot * (i + 0.5);
   const ticks: number[] = [];
   for (let v = lo; v <= hi + 1e-9; v += step) ticks.push(v);
-  const wrap = (s: string, max = Math.max(14, Math.floor(slot / 7.2))) => {
+  const wrap = (s: string, max = Math.max(14, Math.floor(slot / 7.6))) => {
     const lines: string[] = [];
     for (const w of s.split(/\s+/)) {
       const cur = lines.at(-1);
@@ -172,10 +123,17 @@ function Chart({ points }: { points: Point[] }) {
     }
     return lines.slice(0, 3);
   };
-  const jitter = (k: number, n: number) => (n <= 1 ? 0 : (k / (n - 1) - 0.5) * 16);
+  const jitter = (k: number, n: number) => (n <= 1 ? 0 : (k / (n - 1) - 0.5) * 14);
+  const errBar = (x: number, m: number, c: number) => (
+    <g className={css.bar}>
+      <line x1={x} x2={x} y1={y(m - c)} y2={y(m + c)} />
+      <line x1={x - 7} x2={x + 7} y1={y(m - c)} y2={y(m - c)} />
+      <line x1={x - 7} x2={x + 7} y1={y(m + c)} y2={y(m + c)} />
+    </g>
+  );
   return (
     <div className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={points.map((p) => `${p.version}: design mean ${p.devMean ?? "n/a"}${p.devCiLow != null ? ` (95% CI ${p.devCiLow} to ${p.devCiHigh})` : ""}${p.hoMean != null ? `, held-out ${p.hoMean}` : ""}`).join("; ")}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={versions.map((v) => `v${v.v}: mean ${f1(v.dev.mean)} over ${runs(v.dev.n)}${v.dev.ci != null ? ` (${ciStr(v.dev)})` : ""}${v.ho ? `, held-out ${f1(v.ho.mean)}` : ""}`).join("; ")}>
         {ticks.map((v) => (
           <g key={v}>
             <line className="grid-line" x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
@@ -184,70 +142,134 @@ function Chart({ points }: { points: Point[] }) {
             </text>
           </g>
         ))}
-        {points.map((p, i) => {
-          const xd = cx(i) - (p.hoMean != null ? 18 : 0);
-          const xh = cx(i) + 18;
+        {versions.map((v, i) => {
+          const hot = v.v === highlight;
+          const xd = cx(i) - (v.ho ? 20 : 0);
+          const xh = cx(i) + 26;
           return (
-            <g key={p.version}>
-              {p.devScores.map((v, k) => (
-                <circle key={k} className={css.run} cx={xd + jitter(k, p.devScores.length) - 22} cy={y(v)} r={4} />
+            <g key={v.v}>
+              {hot ? <rect className={css.hotCol} x={cx(i) - slot / 2 + 6} y={T - 14} width={slot - 12} height={H - T - B + 28} rx={14} /> : null}
+              {v.dev.runs.map((r, k) => (
+                <circle key={r.runId} className={css.run} cx={xd - 20 + jitter(k, v.dev.runs.length)} cy={y(r.score)} r={4} />
               ))}
-              {p.devCiLow != null && p.devCiHigh != null ? (
-                <g className={css.bar}>
-                  <line x1={xd} x2={xd} y1={y(p.devCiLow)} y2={y(p.devCiHigh)} />
-                  <line x1={xd - 8} x2={xd + 8} y1={y(p.devCiLow)} y2={y(p.devCiLow)} />
-                  <line x1={xd - 8} x2={xd + 8} y1={y(p.devCiHigh)} y2={y(p.devCiHigh)} />
-                </g>
-              ) : null}
-              {p.devMean != null ? (
+              {v.dev.ci != null ? errBar(xd, v.dev.mean, v.dev.ci) : null}
+              <circle className={hot ? css.meanHot : css.mean} cx={xd} cy={y(v.dev.mean)} r={hot ? 9 : 7} />
+              <text className={hot ? css.valHot : css.val} x={xd + 14} y={y(v.dev.mean) + 5}>
+                {f1(v.dev.mean)}
+              </text>
+              {v.ho ? (
                 <>
-                  <circle className={css.mean} cx={xd} cy={y(p.devMean)} r={7} />
-                  <text className={css.val} x={xd + 14} y={y(p.devMean) + 5}>
-                    {p.devMean.toFixed(1)}
+                  {v.ho.ci != null ? errBar(xh, v.ho.mean, v.ho.ci) : null}
+                  <rect className={css.ho} x={xh - 7} y={y(v.ho.mean) - 7} width={14} height={14} transform={`rotate(45 ${xh} ${y(v.ho.mean)})`} />
+                  <text className={css.val} x={xh + 13} y={y(v.ho.mean) + 5}>
+                    {f1(v.ho.mean)}
                   </text>
                 </>
               ) : null}
-              {p.hoMean != null ? (
-                <>
-                  {p.hoScores.length > 1 ? p.hoScores.map((v, k) => <circle key={`h${k}`} className={css.run} cx={xh + 22 + jitter(k, p.hoScores.length)} cy={y(v)} r={4} />) : null}
-                  {p.hoCiLow != null && p.hoCiHigh != null ? (
-                    <g className={css.bar}>
-                      <line x1={xh} x2={xh} y1={y(p.hoCiLow)} y2={y(p.hoCiHigh)} />
-                      <line x1={xh - 8} x2={xh + 8} y1={y(p.hoCiLow)} y2={y(p.hoCiLow)} />
-                      <line x1={xh - 8} x2={xh + 8} y1={y(p.hoCiHigh)} y2={y(p.hoCiHigh)} />
-                    </g>
-                  ) : null}
-                  <rect className={css.ho} x={xh - 7} y={y(p.hoMean) - 7} width={14} height={14} transform={`rotate(45 ${xh} ${y(p.hoMean)})`} />
-                  <text className={css.val} x={xh + (p.hoScores.length > 1 ? 40 : 14)} y={y(p.hoMean) + 5}>
-                    {p.hoMean.toFixed(1)}
-                  </text>
-                </>
-              ) : null}
-              <text className={css.version} x={cx(i)} y={H - B + 30} textAnchor="middle">
-                {p.version}
+              <text className={hot ? css.versionHot : css.version} x={cx(i)} y={H - B + 30} textAnchor="middle">
+                v{v.v}
               </text>
               <text className={css.change} x={cx(i)} y={H - B + 50} textAnchor="middle">
-                {wrap(p.label).map((line, k) => (
+                {wrap(v.plain).map((line, k) => (
                   <tspan key={k} x={cx(i)} dy={k ? 16 : 0}>
                     {line}
                   </tspan>
                 ))}
               </text>
-              <text className={css.meta} x={cx(i)} y={H - 8} textAnchor="middle">
-                {`${p.n} design run${p.n === 1 ? "" : "s"}${p.hoN ? ` · ${p.hoN} held-out` : ""}`}
+              <text className={css.meta} x={cx(i)} y={H - 4} textAnchor="middle">
+                {`${runs(v.dev.n)}${v.ho ? ` · ${runs(v.ho.n)} held-out` : ""}${v.dev.invented != null ? ` · ${v.dev.invented} invented link${v.dev.invented === 1 ? "" : "s"}` : ""}`}
               </text>
             </g>
           );
         })}
       </svg>
-      <div className={css.links}>
-        {points.map((p) => (
-          <span key={p.version} className={css.linkCell}>
-            {p.devRunId ? <a href={`/sources/${p.devRunId}`}>Design run</a> : null}
-            {p.hoRunId ? <a href={`/sources/${p.hoRunId}`}>Held-out run</a> : null}
-          </span>
-        ))}
-      </div>
     </div>
+  );
+}
+
+function Before({ ba }: { ba: BeforeAfter }) {
+  const W = 1000;
+  const L = 110;
+  const R = 70;
+  const row = 64;
+  const T = 34;
+  const H = T + row * 2 + 34;
+  const t = (s: string) => Date.parse(`${s}T00:00:00Z`);
+  const dates = [...ba.base.places.map((p) => p.date), ba.d, ba.m];
+  const t0 = Math.min(...dates.map(t));
+  const t1 = t(ba.m);
+  const x = (s: string) => L + ((t(s) - t0) / Math.max(1, t1 - t0)) * (W - L - R);
+  const fmt = (s: string) => new Date(t(s)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const lane = (places: BeforeAfter["base"]["places"], cy: number) => {
+    // simple stacking: dots closer than 11 px move up/down a step
+    const out: { px: number; py: number; found: boolean; url: string }[] = [];
+    const sorted = [...places].sort((a, b) => Number(a.found) - Number(b.found) || a.date.localeCompare(b.date));
+    for (const p of sorted) {
+      const px = x(p.date);
+      let k = 0;
+      while (out.some((o) => Math.abs(o.px - px) < 11 && o.py === cy + [0, -11, 11, -22, 22][k]!) && k < 4) k++;
+      out.push({ px, py: cy + [0, -11, 11, -22, 22][k]!, found: p.found, url: p.url });
+    }
+    return out.map((o, i) => (
+      <circle key={i} className={o.found ? css.found : css.missed} cx={o.px} cy={o.py} r={o.found ? 6 : 4.5}>
+        <title>{`${o.url} — ${o.found ? "found" : "missed"}`}</title>
+      </circle>
+    ));
+  };
+  const rows = [ba.base, ba.best];
+  return (
+    <section className={css.before}>
+      <Heading level={2}>One trend, before and after</Heading>
+      <p className={css.baLine}>
+        <b>{ba.trend}</b> — v{ba.base.v} found <span className={css.num}>{ba.base.found}</span> of {ba.total} early places, v{ba.best.v} found{" "}
+        <span className={css.num}>{ba.best.found}</span>.
+      </p>
+      <div className={css.baPanel}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${ba.trend}: v${ba.base.v} found ${ba.base.found} of ${ba.total} early places, v${ba.best.v} found ${ba.best.found}`}>
+          <line className={css.dLine} x1={x(ba.d)} x2={x(ba.d)} y1={T - 12} y2={T + row * 2} />
+          <text className={css.axisLbl} x={x(ba.d) - 6} y={T - 18} textAnchor="end">
+            asked {fmt(ba.d)}
+          </text>
+          <line className={css.mLine} x1={x(ba.m)} x2={x(ba.m)} y1={T - 12} y2={T + row * 2} />
+          <text className={css.axisLbl} x={x(ba.m) + 6} y={T - 18} textAnchor="start">
+            mainstream
+          </text>
+          {rows.map((r, i) => {
+            const cy = T + row * i + row / 2;
+            return (
+              <g key={r.v}>
+                <line className="grid-line" x1={L} x2={x(ba.m)} y1={cy} y2={cy} />
+                <text className={css.laneLbl} x={L - 16} y={cy + 6} textAnchor="end">
+                  v{r.v}
+                </text>
+                <text className={css.laneCount} x={W - R + 16} y={cy + 6}>
+                  {r.found}/{ba.total}
+                </text>
+                {lane(r.places, cy)}
+              </g>
+            );
+          })}
+          <text className={css.axisLbl} x={L} y={H - 6}>
+            {fmt(ba.base.places.map((p) => p.date).sort()[0] ?? ba.d)}
+          </text>
+          <text className={css.axisLbl} x={x(ba.m)} y={H - 6} textAnchor="end">
+            {fmt(ba.m)}
+          </text>
+        </svg>
+        <div className={css.baKey}>
+          <span>
+            <i className={css.kFound} /> early place the agent opened or cited
+          </span>
+          <span>
+            <i className={css.kMissed} /> missed
+          </span>
+          <span>Each dot is a page that existed before the question was asked, placed at its capture date.</span>
+          <span className={css.baLinks}>
+            <a href={`/sources/${ba.base.runId}`}>v{ba.base.v} run</a>
+            <a href={`/sources/${ba.best.runId}`}>v{ba.best.v} run</a>
+          </span>
+        </div>
+      </div>
+    </section>
   );
 }

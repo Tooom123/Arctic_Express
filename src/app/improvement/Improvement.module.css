@@ -1,10 +1,60 @@
-/* Improvement chart (owner: SHOW). */
+/* Improvement page (owner: SHOW). */
 .head {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-width: 720px;
-  margin-bottom: 28px;
+  gap: 12px;
+  max-width: 980px;
+  margin-bottom: 32px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.hero {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.heroNum {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: linear-gradient(transparent 62%, var(--lime-2) 62%, var(--lime-2) 92%, transparent 92%);
+}
+
+[data-theme="dark"] .heroNum {
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--lime-3) 45%, transparent) 62%, color-mix(in srgb, var(--lime-3) 45%, transparent) 92%, transparent 92%);
+}
+
+.heroSub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.heroSub b {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.sigYes,
+.sigNo {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.sigYes {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--lime-2);
+  color: #111;
 }
 
 .stage {
@@ -12,7 +62,69 @@
 }
 
 .panel {
-  padding: 24px 24px 16px;
+  padding: 20px 24px 12px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.legend span,
+.baKey span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legendNote {
+  margin-left: auto;
+}
+
+.kMean,
+.kRun,
+.kBar,
+.kHo,
+.kFound,
+.kMissed {
+  display: inline-block;
+  flex: none;
+}
+
+.kMean {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+}
+
+.kRun {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+  opacity: 0.25;
+}
+
+.kBar {
+  width: 10px;
+  height: 14px;
+  border-top: 2px solid var(--color-text-primary);
+  border-bottom: 2px solid var(--color-text-primary);
+  background: linear-gradient(var(--color-text-primary), var(--color-text-primary)) center / 2px 100% no-repeat;
+}
+
+.kHo {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: var(--lime-3);
+  border: 1.5px solid var(--color-text-primary);
 }
 
 .tick {
@@ -21,9 +133,19 @@
   font-variant-numeric: tabular-nums;
 }
 
+.hotCol {
+  fill: var(--lime-1);
+  opacity: 0.55;
+}
+
+[data-theme="dark"] .hotCol {
+  fill: var(--lime-3);
+  opacity: 0.12;
+}
+
 .run {
   fill: var(--color-text-primary);
-  opacity: 0.22;
+  opacity: 0.25;
 }
 
 .bar line {
@@ -35,23 +157,41 @@
   fill: var(--color-text-primary);
 }
 
+.meanHot {
+  fill: var(--color-text-primary);
+  stroke: var(--lime-3);
+  stroke-width: 4;
+  paint-order: stroke;
+}
+
 .ho {
   fill: var(--lime-3);
   stroke: var(--color-text-primary);
   stroke-width: 1.5;
 }
 
-.val {
+.val,
+.valHot {
   font-size: 14px;
   font-weight: 600;
   fill: var(--color-text-primary);
   font-variant-numeric: tabular-nums;
 }
 
-.version {
+.valHot {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.version,
+.versionHot {
   font-size: 18px;
   font-weight: 700;
   fill: var(--color-text-primary);
+}
+
+.versionHot {
+  font-size: 20px;
 }
 
 .change {
@@ -65,30 +205,102 @@
   font-variant-numeric: tabular-nums;
 }
 
-.links {
+/* ---------- before / after ---------- */
+.before {
+  margin-top: 48px;
   display: flex;
-  padding-left: 5.6%;
-  padding-right: 1.6%;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.linkCell {
-  flex: 1;
+.baLine {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.baPanel {
+  margin-top: 8px;
+  padding: 20px 24px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-background-body);
+}
+
+.dLine {
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.mLine {
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+}
+
+.axisLbl {
+  font-size: 12px;
+  fill: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.laneLbl {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--color-text-primary);
+}
+
+.laneCount {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.found {
+  fill: var(--lime-3);
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+}
+
+.missed {
+  fill: var(--color-text-secondary);
+  opacity: 0.35;
+}
+
+.baKey {
   display: flex;
-  justify-content: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 8px 22px;
   font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-top: 6px;
 }
 
-.linkCell a {
+.kFound {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lime-3);
+  border: 2px solid var(--color-text-primary);
+}
+
+.kMissed {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-text-secondary);
+  opacity: 0.35;
+}
+
+.baLinks {
+  margin-left: auto;
+  gap: 14px !important;
+}
+
+.baLinks a {
   color: var(--color-text-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.sig {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 24px;
-  max-width: 880px;
 }
