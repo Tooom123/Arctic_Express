@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HINDSIGHT architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0B0B0B;--card:#151515;--line:#2E2E2E;--fg:#F5F5F5;--muted:#9C9C9C;--lime:#C6F432}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
+  .slide{width:1920px;height:1080px;padding:56px 80px 44px;display:flex;flex-direction:column;
+    background:radial-gradient(1100px 560px at 88% 112%,rgba(198,244,50,.16),transparent 60%),
+               radial-gradient(800px 420px at 8% -10%,rgba(198,244,50,.07),transparent 60%),var(--bg)}
+  .eyebrow{font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-weight:600}
+  h1{font-size:58px;line-height:1.05;margin:10px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .sub{font-size:24px;color:var(--muted);margin:0 0 26px}
+  .grid{flex:1;display:grid;grid-template-columns:370px 1fr 470px;column-gap:0;position:relative}
+  .colhead{font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+  /* left */
+  .left{display:flex;flex-direction:column;padding-right:44px}
+  .who{background:var(--fg);color:#0B0B0B;border-radius:18px;padding:20px 22px;margin-bottom:16px}
+  .who b{display:block;font-size:24px}.who span{font-size:17px;color:#444}
+  .loopnote{align-self:flex-end;text-align:right;font-size:19px;color:var(--lime);margin-bottom:58px;line-height:1.35}.loopnote b{font-size:21px}
+  .arrowR{align-self:flex-end;color:var(--lime);font-size:44px;line-height:1;margin-top:-4px}
+  /* center */
+  .center{position:relative;padding:0 0 0 0;border-left:1px dashed var(--line);border-right:1px dashed var(--line)}
+  .core-title{position:absolute;top:-2px;left:28px;font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg);font-weight:700}
+  .steps{display:flex;flex-direction:column;gap:12px;padding:0;margin:36px 28px 0 28px;position:relative}
+  .step{display:grid;grid-template-columns:54px 1fr;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:14px 20px;position:relative}
+  .n{width:40px;height:40px;border-radius:50%;background:var(--lime);color:#0B0B0B;font-family:"Geist Mono",monospace;
+    font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .step b{font-size:25px}.step span{display:block;font-size:18px;color:var(--muted);margin-top:2px}
+  .step::after{content:"";position:absolute;right:-29px;top:50%;width:28px;border-top:2px solid var(--lime)}
+  .step.noright::after{display:none}
+  .loop{position:absolute;left:-22px;top:38px;bottom:38px;width:18px;border:2px solid var(--lime);border-right:none;border-radius:14px 0 0 14px;opacity:.9}
+  .loop-label{position:absolute;left:-250px;bottom:20px;width:230px;text-align:right;font-size:17px;color:var(--lime);font-weight:600}
+  /* right */
+  .right{display:flex;flex-direction:column;gap:12px;padding:36px 0 0 0}
+  .sp{border-radius:16px;padding:14px 20px;background:var(--lime);color:#0B0B0B;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+  .sp b{font-size:24px}.sp span{font-size:17px;color:#1d2a00}
+  .sp.data{background:transparent;border:2px solid var(--lime);color:var(--lime)}
+  .sp.data span{color:#cfe98a}
+  .foot{display:flex;gap:22px;align-items:center;font-size:20px;color:var(--muted);margin-top:22px}
+  .chip{border:2px solid var(--lime);color:var(--lime);border-radius:999px;padding:7px 18px;font-weight:600}
+  .grow{flex:1}
+</style></head>
+<body><div class="slide">
+  <div class="eyebrow">Architecture</div>
+  <h1>One loop. Four sponsor stacks. End to end.</h1>
+  <p class="sub">An AI agent pays, rewinds the web, gets caught if it cheats, and comes back better — automatically.</p>
+
+  <div class="grid">
+    <div class="left">
+      <div class="colhead">Who calls it</div>
+      <div class="who"><b>🤖 Customer AI agent</b><span>REST API · MCP server</span></div>
+      <div class="who"><b>👤 Fund / VC analyst</b><span>web app</span></div>
+      <div class="arrowR">→</div>
+      <div style="flex:1"></div>
+      <div class="loopnote">↺ <b>Autopilot</b><br/>applies the fix and pays<br/>for the next run itself</div>
+    </div>
+
+    <div class="center">
+      <div class="core-title">HINDSIGHT — backtesting for AI agents</div>
+      <div class="steps">
+        <div class="loop"></div>
+        <div class="step"><div class="n">1</div><div><b>Pay per run</b><span>HTTP 402 → checkout → credits, reserved then settled</span></div></div>
+        <div class="step"><div class="n">2</div><div><b>Isolate</b><span>one VM per run, internet locked to our API</span></div></div>
+        <div class="step"><div class="n">3</div><div><b>Rewind the web to day D</b><span>search · fetch · now — only pages that existed then</span></div></div>
+        <div class="step"><div class="n">4</div><div><b>Think</b><span>the agent reasons and decides where to look</span></div></div>
+        <div class="step"><div class="n">5</div><div><b>Catch the future</b><span>every source checked against its capture date</span></div></div>
+        <div class="step"><div class="n">6</div><div><b>Score · diagnose · fix</b><span>found where trends started? signed report + 3 fixes</span></div></div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="sp"><b>CREEM</b><span>checkouts · credit wallets · signed webhooks</span></div>
+      <div class="sp"><b>boat</b><span>isolated VMs · forks · egress allow-list</span></div>
+      <div class="sp"><b>Keenable Time Machine</b><span>the web as it was · as_of D</span></div>
+      <div class="sp"><b>Verda Inference</b><span>DeepSeek · GLM · Kimi — agents and judges</span></div>
+      <div class="sp"><b>Keenable archive</b><span>first-capture dates · first-seen names</span></div>
+      <div class="sp data"><b>Ground truth</b><span>317 trends · 6,600+ dated early pages</span></div>
+    </div>
+  </div>
+
+  <div class="foot"><span class="chip">Keenable</span><span class="chip">CREEM</span><span class="chip">Verda</span><span class="chip">boat</span><span class="grow"></span><span>REST · MCP · HTTP 402 · signed reports · replayable runs</span></div>
+</div></body></html>

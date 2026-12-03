@@ -1,0 +1,56 @@
+flowchart LR
+  subgraph CUST["Customers"]
+    direction TB
+    H["👤 Fund / VC analyst<br/><small>web app</small>"]
+    A["🤖 Customer AI agent<br/><small>REST API · MCP</small>"]
+  end
+
+  subgraph HS["HINDSIGHT — backtesting for AI agents"]
+    direction TB
+    GW["API + MCP gateway<br/><small>402 Payment Required · idempotency</small>"]
+    OR["Orchestrator<br/><small>simulated clock · day D</small>"]
+    SB["Time-locked sandbox<br/><small>search · fetch · now · submit</small>"]
+    CK["Proof + first-seen checker<br/><small>catches the future</small>"]
+    SC["Score · diagnosis · 3 fixes<br/><small>signed report</small>"]
+    AP["Autopilot<br/><small>agent pays to improve itself</small>"]
+    GT[("Ground truth<br/><small>317 trends · 6,600+ dated early pages</small>")]
+  end
+
+  subgraph SP["Sponsor infrastructure"]
+    direction TB
+    K["Keenable<br/><small>Time Machine · as_of D · capture dates</small>"]
+    V["Verda Inference<br/><small>DeepSeek · GLM · Kimi</small>"]
+    C["CREEM<br/><small>checkout · credit wallets · webhooks</small>"]
+    B["boat<br/><small>isolated VM per run · forks</small>"]
+  end
+
+  H --> GW
+  A -- "1 · start run" --> GW
+  GW -- "2 · 402 → pay" --> C
+  C -- "3 · webhook → credits" --> GW
+  GW --> OR
+  OR -- "4 · one VM per run" --> B
+  OR --> SB
+  SB -- "5 · web as it was on day D" --> K
+  OR -- "6 · agent reasoning" --> V
+  SB --> CK
+  CK -- "first capture date" --> K
+  CK --> SC
+  GT --> SC
+  SC -- "7 · fixes" --> AP
+  AP -- "8 · next paid run" --> GW
+  K -. "archive mining" .-> GT
+  V -. "relevance judge" .-> GT
+
+  classDef sponsor fill:#C6F432,stroke:#0B0B0B,stroke-width:2px,color:#0B0B0B,font-weight:700;
+  classDef core fill:#161616,stroke:#3A3A3A,stroke-width:1.5px,color:#F5F5F5;
+  classDef cust fill:#F5F5F5,stroke:#F5F5F5,color:#0B0B0B,font-weight:600;
+  classDef data fill:#0B0B0B,stroke:#C6F432,stroke-width:2px,color:#C6F432;
+  class K,V,C,B sponsor;
+  class GW,OR,SB,CK,SC,AP core;
+  class H,A cust;
+  class GT data;
+  style CUST fill:transparent,stroke:#3A3A3A,stroke-dasharray:4 4,color:#9A9A9A
+  style HS fill:#0F0F0F,stroke:#3A3A3A,color:#F5F5F5
+  style SP fill:transparent,stroke:#C6F432,stroke-dasharray:4 4,color:#C6F432
+  linkStyle default stroke:#8A8A8A,stroke-width:1.6px,color:#E8E8E8
