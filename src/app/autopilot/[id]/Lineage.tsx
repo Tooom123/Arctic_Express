@@ -35,7 +35,7 @@ export function signed(n: number, digits = 0): string {
 
 type Row = { [K in keyof LineageNode]: LineageNode[K] } & { round: string };
 
-export function Lineage({ rounds }: { rounds: LineageRound[]; queued?: number }) {
+export function Lineage({ rounds, hideProven }: { rounds: LineageRound[]; queued?: number; hideProven?: boolean }) {
   const rows: Row[] = rounds.flatMap((r) => r.nodes.map((n) => ({ ...n, round: r.label })));
   const dim = (n: Row) => (n.state === "kept" ? "primary" : "secondary");
   return (
@@ -77,17 +77,19 @@ export function Lineage({ rounds }: { rounds: LineageRound[]; queued?: number })
             </Text>
           ),
         },
+        ...(hideProven ? [] : [
         {
           key: "provenPct",
           header: "Proven return",
           width: pixel(140),
-          align: "end",
-          renderCell: (n) => (
+          align: "end" as const,
+          renderCell: (n: Row) => (
             <Text color={dim(n)} hasTabularNumbers>
               {typeof n.provenPct === "number" ? signedPct(n.provenPct) : "—"}
             </Text>
           ),
-        },
+        }
+        ]),
         {
           key: "credits",
           header: "Credits",

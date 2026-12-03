@@ -107,6 +107,7 @@ function holdoutOf(r: Report | undefined): HoldoutSide | undefined {
     cheated: r.counters?.cheated,
     equity: r.equity,
     period: r.period,
+    attemptPenalty: (r as { attemptPenalty?: number }).attemptPenalty,
   };
 }
 
@@ -166,7 +167,7 @@ function buildRounds(s: AutopilotSession) {
   return { rounds, queued, best, B };
 }
 
-function SessionView({ s }: { s: AutopilotSession }) {
+function SessionView({ s, ledger }: { s: AutopilotSession; ledger?: Ledger }) {
   const bench = useBenchmarkName(s.benchmarkId);
   const { rounds, B } = buildRounds(s);
   const spentIts = s.iterations.reduce((n, it) => n + it.creditsSpent, 0);
@@ -191,6 +192,7 @@ function SessionView({ s }: { s: AutopilotSession }) {
         </HStack>
 
         <HiddenPeriod
+          sources={/sources|trend/.test(s.benchmarkId)}
           before={holdoutOf(s.baselineHoldout)}
           after={holdoutOf(s.finalHoldout)}
           pendingCopy={
@@ -206,8 +208,16 @@ function SessionView({ s }: { s: AutopilotSession }) {
 
         <VStack gap={3}>
           <Heading level={2}>Versions</Heading>
-          <Lineage rounds={rounds} />
-          {spent > 0 && (
+          <Lineage rounds={rounds} hideProven={/sources|trend/.test(s.benchmarkId)} />
+          {ledger ? (
+            <Text type="supporting" color="secondary" hasTabularNumbers>
+              Credits {int(ledger.peak)} → {int(ledger.end)}
+              {ledger.bought ? ` (bought ${int(ledger.bought)} with CREEM` : " ("}
+              {`${ledger.bought ? ", " : ""}paid ${int(s.iterations.length + ledger.holdouts)} runs)`}
+              {ledger.reports ? ` · ${int(ledger.reports)} signed reports` : ""}
+            </Text>
+          ) : null}
+          {!ledger && spent > 0 && (
             <Text type="supporting" color="secondary" hasTabularNumbers>
               Spent {int(spent)} credits over {int(paidRuns)} paid run{paidRuns === 1 ? "" : "s"}
             </Text>
@@ -331,9 +341,18 @@ function NoSession() {
   );
 }
 
-export function AutopilotView({ id }: { id: string }) {
+/** From the recorded session file (data/demo/autopilot/<id>.json), read server-side by page.tsx. */
+export interface Ledger {
+  peak: number;
+  end: number;
+  bought: number;
+  holdouts: number;
+  reports: number;
+}
+
+export function AutopilotView({ id, ledger }: { id: string; ledger?: Ledger }) {
   const load = useAutopilot(id);
   if (load.state === "loading") return <main className="shell" aria-busy="true" />;
   if (load.state === "none") return <NoSession />;
-  return <SessionView s={load.session} />;
+  return <SessionView s={load.session} ledger={ledger} />;
 }

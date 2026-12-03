@@ -17,6 +17,7 @@ export interface HoldoutSide {
   cheated?: number;
   equity?: EquityPoint[];
   period?: { from: string; to: string };
+  attemptPenalty?: number;
 }
 
 function Big({ label, value, muted, href }: { label: string; value: string; muted?: boolean; href?: string }) {
@@ -45,7 +46,10 @@ export function HiddenPeriod({
   before,
   after,
   pendingCopy,
+  sources,
 }: {
+  /** Trend Sources session: compare source scores (0–100), not the markets "proven return" fields. */
+  sources?: boolean;
   before?: HoldoutSide;
   after?: HoldoutSide;
   devDelta?: { provenPts: number; version: number }; // kept for callers
@@ -74,19 +78,39 @@ export function HiddenPeriod({
           </Text>
         ) : (
           <HStack gap={10} vAlign="end" wrap="wrap">
-            <Big label={`v${before.version} proven`} value={signedPct(before.provenPct, 2)} muted={!!best} href={report(before)} />
-            {best && <Big label={`v${best.version} proven`} value={signedPct(best.provenPct, 2)} href={report(best)} />}
+            {sources ? (
+              <>
+                <Big label={`v${before.version} source score`} value={String(before.score)} muted={!!best} href={report(before)} />
+                {best && <Big label={`v${best.version} source score`} value={String(best.score)} href={report(best)} />}
+              </>
+            ) : (
+              <>
+                <Big label={`v${before.version} proven`} value={signedPct(before.provenPct, 2)} muted={!!best} href={report(before)} />
+                {best && <Big label={`v${best.version} proven`} value={signedPct(best.provenPct, 2)} href={report(best)} />}
+              </>
+            )}
             <VStack gap={1}>
               <Text type="supporting" color="secondary">
                 {best ? "Delta" : same ? "No version beat v1" : "Best version"}
               </Text>
               <Text type="display-3" color={best ? "primary" : "secondary"} hasTabularNumbers>
-                {best ? `${signed(best.provenPct - before.provenPct, 2)} pts` : same ? "v1 kept" : "next"}
+                {best
+                  ? sources
+                    ? `${best.score - before.score > 0 ? "+" : ""}${best.score - before.score} pts`
+                    : `${signed(best.provenPct - before.provenPct, 2)} pts`
+                  : same
+                    ? "v1 kept"
+                    : "next"}
               </Text>
             </VStack>
           </HStack>
         )}
-        {series.length > 1 && <ReturnChart series={series} height={220} />}
+        {sources && before && typeof before.attemptPenalty === "number" && before.attemptPenalty > 0 ? (
+          <Text type="supporting" color="secondary">
+            Source scores on trends hidden during tuning, both after the −{before.attemptPenalty} attempt penalty.
+          </Text>
+        ) : null}
+        {!sources && series.length > 1 && <ReturnChart series={series} height={220} />}
       </div>
     </section>
   );

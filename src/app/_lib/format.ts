@@ -14,7 +14,8 @@ export function smallUsd(n: number): string {
 }
 
 export function pct(n: number, digits = 1, signed = true): string {
-  const s = n.toFixed(digits);
+  // one rounding everywhere for big moves: whole percent with a thousands separator ("+1,469%")
+  const s = Math.abs(n) >= 100 ? Math.round(n).toLocaleString("en-US") : n.toFixed(digits);
   return `${signed && n > 0 ? "+" : ""}${s}%`;
 }
 
