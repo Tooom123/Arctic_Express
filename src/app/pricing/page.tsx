@@ -16,6 +16,7 @@ import { listPublicBenchmarks } from "@/bench/catalog";
 import { estimateCredits } from "@/billing/credits";
 import { PRODUCTS } from "@/billing/products";
 import { config } from "@/lib/config";
+import { FinePrint, PageHeader } from "../_components/PageHeader";
 import { RunPrices, type PriceRow } from "./RunPrices";
 import s from "./pricing.module.css";
 
@@ -106,13 +107,12 @@ curl -X POST ${origin}/api/v1/runs \\
 
   return (
     <main className="shell">
+      <PageHeader
+        page="Pricing"
+        title="Pay per run, in credits"
+        subtitle={`A run reserves its credits up front and gives back what it does not use; new accounts get ${n(config.WELCOME_CREDITS)} credits.`}
+      />
       <VStack gap={10}>
-        <VStack gap={2}>
-          <Heading level={1}>Pricing</Heading>
-          <Text color="secondary">
-            Pay per run in credits. A run is reserved up front; unused credits come back when it ends. New accounts get {n(config.WELCOME_CREDITS)} credits.
-          </Text>
-        </VStack>
 
         <div className={s.plans}>
           {PRODUCTS.filter((p) => p.product.billingType !== "recurring").map((p) => {
@@ -179,14 +179,9 @@ curl -X POST ${origin}/api/v1/runs \\
         <VStack gap={4}>
           <VStack gap={1}>
             <Heading level={2}>What a run costs</Heading>
-            <Text color="secondary">Credits = steps × items × credits per item-step. The same estimate the server reserves.</Text>
+            <Text color="secondary">Credits reserved for one run of each live benchmark.</Text>
           </VStack>
           <RunPrices rows={rows} />
-          {perQuestion !== null && sourcesPerQuestion !== null && (
-            <Text type="supporting" color="secondary">
-              Cost per question measured at about ${perQuestion < 0.015 ? "0.01" : perQuestion.toFixed(2)} (Keenable + Verda); a question is billed {n(sourcesPerQuestion)} credits.
-            </Text>
-          )}
         </VStack>
 
         <VStack gap={6}>
@@ -229,13 +224,21 @@ curl -X POST ${origin}/api/v1/runs \\
           </Text>
         </VStack>
 
-        <HStack hAlign="between" vAlign="center" wrap="wrap" gap={4}>
-          <Text type="supporting" color="secondary">
-            Payments by CREEM, test mode. No real card is charged.
-          </Text>
+        <HStack hAlign="end">
           <Button variant="secondary" label="Buy credits / connect" href="/wallet" />
         </HStack>
       </VStack>
+
+      <FinePrint title="How prices are computed">
+        <p>Credits = steps × items × credits per item-step: the same estimate the server reserves when a run starts. Unused credits come back when the run ends.</p>
+        {perQuestion !== null && sourcesPerQuestion !== null ? (
+          <p>
+            Trend sources: the cost per question is measured at about ${perQuestion < 0.015 ? "0.01" : perQuestion.toFixed(2)} (Keenable search + Verda inference), averaged over the
+            recorded runs; a question is billed {n(sourcesPerQuestion)} credits.
+          </p>
+        ) : null}
+        <p>Payments by CREEM, test mode. No real card is charged.</p>
+      </FinePrint>
     </main>
   );
 }

@@ -31,6 +31,7 @@ import {
   setAgentId,
   setApiKey,
 } from "../_lib/api";
+import { FinePrint, PageHeader } from "../_components/PageHeader";
 import { dateTime, int } from "../_lib/format";
 import { appendTx } from "../_lib/txlog";
 import { PACKS, type Pack } from "./packs";
@@ -148,16 +149,13 @@ export function WalletView() {
 
   return (
     <main className="shell">
-      <VStack gap={8}>
-        <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
-          <VStack gap={1}>
-            <Text type="supporting" color="secondary">
-              CREEM test mode{balance?.accountId ? ` · ${balance.accountId}` : ""}
-            </Text>
-            <Heading level={1}>Wallet</Heading>
-          </VStack>
-          <Button variant="ghost" label="Disconnect" onClick={disconnect} />
-        </HStack>
+      <PageHeader
+        page="Wallet"
+        title="Your credits"
+        subtitle={`Balance, credit packs and every credit movement${balance?.accountId ? ` for ${balance.accountId}` : ""}.`}
+        actions={<Button variant="ghost" label="Disconnect" onClick={disconnect} />}
+      />
+      <VStack gap={10}>
 
         {newKey && <KeyOnce apiKey={newKey} onDone={() => setNewKey(null)} />}
 
@@ -250,6 +248,11 @@ export function WalletView() {
 
         <Advanced />
       </VStack>
+
+      <FinePrint title="How credits work">
+        <p>Payments by CREEM in test mode: no real card is charged. A purchase does not credit the wallet by itself; credits land when CREEM confirms the payment to our server.</p>
+        <p>A run reserves its credits up front and gives back what it does not use when it ends. Spending is capped per day.</p>
+      </FinePrint>
     </main>
   );
 }
@@ -302,14 +305,17 @@ function Connect({
 
   return (
     <main className="shell">
-      <VStack hAlign="center">
+      <PageHeader
+        page="Wallet"
+        title="Connect your wallet"
+        subtitle={
+          <>
+            Paste your <span className="mono">hs_</span> API key, or create a test account; the key stays in this browser.
+          </>
+        }
+      />
+      <VStack>
         <VStack gap={6} maxWidth={420} width="100%">
-          <VStack gap={1}>
-            <Heading level={1}>Connect</Heading>
-            <Text type="supporting" color="secondary">
-              Your <span className="mono">hs_</span> key stays in this browser.
-            </Text>
-          </VStack>
           <form
             onSubmit={(e) => {
               e.preventDefault();
