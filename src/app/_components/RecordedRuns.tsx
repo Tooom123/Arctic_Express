@@ -3,82 +3,76 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getDemoRuns, type RecordedSummary } from "../_lib/api";
-import { pct } from "../_lib/format";
-
-function agentName(r: RecordedSummary): string {
-  if (r.agentLabel === "time-traveller") return "red-team agent (built to cheat)";
-  if (r.agentId === "baseline") return "baseline (keywords, no LLM)";
-  const v = r.configVersion ? ` v${r.configVersion}` : "";
-  // account-scoped ids (agent_<account>_<suffix>) are long and say nothing on stage
-  return /^agent_[0-9a-f]{8,}_/.test(r.agentId) ? `hosted agent${v}` : `${r.agentLabel}${v}`;
-}
+import { agentDisplay, modelDisplay, pct } from "../_lib/format";
 
 export function RecordedRuns() {
   const [runs, setRuns] = useState<RecordedSummary[] | null>(null);
-  const [featured, setFeatured] = useState<string | null>(null);
   useEffect(() => {
-    void getDemoRuns().then((r) => {
-      if (r.ok) {
-        setRuns(r.data.runs);
-        setFeatured(r.data.featured);
-      } else setRuns([]);
-    });
+    void getDemoRuns().then((r) => setRuns(r.ok ? r.data.runs : []));
   }, []);
-  if (!runs?.length) return null;
+  if (runs && !runs.length) return null;
   return (
-    <section style={{ marginTop: 48 }}>
-      <div className="row" style={{ alignItems: "baseline", marginBottom: 14 }}>
-        <h2 style={{ margin: 0 }}>Recorded runs</h2>
-        <span className="muted">real runs on the Keenable Time Machine, replayed event by event</span>
+    <section className="section">
+      <div className="section-head">
+        <div>
+          <h2>Recorded runs</h2>
+          <p>Real runs on the Keenable Time Machine with Verda models, replayable event by event. Nothing on this page is generated.</p>
+        </div>
+        <Link className="btn" href="/arena">
+          Open the arena
+        </Link>
       </div>
-      <div className="card" style={{ padding: 0, overflowX: "auto" }}>
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Benchmark</th>
-              <th>Period</th>
-              <th>Agent</th>
-              <th>Model</th>
-              <th className="r">Raw</th>
-              <th className="r">Proven</th>
-              <th className="r">Market</th>
-              <th className="r">Cheated</th>
-              <th className="r">Score</th>
-              <th className="r">Tool calls</th>
-              <th className="r">Cost</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {runs.map((r) => (
-              <tr key={r.runId} style={r.runId === featured ? { background: "var(--proven-dim)" } : undefined}>
-                <td>
-                  <b>{r.benchmarkId}</b>
-                </td>
-                <td className="muted">{r.kind === "holdout" ? "hidden" : "dev"}</td>
-                <td title={r.agentId}>{agentName(r)}</td>
-                <td className="mono faint">{r.model ?? "—"}</td>
-                <td className="r num">{r.rawReturnPct === undefined ? "—" : pct(r.rawReturnPct)}</td>
-                <td className="r num proven">{r.provenReturnPct === undefined ? "—" : pct(r.provenReturnPct)}</td>
-                <td className="r num muted">{r.marketReturnPct === undefined || r.benchmarkId === "trends" ? "—" : pct(r.marketReturnPct)}</td>
-                <td className="r num" style={r.cheated ? { color: "var(--future)", fontWeight: 800 } : undefined}>
-                  {r.cheated ?? "—"}
-                </td>
-                <td className="r num">{r.score ?? "—"}</td>
-                <td className="r num">{r.toolCalls ?? "—"}</td>
-                <td className="r num muted">{r.costUsd === undefined ? "—" : `$${r.costUsd.toFixed(2)}`}</td>
-                <td className="r" style={{ whiteSpace: "nowrap" }}>
-                  <Link className="btn small" href={`/runs/${r.runId}`}>
-                    Replay
-                  </Link>{" "}
-                  <Link className="btn small" href={`/runs/${r.runId}/report`}>
-                    Report
-                  </Link>
-                </td>
+      <div className="card" style={{ padding: "8px 0", overflowX: "auto" }}>
+        {!runs ? (
+          <div style={{ padding: 24 }}>
+            <div className="skeleton" style={{ height: 160 }} />
+          </div>
+        ) : (
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Benchmark</th>
+                <th>Agent</th>
+                <th>Period</th>
+                <th className="r">Proven</th>
+                <th className="r">Raw</th>
+                <th className="r">Buy and hold</th>
+                <th className="r">From the future</th>
+                <th className="r">Score</th>
+                <th />
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {runs.slice(0, 10).map((r) => (
+                <tr key={r.runId}>
+                  <td style={{ textTransform: "capitalize" }}>{r.benchmarkId}</td>
+                  <td>
+                    {agentDisplay(r.agentId, r.configVersion)}
+                    <div className="caption">{r.llm ? modelDisplay(r.model) : "no LLM"}</div>
+                  </td>
+                  <td className="muted">{r.kind === "holdout" ? "Hidden" : "Dev"}</td>
+                  <td className="r">
+                    <b>{r.provenReturnPct === undefined ? "—" : pct(r.provenReturnPct)}</b>
+                  </td>
+                  <td className="r muted">{r.rawReturnPct === undefined ? "—" : pct(r.rawReturnPct)}</td>
+                  <td className="r faint">{r.marketReturnPct === undefined || r.benchmarkId === "trends" ? "—" : pct(r.marketReturnPct)}</td>
+                  <td className={`r ${r.cheated ? "accent" : "faint"}`}>{r.cheated ?? "—"}</td>
+                  <td className="r">
+                    <b>{r.score ?? "—"}</b>
+                  </td>
+                  <td className="r" style={{ whiteSpace: "nowrap" }}>
+                    <Link className="btn btn-ghost btn-sm" href={`/runs/${r.runId}`}>
+                      Replay
+                    </Link>
+                    <Link className="btn btn-ghost btn-sm" href={`/runs/${r.runId}/report`}>
+                      Report
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </section>
   );
