@@ -1,11 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-
-// isolate persistence before importing the orchestrator
-process.env.HARNESS_RUNS_DIR = mkdtempSync(join(tmpdir(), "hindsight-runs-"));
-
+// persistence is isolated by vitest.config.ts (HARNESS_RUNS_DIR, DATABASE_PATH in a temp dir)
 import type { AgentConfig } from "@/contracts/types";
 import { setTransport, LlmError, type RawCompletion, type Transport } from "@/lib/llm/client";
 import { fakeSandbox, type Sandbox } from "@/agents/demo/sandbox";
