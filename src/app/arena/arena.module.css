@@ -1,0 +1,150 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 8px 20px;
+  align-items: center;
+  padding: 20px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-background, transparent);
+}
+
+.winner {
+  border-color: var(--lime-3);
+  background:
+    radial-gradient(70% 120% at 0% 0%, color-mix(in srgb, var(--lime-1) 85%, transparent) 0%, transparent 70%),
+    var(--color-background, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime-2) 35%, transparent);
+}
+
+:global([data-theme="dark"]) .winner {
+  background:
+    radial-gradient(70% 120% at 0% 0%, color-mix(in srgb, var(--lime-3) 16%, transparent) 0%, transparent 70%),
+    var(--color-background, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime-3) 18%, transparent);
+}
+
+.rank {
+  font-family: var(--font-geist-sans, inherit);
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.45;
+  align-self: start;
+}
+
+.winner .rank {
+  opacity: 1;
+}
+
+.name {
+  font-family: var(--font-geist-sans, inherit);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.desc {
+  font-size: 14px;
+  opacity: 0.65;
+  margin-top: 2px;
+}
+
+.scoreBox {
+  text-align: right;
+}
+
+.score {
+  font-family: var(--font-geist-sans, inherit);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.scoreUnit {
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+.barRow {
+  grid-column: 2 / 4;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.winner .barFill {
+  background: var(--lime-3);
+  opacity: 1;
+}
+
+.foot {
+  grid-column: 2 / 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: 4px;
+}
+
+.fig {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.figValue {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.figLabel {
+  font-size: 12px;
+  opacity: 0.6;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.replay {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .card {
+    grid-template-columns: 32px 1fr;
+  }
+  .scoreBox {
+    grid-column: 2;
+    text-align: left;
+  }
+  .barRow,
+  .foot {
+    grid-column: 1 / 3;
+  }
+}

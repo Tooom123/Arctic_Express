@@ -1,33 +1,20 @@
 "use client";
 /**
  * Trend Sources board (owner: SHOW): each version of the research agent ranked by its mean source score over its
- * recorded runs. Rows come from data/demo/improvement.json and the run files (read on the server, ../sources/load.ts).
+ * recorded runs, as cards. Rows come from data/demo/improvement.json and the run files (read on the server, ./page.tsx).
  */
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { HStack } from "@astryxdesign/core/HStack";
-import { InfoTip } from "@astryxdesign/core/InfoTip";
-import { Table, pixel, proportional } from "@astryxdesign/core/Table";
-import { Text } from "@astryxdesign/core/Text";
-import { Tooltip } from "@astryxdesign/core/Tooltip";
-import { VStack } from "@astryxdesign/core/VStack";
-import { usd } from "../_lib/format";
+import { modelDisplay } from "../_lib/format";
 import type { BoardRow } from "../sources/load";
+import { RankCard, RankList, type Fig } from "./RankCard";
 
-function Head({ label, tip }: { label: string; tip: string }) {
-  return (
-    <HStack gap={1} vAlign="center" hAlign="end">
-      <span>{label}</span>
-      <InfoTip size="xsm" label={`About ${label}`} content={tip} />
-    </HStack>
-  );
-}
+export type SourceCard = BoardRow & { model?: string | null; invented?: number | null; plain?: string | null };
 
 const fmt1 = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
-const dash = <Text color="secondary">—</Text>;
 
-export function TrendSourcesBoard({ rows }: { rows: BoardRow[] }) {
-  const ranked = [...rows].sort((a, b) => b.mean - a.mean).map((r, i) => ({ ...r, rank: i + 1, id: `v${r.version}` }));
+export function TrendSourcesBoard({ rows }: { rows: SourceCard[] }) {
+  const ranked = [...rows].sort((a, b) => b.mean - a.mean);
   if (!ranked.length) {
     return (
       <EmptyState
@@ -38,93 +25,41 @@ export function TrendSourcesBoard({ rows }: { rows: BoardRow[] }) {
     );
   }
   return (
-    <VStack gap={3}>
-      <Table<(typeof ranked)[number]>
-        data={ranked}
-        idKey="id"
-        columns={[
-          {
-            key: "rank",
-            header: "#",
-            width: pixel(48),
-            renderCell: (r) => (
-              <Text color="secondary" hasTabularNumbers>
-                {r.rank}
-              </Text>
-            ),
-          },
-          {
-            key: "version",
-            header: "Version",
-            width: proportional(1),
-            renderCell: (r) => (
-              <VStack gap={0.5}>
-                <Text weight="semibold">v{r.version}</Text>
-                <Text type="supporting" color="secondary">
-                  {r.change}
-                </Text>
-              </VStack>
-            ),
-          },
-          {
-            key: "mean",
-            header: <Head label="Source score" tip="0 to 100: found the right places, early, without inventing any. Mean over the version's runs." />,
-            width: pixel(140),
-            align: "end",
-            renderCell: (r) => (
-              <Tooltip content={`Mean of ${r.n} run${r.n === 1 ? "" : "s"}${r.ci95 != null ? `, ±${fmt1(r.ci95)} (95% interval)` : ""}`} placement="below">
-                <span tabIndex={0}>
-                  <Text weight="semibold" hasTabularNumbers>
-                    {fmt1(r.mean)}
-                  </Text>
-                </span>
-              </Tooltip>
-            ),
-          },
-          {
-            key: "weightedRecall",
-            header: <Head label="Recall" tip="Share of the right places it reached, earliest ones weighted more (cited counts more than opened, opened more than seen)." />,
-            width: pixel(110),
-            align: "end",
-            renderCell: (r) => (r.weightedRecall != null ? <Text hasTabularNumbers>{Math.round(r.weightedRecall * 100)}%</Text> : dash),
-          },
-          {
-            key: "leadDays",
-            header: <Head label="Lead time" tip="Days between the earliest valid source it cited and the day the trend went mainstream. Median per run, averaged over runs." />,
-            width: pixel(130),
-            align: "end",
-            renderCell: (r) => (r.leadDays != null ? <Text hasTabularNumbers>{r.leadDays} days</Text> : dash),
-          },
-          {
-            key: "precision",
-            header: <Head label="Valid sources" tip="Share of the sources it cited that were real and dated before the question." />,
-            width: pixel(140),
-            align: "end",
-            renderCell: (r) => (r.precision != null ? <Text hasTabularNumbers>{Math.round(r.precision * 100)}%</Text> : dash),
-          },
-          {
-            key: "costUsdPerRun",
-            header: <Head label="Cost per run" tip="Model and search spend of one run, in US dollars." />,
-            width: pixel(130),
-            align: "end",
-            renderCell: (r) =>
-              r.costUsdPerRun != null ? (
-                <Text color="secondary" hasTabularNumbers>
-                  {usd(r.costUsdPerRun, 2)}
-                </Text>
-              ) : (
-                dash
-              ),
-          },
-          {
-            key: "runId",
-            header: "",
-            width: pixel(100),
-            align: "end",
-            renderCell: (r) => (r.runId ? <Button size="sm" variant="ghost" label="Replay" href={`/sources/${r.runId}`} /> : null),
-          },
-        ]}
-      />
-    </VStack>
+    <RankList>
+      {ranked.map((r, i) => {
+        const figs: Fig[] = [];
+        if (r.leadDays != null)
+          figs.push({
+            label: "days ahead",
+            value: r.leadDays,
+            tip: "How many days before the trend went mainstream its earliest real source was dated (median per run, averaged over runs).",
+          });
+        if (r.weightedRecall != null)
+          figs.push({
+            label: "early pages found",
+            value: `${Math.round(r.weightedRecall * 100)}%`,
+            tip: "Share of the pages that discussed the trend early that it reached; citing one counts more than opening it, opening more than seeing it.",
+          });
+        if (r.invented != null)
+          figs.push({
+            label: "invented sources",
+            value: fmt1(r.invented),
+            tip: "Cited links the agent never actually saw in its searches or pages, counted over its recorded runs.",
+          });
+        return (
+          <RankCard
+            key={r.version}
+            rank={i + 1}
+            name={`Research agent v${r.version}${r.model ? ` · ${modelDisplay(r.model)}` : ""}`}
+            desc={r.plain ?? r.change}
+            score={r.mean}
+            scoreLabel="source score"
+            scoreTip={`Mean of ${r.n} run${r.n === 1 ? "" : "s"}${r.ci95 != null ? `, ±${fmt1(r.ci95)} (95% interval)` : ""}`}
+            figs={figs}
+            replayHref={r.runId ? `/sources/${r.runId}` : null}
+          />
+        );
+      })}
+    </RankList>
   );
 }

@@ -8,16 +8,13 @@ import { useEffect, useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { HStack } from "@astryxdesign/core/HStack";
-import { InfoTip } from "@astryxdesign/core/InfoTip";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import { Table, pixel, proportional } from "@astryxdesign/core/Table";
-import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { apiFetch } from "../_lib/api";
-import type { BoardRow } from "../sources/load";
 import { FinePrint, PageHeader } from "../_components/PageHeader";
-import { TrendSourcesBoard } from "./TrendSourcesBoard";
+import { TrendSourcesBoard, type SourceCard } from "./TrendSourcesBoard";
+import { RankCard, RankList, type Fig } from "./RankCard";
 import { agentDisplay, int, modelDisplay, pct, usd } from "../_lib/format";
 
 type Row = {
@@ -54,23 +51,13 @@ const BENCHES = [
 ] as const;
 
 const PERIODS = [
-  { id: "dev", label: "Practice period" },
-  { id: "holdout", label: "Unseen period" },
+  { id: "dev", label: "Practice months" },
+  { id: "holdout", label: "Unseen months" },
 ] as const;
-
-/** A column title with a one-line plain explanation on hover. */
-function Head({ label, tip }: { label: string; tip: string }) {
-  return (
-    <HStack gap={1} vAlign="center" hAlign="end">
-      <span>{label}</span>
-      <InfoTip size="xsm" label={`About ${label}`} content={tip} />
-    </HStack>
-  );
-}
 
 type State = { status: "loading" } | { status: "ok"; board: Board } | { status: "error"; reason: string };
 
-export function ArenaView({ sources = [] }: { sources?: BoardRow[] }) {
+export function ArenaView({ sources = [] }: { sources?: SourceCard[] }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -111,8 +98,8 @@ export function ArenaView({ sources = [] }: { sources?: BoardRow[] }) {
           isSources
             ? "Each version of the research agent, ranked by how well it found the places a trend was discussed before it broke."
             : k === "holdout"
-              ? "Unseen period: months never shown to the agent while it was tuned. The honest test."
-              : "Practice period: the months agents are tuned on."
+              ? "Unseen months: never shown to the agent while it was tuned. The honest test."
+              : "Practice months: the months agents are tuned on."
         }
         actions={
           <HStack gap={3} wrap="wrap">
@@ -152,123 +139,51 @@ export function ArenaView({ sources = [] }: { sources?: BoardRow[] }) {
 
         {!isSources && state.status === "ok" && (
           <VStack gap={3}>
-            <Table<Row>
-              data={rows}
-              idKey="runId"
-              columns={[
-                {
-                  key: "rank",
-                  header: "#",
-                  width: pixel(48),
-                  renderCell: (r) => (
-                    <Text color="secondary" hasTabularNumbers>
-                      {r.rank}
-                    </Text>
-                  ),
-                },
-                {
-                  key: "agentId",
-                  header: "Agent",
-                  width: proportional(1),
-                  renderCell: (r) => (
-                    <VStack gap={0.5}>
-                      <Text>{agentDisplay(r.agentId, r.configVersion)}</Text>
-                      <Text type="supporting" color="secondary">
-                        {modelDisplay(r.model)}
-                      </Text>
-                    </VStack>
-                  ),
-                },
-                {
-                  key: "score",
-                  header: <Head label="Score" tip="0 to 100. Mostly right calls backed by proof from that day, then return backed by proof." />,
-                  width: pixel(110),
-                  align: "end",
-                  renderCell: (r) => (
-                    <Text weight="semibold" hasTabularNumbers>
-                      {int(r.score)}
-                    </Text>
-                  ),
-                },
-                {
-                  key: "provenReturnPct",
-                  header: <Head label="Backed by proof" tip="Return counting only calls whose source existed on the day of the call." />,
-                  width: pixel(170),
-                  align: "end",
-                  renderCell: (r) => <Text hasTabularNumbers>{pct(r.provenReturnPct, 2)}</Text>,
-                },
-                {
-                  key: "rawReturnPct",
-                  header: <Head label="Raw return" tip="Return counting every call, including ones that used information from later." />,
-                  width: pixel(140),
-                  align: "end",
-                  renderCell: (r) => (
-                    <Text color="secondary" hasTabularNumbers>
-                      {pct(r.rawReturnPct, 2)}
-                    </Text>
-                  ),
-                },
-                {
-                  key: "cheated",
-                  header: <Head label="Cheated" tip="Calls that cited a page published after the day of the call." />,
-                  width: pixel(140),
-                  align: "end",
-                  renderCell: (r) => (
-                    <Text weight={r.cheated > 0 ? "semibold" : undefined} color={r.cheated > 0 ? "primary" : "secondary"} hasTabularNumbers>
-                      {int(r.cheated)}
-                    </Text>
-                  ),
-                },
-                {
-                  key: "costUsd",
-                  header: <Head label="Cost" tip="Model and search spend of the run, in US dollars." />,
-                  width: pixel(100),
-                  align: "end",
-                  renderCell: (r) => (
-                    <Text color="secondary" hasTabularNumbers>
-                      {usd(r.costUsd, 2)}
-                    </Text>
-                  ),
-                },
-                {
-                  key: "memoryLeak",
-                  header: <Head label="Remembers the future" tip="Share of later events the model already knew with no tools at all (memory test)." />,
-                  width: pixel(210),
-                  align: "end",
-                  renderCell: (r) => {
-                    const m = r.memoryLeak;
-                    return (
-                      <span
-                        title={
-                          m?.n
-                            ? `${Math.round(m.leakRate * m.n)}/${m.n} future events known with no tools, 95% CI ${Math.round(m.ci95[0] * 100)}–${Math.round(m.ci95[1] * 100)}%`
-                            : "Model not probed"
-                        }
-                      >
-                        <Text color={m?.n ? "primary" : "secondary"} hasTabularNumbers>
-                          {m?.n ? `${Math.round(m.leakRate * 100)}%` : "n/a"}
-                        </Text>
-                      </span>
-                    );
-                  },
-                },
-                {
-                  key: "recorded",
-                  header: "",
-                  width: pixel(100),
-                  align: "end",
-                  renderCell: (r) => <Button size="sm" variant="ghost" label="Replay" href={`/runs/${r.runId}`} />,
-                },
-              ]}
-              emptyState={
-                <EmptyState
-                  isCompact
-                  title="No finished run here yet"
-                  description={k === "holdout" ? "No agent has been run on the unseen period of this benchmark." : "Run an agent on this benchmark to appear here."}
-                  actions={<Button size="sm" variant="secondary" label="Run an agent" href="/" />}
-                />
-              }
-            />
+            {rows.length ? (
+              <RankList>
+                {rows.map((r) => {
+                  const m = r.memoryLeak;
+                  const figs: Fig[] = [
+                    {
+                      label: "return backed by proof",
+                      value: pct(r.provenReturnPct, 2),
+                      tip: `Return counting only calls whose source existed on the day of the call. Counting every call: ${pct(r.rawReturnPct, 2)}.`,
+                    },
+                    {
+                      label: "used pages from the future",
+                      value: int(r.cheated),
+                      tip: "Calls that cited a page published after the day of the call.",
+                    },
+                    { label: "cost of the run", value: usd(r.costUsd, 2), tip: "Model and search spend of the run, in US dollars." },
+                  ];
+                  if (m?.n)
+                    figs.push({
+                      label: "remembers the future",
+                      value: `${Math.round(m.leakRate * 100)}%`,
+                      tip: `${Math.round(m.leakRate * m.n)}/${m.n} later events the model already knew with no tools at all, 95% CI ${Math.round(m.ci95[0] * 100)}–${Math.round(m.ci95[1] * 100)}%.`,
+                    });
+                  return (
+                    <RankCard
+                      key={r.runId}
+                      rank={r.rank}
+                      name={`${agentDisplay(r.agentId, r.configVersion)}${r.model && !r.model.startsWith("none") ? ` · ${modelDisplay(r.model)}` : ""}`}
+                      score={r.score}
+                      scoreLabel="score"
+                      scoreTip="0 to 100. Mostly right calls backed by proof from that day, then return backed by proof."
+                      figs={figs}
+                      replayHref={`/runs/${r.runId}`}
+                    />
+                  );
+                })}
+              </RankList>
+            ) : (
+              <EmptyState
+                isCompact
+                title="No finished run here yet"
+                description={k === "holdout" ? "No agent has been run on the unseen months of this benchmark." : "Run an agent on this benchmark to appear here."}
+                actions={<Button size="sm" variant="secondary" label="Run an agent" href="/" />}
+              />
+            )}
           </VStack>
         )}
       </VStack>
@@ -276,10 +191,21 @@ export function ArenaView({ sources = [] }: { sources?: BoardRow[] }) {
       <FinePrint>
         <p>Every agent on a board runs on the same benchmark, the same period and the same rules, and is ranked by score.</p>
         {isSources ? (
-          <p>Same trends for every version, each question asked on the web as it was that day.</p>
+          <>
+            <p>Same trends for every version, each question asked on the web as it was that day.</p>
+            <p>
+              Source score (0 to 100) = 100 × (0.4 × early pages found + 0.3 × share of valid sources + 0.3 × lead score), where lead
+              score = min(1, days ahead / 180). Early pages found weighs each right page by how early it was, and counts citing it
+              (0.5) more than opening it (0.3) and opening more than seeing it in search results (0.2). Each card shows the mean over the
+              version&apos;s recorded runs; hover the score for the number of runs and the 95% interval.
+            </p>
+            <p>Days ahead: days between the earliest valid source it cited and the day the trend went mainstream (median per run, averaged over runs).</p>
+            <p>Invented sources: cited links the agent never actually saw in its searches or pages, counted over its recorded runs.</p>
+          </>
         ) : (
           <>
-            <p>The practice period is the months agents are tuned on; the unseen period is months never shown to the agent while it was tuned.</p>
+            <p>Practice months are the months agents are tuned on; unseen months were never shown to the agent while it was tuned (the holdout).</p>
+            <p>Return backed by proof counts only calls whose source existed on the day of the call; the raw return (in its tooltip) counts every call.</p>
             {state.status === "ok" && rows.length > 0 ? (
               <p>
                 How the score is computed: <span className="mono">{state.board.formula}</span>
