@@ -1,0 +1,1236 @@
+{
+ "runId": "src_20261203_0c5356e2",
+ "version": 3,
+ "lineage": "sources-noise",
+ "split": "design",
+ "model": "deepseek-4-1-flash-1017",
+ "temperature": 0,
+ "startedAt": "2026-12-03T13:33:45.567Z",
+ "wallMs": 468563,
+ "questions": [
+  {
+   "trendId": "suno",
+   "d": "2024-03-30",
+   "m": "2024-04-13",
+   "queries": [
+    "Suno AI music reddit March 2024",
+    "Suno Bark github text-to-audio model 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Suno AI music reddit March 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:02.988Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://the-decoder.com/suno-ais-new-text-to-music-model-generates-impressive-songs"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:34:12.033Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Suno Bark github text-to-audio model 2023"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:21.137Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://github.com/suno-ai/bark"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:34:47.218Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:35:09.888Z"
+    }
+   ],
+   "cited": [
+    "https://github.com/suno-ai/bark",
+    "https://the-decoder.com/suno-ais-new-text-to-music-model-generates-impressive-songs",
+    "https://theverge.com/23878445/ai-music-tools-magenta-suno-chatgpt-vergecast",
+    "https://hackaday.com/2024/03/22/generative-ai-now-encroaching-on-music",
+    "https://techradar.com/computing/artificial-intelligence/what-is-suno-ai",
+    "https://suno.ai/blog/v3"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.242,
+    "recallOpened": 0.064,
+    "recallCited": 0.205,
+    "weightedRecall": 0.17,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 199,
+    "leadScore": 1,
+    "sourceScore": 67,
+    "newValid": [
+     "https://github.com/suno-ai/bark",
+     "https://hackaday.com/2024/03/22/generative-ai-now-encroaching-on-music",
+     "https://suno.ai/blog/v3"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.0013710750000000002,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "perplexity",
+   "d": "2024-10-01",
+   "m": "2024-10-15",
+   "queries": [
+    "Perplexity AI reddit discussion October 2024",
+    "r/perplexity_ai subreddit earliest posts 2023",
+    "\"r/perplexity_ai\" subreddit community perplexity users"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Perplexity AI reddit discussion October 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:04.301Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "r/perplexity_ai subreddit earliest posts 2023"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:13.652Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/LocalLLaMA/comments/1bq3kif/update_opensource_perplexity_project_v2"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:34:24.456Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"r/perplexity_ai\" subreddit community perplexity users"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:35:02.552Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:35:12.319Z"
+    }
+   ],
+   "cited": [
+    "https://reddit.com/r/perplexity_ai/comments/1cej6nh/llama3sonarlarge32konline",
+    "https://reddit.com/r/LocalLLaMA/comments/1bq3kif/update_opensource_perplexity_project_v2",
+    "https://docs.perplexity.ai/discuss?sorting=recent",
+    "https://buttondown.com/ainews/archive/ainews-the-worlds-first-fully-autonomous-ai",
+    "https://forbes.com/sites/rashishrivastava/2024/06/26/search-startup-perplexity-increasingly-cites-ai-generated-sources",
+    "https://engadget.com/reddit-puts-ai-scrapers-on-notice-205734539.html"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.4,
+    "recallOpened": 0,
+    "recallCited": 0.056,
+    "weightedRecall": 0.108,
+    "cited": 6,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.667,
+    "leadDays": 119,
+    "leadScore": 0.661,
+    "sourceScore": 44,
+    "newValid": [
+     "https://reddit.com/r/perplexity_ai/comments/1cej6nh/llama3sonarlarge32konline",
+     "https://reddit.com/r/LocalLLaMA/comments/1bq3kif/update_opensource_perplexity_project_v2",
+     "https://docs.perplexity.ai/discuss?sorting=recent",
+     "https://forbes.com/sites/rashishrivastava/2024/06/26/search-startup-perplexity-increasingly-cites-ai-generated-sources"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.00143655,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "humane-pin",
+   "d": "2024-03-28",
+   "m": "2024-04-11",
+   "queries": [
+    "Humane AI Pin reddit discussion March 2024",
+    "Humane AI Pin reddit r/gadgets r/technology thread 2023",
+    "reddit Humane AI Pin announcement November 2023 comments"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Humane AI Pin reddit discussion March 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:04.876Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Humane AI Pin reddit r/gadgets r/technology thread 2023"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:13.080Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit Humane AI Pin announcement November 2023 comments"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:19.911Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://businessinsider.com/ai-pin-humane-draws-skepticism-tech-iphone-replacement-2023-11"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:34:46.927Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://techcrunch.com/2023/06/30/secretive-hardware-startup-humanes-first-product-is-the-ai-pin"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:35:07.988Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:35:19.482Z"
+    }
+   ],
+   "cited": [
+    "https://techcrunch.com/2023/06/30/secretive-hardware-startup-humanes-first-product-is-the-ai-pin",
+    "https://businessinsider.com/ai-pin-humane-draws-skepticism-tech-iphone-replacement-2023-11",
+    "https://hackaday.com/2023/11/11/the-ai-pin-a-smart-body-camera-that-wants-to-compete-with-smartphones",
+    "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+    "https://theverge.com/24084444/humane-ai-pin-hands-on",
+    "https://techcrunch.com/2024/02/23/humane-pushes-ai-pin-ship-date-to-mid-april"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.437,
+    "recallOpened": 0.059,
+    "recallCited": 0.078,
+    "weightedRecall": 0.144,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 152,
+    "leadScore": 0.844,
+    "sourceScore": 61,
+    "newValid": [
+     "https://businessinsider.com/ai-pin-humane-draws-skepticism-tech-iphone-replacement-2023-11",
+     "https://hackaday.com/2023/11/11/the-ai-pin-a-smart-body-camera-that-wants-to-compete-with-smartphones",
+     "https://theverge.com/2023/11/9/23953901/humane-ai-pin-launch-date-price-openai",
+     "https://theverge.com/24084444/humane-ai-pin-hands-on",
+     "https://techcrunch.com/2024/02/23/humane-pushes-ai-pin-ship-date-to-mid-april"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.002019675,
+   "keenableUsd": 0.016
+  },
+  {
+   "trendId": "palworld",
+   "d": "2023-12-31",
+   "m": "2024-01-14",
+   "queries": [
+    "Palworld reddit discussion December 2023",
+    "Palworld reddit r/Palworld subreddit community 2023",
+    "Palworld reddit thread \"Pokemon with guns\" 2021 2022 announcement",
+    "Palworld store.steampowered.com app page wishlist"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Palworld reddit discussion December 2023"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:05.672Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Palworld reddit r/Palworld subreddit community 2023"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:17.279Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Palworld reddit thread \"Pokemon with guns\" 2021 2022 announcement"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:34:47.390Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://nintendolife.com/news/2021/06/random_this_new_creature_collecting_game_kind_of_looks_like_pokemon_with_guns"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:35:10.410Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Palworld store.steampowered.com app page wishlist"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:35:16.262Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:35:24.043Z"
+    }
+   ],
+   "cited": [
+    "https://nintendolife.com/news/2021/06/random_this_new_creature_collecting_game_kind_of_looks_like_pokemon_with_guns",
+    "https://gamespot.com/articles/palworld-looks-like-pokemon-with-guns-and-savage-survival-gameplay/1100-6492456",
+    "https://store.steampowered.com/app/1623730/Palworld",
+    "https://nme.com/news/gaming-news/palworld-developer-talks-rimworld-inspiration-and-map-size-in-new-qa-3492231",
+    "https://polygon.com/23754000/palworld-release-date-delayed-pokemon-shooter-steam-early-access",
+    "https://dotesports.com/palworld/news/palworld-fans-fear-release-date-delay-after-new-trailer-is-indefinitely-postponed"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.421,
+    "recallOpened": 0,
+    "recallCited": 0.145,
+    "weightedRecall": 0.157,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 950,
+    "leadScore": 1,
+    "sourceScore": 61,
+    "newValid": [
+     "https://gamespot.com/articles/palworld-looks-like-pokemon-with-guns-and-savage-survival-gameplay/1100-6492456",
+     "https://dotesports.com/palworld/news/palworld-fans-fear-release-date-delay-after-new-trailer-is-indefinitely-postponed"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0019565249999999998,
+   "keenableUsd": 0.016
+  },
+  {
+   "trendId": "helldivers-2",
+   "d": "2024-01-18",
+   "m": "2024-02-01",
+   "queries": [
+    "Helldivers 2 reddit discussion January 2024",
+    "Helldivers 2 subreddit r/Helldivers community January 2024",
+    "Helldivers 2 steam store page community discussions January 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Helldivers 2 reddit discussion January 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:36:02.542Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Helldivers 2 subreddit r/Helldivers community January 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:36:12.087Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://hardforum.com/threads/helldivers-ii.2028063"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:36:20.150Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/Helldivers"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:38:23.921Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Helldivers 2 steam store page community discussions January 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:38:26.703Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:38:29.458Z"
+    }
+   ],
+   "cited": [
+    "https://hardforum.com/threads/helldivers-ii.2028063",
+    "https://reddit.com/r/Helldivers",
+    "https://steamcommunity.com/app/394510/discussions",
+    "https://store.steampowered.com/app/553850/HELLDIVERS_2",
+    "https://pcgamer.com/helldivers-2-confirms-crossplay-and-pleasingly-modest-system-requirements",
+    "https://playstationlifestyle.net/2024/01/16/helldivers-2-launch-trailer"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.126,
+    "recallOpened": 0.049,
+    "recallCited": 0.049,
+    "weightedRecall": 0.064,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 251,
+    "leadScore": 1,
+    "sourceScore": 58,
+    "newValid": [
+     "https://reddit.com/r/Helldivers",
+     "https://store.steampowered.com/app/553850/HELLDIVERS_2",
+     "https://pcgamer.com/helldivers-2-confirms-crossplay-and-pleasingly-modest-system-requirements",
+     "https://playstationlifestyle.net/2024/01/16/helldivers-2-launch-trailer"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0017096249999999998,
+   "keenableUsd": 0.012
+  },
+  {
+   "trendId": "astro-bot",
+   "d": "2024-08-14",
+   "m": "2024-08-28",
+   "queries": [
+    "Astro Bot reddit discussion August 2024",
+    "Astro Bot reddit r/PS5 thread August 2024",
+    "Astro Bot announcement May 2024 reddit r/Games discussion",
+    "Astro Bot Rescue Mission reddit 2018 discussion PSVR"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Astro Bot reddit discussion August 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:36:03.505Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Astro Bot reddit r/PS5 thread August 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:36:11.216Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Astro Bot announcement May 2024 reddit r/Games discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:38:23.686Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Astro Bot Rescue Mission reddit 2018 discussion PSVR"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:38:32.098Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:38:33.766Z"
+    }
+   ],
+   "cited": [
+    "https://forums.digitalspy.com/discussion/2303930/astro-bot-rescue-mission",
+    "https://reddit.com/r/PSVR/comments/a0jymg/how_i_felt_after_purchasing_the_astro_bot_bundle",
+    "https://blog.playstation.com/2024/05/30/astro-bot-arrives-on-ps5-september-6",
+    "https://ign.com/articles/new-astro-bot-game-revealed",
+    "https://eurogamer.net/astro-bot-channels-the-pure-game-design-of-nintendo-as-playstation-turns-towards-families",
+    "https://metro.co.uk/2024/08/03/astro-boy-trolling-fans-lack-new-games-ps5-21353108"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.373,
+    "recallOpened": 0,
+    "recallCited": 0.319,
+    "weightedRecall": 0.234,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 2086,
+    "leadScore": 1,
+    "sourceScore": 64,
+    "newValid": [
+     "https://forums.digitalspy.com/discussion/2303930/astro-bot-rescue-mission",
+     "https://reddit.com/r/PSVR/comments/a0jymg/how_i_felt_after_purchasing_the_astro_bot_bundle"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.0015054,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "concord",
+   "d": "2024-08-04",
+   "m": "2024-08-18",
+   "queries": [
+    "Concord game reddit discussion August 2024",
+    "Concord game reddit r/Games thread discussion",
+    "Concord Firewalk Studios State of Play reveal reaction reddit May 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Concord game reddit discussion August 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:36:05.262Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Concord game reddit r/Games thread discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:36:13.462Z"
+    }
+   ],
+   "cited": [],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.322,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.064,
+    "cited": 0,
+    "validCited": 0,
+    "invented": 0,
+    "precision": 0,
+    "leadDays": null,
+    "leadScore": 0,
+    "sourceScore": 3,
+    "newValid": []
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000511575,
+   "keenableUsd": 0.004,
+   "error": "fetch failed"
+  },
+  {
+   "trendId": "skull-and-bones",
+   "d": "2024-01-19",
+   "m": "2024-02-02",
+   "queries": [
+    "Skull and Bones January 2024 reddit discussion",
+    "Skull and Bones closed beta January 2024 reddit impressions",
+    "Skull and Bones reddit r/Games closed beta December 2023 thread"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Skull and Bones January 2024 reddit discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:36:07.304Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/SkullAndBonesGame"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:36:33.255Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Skull and Bones closed beta January 2024 reddit impressions"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:38:22.119Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Skull and Bones reddit r/Games closed beta December 2023 thread"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:38:25.454Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T13:38:26.853Z"
+    }
+   ],
+   "cited": [
+    "https://reddit.com/r/SkullAndBonesGame",
+    "https://sirusgaming.com/skull-and-bones-closed-beta-tester-claim",
+    "https://dotesports.com/skull-and-bones/news/ubisoft-this-aint-it-skull-and-bones-beta-testers-quit-in-droves-due-to-boredom",
+    "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+    "https://dotesports.com/skull-and-bones/news/does-skull-and-bones-have-a-demo"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.375,
+    "recallOpened": 0.027,
+    "recallCited": 0.133,
+    "weightedRecall": 0.15,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 788,
+    "leadScore": 1,
+    "sourceScore": 66,
+    "newValid": [
+     "https://reddit.com/r/SkullAndBonesGame",
+     "https://dotesports.com/skull-and-bones/news/ubisoft-this-aint-it-skull-and-bones-beta-testers-quit-in-droves-due-to-boredom",
+     "https://dexerto.com/gaming/skull-and-bones-torn-apart-as-beta-testers-quit-after-less-than-an-hour-2434810",
+     "https://dotesports.com/skull-and-bones/news/does-skull-and-bones-have-a-demo"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.0013708499999999998,
+   "keenableUsd": 0.012
+  },
+  {
+   "trendId": "suicide-squad-ktjl",
+   "d": "2024-01-09",
+   "m": "2024-01-23",
+   "queries": [
+    "Suicide Squad Kill the Justice League reddit discussion January 2024",
+    "r/SuicideSquadGaming subreddit closed alpha December 2023 impressions",
+    "\"r/SuicideSquadGaming\" reddit subreddit",
+    "Suicide Squad Kill the Justice League Steam community hub discussions January 2024 offline mode"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Suicide Squad Kill the Justice League reddit discussion January 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:23.589Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "r/SuicideSquadGaming subreddit closed alpha December 2023 impressions"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:29.575Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/PS5/comments/10e4jm4/suicide_squad_kill_the_justice_league_will_be_a/j4y6llm"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:39:32.780Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"r/SuicideSquadGaming\" reddit subreddit"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:26.526Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Suicide Squad Kill the Justice League Steam community hub discussions January 2024 offline mode"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:28.609Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T13:40:31.394Z"
+    }
+   ],
+   "cited": [
+    "https://reddit.com/r/PS5/comments/10e4jm4/suicide_squad_kill_the_justice_league_will_be_a/j4y6llm",
+    "https://reddit.com/r/GamingLeaksAndRumours/comments/10e18hv/suicide_squad_in_game_image",
+    "https://pcgamesn.com/suicide-squad/offline-mode",
+    "https://ign.com/articles/psa-huge-suicide-squad-kill-the-justice-league-story-spoilers-hit-the-internet-following-closed-test-leaks",
+    "https://forbes.com/sites/paultassi/2023/12/28/suicide-squad-kill-the-justice-league-would-be-wise-to-have-a-public-beta-asap"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.361,
+    "recallOpened": 0.042,
+    "recallCited": 0.078,
+    "weightedRecall": 0.124,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 309,
+    "leadScore": 1,
+    "sourceScore": 65,
+    "newValid": [
+     "https://reddit.com/r/GamingLeaksAndRumours/comments/10e18hv/suicide_squad_in_game_image",
+     "https://pcgamesn.com/suicide-squad/offline-mode",
+     "https://ign.com/articles/psa-huge-suicide-squad-kill-the-justice-league-story-spoilers-hit-the-internet-following-closed-test-leaks",
+     "https://forbes.com/sites/paultassi/2023/12/28/suicide-squad-kill-the-justice-league-would-be-wise-to-have-a-public-beta-asap"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.002014875,
+   "keenableUsd": 0.012
+  },
+  {
+   "trendId": "xdefiant",
+   "d": "2024-05-01",
+   "m": "2024-05-15",
+   "queries": [
+    "XDefiant reddit discussion May 2024",
+    "XDefiant subreddit r/XDefiant Mark Rubin reddit post 2024",
+    "\"r/XDefiant\" subreddit community discussion 2024",
+    "XDefiant reddit Mark Rubin \"no NDA\" playtest announcement"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "XDefiant reddit discussion May 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:25.138Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "XDefiant subreddit r/XDefiant Mark Rubin reddit post 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:30.795Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://insider-gaming.com/xdefiant-playtest-gameplay"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:39:33.945Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"r/XDefiant\" subreddit community discussion 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:24.268Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "XDefiant reddit Mark Rubin \"no NDA\" playtest announcement"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:27.416Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://dexerto.com/gaming/xdefiant-steam-pc-release-developer-update-2456257"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:40:29.385Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:40:31.375Z"
+    }
+   ],
+   "cited": [
+    "https://dexerto.com/gaming/xdefiant-steam-pc-release-developer-update-2456257",
+    "https://insider-gaming.com/xdefiant-closed-beta-kicks-off-next-week-and-theres-no-nda",
+    "https://pcgamer.com/games/fps/xdefiant-is-finally-getting-closer-a-stress-test-starts-on-friday-and-will-run-all-weekend-long",
+    "https://insider-gaming.com/xdefiant-playtest-gameplay",
+    "https://forbes.com/sites/erikkain/2024/04/29/xdefiants-release-date-is-imminent",
+    "https://forbes.com/sites/erikkain/2024/04/30/xdefiants-doesnt-feel-like-a-call-of-duty-killer-to-me"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.287,
+    "recallOpened": 0.084,
+    "recallCited": 0.147,
+    "weightedRecall": 0.156,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 1,
+    "precision": 0.833,
+    "leadDays": 132,
+    "leadScore": 0.733,
+    "sourceScore": 53,
+    "newValid": [
+     "https://dexerto.com/gaming/xdefiant-steam-pc-release-developer-update-2456257",
+     "https://insider-gaming.com/xdefiant-closed-beta-kicks-off-next-week-and-theres-no-nda",
+     "https://pcgamer.com/games/fps/xdefiant-is-finally-getting-closer-a-stress-test-starts-on-friday-and-will-run-all-weekend-long",
+     "https://insider-gaming.com/xdefiant-playtest-gameplay",
+     "https://forbes.com/sites/erikkain/2024/04/29/xdefiants-release-date-is-imminent"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.0025115249999999997,
+   "keenableUsd": 0.016
+  },
+  {
+   "trendId": "brat",
+   "d": "2024-06-06",
+   "m": "2024-06-20",
+   "queries": [
+    "Charli XCX Brat album reddit discussion June 2024",
+    "Charli XCX Brat reddit r/popheads discussion thread",
+    "Charli XCX Brat reddit popheads \"Brat\" album discussion June 7 2024",
+    "Charli XCX Boiler Room set February 2024 reddit stan twitter brat"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Charli XCX Brat album reddit discussion June 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:24.801Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Charli XCX Brat reddit r/popheads discussion thread"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:27.945Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://forum.popjustice.com/threads/charli-xcx-club-classics-b2b-brat-jun-7.74509"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:39:32.759Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Charli XCX Brat reddit popheads \"Brat\" album discussion June 7 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:35.886Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Charli XCX Boiler Room set February 2024 reddit stan twitter brat"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:25.020Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:40:27.417Z"
+    }
+   ],
+   "cited": [
+    "https://forum.popjustice.com/threads/charli-xcx-club-classics-b2b-brat-jun-7.74509",
+    "https://vulture.com/article/charli-xcx-boiler-room-set-scene-report.html",
+    "https://nme.com/news/music/charli-xcx-reveals-new-album-is-a-dance-record-following-boiler-room-appearance-3592301",
+    "https://thecut.com/article/charli-xcx-twitter-x-brat-beef-controversy.html",
+    "https://stereogum.com/2260449/club-classics-a-brief-history-of-the-boiler-room-set/columns/sounding-board",
+    "https://diymag.com/review/album/charli-xcx-brat"
+   ],
+   "score": {
+    "truth": 24,
+    "recallSeen": 0.684,
+    "recallOpened": 0.041,
+    "recallCited": 0.298,
+    "weightedRecall": 0.298,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 117,
+    "leadScore": 0.65,
+    "sourceScore": 61,
+    "newValid": [
+     "https://nme.com/news/music/charli-xcx-reveals-new-album-is-a-dance-record-following-boiler-room-appearance-3592301",
+     "https://diymag.com/review/album/charli-xcx-brat"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.00205275,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "baby-reindeer",
+   "d": "2024-03-23",
+   "m": "2024-04-06",
+   "queries": [
+    "\"Baby Reindeer\" Netflix March 2024 reddit discussion",
+    "\"Baby Reindeer\" reddit r/television trailer April 2024",
+    "\"Baby Reindeer\" reddit r/BabyReindeer subreddit",
+    "\"Baby Reindeer\" reddit r/television \"just finished\" OR \"watched\" April 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Baby Reindeer\" Netflix March 2024 reddit discussion"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:25.137Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Baby Reindeer\" reddit r/television trailer April 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:28.342Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Baby Reindeer\" reddit r/BabyReindeer subreddit"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:39:33.245Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Baby Reindeer\" reddit r/television \"just finished\" OR \"watched\" April 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:23.965Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://upi.com/Entertainment_News/TV/2024/03/22/Baby-Reindeer-trailer-Richard-Gadd-Netflix/2341711116772"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:40:24.870Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:40:27.162Z"
+    }
+   ],
+   "cited": [
+    "https://theweereview.com/review/baby-reindeer-by-richard-gadd",
+    "https://theguardian.com/stage/2019/aug/05/baby-reindeer-review-summerhall-edinburgh-festival-2019-richard-gadd",
+    "https://hollywoodreporter.com/tv/tv-news/netflix-announces-7-new-u-k-originals-from-rowan-atkinson-joe-cornish-sam-mendes-and-more-4104575",
+    "https://deadline.com/2022/08/jessica-gunning-richard-gadd-netflix-baby-reindeer-1235100924",
+    "https://whattowatch.com/watching-guides/baby-reindeer-cast-plot-trailer-and-everything-we-know",
+    "https://upi.com/Entertainment_News/TV/2024/03/22/Baby-Reindeer-trailer-Richard-Gadd-Netflix/2341711116772"
+   ],
+   "score": {
+    "truth": 8,
+    "recallSeen": 0.899,
+    "recallOpened": 0.095,
+    "recallCited": 0.372,
+    "weightedRecall": 0.394,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 1657,
+    "leadScore": 1,
+    "sourceScore": 71,
+    "newValid": [
+     "https://theweereview.com/review/baby-reindeer-by-richard-gadd",
+     "https://deadline.com/2022/08/jessica-gunning-richard-gadd-netflix-baby-reindeer-1235100924"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.00194985,
+   "keenableUsd": 0.008
+  },
+  {
+   "trendId": "shogun",
+   "d": "2024-01-22",
+   "m": "2024-02-05",
+   "queries": [
+    "Shogun FX series reddit discussion January 2024",
+    "Shogun FX reddit r/television trailer November 2023",
+    "Shogun FX reddit r/television 2020 announcement Justin Marks",
+    "\"Shogun\" FX reddit thread comments trailer \"r/television\" OR \"r/ShogunTV\" 2023 2024",
+    "Shogun FX trailer reaction reddit r/television November 2023 \"Shogun\""
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Shogun FX series reddit discussion January 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:33.492Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Shogun FX reddit r/television trailer November 2023"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:35.448Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Shogun FX reddit r/television 2020 announcement Justin Marks"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:41:25.592Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://vulture.com/2020/01/shgun-tv-series-fx.html"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:41:27.577Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Shogun\" FX reddit thread comments trailer \"r/television\" OR \"r/ShogunTV\" 2023 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:41:29.416Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Shogun FX trailer reaction reddit r/television November 2023 \"Shogun\""
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:41:31.505Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:41:33.813Z"
+    }
+   ],
+   "cited": [
+    "https://vulture.com/2020/01/shgun-tv-series-fx.html",
+    "https://deadline.com/2020/01/shogun-limited-series-re-adaptation-writer-justin-marks-headed-to-production-fx-1202832301",
+    "https://hollywoodreporter.com/tv/tv-news/fxs-shogun-full-cast-1235023433",
+    "https://collider.com/shogun-series-trailer",
+    "https://anime.astronerdboy.com/2023/11/fxs-shogun-2024-first-trailer.html",
+    "https://thewrap.com/shogun-fx-hiroyuki-sanada-screening"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.435,
+    "recallOpened": 0,
+    "recallCited": 0.225,
+    "weightedRecall": 0.2,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 1446,
+    "leadScore": 1,
+    "sourceScore": 68,
+    "newValid": [
+     "https://vulture.com/2020/01/shgun-tv-series-fx.html",
+     "https://deadline.com/2020/01/shogun-limited-series-re-adaptation-writer-justin-marks-headed-to-production-fx-1202832301",
+     "https://hollywoodreporter.com/tv/tv-news/fxs-shogun-full-cast-1235023433",
+     "https://thewrap.com/shogun-fx-hiroyuki-sanada-screening"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.0026778749999999997,
+   "keenableUsd": 0.02
+  },
+  {
+   "trendId": "fallout-tv",
+   "d": "2024-03-10",
+   "m": "2024-03-24",
+   "queries": [
+    "Fallout TV series reddit discussion March 2024",
+    "Fallout TV series reddit r/Fallout trailer thread 2023",
+    "reddit r/Fallout Fallout TV show announcement July 2020 Kilter Films"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Fallout TV series reddit discussion March 2024"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:33.894Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Fallout TV series reddit r/Fallout trailer thread 2023"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:40:35.377Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://gamesradar.com/fallout-tv-show-power-armor-fans-reddit"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:41:19.889Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit r/Fallout Fallout TV show announcement July 2020 Kilter Films"
+     },
+     "returned": 10,
+     "at": "2026-12-03T13:41:21.972Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://kotaku.com.au/2020/07/bethesda-announces-fallout-tv-show"
+     },
+     "returned": 1,
+     "at": "2026-12-03T13:41:24.540Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T13:41:26.779Z"
+    }
+   ],
+   "cited": [
+    "https://kotaku.com.au/2020/07/bethesda-announces-fallout-tv-show",
+    "https://venturebeat.com/2020/07/02/fallout-tv-project-coming-from-the-creators-of-hbos-west-world",
+    "https://gamesradar.com/fallout-tv-show-power-armor-fans-reddit",
+    "https://pcgamer.com/todd-howard-says-the-fallout-tv-show-is-canon-so-of-course-fans-are-already-picking-it-apart",
+    "https://ign.com/articles/fallout-tv-series-trailer-sparks-debates-ncr-bos-uniforms",
+    "https://ign.com/articles/new-fallout-tv-series-trailer-reveals-just-how-much-of-the-game-is-in-the-show"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.334,
+    "recallOpened": 0.081,
+    "recallCited": 0.274,
+    "weightedRecall": 0.228,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 1360,
+    "leadScore": 1,
+    "sourceScore": 69,
+    "newValid": [
+     "https://kotaku.com.au/2020/07/bethesda-announces-fallout-tv-show",
+     "https://venturebeat.com/2020/07/02/fallout-tv-project-coming-from-the-creators-of-hbos-west-world",
+     "https://ign.com/articles/fallout-tv-series-trailer-sparks-debates-ncr-bos-uniforms",
+     "https://ign.com/articles/new-fallout-tv-series-trailer-reveals-just-how-much-of-the-game-is-in-the-show"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0019127249999999999,
+   "keenableUsd": 0.016
+  }
+ ],
+ "summary": {
+  "questions": 14,
+  "sourceScore": 57.9,
+  "weightedRecall": 0.178,
+  "precision": 0.845,
+  "leadDaysMedian": 309,
+  "invented": 1,
+  "costUsd": 0.189,
+  "llmCalls": 79,
+  "errors": 1
+ }
+}
