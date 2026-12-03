@@ -1,8 +1,8 @@
-# ZERO — every idea has a patient zero
+# HINDSIGHT — backtest your AI agent on the web as it was
 
-> Arctic Express Hackathon 2026 · main track **Keenable × CREEM**. 🚧 Squelette du 3 décembre, en construction.
+> Arctic Express Hackathon 2026 · main track **Keenable × CREEM**. 🚧 En construction (nom de travail).
 
-ZERO retrouve la toute première page du web qui a dit une idée (preuve datée par **Keenable Time Machine**), rejoue sa contagion comme une épidémie, et détecte les idées qui éclosent cette semaine. Les traces et le radar se paient en crédits **CREEM**. *Prospector*, une IA dont la vie est un wallet CREEM, utilise ZERO pour survivre.
+HINDSIGHT renvoie l'agent de prédiction d'un trader ou d'un fonds dans le passé, avec seulement le web de chaque jour (**Keenable Time Machine**). Il rend la courbe d'argent brute et prouvée, compte les fois où l'agent a triché avec le futur ou inventé une preuve, et dit quoi changer. Les agents clients paient leurs backtests à l'usage en crédits **CREEM**. Les modèles tournent sur **Verda Inference**.
 
 ## Démarrage
 
@@ -15,7 +15,8 @@ npm run dev
 
 ## Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — archi, contrats entre modules, flux d'argent, planning
+- [docs/IDEA.md](docs/IDEA.md) — le produit, la démo, les risques
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — archi, contrats entre modules, API, flux d'argent, planning
 - [docs/QUESTIONS.md](docs/QUESTIONS.md) — questions ouvertes pour les workshops
 - [docs/context/](docs/context/) — toute la recherche préparatoire
 
@@ -23,5 +24,6 @@ npm run dev
 
 - [Keenable](https://keenable.ai) — Search, Fetch, Time Machine, SELECT
 - [CREEM](https://creem.io) — merchant of record, sandbox, checkouts, Customer Credits, webhooks
-- [Anthropic Claude](https://anthropic.com) — LLM
+- [Verda](https://verda.com) — Verda Inference (DeepSeek V4.1 Flash, Kimi K3.1 Pro)
+- Source des cours journaliers — à préciser
 - Next.js, React, zod, better-sqlite3, d3, Model Context Protocol SDK

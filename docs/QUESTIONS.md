@@ -39,12 +39,16 @@
 - [ ] **Limites de débit** de nos clés pendant le hack (10 req/s org ?) et crédits offerts ?
 - [ ] **Conditions d'utilisation** : peut-on revendre une analyse dérivée de Keenable via notre API/MCP (les ToS interdisent de reconditionner les sorties en JSON/API et limitent à un usage personnel/interne) ? Peut-on afficher le logo Keenable ? (voir [ui/keenable-ui.md](ui/keenable-ui.md))
 - [ ] Y a-t-il des « idées Keenable » pour le track principal, en plus de celles de CREEM ?
+- [ ] **Pour HINDSIGHT** : un client peut-il brancher **sa propre clé Keenable** (BYOK) sur notre bac à sable, pour rester dans les conditions d'utilisation ? Sinon, un accord est-il possible (on leur amène des fonds clients) ?
+- [ ] **Time Machine** : activation sur notre clé (le `request_id` du 403 est dans `doc-contexct-arctic`).
 
 ## 4. Encore ouvertes — équipe / logistique
 
-- [ ] **GO / NO-GO 10:00** : ZERO, ZERO sans preuve, SAY/DO ou ZERO 2026 (arbre dans [ARCHITECTURE.md §7](ARCHITECTURE.md)).
+- [x] **Choix du projet** : HINDSIGHT, backtest d'agents de prédiction avec diagnostic (décision des 3, voir [IDEA.md](IDEA.md)). ZERO × PROSPECTOR abandonné.
 - [ ] Qui prend M1 / M2 / M3 ? Qui va à quel workshop (CREEM 10:30, Keenable 11:30) ?
-- [ ] **Point de coupe 14:00** : Prospector oui / non.
+- [ ] **Point de coupe 14:00** : v2 bat-elle v1 sur la période cachée ?
+- [ ] Source des **cours journaliers** pour l'univers d'actifs (gratuite, créditée).
+- [ ] Dates limites de connaissances réelles des modèles Verda (pour la prime de mémoire, en bonus).
 - [ ] Hébergement de la démo (Vercel ? VM boat ?) et URL publique pour les webhooks CREEM.
 - [ ] Format et règles du **challenge du train** (communiqués au top 40 seulement).
 - [ ] On vise un challenge annexe ? boat (Prospector sur VM) / Verda (LLM fast) — sans voler de temps au main track.
