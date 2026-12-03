@@ -21,7 +21,7 @@ const { values: a } = parseArgs({
     "skip-mini": { type: "boolean", default: false },
     "skip-arena": { type: "boolean", default: false },
     "skip-holdout": { type: "boolean", default: false },
-    "step-par": { type: "string", default: "4" },
+    "step-par": { type: "string", default: "13" },
     account: { type: "string", default: "acc_demo_record" },
   },
 });

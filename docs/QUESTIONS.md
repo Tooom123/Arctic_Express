@@ -52,3 +52,14 @@
 - [x] **Outbound restriction is native**: network policy `open` / `deny` / `allow` list of domains and IP ranges, enforced on the host, even against root.
 - [ ] Fork and snapshot speed in seconds (to measure in `boat-bench.ts`). Max parallel: 300 active, 30 creations / minute.
 - [ ] Each sandbox has a public IPv4 and `boat host` publishes a port: check HTTPS for the CREEM webhook URL.
+
+## 6. HARNESS — decisions and findings (2026-12-03)
+
+- [ ] **BLOCKER: `VERDA_INFERENCE_API_KEY` is empty in Emile's `.env`** (it was never committed; Tom tested it this morning). Without it no Verda run can happen, so no recorded numbers yet. Once it is set: `npm run llm:check` (live latency of the 3 models) then `npm run demo:record` (mini v1 → fixtures, markets v1/v2 dev + holdout, arena → `data/demo/RESULTS.md`). No Anthropic key either (emergency fallback not available).
+- [x] **Price source**: Yahoo Finance public chart endpoint (daily adjusted closes, sampled weekly, close on or before each step date). Crypto cross-checked against Coinbase Exchange candles: max gap 0.10% (BTC), 0.06% (ETH). CoinGecko's range endpoint now answers 401 without a key, so it was dropped. Reproducible: `npm run fetch-prices`.
+- [x] **Step calendar**: a step D is played if D + stepDays ≤ period end (its outcome is known inside the period). markets: 13 dev steps, 8 holdout steps; mini: 4 + 4 (dev 2025-09-02 → 09-30, holdout 2025-10-01 → 10-29). MONEY bills on the same calendar (`src/bench/dates.ts`).
+- [x] **Research budget** `maxToolCallsPerStep` applies **per item and per step** (the demo agent runs one conversation per item so the 10 items of a step run in parallel). `submit_decision` does not consume it. External (pull-mode) agents get a pooled budget of 6 × items per step.
+- [x] **Attempt penalty** counts every finished dev run of the lineage (agentId × benchmark), whatever the config version: v1 and v2 of `demo` share a lineage.
+- [x] **Report certificate**: the orchestrator emits an unsigned report (summaryHash only); MONEY settles and signs (docs/MONEY-API.md). The CLI signs locally when `RUN_SIGNING_SECRET` is set.
+- [x] **Recommendations fallback**: when TIME's `recommend()` fails or is unavailable, the harness emits up to 3 rule-based recommendations (labeled "(rule-based)" in `why`), always inside `AgentConfigPatch` bounds.
+- [x] **Local LLM** (`LLM_PROVIDER=local`, Ollama) is wired for offline pipeline tests only. qwen3:4b on a laptop is far too slow for parallel runs (one call ≈ 1-2 min with 20 parallel requests) and its results are never used as demo numbers.

@@ -41,7 +41,7 @@ const schema = z.object({
   // HARNESS: LLM client tuning and offline provider (Ollama / any OpenAI-compatible local server, pipeline tests only)
   LLM_PROVIDER: z.enum(["verda", "local"]).default("verda"),
   LLM_TIMEOUT_MS: int(60000),
-  LLM_MAX_CONCURRENCY: int(16),
+  LLM_MAX_CONCURRENCY: int(32),
   LLM_LOCAL_BASE_URL: z.string().default("http://localhost:11434/v1"),
   LLM_LOCAL_MODEL: z.string().default("qwen3:4b"),
   // HARNESS: orchestrator
