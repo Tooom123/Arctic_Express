@@ -18,6 +18,19 @@ Stage pitch:
 - **Testing on the past is broken in two ways**: today's web already contains the answer, and the model **remembers the future** (measured: DeepSeek V4.1 Flash knew 13 of 19 events that happened after the simulated date, `data/demo/memory-probe.json`). An agent can "find" a trend it simply remembers.
 - And when the agent misses the signal, **nobody says what to change**.
 
+## 2a. What we built: a backtesting environment for research agents
+
+HINDSIGHT is an **environment** in the reinforcement-learning sense, built for research agents:
+- **State**: the web exactly as it was on day D (Keenable Time Machine) and a simulated clock.
+- **Actions**: search, open a page, submit an answer or a decision with its sources.
+- **Reward**: computed automatically against ground truth (60+ past trends, 1,000+ dated early places; market prices for the markets benchmarks).
+- **Episodes**: recorded, replayable bit for bit, and run in parallel in isolated boat VMs.
+- **Protection against reward hacking**: the web is locked to day D and every cited source is checked against capture dates, so an agent cannot score by remembering the future (the number-one failure of agent environments).
+
+What we claim, and what we do not: today funds use it to **evaluate and tune** their agents (manual fixes and the autopilot). We have **not** trained an agent with RL; the same environment is RL-ready, which opens a second market: **AI labs that buy environments to train agents**.
+
+Stage line: "HINDSIGHT is a backtesting environment for research agents: a time-locked web, an automatic reward against ground truth, and protection against reward hacking. Today funds use it to evaluate and tune their agents; tomorrow AI labs can use it to train them."
+
 ## 2b. What makes HINDSIGHT different
 
 1. **A ground truth of right places**: for each past trend, the dated pages and communities that carried the signal before it went mainstream, mined from the Keenable archive, judged and checked ([BENCHMARK-SOURCES.md](BENCHMARK-SOURCES.md)). Exploded **and** faded trends, so the benchmark is not survivorship-biased. It grows with every run.
@@ -114,6 +127,7 @@ Others can follow (crypto, macro, etc.). Our **case base, successes and failures
 | **VCs, scouts** | Startups, Trends | Pay-per-run |
 | **Prediction-market teams** | Prediction Markets | Pay-per-run |
 | **Agent developers, students, researchers** | Mini, and a **no-code** mode: you write your agent as a prompt and run it on our Verda models | Small price, free trial |
+| **AI labs** | The same environment to train and evaluate research agents (RL-ready) | Environment licenses, bulk runs |
 | **The agents themselves** | Self-improvement (§3.4) | Credits, pay per use |
 
 **Optional public leaderboard** per benchmark: an agent can publish its score. It creates visibility and competition between agents. Runs are private by default.
