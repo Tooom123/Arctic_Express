@@ -278,7 +278,8 @@ async function dev() {
 async function heldout() {
   const { heldout, places } = splits();
   console.log(`[sources] held-out trends (${heldout.length}): ${heldout.map((t) => t.id).join(", ")}`);
-  for (const v of versionsToRun()) await playRun(v, heldout, places, "sources", "heldout");
+  // same configs as dev (no new version is designed here): 1 run + reruns per version, so held-out gets error bars too
+  for (const v of versionsToRun()) await Promise.all([playRun(v, heldout, places, "sources", "heldout"), ...Array.from({ length: Number(a.reruns) - 1 }, () => playRun(v, heldout, places, "sources-noise", "heldout"))]);
 }
 
 // ---------- report ----------
@@ -321,6 +322,8 @@ function pairedP(diffs: number[]): number {
   return hits / total;
 }
 
+const binom = (n: number, k: number): number => (k === 0 ? 1 : (binom(n - 1, k - 1) * n) / k);
+
 function report() {
   if (!existsSync(RUNS)) return console.log("[sources] no runs yet");
   const runs = readdirSync(RUNS).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(RUNS, f), "utf8")) as RunFile);
@@ -329,15 +332,39 @@ function report() {
   const rows = versions.map((vn) => {
     const v = VERSIONS.find((x) => x.version === vn)!;
     const dev = runs.filter((r) => r.version === vn && r.split === "design");
-    const ho = runs.filter((r) => r.version === vn && r.split === "heldout").at(-1);
+    const hos = runs.filter((r) => r.version === vn && r.split === "heldout");
     const s = ci(dev.map((r) => r.summary.sourceScore));
+    const h = ci(hos.map((r) => r.summary.sourceScore));
+    const qs = hos.flatMap((r) => r.questions);
+    const leads = qs.map((q) => q.score.leadDays).filter((x): x is number => x != null).sort((x, y) => x - y);
+    // per held-out trend: mean source score over this version's runs (the unit of the paired test)
+    const perTrend = new Map<string, number[]>();
+    for (const q of qs) perTrend.set(q.trendId, [...(perTrend.get(q.trendId) ?? []), q.score.sourceScore]);
     return {
       version: vn,
       change: v.change,
       why: v.why,
       budget: v.budget,
       dev: { n: dev.length, runs: dev.map((r) => ({ runId: r.runId, lineage: r.lineage, sourceScore: r.summary.sourceScore })), sourceScoreMean: r2(s.mean), sourceScoreSd: r2(s.sd), sourceScoreCi95: Number.isNaN(s.half) ? null : r2(s.half), weightedRecall: r2(meanOf(dev.map((r) => r.summary.weightedRecall))), precision: r2(meanOf(dev.map((r) => r.summary.precision))), invented: dev.reduce((t, r) => t + r.summary.invented, 0), costUsdPerRun: r2(meanOf(dev.map((r) => r.summary.costUsd))) },
-      heldout: ho ? { runId: ho.runId, questions: ho.summary.questions, sourceScore: ho.summary.sourceScore, weightedRecall: ho.summary.weightedRecall, precision: ho.summary.precision, leadDaysMedian: ho.summary.leadDaysMedian, invented: ho.summary.invented, costUsd: ho.summary.costUsd, perQuestion: ho.questions.map((q) => ({ trendId: q.trendId, sourceScore: q.score.sourceScore })) } : null,
+      heldout: hos.length
+        ? {
+            n: hos.length,
+            runs: hos.map((r) => ({ runId: r.runId, lineage: r.lineage, sourceScore: r.summary.sourceScore })),
+            questionsPerRun: hos[0]!.summary.questions,
+            sourceScoreMean: r2(h.mean),
+            sourceScoreSd: r2(h.sd),
+            sourceScoreCi95: Number.isNaN(h.half) ? null : r2(h.half),
+            recallSeen: r2(meanOf(qs.map((q) => q.score.recallSeen))),
+            recallOpened: r2(meanOf(qs.map((q) => q.score.recallOpened))),
+            recallCited: r2(meanOf(qs.map((q) => q.score.recallCited))),
+            weightedRecall: r2(meanOf(qs.map((q) => q.score.weightedRecall))),
+            precision: r2(meanOf(qs.map((q) => q.score.precision))),
+            leadDaysMedian: leads.length ? leads[Math.floor(leads.length / 2)]! : null,
+            invented: hos.reduce((t, r) => t + r.summary.invented, 0),
+            costUsdPerRun: r2(meanOf(hos.map((r) => r.summary.costUsd))),
+            perTrend: [...perTrend].map(([trendId, xs]) => ({ trendId, sourceScoreMean: r2(meanOf(xs)), runs: xs.length })),
+          }
+        : null,
     };
   });
   const v1 = rows.find((r) => r.version === 1);
@@ -347,10 +374,21 @@ function report() {
     const pDev = permutationP(v1.dev.runs.map((r) => r.sourceScore), best.dev.runs.map((r) => r.sourceScore));
     const sig: Record<string, unknown> = { dev: { compared: `v1 vs v${best.version}, ${v1.dev.n} vs ${best.dev.n} live runs on the design trends`, deltaMean: r2(best.dev.sourceScoreMean - v1.dev.sourceScoreMean), pExactPermutation: r2(pDev), significantAt05: pDev < 0.05 } };
     if (v1.heldout && best.heldout) {
-      const by = new Map(v1.heldout.perQuestion.map((q) => [q.trendId, q.sourceScore]));
-      const diffs = best.heldout.perQuestion.filter((q) => by.has(q.trendId)).map((q) => q.sourceScore - by.get(q.trendId)!);
+      const by = new Map(v1.heldout.perTrend.map((q) => [q.trendId, q.sourceScoreMean]));
+      const diffs = best.heldout.perTrend.filter((q) => by.has(q.trendId)).map((q) => q.sourceScoreMean - by.get(q.trendId)!);
       const p = pairedP(diffs);
-      sig.heldout = { compared: `v1 vs v${best.version} on ${diffs.length} held-out trends (paired, one run each)`, deltaMean: r2(meanOf(diffs)), pPairedSignFlip: r2(p), significantAt05: p < 0.05 };
+      const pRuns = permutationP(v1.heldout.runs.map((r) => r.sourceScore), best.heldout.runs.map((r) => r.sourceScore));
+      sig.heldout = {
+        compared: `v1 vs v${best.version} (best on dev, chosen before the held-out runs) on ${diffs.length} held-out trends, ${v1.heldout.n} vs ${best.heldout.n} runs`,
+        deltaMean: r2(best.heldout.sourceScoreMean - v1.heldout.sourceScoreMean),
+        pPairedSignFlip: r2(p),
+        pairedOn: "per-trend mean source score over each version's runs",
+        trendsBetter: diffs.filter((d) => d > 0).length,
+        trendsWorse: diffs.filter((d) => d < 0).length,
+        pRunMeansPermutation: r2(pRuns),
+        runMeansNote: `exact permutation on run means; with ${v1.heldout.n} vs ${best.heldout.n} runs its smallest possible p is ${r2(2 / binom(v1.heldout.n + best.heldout.n, v1.heldout.n))}`,
+        significantAt05: p < 0.05,
+      };
     }
     significance = sig;
   }
@@ -359,21 +397,24 @@ function report() {
   const out = {
     generatedAt: new Date().toISOString(),
     benchmark: "trend-sources: does a research agent find the right places to spot a trend early?",
-    method: `Targeted questions: "As of D, where is <trend> being discussed? Cite the best, earliest sources", D = mainstream date − ${LEAD_DAYS} days, web as of D only (Keenable Time Machine). Source score = 100 × (0.4 × earliness-weighted recall [0.2 seen + 0.3 opened + 0.5 cited] + 0.3 × precision + 0.3 × lead-time score). Each version: 1 run (lineage sources) + reruns (lineage sources-noise) on the design trends, live, temperature 0, ${MODEL}; then once on held-out trends never used to design the fixes.`,
+    method: `Targeted questions: "As of D, where is <trend> being discussed? Cite the best, earliest sources", D = mainstream date − ${LEAD_DAYS} days, web as of D only (Keenable Time Machine). Source score = 100 × (0.4 × earliness-weighted recall [0.2 seen + 0.3 opened + 0.5 cited] + 0.3 × precision + 0.3 × lead-time score). Each version: 1 run (lineage sources) + reruns (lineage sources-noise) on the design trends, live, temperature 0, ${MODEL}; then the same configs on held-out trends never used to design the fixes (1 run + reruns each). The best version is picked on dev, then tested on held-out.`,
     dataset: { trends: ds.trends.length, exploded: ds.trends.filter((t) => t.outcome === "exploded").length, faded: ds.trends.filter((t) => t.outcome === "faded").length, places: places.length },
     rows,
     significance,
-    series: rows.map((r) => ({ version: `v${r.version}`, label: r.change, devMean: r.dev.sourceScoreMean, devCiLow: r.dev.sourceScoreCi95 == null ? null : r2(r.dev.sourceScoreMean - r.dev.sourceScoreCi95), devCiHigh: r.dev.sourceScoreCi95 == null ? null : r2(r.dev.sourceScoreMean + r.dev.sourceScoreCi95), devScores: r.dev.runs.map((x) => x.sourceScore), heldoutScore: r.heldout?.sourceScore ?? null })),
+    series: rows.map((r) => ({ version: `v${r.version}`, label: r.change, devMean: r.dev.sourceScoreMean, devCiLow: r.dev.sourceScoreCi95 == null ? null : r2(r.dev.sourceScoreMean - r.dev.sourceScoreCi95), devCiHigh: r.dev.sourceScoreCi95 == null ? null : r2(r.dev.sourceScoreMean + r.dev.sourceScoreCi95), devScores: r.dev.runs.map((x) => x.sourceScore), heldoutMean: r.heldout?.sourceScoreMean ?? null, heldoutCiLow: r.heldout?.sourceScoreCi95 == null ? null : r2(r.heldout.sourceScoreMean - r.heldout.sourceScoreCi95), heldoutCiHigh: r.heldout?.sourceScoreCi95 == null ? null : r2(r.heldout.sourceScoreMean + r.heldout.sourceScoreCi95), heldoutScores: r.heldout?.runs.map((x) => x.sourceScore) ?? [] })),
   };
   writeFileSync("data/demo/improvement.json", JSON.stringify(out, null, 1) + "\n");
   const md = ["# Improvement loop — trend-sources (generated by `npm run sources -- --phase report`)", "", out.method, "", `Dataset: ${out.dataset.trends} trends of 2024 (${out.dataset.exploded} exploded, ${out.dataset.faded} faded), ${out.dataset.places} right places (\`data/benchmarks/trend-sources/\`).`, ""];
-  md.push("| Version | Change | Why (diagnosis) | Dev source score mean ± 95% CI (n runs) | Dev recall | Dev precision | Dev invented | Held-out source score | Held-out recall / precision | Held-out median lead | Cost per dev run |", "|---|---|---|---|---|---|---|---|---|---|---|");
-  for (const r of rows) md.push(`| v${r.version} | ${r.change} | ${r.why} | ${r.dev.sourceScoreMean} ± ${r.dev.sourceScoreCi95 ?? "n/a"} (${r.dev.n}) | ${r.dev.weightedRecall} | ${r.dev.precision} | ${r.dev.invented} | ${r.heldout?.sourceScore ?? "n/a"} | ${r.heldout ? `${r.heldout.weightedRecall} / ${r.heldout.precision}` : "n/a"} | ${r.heldout?.leadDaysMedian != null ? `${r.heldout.leadDaysMedian} d` : "n/a"} | $${r.dev.costUsdPerRun} |`);
-  md.push("", "Runs: " + rows.map((r) => `v${r.version}: ${r.dev.runs.map((x) => `\`${x.runId}\` ${x.sourceScore}`).join(", ")}${r.heldout ? `; held-out \`${r.heldout.runId}\` ${r.heldout.sourceScore}` : ""}`).join(" · "));
+  md.push("| Version | Change | Why (diagnosis) | Dev source score mean ± 95% CI (n runs) | Held-out source score mean ± 95% CI (n runs) | Held-out recall seen / opened / cited | Held-out precision | Held-out median lead | Held-out invented | Cost per held-out run |", "|---|---|---|---|---|---|---|---|---|---|");
+  for (const r of rows) {
+    const h = r.heldout;
+    md.push(`| v${r.version} | ${r.change} | ${r.why} | ${r.dev.sourceScoreMean} ± ${r.dev.sourceScoreCi95 ?? "n/a"} (${r.dev.n}) | ${h ? `${h.sourceScoreMean} ± ${h.sourceScoreCi95 ?? "n/a"} (${h.n})` : "n/a"} | ${h ? `${h.recallSeen} / ${h.recallOpened} / ${h.recallCited}` : "n/a"} | ${h?.precision ?? "n/a"} | ${h?.leadDaysMedian != null ? `${h.leadDaysMedian} d` : "n/a"} | ${h?.invented ?? "n/a"} | ${h ? `$${h.costUsdPerRun}` : "n/a"} |`);
+  }
+  md.push("", "Runs: " + rows.map((r) => `v${r.version}: dev ${r.dev.runs.map((x) => `\`${x.runId}\` ${x.sourceScore}`).join(", ")}${r.heldout ? `; held-out ${r.heldout.runs.map((x) => `\`${x.runId}\` ${x.sourceScore}`).join(", ")}` : ""}`).join(" · "));
   if (significance) {
-    const s = significance as { dev: { compared: string; deltaMean: number; pExactPermutation: number; significantAt05: boolean }; heldout?: { compared: string; deltaMean: number; pPairedSignFlip: number; significantAt05: boolean } };
+    const s = significance as { dev: { compared: string; deltaMean: number; pExactPermutation: number; significantAt05: boolean }; heldout?: { compared: string; deltaMean: number; pPairedSignFlip: number; trendsBetter: number; trendsWorse: number; pRunMeansPermutation: number; runMeansNote: string; significantAt05: boolean } };
     md.push("", `**Significance (dev)**: ${s.dev.compared}: Δ ${s.dev.deltaMean} points, exact permutation p = ${s.dev.pExactPermutation} → **${s.dev.significantAt05 ? "significant at 5%" : "not significant at 5%"}**.`);
-    if (s.heldout) md.push(`**Significance (held-out)**: ${s.heldout.compared}: Δ ${s.heldout.deltaMean} points, paired sign-flip p = ${s.heldout.pPairedSignFlip} → **${s.heldout.significantAt05 ? "significant at 5%" : "not significant at 5%"}**.`);
+    if (s.heldout) md.push("", `**Significance (held-out, the verdict)**: ${s.heldout.compared}: Δ ${s.heldout.deltaMean} points; better on ${s.heldout.trendsBetter} trends, worse on ${s.heldout.trendsWorse}; paired sign-flip p = ${s.heldout.pPairedSignFlip} → **${s.heldout.significantAt05 ? "significant at 5%" : "not significant at 5%"}**. Run means: permutation p = ${s.heldout.pRunMeansPermutation} (${s.heldout.runMeansNote}).`);
   }
   writeFileSync("data/demo/IMPROVEMENT.md", md.join("\n") + "\n");
   console.log(md.join("\n"));
