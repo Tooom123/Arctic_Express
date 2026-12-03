@@ -340,10 +340,31 @@ function scaleBlock() {
           return { trends: ds.length, deltaMean: r2(c.mean), deltaCi95: r2(c.half), better: ds.filter((d) => d > 0).length, worse: ds.filter((d) => d < 0).length, pSignFlip: Math.round(signFlipMC(ds) * 10000) / 10000 };
         };
         const all = sub(() => true);
+        // secondary metrics, same pairs and same test (no multiple-comparison correction claimed)
+        const baseQ = new Map(base.questions.map((q) => [q.trendId, q]));
+        const metric = (name: string, get: (q: QuestionRun) => number | null) => {
+          const pairs = r.questions
+            .filter((q) => common.has(q.trendId) && baseQ.has(q.trendId))
+            .map((q) => [get(baseQ.get(q.trendId)!), get(q)] as const)
+            .filter((x): x is readonly [number, number] => x[0] != null && x[1] != null);
+          const ds = pairs.map(([a, b]) => b - a);
+          const c = ciLarge(ds);
+          const r3 = (x: number) => Math.round(x * 1000) / 1000;
+          return { metric: name, trends: ds.length, v1Mean: r3(meanOf(pairs.map((x) => x[0]))), mean: r3(meanOf(pairs.map((x) => x[1]))), deltaMean: r3(c.mean), deltaCi95: r3(c.half), better: ds.filter((d) => d > 0).length, worse: ds.filter((d) => d < 0).length, pSignFlip: Math.round(signFlipMC(ds) * 10000) / 10000 };
+        };
+        const secondary = [
+          metric("leadDays (earliest valid citation; pairs where both found one)", (q) => q.score.leadDays),
+          metric("recallSeen", (q) => q.score.recallSeen),
+          metric("recallOpened", (q) => q.score.recallOpened),
+          metric("recallCited", (q) => q.score.recallCited),
+          metric("precision", (q) => q.score.precision),
+        ];
         return {
           version: r.version,
           vs: 1,
           ...all,
+          secondary,
+          secondaryNote: "secondary metrics: same pairs, same paired sign-flip test; no multiple-comparison correction claimed",
           significantAt05: all.pSignFlip < 0.05,
           test: "paired sign-flip on per-trend score differences, 20,000 seeded Monte Carlo flips, two-sided",
           bySubset: {
@@ -484,6 +505,8 @@ function report() {
     for (const p of sc.paired) {
       md.push("", `**v${p.version} vs v1, paired on ${p.trends} trends**: Δ ${p.deltaMean > 0 ? "+" : ""}${p.deltaMean} ± ${p.deltaCi95} points (95% CI), better on ${p.better}, worse on ${p.worse}; sign-flip p = ${p.pSignFlip} → **${p.significantAt05 ? "significant at 5%" : "not significant at 5%"}**.`, "", "| Subset | Trends | Δ mean ± 95% CI | Better / worse | p |", "|---|---|---|---|---|");
       for (const [k, x] of Object.entries(p.bySubset)) md.push(`| ${k} | ${x.trends} | ${x.deltaMean > 0 ? "+" : ""}${x.deltaMean} ± ${x.deltaCi95} | ${x.better} / ${x.worse} | ${x.pSignFlip} |`);
+      md.push("", `Secondary metrics (${p.secondaryNote}):`, "", "| Metric | Pairs | v1 | v${p.version} | Δ mean ± 95% CI | Better / worse | p |", "|---|---|---|---|---|---|---|");
+      for (const x of p.secondary) md.push(`| ${x.metric} | ${x.trends} | ${x.v1Mean} | ${x.mean} | ${x.deltaMean > 0 ? "+" : ""}${x.deltaMean} ± ${x.deltaCi95} | ${x.better} / ${x.worse} | ${x.pSignFlip} |`);
     }
   }
   writeFileSync("data/demo/IMPROVEMENT.md", md.join("\n") + "\n");

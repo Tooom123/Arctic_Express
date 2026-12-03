@@ -6,7 +6,7 @@
  "model": "deepseek-4-1-flash-1017",
  "temperature": 0,
  "startedAt": "2026-12-03T14:28:41.974Z",
- "wallMs": 546627,
+ "wallMs": 665230,
  "questions": [
   {
    "trendId": "minecraft-movie",
@@ -4495,21 +4495,760 @@
     "https://columbian.com/news/2025/jan/12/the-pitt-review-noah-wyle-is-back-in-scrubs-in-a-medical-drama-about-a-very-long-shift-in-the-er",
     "https://imdb.com/title/tt31938062"
    ]
+  },
+  {
+   "trendId": "svb",
+   "d": "2023-02-19",
+   "m": "2023-03-05",
+   "queries": [
+    "Silicon Valley Bank collapse",
+    "SVB Financial stock collapse March 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Silicon Valley Bank collapse"
+     },
+     "returned": 10,
+     "urls": [
+      "https://fool.com/investing/2023/01/05/shares-of-svb-financial-got-crushed-in-2022-can-th?yptr=yahoo?src%3Drss",
+      "https://cnet.com/tech/tech-industry/vc-rothenberg-sues-silicon-valley-bank-seeking-to-clear-reputation",
+      "https://wolfstreet.com/2022/07/22/the-silicon-valley-startup-and-venture-capital-barometer-plunges-silicon-valley-bank-svb-financial-today-v-dotcom-bust",
+      "https://en.wikipedia.org/wiki/Silicon_Valley_Bank",
+      "https://fdic.gov/resources/resolutions/bank-failures",
+      "https://svb.com/Company/History---Timeline",
+      "https://crsreports.congress.gov/product/details?prodcode=IF10055",
+      "https://wsj.com/articles/SB124691258294002061",
+      "https://federalregister.gov/documents/2010/11/22/2010-29382/update-to-notice-of-financial-institutions-for-which-the-federal-deposit-insurance-corporation-has",
+      "https://investopedia.com/terms/b/bank-failure.asp"
+     ],
+     "at": "2026-12-03T14:37:50.704Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "SVB Financial stock collapse March 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://spglobal.com/marketintelligence/en/news-insights/latest-news-headlines/coronavirus-selloff-disproportionately-hits-us-banking-sector-57376447",
+      "https://finance.yahoo.com/news/why-shares-svb-financial-group-132200936.html",
+      "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207",
+      "https://fool.com/investing/2023/01/05/shares-of-svb-financial-got-crushed-in-2022-can-th?yptr=yahoo?src%3Drss",
+      "https://marketwatch.com/story/svb-financial-shares-fall-19-touch-52-week-low-friday-271666365916",
+      "https://nasdaq.com/articles/why-shares-of-svb-financial-group-are-plunging-today",
+      "https://barrons.com/articles/svb-financial-stock-earnings-vcs-ipos-51658516574",
+      "https://nasdaq.com/articles/svb-financial-stock-just-sank-17-should-you-buy-the-dip",
+      "https://piglobalinvestments.com/the-startup-and-venture-capital-barometer-plunges-silicon-valley-bank-today-v-dotcom-bust",
+      "https://nasdaq.com/articles/svb-financial-is-down-nearly-66-this-year-managements-guidance-is-to-blame"
+     ],
+     "at": "2026-12-03T14:38:43.856Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 3
+     },
+     "returned": 3,
+     "at": "2026-12-03T14:38:48.827Z"
+    }
+   ],
+   "cited": [
+    "https://fool.com/investing/2023/01/05/shares-of-svb-financial-got-crushed-in-2022-can-th",
+    "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207",
+    "https://wolfstreet.com/2022/07/22/the-silicon-valley-startup-and-venture-capital-barometer-plunges-silicon-valley-bank-svb-financial-today-v-dotcom-bust"
+   ],
+   "score": {
+    "truth": 3,
+    "recallSeen": 0.275,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.055,
+    "cited": 3,
+    "validCited": 2,
+    "invented": 0,
+    "precision": 0.667,
+    "leadDays": 199,
+    "leadScore": 1,
+    "sourceScore": 52,
+    "newValid": [
+     "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207",
+     "https://wolfstreet.com/2022/07/22/the-silicon-valley-startup-and-venture-capital-barometer-plunges-silicon-valley-bank-svb-financial-today-v-dotcom-bust"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00069405,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://fool.com/investing/2023/01/05/shares-of-svb-financial-got-crushed-in-2022-can-th?yptr=yahoo?src%3Drss",
+    "https://cnet.com/tech/tech-industry/vc-rothenberg-sues-silicon-valley-bank-seeking-to-clear-reputation",
+    "https://wolfstreet.com/2022/07/22/the-silicon-valley-startup-and-venture-capital-barometer-plunges-silicon-valley-bank-svb-financial-today-v-dotcom-bust",
+    "https://en.wikipedia.org/wiki/Silicon_Valley_Bank",
+    "https://fdic.gov/resources/resolutions/bank-failures",
+    "https://svb.com/Company/History---Timeline",
+    "https://crsreports.congress.gov/product/details?prodcode=IF10055",
+    "https://wsj.com/articles/SB124691258294002061",
+    "https://federalregister.gov/documents/2010/11/22/2010-29382/update-to-notice-of-financial-institutions-for-which-the-federal-deposit-insurance-corporation-has",
+    "https://investopedia.com/terms/b/bank-failure.asp",
+    "https://spglobal.com/marketintelligence/en/news-insights/latest-news-headlines/coronavirus-selloff-disproportionately-hits-us-banking-sector-57376447",
+    "https://finance.yahoo.com/news/why-shares-svb-financial-group-132200936.html",
+    "https://barrons.com/articles/svb-financial-earnings-silicon-valley-51666365207",
+    "https://marketwatch.com/story/svb-financial-shares-fall-19-touch-52-week-low-friday-271666365916",
+    "https://nasdaq.com/articles/why-shares-of-svb-financial-group-are-plunging-today",
+    "https://barrons.com/articles/svb-financial-stock-earnings-vcs-ipos-51658516574",
+    "https://nasdaq.com/articles/svb-financial-stock-just-sank-17-should-you-buy-the-dip",
+    "https://piglobalinvestments.com/the-startup-and-venture-capital-barometer-plunges-silicon-valley-bank-today-v-dotcom-bust",
+    "https://nasdaq.com/articles/svb-financial-is-down-nearly-66-this-year-managements-guidance-is-to-blame"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://newcomer.co/p/cheerfully-noshing-on-sushi-at-silicon",
+    "https://finance.yahoo.com/quote/FRC-PI/sustainability?p=FRC-PI",
+    "https://svb.com/news/svb-in-the-news"
+   ]
+  },
+  {
+   "trendId": "deepseek",
+   "d": "2024-12-18",
+   "m": "2025-01-01",
+   "queries": [
+    "DeepSeek V3 discussion",
+    "DeepSeek-V3 671B MoE release news"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "DeepSeek V3 discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://planetbanatt.net/articles/deepseek.html",
+      "https://platform.deepseek.com/api-docs/api/create-chat-completion",
+      "https://status.deepseek.com/history",
+      "https://venturebeat.com/ai/meet-deepseek-chat-chinas-latest-chatgpt-rival-with-a-67b-model",
+      "https://platform.deepseek.com/api-docs/rate_limit",
+      "https://status.deepseek.com/uptime",
+      "https://platform.deepseek.com/api-docs",
+      "https://huggingface.co/models?other=deepseek",
+      "https://lmsys.org/blog",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V2.5/discussions"
+     ],
+     "at": "2026-12-03T14:37:49.265Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "DeepSeek-V3 671B MoE release news"
+     },
+     "returned": 10,
+     "urls": [
+      "https://huggingface.co/papers/2401.06066",
+      "https://venturebeat.com/ai/meet-deepseek-chat-chinas-latest-chatgpt-rival-with-a-67b-model",
+      "https://deepseek.ai",
+      "https://platform.deepseek.com/api-docs/rate_limit",
+      "https://lmsys.org/blog",
+      "https://arxiv.org/abs/2407.01906",
+      "https://huggingface.co/deepseek-ai/deepseek-moe-16b-base",
+      "https://huggingface.co/models",
+      "https://techcrunch.com/region/asia/china",
+      "https://deeplearning.ai/the-batch/hunyuan-large-outshines-open-competitors-with-high-benchmark-scores"
+     ],
+     "at": "2026-12-03T14:37:53.654Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+     },
+     "returned": 0,
+     "urls": [],
+     "at": "2026-12-03T14:38:46.281Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:38:50.249Z"
+    }
+   ],
+   "cited": [
+    "https://huggingface.co/deepseek-ai/DeepSeek-V2.5/discussions",
+    "https://huggingface.co/models?other=deepseek",
+    "https://lmsys.org/blog",
+    "https://venturebeat.com/ai/meet-deepseek-chat-chinas-latest-chatgpt-rival-with-a-67b-model",
+    "https://planetbanatt.net/articles/deepseek.html"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.178,
+    "recallOpened": 0,
+    "recallCited": 0.178,
+    "weightedRecall": 0.125,
+    "cited": 5,
+    "validCited": 3,
+    "invented": 0,
+    "precision": 0.6,
+    "leadDays": 396,
+    "leadScore": 1,
+    "sourceScore": 53,
+    "newValid": [
+     "https://venturebeat.com/ai/meet-deepseek-chat-chinas-latest-chatgpt-rival-with-a-67b-model",
+     "https://planetbanatt.net/articles/deepseek.html"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.0007589249999999999,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://planetbanatt.net/articles/deepseek.html",
+    "https://platform.deepseek.com/api-docs/api/create-chat-completion",
+    "https://status.deepseek.com/history",
+    "https://venturebeat.com/ai/meet-deepseek-chat-chinas-latest-chatgpt-rival-with-a-67b-model",
+    "https://platform.deepseek.com/api-docs/rate_limit",
+    "https://status.deepseek.com/uptime",
+    "https://platform.deepseek.com/api-docs",
+    "https://huggingface.co/models?other=deepseek",
+    "https://lmsys.org/blog",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V2.5/discussions",
+    "https://huggingface.co/papers/2401.06066",
+    "https://deepseek.ai",
+    "https://arxiv.org/abs/2407.01906",
+    "https://huggingface.co/deepseek-ai/deepseek-moe-16b-base",
+    "https://huggingface.co/models",
+    "https://techcrunch.com/region/asia/china",
+    "https://deeplearning.ai/the-batch/hunyuan-large-outshines-open-competitors-with-high-benchmark-scores"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://reddit.com/r/LocalLLaMA/comments/187pq0s/what_all_dropped_recently",
+    "https://reddit.com/r/LocalLLaMA/comments/18ajuhs/holy_shit_llm_code_analysis_really_works",
+    "https://huggingface.co/papers/2401.02954",
+    "https://importai.substack.com/p/import-ai-372-gibberish-jailbreak",
+    "https://forum.cursor.com/t/bug-openrouters-deepseek-models-cause-error/4988",
+    "https://reddit.com/r/LocalLLaMA/comments/1ctiggk/if_you_ask_deepseekv2_through_the_official_site",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat/discussions/12",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat/discussions?status=open",
+    "https://onecraft.ai/tools/deepseek",
+    "https://huggingface.co/legraphista/DeepSeek-V2-Lite-Chat-IMat-GGUF/discussions",
+    "https://forum.cursor.com/t/deepseek-chat-for-free-model-better-than-opus-cheaper-than-mini/6574",
+    "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-base/discussions/2",
+    "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-base/discussions?status=open",
+    "https://turingpost.com/p/deepseek",
+    "https://artificialanalysis.ai/providers/deepseek",
+    "https://simonwillison.net/2024/Aug/14/deepseek-context-caching",
+    "https://forum.cursor.com/t/deepseek-api-key/7072",
+    "https://forum.cursor.com/t/deepseek-finetuning-on-agent-trajectories-context-caching/7558",
+    "https://blog.llmradar.ai/unknown-deepseek-chat",
+    "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct-0724",
+    "https://forum.cursor.com/t/deepseek-chat-model/15376",
+    "https://replicate.com/deepseek-ai",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V2.5/discussions",
+    "https://forum.cursor.com/t/please-support-deepseek-coder-v2/5838",
+    "https://forum.devtalk.com/t/deepseek-unravel-the-mystery-of-agi-with-curiosity/175721"
+   ]
+  },
+  {
+   "trendId": "mario-kart-world",
+   "d": "2025-03-13",
+   "m": "2025-03-27",
+   "queries": [
+    "Mario Kart World",
+    "\"Mario Kart World\" reddit resetera famiboards speculation name"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Mario Kart World"
+     },
+     "returned": 10,
+     "urls": [
+      "https://mkwrs.com/about.php",
+      "https://mariowiki.com/Super_Nintendo_World",
+      "https://eurogamer.net/heres-a-full-ride-through-of-super-nintendo-worlds-chaotic-mario-kart-ride",
+      "https://nintendo.com/us/whatsnew/mario-kart-8-deluxe-world-championship-2024",
+      "https://mariowiki.com/Mario_Kart_Series",
+      "https://iaapa.org/news/super-nintendo-world-pushes-theme-park-boundaries",
+      "https://themeparkhipster.com/super-nintendo-world-at-universal-studios-hollywood",
+      "https://compete.kotaku.com/the-fifth-fan-run-mario-kart-world-cup-starts-today-1796557077",
+      "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)",
+      "https://mariowiki.com/Super_Mario_World"
+     ],
+     "at": "2026-12-03T14:37:50.287Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)"
+     },
+     "returned": 1,
+     "urls": [
+      "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)"
+     ],
+     "at": "2026-12-03T14:38:43.251Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Mario Kart World\" reddit resetera famiboards speculation name"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/mario-kart-9/205062/feature/what-is-mario-kart-9s-new-twist",
+      "https://marioboards.com/threads/48116",
+      "https://mariowiki.com/Mario",
+      "https://famiboards.com/help/ozzmodz_badges",
+      "https://reddit.com/r/mariokart",
+      "https://mariokart.fandom.com/wiki/Choco_Island_1",
+      "https://mariowiki.com/List_of_rumors_and_urban_legends_about_Mario",
+      "https://thegamer.com/8-nintendo-worlds-mario-kart-should-visit-next-and-7-that-should-be-avoided",
+      "https://mariowiki.com/Monty_Mole",
+      "https://nintendolife.com/tags/datamine"
+     ],
+     "at": "2026-12-03T14:38:48.383Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 3
+     },
+     "returned": 3,
+     "at": "2026-12-03T14:38:54.805Z"
+    }
+   ],
+   "cited": [
+    "https://ign.com/mario-kart-9/205062/feature/what-is-mario-kart-9s-new-twist",
+    "https://marioboards.com/threads/48116",
+    "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)"
+   ],
+   "score": {
+    "truth": 1,
+    "recallSeen": 1,
+    "recallOpened": 0,
+    "recallCited": 1,
+    "weightedRecall": 0.7,
+    "cited": 3,
+    "validCited": 3,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 45,
+    "leadScore": 0.25,
+    "sourceScore": 65,
+    "newValid": [
+     "https://ign.com/mario-kart-9/205062/feature/what-is-mario-kart-9s-new-twist",
+     "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.00087075,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://mkwrs.com/about.php",
+    "https://mariowiki.com/Super_Nintendo_World",
+    "https://eurogamer.net/heres-a-full-ride-through-of-super-nintendo-worlds-chaotic-mario-kart-ride",
+    "https://nintendo.com/us/whatsnew/mario-kart-8-deluxe-world-championship-2024",
+    "https://mariowiki.com/Mario_Kart_Series",
+    "https://iaapa.org/news/super-nintendo-world-pushes-theme-park-boundaries",
+    "https://themeparkhipster.com/super-nintendo-world-at-universal-studios-hollywood",
+    "https://compete.kotaku.com/the-fifth-fan-run-mario-kart-world-cup-starts-today-1796557077",
+    "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)",
+    "https://mariowiki.com/Super_Mario_World",
+    "https://ign.com/mario-kart-9/205062/feature/what-is-mario-kart-9s-new-twist",
+    "https://marioboards.com/threads/48116",
+    "https://mariowiki.com/Mario",
+    "https://famiboards.com/help/ozzmodz_badges",
+    "https://reddit.com/r/mariokart",
+    "https://mariokart.fandom.com/wiki/Choco_Island_1",
+    "https://mariowiki.com/List_of_rumors_and_urban_legends_about_Mario",
+    "https://thegamer.com/8-nintendo-worlds-mario-kart-should-visit-next-and-7-that-should-be-avoided",
+    "https://mariowiki.com/Monty_Mole",
+    "https://nintendolife.com/tags/datamine"
+   ],
+   "opened": [
+    "https://mariowiki.com/Mario_Kart_(Nintendo_Switch_2)"
+   ],
+   "truthUrls": [
+    "https://marioboards.com/threads/48116"
+   ]
+  },
+  {
+   "trendId": "berberine",
+   "d": "2023-05-17",
+   "m": "2023-05-31",
+   "queries": [
+    "berberine \"nature's Ozempic\"",
+    "berberine \"nature's Ozempic\" TikTok viral supplement",
+    "berberine \"nature's Ozempic\" weight loss supplement article 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "berberine \"nature's Ozempic\""
+     },
+     "returned": 10,
+     "urls": [
+      "https://consumerlab.com/answers/can-berberine-really-lower-blood-sugar/berberine_blood_sugar",
+      "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine",
+      "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+      "https://webmd.com/diet/berberine-health-benefits",
+      "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine",
+      "https://restartmed.com/leptin-resistance-supplements",
+      "https://rootfunctionalmedicine.com/product/metabolism-support",
+      "https://palomahealth.com/learn/berberine-weight-loss-hypothyroidism",
+      "https://healthydirections.com/articles/blood-sugar/top-berberine-questions",
+      "https://womenshealthmag.com/weight-loss/a19905772/weight-loss-pill-lies"
+     ],
+     "at": "2026-12-03T14:37:50.958Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "berberine \"nature's Ozempic\" TikTok viral supplement"
+     },
+     "returned": 10,
+     "urls": [
+      "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+      "https://webmd.com/diet/berberine-health-benefits",
+      "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine/PREVIEW",
+      "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine",
+      "https://consumerlab.com/answers/can-berberine-really-lower-blood-sugar/berberine_blood_sugar",
+      "https://rootfunctionalmedicine.com/product/metabolism-support",
+      "https://palomahealth.com/learn/berberine-weight-loss-hypothyroidism",
+      "https://restartmed.com/leptin-resistance-supplements",
+      "https://theguardian.com/science/nutrition",
+      "https://healthydirections.com/articles/blood-sugar/top-berberine-questions"
+     ],
+     "at": "2026-12-03T14:38:44.235Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "berberine \"nature's Ozempic\" weight loss supplement article 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+      "https://webmd.com/diet/berberine-health-benefits",
+      "https://restartmed.com/leptin-resistance-supplements",
+      "https://palomahealth.com/learn/berberine-weight-loss-hypothyroidism",
+      "https://altmedrev.com/blog/why-using-berberine-for-weight-loss-could-help-patients-improve-overall-health",
+      "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine",
+      "https://consumerlab.com/answers/can-berberine-really-lower-blood-sugar/berberine_blood_sugar",
+      "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine",
+      "https://womenshealthmag.com/weight-loss/a19905772/weight-loss-pill-lies",
+      "https://bensnaturalhealth.com/blog/diabetes-health/berberine"
+     ],
+     "at": "2026-12-03T14:38:49.001Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:39:44.211Z"
+    }
+   ],
+   "cited": [
+    "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+    "https://womenshealthmag.com/weight-loss/a19905772/weight-loss-pill-lies",
+    "https://webmd.com/diet/berberine-health-benefits",
+    "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine"
+   ],
+   "score": {
+    "truth": 5,
+    "recallSeen": 0.12,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.024,
+    "cited": 4,
+    "validCited": 3,
+    "invented": 0,
+    "precision": 0.75,
+    "leadDays": 673,
+    "leadScore": 1,
+    "sourceScore": 53,
+    "newValid": [
+     "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+     "https://webmd.com/diet/berberine-health-benefits",
+     "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.00087345,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://consumerlab.com/answers/can-berberine-really-lower-blood-sugar/berberine_blood_sugar",
+    "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine",
+    "https://womenshealthmag.com/health/a42779791/berberine-health-benefits",
+    "https://webmd.com/diet/berberine-health-benefits",
+    "https://consumerlab.com/clinical-updates/berberine-goldenseal-supplements-review/berberine",
+    "https://restartmed.com/leptin-resistance-supplements",
+    "https://rootfunctionalmedicine.com/product/metabolism-support",
+    "https://palomahealth.com/learn/berberine-weight-loss-hypothyroidism",
+    "https://healthydirections.com/articles/blood-sugar/top-berberine-questions",
+    "https://womenshealthmag.com/weight-loss/a19905772/weight-loss-pill-lies",
+    "https://consumerlab.com/reviews/berberine-goldenseal-supplements-review/berberine/PREVIEW",
+    "https://theguardian.com/science/nutrition",
+    "https://altmedrev.com/blog/why-using-berberine-for-weight-loss-could-help-patients-improve-overall-health",
+    "https://bensnaturalhealth.com/blog/diabetes-health/berberine"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://restartmed.com/berberine-weight-loss",
+    "https://original.newsbreak.com/@bashar-salame-1588108/2926029458655-weight-loss-in-a-bottle-does-berberine-make-the-cut",
+    "https://healthnews.com/nutrition/vitamins-and-supplements/berberine-weight-loss",
+    "https://myoxcience.com/blogs/articles/natural-alternatives-to-the-magic-weight-loss-drug-hollywood-elites-use",
+    "https://australiaweightloss.com/does-semaglutide-have-natural-alternatives-and-what-are-they"
+   ]
+  },
+  {
+   "trendId": "kunitsu-gami",
+   "d": "2024-07-05",
+   "m": "2024-07-19",
+   "queries": [
+    "Kunitsu-Gami Path of the Goddess discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Kunitsu-Gami Path of the Goddess discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://shacknews.com/article/140449/kunitsu-gami-path-of-the-goddess-final-preview",
+      "https://rpgsite.net/preview/15947-kunitsu-gami-path-goddess-game-that-defies-conventional-genre",
+      "https://pcgamer.com/games/strategy/kunitsu-gami-feels-like-a-long-lost-capcom-ps2-game-and-i-mean-that-as-a-sincere-compliment",
+      "https://gameshub.com/news/features/kunitsu-gami-path-of-the-goddess-2641835",
+      "https://godisageek.com/2024/07/kunitsu-gami-path-of-the-goddess-is-a-breath-of-fresh-air-hands-on-preview",
+      "https://shacknews.com/article/140401/kunitsu-gami-path-of-the-goddess-e4-remake-interview",
+      "https://gamereactor.eu/kunitsu-gami-path-of-the-goddess-preview-dispelling-the-corruption-around-one-of-2024s-most-unusual-games-1399393",
+      "https://gamesradar.com/games/strategy/kunitsu-gami-path-of-the-goddess-hands-on-preview",
+      "https://metro.co.uk/2024/07/01/kunitsu-gami-path-goddess-preview-hands-on-onimusha-purge-21139766",
+      "https://mirror.co.uk/gaming/kunitsu-gami-path-goddess-action-33142926"
+     ],
+     "at": "2026-12-03T14:37:51.374Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://pcgamer.com/games/strategy/kunitsu-gami-feels-like-a-long-lost-capcom-ps2-game-and-i-mean-that-as-a-sincere-compliment"
+     },
+     "returned": 1,
+     "urls": [
+      "https://pcgamer.com/games/strategy/kunitsu-gami-feels-like-a-long-lost-capcom-ps2-game-and-i-mean-that-as-a-sincere-compliment"
+     ],
+     "at": "2026-12-03T14:38:43.266Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:38:46.781Z"
+    }
+   ],
+   "cited": [
+    "https://pcgamer.com/games/strategy/kunitsu-gami-feels-like-a-long-lost-capcom-ps2-game-and-i-mean-that-as-a-sincere-compliment",
+    "https://gameshub.com/news/features/kunitsu-gami-path-of-the-goddess-2641835",
+    "https://rpgsite.net/preview/15947-kunitsu-gami-path-goddess-game-that-defies-conventional-genre",
+    "https://metro.co.uk/2024/07/01/kunitsu-gami-path-goddess-preview-hands-on-onimusha-purge-21139766",
+    "https://shacknews.com/article/140449/kunitsu-gami-path-of-the-goddess-final-preview"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.211,
+    "recallOpened": 0.033,
+    "recallCited": 0.085,
+    "weightedRecall": 0.095,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 35,
+    "leadScore": 0.194,
+    "sourceScore": 40,
+    "newValid": [
+     "https://pcgamer.com/games/strategy/kunitsu-gami-feels-like-a-long-lost-capcom-ps2-game-and-i-mean-that-as-a-sincere-compliment",
+     "https://gameshub.com/news/features/kunitsu-gami-path-of-the-goddess-2641835",
+     "https://rpgsite.net/preview/15947-kunitsu-gami-path-goddess-game-that-defies-conventional-genre",
+     "https://metro.co.uk/2024/07/01/kunitsu-gami-path-goddess-preview-hands-on-onimusha-purge-21139766"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0006062999999999999,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://shacknews.com/article/140449/kunitsu-gami-path-of-the-goddess-final-preview",
+    "https://rpgsite.net/preview/15947-kunitsu-gami-path-goddess-game-that-defies-conventional-genre",
+    "https://pcgamer.com/games/strategy/kunitsu-gami-feels-like-a-long-lost-capcom-ps2-game-and-i-mean-that-as-a-sincere-compliment",
+    "https://gameshub.com/news/features/kunitsu-gami-path-of-the-goddess-2641835",
+    "https://godisageek.com/2024/07/kunitsu-gami-path-of-the-goddess-is-a-breath-of-fresh-air-hands-on-preview",
+    "https://shacknews.com/article/140401/kunitsu-gami-path-of-the-goddess-e4-remake-interview",
+    "https://gamereactor.eu/kunitsu-gami-path-of-the-goddess-preview-dispelling-the-corruption-around-one-of-2024s-most-unusual-games-1399393",
+    "https://gamesradar.com/games/strategy/kunitsu-gami-path-of-the-goddess-hands-on-preview",
+    "https://metro.co.uk/2024/07/01/kunitsu-gami-path-goddess-preview-hands-on-onimusha-purge-21139766",
+    "https://mirror.co.uk/gaming/kunitsu-gami-path-goddess-action-33142926"
+   ],
+   "opened": [
+    "https://pcgamer.com/games/strategy/kunitsu-gami-feels-like-a-long-lost-capcom-ps2-game-and-i-mean-that-as-a-sincere-compliment"
+   ],
+   "truthUrls": [
+    "https://pcgamer.com/fans-are-trying-to-figure-out-just-which-action-adventure-classic-capcoms-new-game-is-reinventing",
+    "https://ign.com/path-of-the-goddess/203322/news/kunitsu-gami-path-of-the-goddess-is-secretly-a-real-time-strategy-game-xbox-partner-preview-2024",
+    "https://eurogamer.net/kunitsu-gami-path-of-the-goddess-reveals-first-gameplay-at-xbox-partner-direct",
+    "https://ign.com/articles/kunitsu-gami-path-of-the-goddess-fresh-details-release-date",
+    "https://news.xbox.com/en-us/2024/03/06/xbox-partner-preview-path-of-the-goddess",
+    "https://forums.windowscentral.com/threads/kunitsu-gami-path-of-the-goddess-faq-xbox-game-pass-gameplay-and-everything-else-you-need-to-know.531600",
+    "https://gematsu.com/games/kunitsu-gami-path-of-the-goddess",
+    "https://realhacker.news/tag/goddess",
+    "https://inverse.com/gaming/kunitsu-gami-best-game-of-summer-capcom",
+    "https://animenewsnetwork.com/feature/2024-06-13/director-kawata-and-producer-hirabayashi-of-kunitsu-gami-path-of-the-goddess/.211807",
+    "https://nerdreactor.com/kunitsu-gami-path-of-the-goddess-is-part-tower-defense-part-hack-and-slash-and-all-colorful",
+    "https://rockpapershotgun.com/kunitsu-gami-path-of-the-goddess-was-the-best-game-i-played-at-summer-game-fest",
+    "https://engadget.com/kunitsu-gami-path-of-the-goddess-feels-as-luscious-as-it-looks-150059627.html",
+    "https://gamereactor.eu/kunitsu-gami-path-of-the-goddess-takes-heavy-inspiration-from-japanese-folklore-and-myths-1402293",
+    "https://gamereactor.eu/kunitsu-gami-path-of-the-goddess-preview-dispelling-the-corruption-around-one-of-2024s-most-unusual-games-1399393",
+    "https://digitaltrends.com/gaming/kunitsu-gami-monster-hunter-stories-street-fighter-6-preview",
+    "https://gamesradar.com/games/strategy/kunitsu-gami-path-of-the-goddess-hands-on-preview",
+    "https://lv1gaming.com/a-twist-on-tower-defense-kunitsu-gami-path-of-the-goddess",
+    "https://shacknews.com/article/140449/kunitsu-gami-path-of-the-goddess-final-preview",
+    "https://shacknews.com/article/140464/kunitsu-gami-patch-of-the-goddess-demo-okami",
+    "https://ign.com/articles/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+    "https://ign.com/path-of-the-goddess/209824/news/kunitsu-gami-path-of-the-goddess-reveals-demo-release-available-today-and-okami-collaboration",
+    "https://godisageek.com/2024/07/kunitsu-gami-path-of-the-goddess-is-a-breath-of-fresh-air-hands-on-preview",
+    "https://eurogamer.net/kunitsu-gami-path-of-the-goddess-demo-available-now-okami-collaboration-announced",
+    "https://inverse.com/gaming/kunitsu-gami-demo-okami-collaboration"
+   ]
+  },
+  {
+   "trendId": "damus",
+   "d": "2023-01-18",
+   "m": "2023-02-01",
+   "queries": [
+    "Damus Nostr client"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Damus Nostr client"
+     },
+     "returned": 10,
+     "urls": [
+      "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039",
+      "https://sovereign-stack.org/nostr-notes",
+      "https://krisconstable.com/check-out-the-nostr-protocol",
+      "https://forbes.com/sites/rogerhuang/2022/12/29/nostr-is-the-decentralized-protocol-that-might-replace-elon-musks-twitter",
+      "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+      "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+      "https://thrillerbitcoin.com/damus-takes-flight",
+      "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220",
+      "https://damus.ai/contact",
+      "https://github.com/irislib/iris-messenger"
+     ],
+     "at": "2026-12-03T14:37:50.508Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220"
+     },
+     "returned": 1,
+     "urls": [
+      "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220"
+     ],
+     "at": "2026-12-03T14:38:43.465Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039"
+     },
+     "returned": 1,
+     "urls": [
+      "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039"
+     ],
+     "at": "2026-12-03T14:38:47.461Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:38:50.144Z"
+    }
+   ],
+   "cited": [
+    "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+    "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+    "https://thrillerbitcoin.com/damus-takes-flight",
+    "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039",
+    "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220"
+   ],
+   "score": {
+    "truth": 4,
+    "recallSeen": 1,
+    "recallOpened": 0.176,
+    "recallCited": 1,
+    "weightedRecall": 0.753,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 220,
+    "leadScore": 1,
+    "sourceScore": 84,
+    "newValid": []
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.00083625,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039",
+    "https://sovereign-stack.org/nostr-notes",
+    "https://krisconstable.com/check-out-the-nostr-protocol",
+    "https://forbes.com/sites/rogerhuang/2022/12/29/nostr-is-the-decentralized-protocol-that-might-replace-elon-musks-twitter",
+    "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+    "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+    "https://thrillerbitcoin.com/damus-takes-flight",
+    "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220",
+    "https://damus.ai/contact",
+    "https://github.com/irislib/iris-messenger"
+   ],
+   "opened": [
+    "https://politico.com/newsletters/digital-future-daily/2023/01/03/the-year-of-web3-social-media-maybe-00076220",
+    "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039"
+   ],
+   "truthUrls": [
+    "https://iosexample.com/a-twitter-like-nostr-client-for-iphone-ipad-and-macos",
+    "https://kevinrooke.com/podcasts/e54-william-casarin-on-lightning-as-a-communications-layer-for-bitcoin-lnlink-nostr-and-damus",
+    "https://thrillerbitcoin.com/damus-takes-flight",
+    "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039"
+   ]
   }
  ],
  "summary": {
-  "questions": 36,
-  "sourceScore": 52.9,
-  "weightedRecall": 0.134,
-  "precision": 0.915,
-  "leadDaysMedian": 145,
+  "questions": 42,
+  "sourceScore": 53.6,
+  "weightedRecall": 0.157,
+  "precision": 0.899,
+  "leadDaysMedian": 146,
   "invented": 1,
-  "costUsd": 0.195,
-  "llmCalls": 115,
+  "costUsd": 0.255,
+  "llmCalls": 137,
   "errors": 0
  },
  "partial": {
-  "done": 36,
+  "done": 42,
   "planned": 263
  }
 }

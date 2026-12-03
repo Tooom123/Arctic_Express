@@ -6,7 +6,7 @@
  "model": "deepseek-4-1-flash-1017",
  "temperature": 0,
  "startedAt": "2026-12-03T14:28:41.979Z",
- "wallMs": 369603,
+ "wallMs": 603133,
  "questions": [
   {
    "trendId": "minecraft-movie",
@@ -2327,21 +2327,1189 @@
     "https://businessinsider.com/category/rap",
     "https://content.bbgi.com/tag/kendrick-lamar"
    ]
+  },
+  {
+   "trendId": "owala",
+   "d": "2024-08-29",
+   "m": "2024-09-12",
+   "queries": [
+    "Owala water bottle reddit August 2024",
+    "r/Owala reddit subreddit water bottle community",
+    "Owala lid swap Target reddit 2024",
+    "Owala FreeSip reddit thread \"water bottle\" 2022 OR 2023 discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Owala water bottle reddit August 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://businessinsider.com/guides/kitchen/owala-freesip-water-bottle-review",
+      "https://wired.com/review/owala-freesip",
+      "https://refinery29.com/en-us/owala-water-bottle-vs-stanley-cup",
+      "https://thekitchn.com/owala-water-bottle-review-23508838",
+      "https://bottlepro.net/hydration-blog/why-are-owala-bottles-popular-and-are-they-actually-good",
+      "https://reviewed.com/health/features/owala-takeya-water-bottle-review",
+      "https://huffpost.com/entry/owala-water-bottle-sale_l_65660ab6e4b066e398b5420a",
+      "https://bestreviews.com/articles/kitchen/water-containers-accessories/owala-water-tumbler-review",
+      "https://lifesavvy.com/179250/owala-vs-stanley-which-viral-water-bottle-is-for-you",
+      "https://hercampus.com/school/cu-boulder/owala-water-bottle-review"
+     ],
+     "at": "2026-12-03T14:35:43.918Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "r/Owala reddit subreddit water bottle community"
+     },
+     "returned": 10,
+     "urls": [
+      "https://refinery29.com/en-us/owala-water-bottle-vs-stanley-cup",
+      "https://bottlepro.net/hydration-blog/why-are-owala-bottles-popular-and-are-they-actually-good",
+      "https://ndtv.com/feature/mould-poisoning-woman-shares-how-she-got-sick-from-using-reusable-water-bottle-4707387",
+      "https://thelist.com/1544577/suri-cruise-accessory-proves-shes-viral-trendsetter",
+      "https://reviewed.com/health/features/owala-takeya-water-bottle-review",
+      "https://health.com/owala-freesip-water-bottle-review-7569490",
+      "https://dailydot.com/news/owala-lid-swap-target",
+      "https://huffpost.com/entry/owala-water-bottle-sale_l_65660ab6e4b066e398b5420a",
+      "https://owalalife.com/blogs/water-cooler/best-water-bottles-tumblers-2024",
+      "https://wired.com/review/owala-freesip"
+     ],
+     "at": "2026-12-03T14:35:48.784Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Owala lid swap Target reddit 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://dailydot.com/news/owala-lid-swap-target",
+      "https://dailydot.com/news/owala-lid-swapping-victim",
+      "https://dailydot.com/news/owala-lids-mix-and-match-target",
+      "https://dailydot.com/news/owala-lid-swap-ruin",
+      "https://lifesavvy.com/166313/is-the-owala-water-bottle-the-new-stanley-cup",
+      "https://target.com/p/owala-24oz-freesip-stainless-steel-water-bottle/-/A-92406025",
+      "https://owalalife.com/collections/shy-marshmallow/products/replacement-lids",
+      "https://owalalife.com/products/replacement-lids",
+      "https://health.com/owala-freesip-water-bottle-review-7569490",
+      "https://buzzfeed.com/angelicaamartinez/stanley-owala-hydroflask-review"
+     ],
+     "at": "2026-12-03T14:36:43.871Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://dailydot.com/news/owala-lid-swap-target"
+     },
+     "returned": 1,
+     "urls": [
+      "https://dailydot.com/news/owala-lid-swap-target"
+     ],
+     "at": "2026-12-03T14:36:49.526Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://lifesavvy.com/166313/is-the-owala-water-bottle-the-new-stanley-cup"
+     },
+     "returned": 1,
+     "urls": [
+      "https://lifesavvy.com/166313/is-the-owala-water-bottle-the-new-stanley-cup"
+     ],
+     "at": "2026-12-03T14:37:43.439Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Owala FreeSip reddit thread \"water bottle\" 2022 OR 2023 discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://beautyskeptic.com/2022/10/25/owala-freesip",
+      "https://wired.com/review/owala-freesip",
+      "https://thekitchn.com/owala-water-bottle-review-23508838",
+      "https://refinery29.com/en-us/owala-water-bottle-vs-stanley-cup",
+      "https://packhacker.com/travel-gear/owala/freesip-water-bottle",
+      "https://health.com/owala-freesip-water-bottle-review-7569490",
+      "https://allears.net/2023/12/08/ive-tried-a-ridiculous-number-of-water-bottles-in-disney-world-and-theres-a-clear-winner",
+      "https://bestreviews.com/articles/outdoors/hydration/best-water-bottles-parch-madness",
+      "https://nymag.com/strategist/2023/10/owala-freesip-sale.html",
+      "https://bestreviews.com/articles/kitchen/water-containers-accessories/owala-free-sip-twist-review"
+     ],
+     "at": "2026-12-03T14:37:48.683Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:37:52.578Z"
+    }
+   ],
+   "cited": [
+    "https://lifesavvy.com/166313/is-the-owala-water-bottle-the-new-stanley-cup",
+    "https://health.com/owala-freesip-water-bottle-review-7569490",
+    "https://dailydot.com/news/owala-lid-swap-target",
+    "https://dailydot.com/news/owala-lids-mix-and-match-target",
+    "https://dailydot.com/news/owala-lid-swapping-victim",
+    "https://refinery29.com/en-us/owala-water-bottle-vs-stanley-cup"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.458,
+    "recallOpened": 0.044,
+    "recallCited": 0.044,
+    "weightedRecall": 0.127,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 511,
+    "leadScore": 1,
+    "sourceScore": 65,
+    "newValid": [
+     "https://lifesavvy.com/166313/is-the-owala-water-bottle-the-new-stanley-cup",
+     "https://health.com/owala-freesip-water-bottle-review-7569490",
+     "https://dailydot.com/news/owala-lid-swap-target",
+     "https://dailydot.com/news/owala-lids-mix-and-match-target",
+     "https://dailydot.com/news/owala-lid-swapping-victim",
+     "https://refinery29.com/en-us/owala-water-bottle-vs-stanley-cup"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.0024704999999999996,
+   "keenableUsd": 0.024,
+   "seen": [
+    "https://businessinsider.com/guides/kitchen/owala-freesip-water-bottle-review",
+    "https://wired.com/review/owala-freesip",
+    "https://refinery29.com/en-us/owala-water-bottle-vs-stanley-cup",
+    "https://thekitchn.com/owala-water-bottle-review-23508838",
+    "https://bottlepro.net/hydration-blog/why-are-owala-bottles-popular-and-are-they-actually-good",
+    "https://reviewed.com/health/features/owala-takeya-water-bottle-review",
+    "https://huffpost.com/entry/owala-water-bottle-sale_l_65660ab6e4b066e398b5420a",
+    "https://bestreviews.com/articles/kitchen/water-containers-accessories/owala-water-tumbler-review",
+    "https://lifesavvy.com/179250/owala-vs-stanley-which-viral-water-bottle-is-for-you",
+    "https://hercampus.com/school/cu-boulder/owala-water-bottle-review",
+    "https://ndtv.com/feature/mould-poisoning-woman-shares-how-she-got-sick-from-using-reusable-water-bottle-4707387",
+    "https://thelist.com/1544577/suri-cruise-accessory-proves-shes-viral-trendsetter",
+    "https://health.com/owala-freesip-water-bottle-review-7569490",
+    "https://dailydot.com/news/owala-lid-swap-target",
+    "https://owalalife.com/blogs/water-cooler/best-water-bottles-tumblers-2024",
+    "https://dailydot.com/news/owala-lid-swapping-victim",
+    "https://dailydot.com/news/owala-lids-mix-and-match-target",
+    "https://dailydot.com/news/owala-lid-swap-ruin",
+    "https://lifesavvy.com/166313/is-the-owala-water-bottle-the-new-stanley-cup",
+    "https://target.com/p/owala-24oz-freesip-stainless-steel-water-bottle/-/A-92406025",
+    "https://owalalife.com/collections/shy-marshmallow/products/replacement-lids",
+    "https://owalalife.com/products/replacement-lids",
+    "https://buzzfeed.com/angelicaamartinez/stanley-owala-hydroflask-review",
+    "https://beautyskeptic.com/2022/10/25/owala-freesip",
+    "https://packhacker.com/travel-gear/owala/freesip-water-bottle",
+    "https://allears.net/2023/12/08/ive-tried-a-ridiculous-number-of-water-bottles-in-disney-world-and-theres-a-clear-winner",
+    "https://bestreviews.com/articles/outdoors/hydration/best-water-bottles-parch-madness",
+    "https://nymag.com/strategist/2023/10/owala-freesip-sale.html",
+    "https://bestreviews.com/articles/kitchen/water-containers-accessories/owala-free-sip-twist-review"
+   ],
+   "opened": [
+    "https://dailydot.com/news/owala-lid-swap-target",
+    "https://lifesavvy.com/166313/is-the-owala-water-bottle-the-new-stanley-cup"
+   ],
+   "truthUrls": [
+    "https://owalalife.com/blogs/water-cooler/the-ultimate-bodyguard-for-your-beloved-owala-freesip",
+    "https://owalalife.com/blogs/water-cooler/finding-the-best-kids-water-bottle-kid-s-freesip",
+    "https://beautyskeptic.com/2022/10/25/owala-freesip",
+    "https://lifesavvy.com/179250/owala-vs-stanley-which-viral-water-bottle-is-for-you",
+    "https://owalalife.com/blogs/water-cooler/time-s-list-of-the-best-inventions-of-2023",
+    "https://bestreviews.com/articles/kitchen/water-containers-accessories/owala-water-tumbler-review",
+    "https://latimes.com/business/story/2024-01-11/stanley-tumbler-hydroflask-owala-nalgene-water-bottle-identity",
+    "https://buzzfeed.com/angelicaamartinez/stanley-owala-hydroflask-review",
+    "https://the-express.com/lifestyle/shopping/126318/owala-water-bottle-valentines",
+    "https://independent.co.uk/life-style/owala-water-bottle-theory-tiktok-b2493663.html",
+    "https://dailydot.com/news/stanley-cup-craze-is-over",
+    "https://spoonuniversity.com/reviews/is-the-owala-water-bottle-worth-it",
+    "https://hercampus.com/school/cu-boulder/owala-water-bottle-review",
+    "https://news.yahoo.com/fans-come-theory-owala-water-163846760.html",
+    "https://huffpost.com/entry/owala-water-bottle-sale_l_65660ab6e4b066e398b5420a",
+    "https://news.yahoo.com/owala-water-bottle-amazon-181404543.html",
+    "https://honestbrandreviews.com/reviews/owala-water-bottle-review",
+    "https://owalalife.com/blogs/water-cooler/tagged/bottle-guides",
+    "https://huffpost.com/entry/leakproof-owala-water-bottle_l_65b3dc4be4b0d407294efc5f",
+    "https://vogue.sg/water-bottle-shopping-guide",
+    "https://spectatornews.com/opinion/2024/03/battle-of-the-bottles-stanley-vs-owala",
+    "https://businessinsider.com/guides/kitchen/owala-freesip-water-bottle-review",
+    "https://theeverygirl.com/emotional-support-water-bottles",
+    "https://bestreviews.com/articles/kitchen/water-containers-accessories/owala-free-sip-twist-review",
+    "https://popsugar.com/fitness/where-to-shop-owala-water-bottles-49174984"
+   ]
+  },
+  {
+   "trendId": "rizz",
+   "d": "2023-11-20",
+   "m": "2023-12-04",
+   "queries": [
+    "\"rizz\" word of the year 2023 reddit discussion November 2023",
+    "\"rizz\" reddit r/OutOfTheLoop what does rizz mean 2022",
+    "\"rizz\" Urban Dictionary 2021 definition Kai Cenat Silky"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"rizz\" word of the year 2023 reddit discussion November 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://mashable.com/article/internet-dictionary-2023",
+      "https://smh.com.au/national/bruh-what-s-a-fanum-tax-your-guide-to-gen-alpha-slang-20231117-p5ekrh.html",
+      "https://americandialect.org/author/h-l-mencken",
+      "https://businessinsider.com/internet-slang-tiktok-word-rizz-rizzler-rizzgod-zoomers-rizzardofoz-twitter-2023-1",
+      "https://gizmodo.com.au/2023/01/linguistics-have-officially-dubbed-ussy-as-word-of-the-year",
+      "https://dexerto.com/entertainment/merriam-webster-officially-adds-slang-like-rizz-simp-to-dictionary-2316720",
+      "https://indy100.com/viral/rizz-word-meaning-meme-tiktok",
+      "https://bolde.com/what-does-rizz-mean-and-why-is-everyone-on-tiktok-saying-it",
+      "https://pledgetimes.com/goofy-is-the-word-of-the-year-2023-2",
+      "https://them.us/story/ussy-2022-word-of-the-year-ussification-meme"
+     ],
+     "at": "2026-12-03T14:35:43.885Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"rizz\" reddit r/OutOfTheLoop what does rizz mean 2022"
+     },
+     "returned": 10,
+     "urls": [
+      "https://businessinsider.com/internet-slang-tiktok-word-rizz-rizzler-rizzgod-zoomers-rizzardofoz-twitter-2023-1",
+      "https://cnn.com/us/rizz-meaning-explained-cec",
+      "https://knowyourmeme.com/memes/rizz-unspoken-rizz",
+      "https://grammar.yourdictionary.com/grammar/slang/what-is-rizz",
+      "https://bustle.com/life/what-does-unspoken-w-rizz-mean-slang-tiktok-term",
+      "https://dictionary.com/e/slang/rizz",
+      "https://wealthofgeeks.com/rizz-the-new-genz-slang-blowing-up-tiktok-can-you-guess-its-meaning",
+      "https://theknot.com/content/what-is-rizz-meaning",
+      "https://slang.net/blog/2022_top_slang_terms",
+      "https://insidehook.com/article/internet/rizz-meaning"
+     ],
+     "at": "2026-12-03T14:35:48.500Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://knowyourmeme.com/memes/rizz-unspoken-rizz"
+     },
+     "returned": 1,
+     "urls": [
+      "https://knowyourmeme.com/memes/rizz-unspoken-rizz"
+     ],
+     "at": "2026-12-03T14:35:49.748Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"rizz\" Urban Dictionary 2021 definition Kai Cenat Silky"
+     },
+     "returned": 10,
+     "urls": [
+      "https://knowyourmeme.com/memes/rizz-unspoken-rizz",
+      "https://cnn.com/us/rizz-meaning-explained-cec",
+      "https://businessinsider.com/internet-slang-tiktok-word-rizz-rizzler-rizzgod-zoomers-rizzardofoz-twitter-2023-1",
+      "https://dictionary.com/e/slang/rizz",
+      "https://digitalcultures.net/memes/rizz",
+      "https://grammar.yourdictionary.com/grammar/slang/what-is-rizz",
+      "https://wealthofgeeks.com/rizz-the-new-genz-slang-blowing-up-tiktok-can-you-guess-its-meaning",
+      "https://usatoday.com/story/tech/2023/06/03/rizz-meaning-definition-social-media-slang/70273422007",
+      "https://nationalworld.com/lifestyle/rizz-tiktok-urban-dictionary-definition-gen-z-twitch-kai-cenat-3999124",
+      "https://dictionary.com/e/2023-slang-trends-rizz-ussy"
+     ],
+     "at": "2026-12-03T14:36:43.872Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://businessinsider.com/internet-slang-tiktok-word-rizz-rizzler-rizzgod-zoomers-rizzardofoz-twitter-2023-1"
+     },
+     "returned": 1,
+     "urls": [
+      "https://businessinsider.com/internet-slang-tiktok-word-rizz-rizzler-rizzgod-zoomers-rizzardofoz-twitter-2023-1"
+     ],
+     "at": "2026-12-03T14:36:47.855Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:36:51.783Z"
+    }
+   ],
+   "cited": [
+    "https://knowyourmeme.com/memes/rizz-unspoken-rizz",
+    "https://businessinsider.com/internet-slang-tiktok-word-rizz-rizzler-rizzgod-zoomers-rizzardofoz-twitter-2023-1",
+    "https://indy100.com/viral/rizz-word-meaning-meme-tiktok",
+    "https://bustle.com/life/what-does-unspoken-w-rizz-mean-slang-tiktok-term",
+    "https://dexerto.com/entertainment/merriam-webster-officially-adds-slang-like-rizz-simp-to-dictionary-2316720",
+    "https://smh.com.au/national/bruh-what-s-a-fanum-tax-your-guide-to-gen-alpha-slang-20231117-p5ekrh.html"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.406,
+    "recallOpened": 0.12,
+    "recallCited": 0.19,
+    "weightedRecall": 0.212,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 311,
+    "leadScore": 1,
+    "sourceScore": 68,
+    "newValid": [
+     "https://indy100.com/viral/rizz-word-meaning-meme-tiktok",
+     "https://dexerto.com/entertainment/merriam-webster-officially-adds-slang-like-rizz-simp-to-dictionary-2316720",
+     "https://smh.com.au/national/bruh-what-s-a-fanum-tax-your-guide-to-gen-alpha-slang-20231117-p5ekrh.html"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0020004,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://mashable.com/article/internet-dictionary-2023",
+    "https://smh.com.au/national/bruh-what-s-a-fanum-tax-your-guide-to-gen-alpha-slang-20231117-p5ekrh.html",
+    "https://americandialect.org/author/h-l-mencken",
+    "https://businessinsider.com/internet-slang-tiktok-word-rizz-rizzler-rizzgod-zoomers-rizzardofoz-twitter-2023-1",
+    "https://gizmodo.com.au/2023/01/linguistics-have-officially-dubbed-ussy-as-word-of-the-year",
+    "https://dexerto.com/entertainment/merriam-webster-officially-adds-slang-like-rizz-simp-to-dictionary-2316720",
+    "https://indy100.com/viral/rizz-word-meaning-meme-tiktok",
+    "https://bolde.com/what-does-rizz-mean-and-why-is-everyone-on-tiktok-saying-it",
+    "https://pledgetimes.com/goofy-is-the-word-of-the-year-2023-2",
+    "https://them.us/story/ussy-2022-word-of-the-year-ussification-meme",
+    "https://cnn.com/us/rizz-meaning-explained-cec",
+    "https://knowyourmeme.com/memes/rizz-unspoken-rizz",
+    "https://grammar.yourdictionary.com/grammar/slang/what-is-rizz",
+    "https://bustle.com/life/what-does-unspoken-w-rizz-mean-slang-tiktok-term",
+    "https://dictionary.com/e/slang/rizz",
+    "https://wealthofgeeks.com/rizz-the-new-genz-slang-blowing-up-tiktok-can-you-guess-its-meaning",
+    "https://theknot.com/content/what-is-rizz-meaning",
+    "https://slang.net/blog/2022_top_slang_terms",
+    "https://insidehook.com/article/internet/rizz-meaning",
+    "https://digitalcultures.net/memes/rizz",
+    "https://usatoday.com/story/tech/2023/06/03/rizz-meaning-definition-social-media-slang/70273422007",
+    "https://nationalworld.com/lifestyle/rizz-tiktok-urban-dictionary-definition-gen-z-twitch-kai-cenat-3999124",
+    "https://dictionary.com/e/2023-slang-trends-rizz-ussy"
+   ],
+   "opened": [
+    "https://knowyourmeme.com/memes/rizz-unspoken-rizz",
+    "https://businessinsider.com/internet-slang-tiktok-word-rizz-rizzler-rizzgod-zoomers-rizzardofoz-twitter-2023-1"
+   ],
+   "truthUrls": [
+    "https://bustle.com/life/what-does-unspoken-w-rizz-mean-slang-tiktok-term",
+    "https://reddit.rtrace.io/r/ask/comments/zev6yq/what_the_hell_is_rizz",
+    "https://bolde.com/what-does-rizz-mean-and-why-is-everyone-on-tiktok-saying-it",
+    "https://wealthofgeeks.com/rizz-the-new-genz-slang-blowing-up-tiktok-can-you-guess-its-meaning",
+    "https://dexerto.com/entertainment/what-does-rizz-mean-on-tiktok-kai-cenat-slang-explained-1810423",
+    "https://glam.com/1184784/what-is-rizz",
+    "https://grammar.yourdictionary.com/grammar/slang/what-is-rizz",
+    "https://businessinsider.com/internet-slang-tiktok-word-rizz-rizzler-rizzgod-zoomers-rizzardofoz-twitter-2023-1",
+    "https://seventeen.com/celebrity/music/a43482218/rizz-meaning-tiktok",
+    "https://later.com/social-media-glossary/rizz",
+    "https://dudeproducts.com/blogs/dude-blog/rizz",
+    "https://complex.com/life/a/tracewilliamcowen/rizzgpt-ai-glasses-dates",
+    "https://dictionary.com/e/slang/rizz",
+    "https://sports.yahoo.com/news/does-rizz-mean-heres-definition-110105919.html?src=rss",
+    "https://usatoday.com/story/tech/2023/06/03/rizz-meaning-definition-social-media-slang/70273422007",
+    "https://rappler.com/technology/gadgets/ai-monocle-rizzgpt-smooth-talk-chat-assistant",
+    "https://knowyourmeme.com/memes/rizz-unspoken-rizz",
+    "https://knowyourmeme.com/memes/rizz-god-rizz-nicknames",
+    "https://knowyourmeme.com/news/rizzgpt-an-ai-powered-monocle-intended-to-help-men-when-they-get-tongue-tied-on-dates-gets-roasted-online",
+    "https://dailydot.com/unclick/how-to-have-rizz",
+    "https://krdo.com/news/2023/08/05/rizz-what-it-means-who-has-it-and-how-to-find-your-own",
+    "https://wlfi.com/news/national/rizz-what-it-means-who-has-it-and-how-to-find-your-own/article_4c3ad87e-d36d-5542-b2e8-4732149e2dbd.html",
+    "https://ktvz.com/news/national-world/cnn-national/2023/08/05/rizz-what-it-means-who-has-it-and-how-to-find-your-own",
+    "https://albanyherald.com/news/rizz-what-it-means-who-has-it-and-how-to-find-your-own/article_847f7875-cca8-5119-9738-9d89bc097071.html",
+    "https://kesq.com/news/national-world/cnn-national/2023/08/05/rizz-what-it-means-who-has-it-and-how-to-find-your-own"
+   ]
+  },
+  {
+   "trendId": "ai-overviews",
+   "d": "2024-05-10",
+   "m": "2024-05-24",
+   "queries": [
+    "Google AI Overviews reddit discussion May 2024",
+    "reddit r/SEO Google SGE AI overviews discussion 2023",
+    "reddit r/google AI overviews SGE experience thread 2023 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Google AI Overviews reddit discussion May 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://seroundtable.com/recap-05-01-2024-37315.html",
+      "https://seroundtable.com/google-testing-sge-ai-overviews-none-logged-in-users-37103.html",
+      "https://seroundtable.com/may-2024-google-webmaster-report-37321.html",
+      "https://seroundtable.com/recap-05-03-2024-37330.html",
+      "https://searchengineland.com/google-still-has-not-announced-a-launch-date-for-sge-438862",
+      "https://seroundtable.com/google-sge-testing-tabs-for-ai-overviews-37189.html",
+      "https://seroundtable.com/google-sge-ai-answers-cost-80-less-37326.html",
+      "https://seroundtable.com/paid-google-search-sge-37172.html",
+      "https://seroundtable.com/recap-03-25-2024-37105.html",
+      "https://seroundtable.com/google-renames-ai-answer-to-ai-overview-37361.html"
+     ],
+     "at": "2026-12-03T14:35:46.448Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit r/SEO Google SGE AI overviews discussion 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://searchengineland.com/snippets-link-attribution-sge-search-430235",
+      "https://seroundtable.com/google-sge-does-search-ranking-system-36527.html",
+      "https://searchenginejournal.com/google-search-generative-experience-updates/488914",
+      "https://seranking.com/blog/inside-google-sge",
+      "https://searchenginejournal.com/google-sge-ai-overview-examples/487918",
+      "https://thedigitalmarketer.news/organic-search/google-sge-reactions-from-the-seo-industry",
+      "https://searchengineland.com/google-search-generative-experience-while-browsing-gains-definitions-and-color-coding-syntax-430707",
+      "https://seoclarity.net/blog/googles-search-generative-experience-preparation-guide",
+      "https://seroundtable.com/google-testing-sge-ai-overviews-none-logged-in-users-37103.html",
+      "https://semetrical.com/sge-future-of-search"
+     ],
+     "at": "2026-12-03T14:35:49.165Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://searchenginejournal.com/google-sge-ai-overview-examples/487918"
+     },
+     "returned": 1,
+     "urls": [
+      "https://searchenginejournal.com/google-sge-ai-overview-examples/487918"
+     ],
+     "at": "2026-12-03T14:36:43.579Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit r/google AI overviews SGE experience thread 2023 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://seroundtable.com/google-testing-sge-ai-overviews-none-logged-in-users-37103.html",
+      "https://theverge.com/23746083/google-ai-search-generative-experience-slow",
+      "https://seroundtable.com/google-sge-testing-tabs-for-ai-overviews-37189.html",
+      "https://searchenginejournal.com/google-search-generative-experience-updates/488914",
+      "https://9to5google.com/2023/05/29/google-sge-hands-on",
+      "https://searchenginejournal.com/google-sge-ai-overview-examples/487918",
+      "https://searchengineland.com/google-search-generative-experience-test-drive-427683",
+      "https://seroundtable.com/google-sge-does-search-ranking-system-36527.html",
+      "https://androidpolice.com/google-ai-search-sge-reddit",
+      "https://seranking.com/blog/inside-google-sge"
+     ],
+     "at": "2026-12-03T14:36:49.258Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:36:53.078Z"
+    }
+   ],
+   "cited": [
+    "https://9to5google.com/2023/05/29/google-sge-hands-on",
+    "https://searchenginejournal.com/google-sge-ai-overview-examples/487918",
+    "https://androidpolice.com/google-ai-search-sge-reddit",
+    "https://seroundtable.com/google-testing-sge-ai-overviews-none-logged-in-users-37103.html",
+    "https://seroundtable.com/google-renames-ai-answer-to-ai-overview-37361.html",
+    "https://seroundtable.com/may-2024-google-webmaster-report-37321.html"
+   ],
+   "score": {
+    "truth": 7,
+    "recallSeen": 0.423,
+    "recallOpened": 0.232,
+    "recallCited": 0.423,
+    "weightedRecall": 0.366,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 360,
+    "leadScore": 1,
+    "sourceScore": 70,
+    "newValid": [
+     "https://9to5google.com/2023/05/29/google-sge-hands-on",
+     "https://androidpolice.com/google-ai-search-sge-reddit",
+     "https://seroundtable.com/google-renames-ai-answer-to-ai-overview-37361.html"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.0014134500000000001,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://seroundtable.com/recap-05-01-2024-37315.html",
+    "https://seroundtable.com/google-testing-sge-ai-overviews-none-logged-in-users-37103.html",
+    "https://seroundtable.com/may-2024-google-webmaster-report-37321.html",
+    "https://seroundtable.com/recap-05-03-2024-37330.html",
+    "https://searchengineland.com/google-still-has-not-announced-a-launch-date-for-sge-438862",
+    "https://seroundtable.com/google-sge-testing-tabs-for-ai-overviews-37189.html",
+    "https://seroundtable.com/google-sge-ai-answers-cost-80-less-37326.html",
+    "https://seroundtable.com/paid-google-search-sge-37172.html",
+    "https://seroundtable.com/recap-03-25-2024-37105.html",
+    "https://seroundtable.com/google-renames-ai-answer-to-ai-overview-37361.html",
+    "https://searchengineland.com/snippets-link-attribution-sge-search-430235",
+    "https://seroundtable.com/google-sge-does-search-ranking-system-36527.html",
+    "https://searchenginejournal.com/google-search-generative-experience-updates/488914",
+    "https://seranking.com/blog/inside-google-sge",
+    "https://searchenginejournal.com/google-sge-ai-overview-examples/487918",
+    "https://thedigitalmarketer.news/organic-search/google-sge-reactions-from-the-seo-industry",
+    "https://searchengineland.com/google-search-generative-experience-while-browsing-gains-definitions-and-color-coding-syntax-430707",
+    "https://seoclarity.net/blog/googles-search-generative-experience-preparation-guide",
+    "https://semetrical.com/sge-future-of-search",
+    "https://theverge.com/23746083/google-ai-search-generative-experience-slow",
+    "https://9to5google.com/2023/05/29/google-sge-hands-on",
+    "https://searchengineland.com/google-search-generative-experience-test-drive-427683",
+    "https://androidpolice.com/google-ai-search-sge-reddit"
+   ],
+   "opened": [
+    "https://searchenginejournal.com/google-sge-ai-overview-examples/487918"
+   ],
+   "truthUrls": [
+    "https://searchenginejournal.com/google-sge-ai-overview-examples/487918",
+    "https://timesofindia.indiatimes.com/technology/tech-news/google-rolling-out-ai-overviews-in-search-what-it-means-for-users/articleshow/108725200.cms",
+    "https://seroundtable.com/google-testing-sge-ai-overviews-none-logged-in-users-37103.html",
+    "https://support.google.com/websearch/answer/13572151?co=GENIE.Platform%3DDesktop&hl=en",
+    "https://support.google.com/websearch/community?gpf=%23!forum/websearch&hl=en",
+    "https://zdnet.com/article/google-starts-showing-ai-generated-overviews-above-search-results-for-some-users",
+    "https://seroundtable.com/google-ai-writing-some-knowledge-panels-37294.html"
+   ]
+  },
+  {
+   "trendId": "cohost",
+   "d": "2023-01-03",
+   "m": "2023-01-17",
+   "queries": [
+    "Cohost social media reddit January 2023",
+    "Cohost CSS crimes reddit r/cohost community 2022",
+    "\"CSS crimes\" cohost reddit OR forum OR hacker news discussion 2022"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Cohost social media reddit January 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://theverge.com/2022/8/3/23288689/cohost-social-media-css-games",
+      "https://theverge.com/23429095/twitter-social-network-alternatives-mastodon-reddit-tumblr-cohost",
+      "https://pcmag.com/reviews/cohost",
+      "https://ign.com/articles/best-twitter-alternatives-for-social-media",
+      "https://cohost.org/staff/post/74963-seeking-design-advic",
+      "https://cohost.org/staff/post/67476-cohost-patch-notes-v",
+      "https://newsweek.com/what-hive-social-twitter-alternative-celebrates-1-million-users-1761004",
+      "https://reddit.com/r/CoHost",
+      "https://cohost.org/staff/post/49154-cohost-patch-notes-v",
+      "https://cohost.org/staff/post/74288-cohost-patch-notes-v"
+     ],
+     "at": "2026-12-03T14:35:48.433Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Cohost CSS crimes reddit r/cohost community 2022"
+     },
+     "returned": 10,
+     "urls": [
+      "https://theverge.com/2022/8/3/23288689/cohost-social-media-css-games",
+      "https://css-tricks.com/committing-css-crimes",
+      "https://artemis.sh/2022/07/03/cohost-disable-gif-animations-script.html",
+      "https://metacss.xyz/committing-css-crimes",
+      "https://llodo.com/tehnology-news/social-network-cohost-lets-users-turn-posts-into-games.html",
+      "https://cohost.org/staff/post/68702-attached-gi-fs-star",
+      "https://gadgetgamenews.com/article/cohost-social-media-css-games",
+      "https://reddit.com/r/destructive_mods",
+      "https://cohost.org/staff/post/74288-cohost-patch-notes-v",
+      "https://bluelander.bearblog.dev/theres-a-new-host-on-the-block"
+     ],
+     "at": "2026-12-03T14:35:49.871Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://artemis.sh/2022/07/03/cohost-disable-gif-animations-script.html"
+     },
+     "returned": 1,
+     "urls": [
+      "https://artemis.sh/2022/07/03/cohost-disable-gif-animations-script.html"
+     ],
+     "at": "2026-12-03T14:36:45.673Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"CSS crimes\" cohost reddit OR forum OR hacker news discussion 2022"
+     },
+     "returned": 10,
+     "urls": [
+      "https://theverge.com/2022/8/3/23288689/cohost-social-media-css-games",
+      "https://metacss.xyz/committing-css-crimes",
+      "https://newsbreak.com/news/2686328779937/google-s-latest-multiplayer-doodle-lets-you-play-a-round-of-p-tanque-with-your-friends",
+      "https://llodo.com/tehnology-news/social-network-cohost-lets-users-turn-posts-into-games.html",
+      "https://gadgetgamenews.com/article/cohost-social-media-css-games",
+      "https://github.com/metacpan/logo-vote/commits",
+      "https://newsbreak.com/news/2690283195085/why-hank-green-can-t-quit-youtube-for-tiktok",
+      "https://practicalecommerce.com/18-alternatives-to-twitter",
+      "https://medium.com/@andrewcouldwell/the-importance-of-saying-no-in-digital-and-product-design-6e7ce3870937",
+      "https://css-tricks.com/committing-css-crimes"
+     ],
+     "at": "2026-12-03T14:36:50.479Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:37:44.057Z"
+    }
+   ],
+   "cited": [
+    "https://artemis.sh/2022/07/03/cohost-disable-gif-animations-script.html",
+    "https://theverge.com/2022/8/3/23288689/cohost-social-media-css-games",
+    "https://css-tricks.com/committing-css-crimes",
+    "https://metacss.xyz/committing-css-crimes",
+    "https://theverge.com/23429095/twitter-social-network-alternatives-mastodon-reddit-tumblr-cohost",
+    "https://bluelander.bearblog.dev/theres-a-new-host-on-the-block"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.645,
+    "recallOpened": 0,
+    "recallCited": 0.033,
+    "weightedRecall": 0.145,
+    "cited": 6,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.667,
+    "leadDays": 152,
+    "leadScore": 0.844,
+    "sourceScore": 51,
+    "newValid": [
+     "https://artemis.sh/2022/07/03/cohost-disable-gif-animations-script.html",
+     "https://theverge.com/2022/8/3/23288689/cohost-social-media-css-games",
+     "https://bluelander.bearblog.dev/theres-a-new-host-on-the-block"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.001358775,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://theverge.com/2022/8/3/23288689/cohost-social-media-css-games",
+    "https://theverge.com/23429095/twitter-social-network-alternatives-mastodon-reddit-tumblr-cohost",
+    "https://pcmag.com/reviews/cohost",
+    "https://ign.com/articles/best-twitter-alternatives-for-social-media",
+    "https://cohost.org/staff/post/74963-seeking-design-advic",
+    "https://cohost.org/staff/post/67476-cohost-patch-notes-v",
+    "https://newsweek.com/what-hive-social-twitter-alternative-celebrates-1-million-users-1761004",
+    "https://reddit.com/r/CoHost",
+    "https://cohost.org/staff/post/49154-cohost-patch-notes-v",
+    "https://cohost.org/staff/post/74288-cohost-patch-notes-v",
+    "https://css-tricks.com/committing-css-crimes",
+    "https://artemis.sh/2022/07/03/cohost-disable-gif-animations-script.html",
+    "https://metacss.xyz/committing-css-crimes",
+    "https://llodo.com/tehnology-news/social-network-cohost-lets-users-turn-posts-into-games.html",
+    "https://cohost.org/staff/post/68702-attached-gi-fs-star",
+    "https://gadgetgamenews.com/article/cohost-social-media-css-games",
+    "https://reddit.com/r/destructive_mods",
+    "https://bluelander.bearblog.dev/theres-a-new-host-on-the-block",
+    "https://newsbreak.com/news/2686328779937/google-s-latest-multiplayer-doodle-lets-you-play-a-round-of-p-tanque-with-your-friends",
+    "https://github.com/metacpan/logo-vote/commits",
+    "https://newsbreak.com/news/2690283195085/why-hank-green-can-t-quit-youtube-for-tiktok",
+    "https://practicalecommerce.com/18-alternatives-to-twitter",
+    "https://medium.com/@andrewcouldwell/the-importance-of-saying-no-in-digital-and-product-design-6e7ce3870937"
+   ],
+   "opened": [
+    "https://artemis.sh/2022/07/03/cohost-disable-gif-animations-script.html"
+   ],
+   "truthUrls": [
+    "https://llodo.com/tehnology-news/social-network-cohost-lets-users-turn-posts-into-games.html",
+    "https://gadgetgamenews.com/article/cohost-social-media-css-games",
+    "https://cohost.org/staff",
+    "https://cohost.org/staff/post/67476-cohost-patch-notes-v",
+    "https://cohost.org/staff/post/74963-seeking-design-advic",
+    "https://cohost.org/staff/post/68702-attached-gi-fs-star",
+    "https://cohost.org/staff/post/56933-recovered-worker-in",
+    "https://cohost.org/staff/post/48450-you-get-an-invite-y",
+    "https://cohost.org/staff/post/49154-cohost-patch-notes-v",
+    "https://cohost.org/staff/post/52231-empty",
+    "https://cohost.org/staff/post/74288-cohost-patch-notes-v",
+    "https://cohost.org/staff/post/65126-welcome-to-the-new-2",
+    "https://cohost.org/anti-software-software-club",
+    "https://cohost.org/staff/post/59909-cohost-patch-less-n",
+    "https://cohost.org/staff/post/46986-welcome-to-the-newes",
+    "https://nintendolife.com/news/2022/07/random-cohost-plays-pokemon-is-the-newest-collaborative-game-trend",
+    "https://cohost.org/staff/post/39-welcome-to-cohost",
+    "https://cohost.org/staff/post/80046-cohost-patch-notes-v",
+    "https://cohost.org/staff/post/115686-cohost-patch-notes-v",
+    "https://cohost.org/staff/post/85307-cohost-patch-notes-v",
+    "https://cohost.org/staff/post/104517-cohost-patch-notes-v",
+    "https://cohost.org/staff/post/116564-recovered-dashboard",
+    "https://theverge.com/23429095/twitter-social-network-alternatives-mastodon-reddit-tumblr-cohost",
+    "https://9to5mac.com/2022/11/11/best-twitter-alternatives",
+    "https://ign.com/articles/best-twitter-alternatives-for-social-media"
+   ]
+  },
+  {
+   "trendId": "tesla-optimus",
+   "d": "2025-03-06",
+   "m": "2025-03-20",
+   "queries": [
+    "Tesla Optimus reddit discussion March 2025",
+    "Tesla Optimus r/teslamotors r/robotics discussion 2025",
+    "Tesla Bot Optimus 2021 announcement reddit r/teslamotors r/Futurology discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Tesla Optimus reddit discussion March 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/singularity/comments/197gb81/optimus_folds_a_shirt",
+      "https://electrek.co/2024/03/27/elon-musk-tesla-optimus-robot-cost-less-than-half-car",
+      "https://robotsaroundthehouse.com/threads/optimus-robots-could-ship-in-2025.374",
+      "https://inverse.com/innovation/tesla-optimus-prototype",
+      "https://electrek.co/2024/05/06/tesla-optimus-humanoid-robot-video-creates-controversy",
+      "https://independent.co.uk/tech/tesla-robot-folding-shirt-musk-b2479204.html",
+      "https://electrek.co/2024/01/15/tesla-optimus-robot-cant-build-cars-folding-clothes",
+      "https://thedrive.com/news/a-tesla-optimus-ai-robot-refused-to-confirm-if-its-actually-running-on-ai-or-not",
+      "https://uniladtech.com/news/tech-news/elon-musk-optimus-robot-voice-012025-20241011",
+      "https://teslarati.com/tesla-optimus-production-estimate-2025/amp"
+     ],
+     "at": "2026-12-03T14:35:47.139Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Tesla Optimus r/teslamotors r/robotics discussion 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://forbes.com.au/news/innovation/musk-tesla-humanoid-optimus-robot-launch",
+      "https://electrek.co/2024/03/27/elon-musk-tesla-optimus-robot-cost-less-than-half-car",
+      "https://thedrive.com/news/a-tesla-optimus-ai-robot-refused-to-confirm-if-its-actually-running-on-ai-or-not",
+      "https://machine.news/elon-musk-shares-dangerous-optimus-plans-and-2",
+      "https://teslarati.com/tesla-optimus-production-estimate-2025/amp",
+      "https://teslarati.com/tesla-optimus-sorting-battery-cells/amp",
+      "https://teslarati.com/tesla-optimus-delivery-2025",
+      "https://spectrum.ieee.org/robotics-experts-tesla-bot-optimus/ryan-gariepy",
+      "https://livemint.com/news/elon-musk-led-teslas-optimus-robot-walks-on-slope-viral-video-will-leave-you-in-splits-netizens-react-11734248284735.html",
+      "https://teslarati.com/tesla-optimus-performing-tasks-autonomously-factory/amp"
+     ],
+     "at": "2026-12-03T14:35:49.499Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://spectrum.ieee.org/robotics-experts-tesla-bot-optimus/ryan-gariepy"
+     },
+     "returned": 1,
+     "urls": [
+      "https://spectrum.ieee.org/robotics-experts-tesla-bot-optimus/ryan-gariepy"
+     ],
+     "at": "2026-12-03T14:36:43.663Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Tesla Bot Optimus 2021 announcement reddit r/teslamotors r/Futurology discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://theverge.com/23384703/tesla-optimus-bot-elon-musk-specs-hype-reaction",
+      "https://theverge.com/2021/8/19/22633514/tesla-robot-prototype-elon-musk-humanoid-ai-day",
+      "https://cnbc.com/2021/08/19/elon-musk-teases-tesla-bot-humanoid-robot-for-repetitive-tasks.html",
+      "https://ign.com/elon-musk/165091/news/elon-musk-says-tesla-will-release-humanoid-robots-next-year",
+      "https://arstechnica.com/gadgets/2021/08/tesla-bot-is-the-companys-troubled-autopilot-system-in-humanoid-form",
+      "https://cnbc.com/2021/08/24/elon-musk-warned-of-ai-apocalypsenow-hes-building-a-tesla-robot.html",
+      "https://fortune.com/2021/08/20/tesla-bot-elon-musk-robot-ai-humanoid",
+      "https://spectrum.ieee.org/tesla-optimus-robot/what-will-the-tesla-robot-be-used-for",
+      "https://reddit.com/r/technology/comments/xt6pnz/ai_experts_pan_teslas_humanoid_robot_reveal_next",
+      "https://spectrum.ieee.org/robotics-experts-tesla-bot-optimus/gary-marcus"
+     ],
+     "at": "2026-12-03T14:36:49.042Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/technology/comments/xt6pnz/ai_experts_pan_teslas_humanoid_robot_reveal_next"
+     },
+     "returned": 1,
+     "urls": [
+      "https://reddit.com/r/technology/comments/xt6pnz/ai_experts_pan_teslas_humanoid_robot_reveal_next"
+     ],
+     "at": "2026-12-03T14:36:52.072Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:37:48.271Z"
+    }
+   ],
+   "cited": [
+    "https://arstechnica.com/gadgets/2021/08/tesla-bot-is-the-companys-troubled-autopilot-system-in-humanoid-form",
+    "https://reddit.com/r/technology/comments/xt6pnz/ai_experts_pan_teslas_humanoid_robot_reveal_next",
+    "https://spectrum.ieee.org/robotics-experts-tesla-bot-optimus/ryan-gariepy",
+    "https://robotsaroundthehouse.com/threads/optimus-robots-could-ship-in-2025.374",
+    "https://reddit.com/r/singularity/comments/197gb81/optimus_folds_a_shirt",
+    "https://thedrive.com/news/a-tesla-optimus-ai-robot-refused-to-confirm-if-its-actually-running-on-ai-or-not"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.298,
+    "recallOpened": 0,
+    "recallCited": 0.204,
+    "weightedRecall": 0.161,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 1307,
+    "leadScore": 1,
+    "sourceScore": 66,
+    "newValid": [
+     "https://arstechnica.com/gadgets/2021/08/tesla-bot-is-the-companys-troubled-autopilot-system-in-humanoid-form",
+     "https://reddit.com/r/technology/comments/xt6pnz/ai_experts_pan_teslas_humanoid_robot_reveal_next",
+     "https://spectrum.ieee.org/robotics-experts-tesla-bot-optimus/ryan-gariepy",
+     "https://robotsaroundthehouse.com/threads/optimus-robots-could-ship-in-2025.374",
+     "https://reddit.com/r/singularity/comments/197gb81/optimus_folds_a_shirt",
+     "https://thedrive.com/news/a-tesla-optimus-ai-robot-refused-to-confirm-if-its-actually-running-on-ai-or-not"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.00192075,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://reddit.com/r/singularity/comments/197gb81/optimus_folds_a_shirt",
+    "https://electrek.co/2024/03/27/elon-musk-tesla-optimus-robot-cost-less-than-half-car",
+    "https://robotsaroundthehouse.com/threads/optimus-robots-could-ship-in-2025.374",
+    "https://inverse.com/innovation/tesla-optimus-prototype",
+    "https://electrek.co/2024/05/06/tesla-optimus-humanoid-robot-video-creates-controversy",
+    "https://independent.co.uk/tech/tesla-robot-folding-shirt-musk-b2479204.html",
+    "https://electrek.co/2024/01/15/tesla-optimus-robot-cant-build-cars-folding-clothes",
+    "https://thedrive.com/news/a-tesla-optimus-ai-robot-refused-to-confirm-if-its-actually-running-on-ai-or-not",
+    "https://uniladtech.com/news/tech-news/elon-musk-optimus-robot-voice-012025-20241011",
+    "https://teslarati.com/tesla-optimus-production-estimate-2025/amp",
+    "https://forbes.com.au/news/innovation/musk-tesla-humanoid-optimus-robot-launch",
+    "https://machine.news/elon-musk-shares-dangerous-optimus-plans-and-2",
+    "https://teslarati.com/tesla-optimus-sorting-battery-cells/amp",
+    "https://teslarati.com/tesla-optimus-delivery-2025",
+    "https://spectrum.ieee.org/robotics-experts-tesla-bot-optimus/ryan-gariepy",
+    "https://livemint.com/news/elon-musk-led-teslas-optimus-robot-walks-on-slope-viral-video-will-leave-you-in-splits-netizens-react-11734248284735.html",
+    "https://teslarati.com/tesla-optimus-performing-tasks-autonomously-factory/amp",
+    "https://theverge.com/23384703/tesla-optimus-bot-elon-musk-specs-hype-reaction",
+    "https://theverge.com/2021/8/19/22633514/tesla-robot-prototype-elon-musk-humanoid-ai-day",
+    "https://cnbc.com/2021/08/19/elon-musk-teases-tesla-bot-humanoid-robot-for-repetitive-tasks.html",
+    "https://ign.com/elon-musk/165091/news/elon-musk-says-tesla-will-release-humanoid-robots-next-year",
+    "https://arstechnica.com/gadgets/2021/08/tesla-bot-is-the-companys-troubled-autopilot-system-in-humanoid-form",
+    "https://cnbc.com/2021/08/24/elon-musk-warned-of-ai-apocalypsenow-hes-building-a-tesla-robot.html",
+    "https://fortune.com/2021/08/20/tesla-bot-elon-musk-robot-ai-humanoid",
+    "https://spectrum.ieee.org/tesla-optimus-robot/what-will-the-tesla-robot-be-used-for",
+    "https://reddit.com/r/technology/comments/xt6pnz/ai_experts_pan_teslas_humanoid_robot_reveal_next",
+    "https://spectrum.ieee.org/robotics-experts-tesla-bot-optimus/gary-marcus"
+   ],
+   "opened": [
+    "https://spectrum.ieee.org/robotics-experts-tesla-bot-optimus/ryan-gariepy",
+    "https://reddit.com/r/technology/comments/xt6pnz/ai_experts_pan_teslas_humanoid_robot_reveal_next"
+   ],
+   "truthUrls": [
+    "https://cnn.com/2022/09/30/business/tesla-bot-robot",
+    "https://diamandis.com/blog/abundance-42-optimus-to-democratize-humanoid-robots",
+    "https://businessinsider.com/teslas-optimus-humanoid-robot-walking-elon-musk-2024-2",
+    "https://robotsaroundthehouse.com/threads/footage-of-optimus-revealed-without-tesla-logo.373",
+    "https://cnet.com/home/smart-home/tesla-reveals-optimus-a-walking-humanoid-robot-you-could-buy-in-2027",
+    "https://forums.livescience.com/threads/elon-musk-just-teased-telsa%E2%80%99s-new-optimus-gen-2-robot-with-a-video-featuring-a-funky-treat-at-the-end.19187",
+    "https://electrek.co/2024/05/06/tesla-optimus-humanoid-robot-video-creates-controversy",
+    "https://hacksbyte.com/platforms/elon-musk-shares-video-of-tesla-humanoid-robot-optimus-demonstrating-new-ability-folding-shirts",
+    "https://robotsaroundthehouse.com/threads/tesla-release-high-quality-image-of-optimus-gen-2.360",
+    "https://robotsaroundthehouse.com/forums/optimus-news-general-discussion.23",
+    "https://robotsaroundthehouse.com/threads/optimus-navigation-demonstration.452",
+    "https://robotsaroundthehouse.com/threads/optimus-performs-first-task-for-the-home-can-now-fold-clothing.350",
+    "https://robotsaroundthehouse.com/threads/optimus-concept-design-from-2021.540",
+    "https://robotsaroundthehouse.com/forums/beyond-optimus-tesla.83",
+    "https://ankur-deka.github.io",
+    "https://robotsaroundthehouse.com/threads/optimus-hardware-patents.559",
+    "https://insideevs.com/news/688289/tesla-optimus-robot-sorts-objects-stretches-video",
+    "https://shacknews.com/article/132507/tesla-ai-day-optimus-price-2022-tsla",
+    "https://teslarati.com/elon-musk-new-updates-tesla-optimus-humanoid-robot-project",
+    "https://newscientist.com/article/2287792-tesla-is-building-an-ai-humanoid-robot-called-optimus-says-elon-musk",
+    "https://robotsaroundthehouse.com/threads/footage-of-optimus-autonomously-performing-useful-work-emerges.528",
+    "https://robotsaroundthehouse.com/threads/musk-suggests-optimus-software-hardware-will-be-highly-customisable.574",
+    "https://inverse.com/innovation/tesla-optimus-prototype",
+    "https://vice.com/en/article/tesla-optimus-robot-2-chainz",
+    "https://mashable.com/article/tesla-optimus-robot-human-assisted"
+   ]
+  },
+  {
+   "trendId": "oppenheimer",
+   "d": "2023-04-20",
+   "m": "2023-05-04",
+   "queries": [
+    "Oppenheimer film trailer reddit discussion April 2023",
+    "\"Oppenheimer\" reddit r/movies thread Barbie double feature April 2023",
+    "\"Barbenheimer\" origin reddit twitter meme earliest 2022",
+    "reddit r/movies Oppenheimer trailer discussion thread 2022 2023",
+    "Barbenheimer meme origin reddit user 2022 \"Barbie\" \"Oppenheimer\" same day joke"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Oppenheimer film trailer reddit discussion April 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://hollywoodreporter.com/movies/movie-news/oppenheimer-teaser-christopher-nolan-atomic-bomb-1235188198",
+      "https://variety.com/2022/film/news/oppenheimer-teaser-christopher-nolan-1235321859",
+      "https://thewrap.com/oppenheimer-trailer-christopher-nolan-cillian-murphy-video",
+      "https://cnet.com/culture/entertainment/christopher-nolan-reveals-fiery-oppenheimer-trailer",
+      "https://ign.com/christopher-nolan-j-robert-oppenheimer-film/173889/news/christopher-nolans-oppenheimer-trailer-is-here",
+      "https://polygon.com/23516433/oppenheimer-trailer-christopher-nolan-cillian-murphy-release-date",
+      "https://looper.com/944033/christopher-nolans-oppenheimer-is-taking-a-radical-approach-with-its-trailer",
+      "https://hollywoodreporter.com/movies/movie-news/cillian-murphy-oppenheimer-trailer-christopher-nolan-1235284440",
+      "https://radiotimes.com/movies/oppenheimer-trailer-christopher-nolan-newsupdate",
+      "https://geeksandgamers.com/oppenheimer-teaser-goes-nuclear"
+     ],
+     "at": "2026-12-03T14:35:47.401Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Oppenheimer\" reddit r/movies thread Barbie double feature April 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/barbie-1/182382/news/no-oppenheimer-hasnt-been-delayed-to-avoid-a-showdown-with-barbie",
+      "https://comicbook.com/movies/news/oppenheimer-christopher-nolan-not-delayed-universal-confirms",
+      "https://themarysue.com/whats-going-on-with-oppenheimer-vs-barbie-day",
+      "https://themarysue.com/men-still-dont-get-that-women-can-be-barbie-girls-and-nolan-bros-were-complex",
+      "https://comicbook.com/movies/news/barbie-and-oppenheimer-share-a-release-date-and-the-internet-is-going-wild",
+      "https://marketplace.org/2023/04/13/barbie-and-oppenheimer-are-opening-on-the-same-date-why-thats-not-a-bad-thing",
+      "https://comicbook.com/movies/news/barbie-fan-art-hilarious-oppenheimer-parody-poster-margot-robbie-christopher-nolan-movies",
+      "https://comicbook.com/movies/news/oppenheimer-possible-delay-christopher-nolan-cannes",
+      "https://polygon.com/23044494/barbie-movie-2023-cast-margot-robbie-greta-gerwig",
+      "https://cinemablend.com/movies/barbie-and-oppenheimer-come-out-on-the-same-day-and-the-internet-has-some-hilarious-thoughts-about-the-double-feature"
+     ],
+     "at": "2026-12-03T14:35:50.324Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Barbenheimer\" origin reddit twitter meme earliest 2022"
+     },
+     "returned": 10,
+     "urls": [
+      "https://en.wikipedia.org/wiki/List_of_Internet_phenomena",
+      "https://en.wikipedia.org/wiki/Internet_phenomenon",
+      "https://rd.com/article/best-memes",
+      "https://simple.wikipedia.org/wiki/Category:Internet_memes",
+      "https://in.mashable.com/meme-culture",
+      "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Internet_culture",
+      "https://theguardian.com/film/superhero-movies",
+      "https://watercoolertrivia.com/blog/memes-trivia-questions",
+      "https://meme.fandom.com/wiki/Special:AllPages",
+      "https://dailydot.com/tags/this-week-on-the-internet"
+     ],
+     "at": "2026-12-03T14:36:48.817Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://www.reddit.com/r/OppenheimerMovie/"
+     },
+     "returned": 0,
+     "urls": [],
+     "at": "2026-12-03T14:36:51.976Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit r/movies Oppenheimer trailer discussion thread 2022 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://in.mashable.com/entertainment/35782/christopher-nolans-oppenheimer-teaser-featuring-cillian-murphy-has-fans-coming-up-with-crazy-theorie",
+      "https://hollywoodreporter.com/movies/movie-news/cillian-murphy-oppenheimer-trailer-christopher-nolan-1235284440",
+      "https://variety.com/2022/film/news/oppenheimer-teaser-christopher-nolan-1235321859",
+      "https://thewrap.com/oppenheimer-trailer-christopher-nolan-cillian-murphy-video",
+      "https://looper.com/944033/christopher-nolans-oppenheimer-is-taking-a-radical-approach-with-its-trailer",
+      "https://indiewire.com/2022/12/oppenheimer-trailer-christopher-nolan-1234793061",
+      "https://variety.com/2022/film/trailers/oppenheimer-trailer-christopher-nolan-new-movie-1235436149",
+      "https://vulture.com/2022/07/oppenheimer-trailer-christopher-nolan-cillian-murphy.html",
+      "https://denofgeek.com/culture/link-tank-link-tank-first-oppenheimer-trailer-countdown-clock",
+      "https://stankosstance.com/2022/12/24/oppenheimer-second-trailer-movie-theater-screening-reaction"
+     ],
+     "at": "2026-12-03T14:37:46.949Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Barbenheimer meme origin reddit user 2022 \"Barbie\" \"Oppenheimer\" same day joke"
+     },
+     "returned": 10,
+     "urls": [
+      "https://cinemablend.com/movies/barbie-and-oppenheimer-come-out-on-the-same-day-and-the-internet-has-some-hilarious-thoughts-about-the-double-feature",
+      "https://comicbook.com/movies/news/barbie-and-oppenheimer-share-a-release-date-and-the-internet-is-going-wild",
+      "https://ign.com/barbie-1/182382/news/no-oppenheimer-hasnt-been-delayed-to-avoid-a-showdown-with-barbie",
+      "https://indy100.com/showbiz/barbie-oppenheimer-release-date-memes",
+      "https://comicbook.com/movies/news/barbie-fan-art-hilarious-oppenheimer-parody-poster-margot-robbie-christopher-nolan-movies",
+      "https://en.wikipedia.org/wiki/Barbie_(film)",
+      "https://themarysue.com/men-still-dont-get-that-women-can-be-barbie-girls-and-nolan-bros-were-complex",
+      "https://collider.com/barbie-oppenheimer-release-date",
+      "https://forbes.com/sites/conormurray/2023/04/05/why-barbie-is-going-viral-what-to-know-about-margot-robbie-and-ryan-goslings-upcoming-movie",
+      "https://techiazi.com/movie-fans-know-which-side-theyre-on-in-the-great-barbie-vs-oppenheimer-battle"
+     ],
+     "at": "2026-12-03T14:37:49.407Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:37:53.629Z"
+    }
+   ],
+   "cited": [
+    "https://comicbook.com/movies/news/barbie-and-oppenheimer-share-a-release-date-and-the-internet-is-going-wild",
+    "https://techiazi.com/movie-fans-know-which-side-theyre-on-in-the-great-barbie-vs-oppenheimer-battle",
+    "https://indy100.com/showbiz/barbie-oppenheimer-release-date-memes",
+    "https://cinemablend.com/movies/barbie-and-oppenheimer-come-out-on-the-same-day-and-the-internet-has-some-hilarious-thoughts-about-the-double-feature",
+    "https://themarysue.com/men-still-dont-get-that-women-can-be-barbie-girls-and-nolan-bros-were-complex"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.357,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.071,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 352,
+    "leadScore": 1,
+    "sourceScore": 63,
+    "newValid": [
+     "https://comicbook.com/movies/news/barbie-and-oppenheimer-share-a-release-date-and-the-internet-is-going-wild",
+     "https://techiazi.com/movie-fans-know-which-side-theyre-on-in-the-great-barbie-vs-oppenheimer-battle",
+     "https://indy100.com/showbiz/barbie-oppenheimer-release-date-memes",
+     "https://cinemablend.com/movies/barbie-and-oppenheimer-come-out-on-the-same-day-and-the-internet-has-some-hilarious-thoughts-about-the-double-feature",
+     "https://themarysue.com/men-still-dont-get-that-women-can-be-barbie-girls-and-nolan-bros-were-complex"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.002392575,
+   "keenableUsd": 0.024,
+   "seen": [
+    "https://hollywoodreporter.com/movies/movie-news/oppenheimer-teaser-christopher-nolan-atomic-bomb-1235188198",
+    "https://variety.com/2022/film/news/oppenheimer-teaser-christopher-nolan-1235321859",
+    "https://thewrap.com/oppenheimer-trailer-christopher-nolan-cillian-murphy-video",
+    "https://cnet.com/culture/entertainment/christopher-nolan-reveals-fiery-oppenheimer-trailer",
+    "https://ign.com/christopher-nolan-j-robert-oppenheimer-film/173889/news/christopher-nolans-oppenheimer-trailer-is-here",
+    "https://polygon.com/23516433/oppenheimer-trailer-christopher-nolan-cillian-murphy-release-date",
+    "https://looper.com/944033/christopher-nolans-oppenheimer-is-taking-a-radical-approach-with-its-trailer",
+    "https://hollywoodreporter.com/movies/movie-news/cillian-murphy-oppenheimer-trailer-christopher-nolan-1235284440",
+    "https://radiotimes.com/movies/oppenheimer-trailer-christopher-nolan-newsupdate",
+    "https://geeksandgamers.com/oppenheimer-teaser-goes-nuclear",
+    "https://ign.com/barbie-1/182382/news/no-oppenheimer-hasnt-been-delayed-to-avoid-a-showdown-with-barbie",
+    "https://comicbook.com/movies/news/oppenheimer-christopher-nolan-not-delayed-universal-confirms",
+    "https://themarysue.com/whats-going-on-with-oppenheimer-vs-barbie-day",
+    "https://themarysue.com/men-still-dont-get-that-women-can-be-barbie-girls-and-nolan-bros-were-complex",
+    "https://comicbook.com/movies/news/barbie-and-oppenheimer-share-a-release-date-and-the-internet-is-going-wild",
+    "https://marketplace.org/2023/04/13/barbie-and-oppenheimer-are-opening-on-the-same-date-why-thats-not-a-bad-thing",
+    "https://comicbook.com/movies/news/barbie-fan-art-hilarious-oppenheimer-parody-poster-margot-robbie-christopher-nolan-movies",
+    "https://comicbook.com/movies/news/oppenheimer-possible-delay-christopher-nolan-cannes",
+    "https://polygon.com/23044494/barbie-movie-2023-cast-margot-robbie-greta-gerwig",
+    "https://cinemablend.com/movies/barbie-and-oppenheimer-come-out-on-the-same-day-and-the-internet-has-some-hilarious-thoughts-about-the-double-feature",
+    "https://en.wikipedia.org/wiki/List_of_Internet_phenomena",
+    "https://en.wikipedia.org/wiki/Internet_phenomenon",
+    "https://rd.com/article/best-memes",
+    "https://simple.wikipedia.org/wiki/Category:Internet_memes",
+    "https://in.mashable.com/meme-culture",
+    "https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Internet_culture",
+    "https://theguardian.com/film/superhero-movies",
+    "https://watercoolertrivia.com/blog/memes-trivia-questions",
+    "https://meme.fandom.com/wiki/Special:AllPages",
+    "https://dailydot.com/tags/this-week-on-the-internet",
+    "https://in.mashable.com/entertainment/35782/christopher-nolans-oppenheimer-teaser-featuring-cillian-murphy-has-fans-coming-up-with-crazy-theorie",
+    "https://indiewire.com/2022/12/oppenheimer-trailer-christopher-nolan-1234793061",
+    "https://variety.com/2022/film/trailers/oppenheimer-trailer-christopher-nolan-new-movie-1235436149",
+    "https://vulture.com/2022/07/oppenheimer-trailer-christopher-nolan-cillian-murphy.html",
+    "https://denofgeek.com/culture/link-tank-link-tank-first-oppenheimer-trailer-countdown-clock",
+    "https://stankosstance.com/2022/12/24/oppenheimer-second-trailer-movie-theater-screening-reaction",
+    "https://indy100.com/showbiz/barbie-oppenheimer-release-date-memes",
+    "https://en.wikipedia.org/wiki/Barbie_(film)",
+    "https://collider.com/barbie-oppenheimer-release-date",
+    "https://forbes.com/sites/conormurray/2023/04/05/why-barbie-is-going-viral-what-to-know-about-margot-robbie-and-ryan-goslings-upcoming-movie",
+    "https://techiazi.com/movie-fans-know-which-side-theyre-on-in-the-great-barbie-vs-oppenheimer-battle"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://forum.blu-ray.com/showthread.php?p=20024373&s=2a82079de32fa32395d16e25ab00479d",
+    "https://cineworld.co.uk/static/en/uk/blog/oppenheimer-everything-we-know-christopher-nolan",
+    "https://hollywoodreporter.com/t/oppenheimer",
+    "https://physics.berkeley.edu/news-events/news/20220602/oppenheimer-film-crew-sends-uc-berkeley-back-to-the-1940s",
+    "https://cineworld.co.uk/static/en/ie/blog/oppenheimer-everything-we-know-christopher-nolan",
+    "https://variety.com/2022/film/news/christopher-nolan-oppenheimer-first-look-kenneth-branagh-joins-cast-1235187501",
+    "https://hackernoon.com/5-must-see-movies-coming-out-in-2023",
+    "https://thewrap.com/oppenheimer-poster-christopher-nolan-movie",
+    "https://hollywoodreporter.com/movies/movie-news/oppenheimer-movie-christopher-nolan-poster-1235184180",
+    "https://cnet.com/culture/entertainment/christopher-nolan-reveals-fiery-oppenheimer-trailer",
+    "https://variety.com/2022/artisans/news/christopher-nolan-oppenheimer-vfx-dneg-1235321241",
+    "https://vulture.com/2022/07/oppenheimer-trailer-christopher-nolan-cillian-murphy.html",
+    "https://variety.com/2022/film/news/oppenheimer-teaser-christopher-nolan-1235321859",
+    "https://reddit.com/r/China/comments/x2nfkt/these_pictures_r_people_in_china_discussing_about",
+    "https://thewrap.com/oppenheimer-release-date-cast-synopsis-christopher-nolan-everything-we-know",
+    "https://physics.berkeley.edu/news-events/news/oppenheimer-film-crew-sends-ucberkeley-back-to-1940s",
+    "https://ign.com/christopher-nolan-j-robert-oppenheimer-film/162225/news/take-a-first-look-at-cillian-murphy-in-christopher-nolans-oppenheimer",
+    "https://variety.com/2021/film/news/christopher-nolan-oppenheimer-cast-cillian-murphy-release-date-1235084507",
+    "https://newsweek.com/oppenheimer-release-date-cast-trailer-plot-movie-christopher-nolan-cillian-murphy-1727093",
+    "https://collider.com/oppenheimer-christopher-nolan-challenge-comments",
+    "https://collider.com/oppenheimer-christopher-nolan-imax-black-white-comments",
+    "https://slashfilm.com/1134803/christopher-nolans-oppenheimer-will-feature-a-very-cool-first-for-imax-cameras",
+    "https://thewrap.com/christopher-nolan-oppenheimer-practical-effects-nuclear-explosion",
+    "https://theguardian.com/film/2022/dec/13/christopher-nolan-recreated-nuclear-explosion-without-cgi-for-new-film-oppenheimer",
+    "https://independent.co.uk/arts-entertainment/films/news/oppenheimer-christopher-nolan-movie-release-b2244477.html"
+   ]
   }
  ],
  "summary": {
-  "questions": 12,
-  "sourceScore": 58.4,
-  "weightedRecall": 0.17,
-  "precision": 0.922,
-  "leadDaysMedian": 347,
+  "questions": 18,
+  "sourceScore": 60.2,
+  "weightedRecall": 0.174,
+  "precision": 0.92,
+  "leadDaysMedian": 352,
   "invented": 0,
-  "costUsd": 0.224,
-  "llmCalls": 72,
+  "costUsd": 0.348,
+  "llmCalls": 108,
   "errors": 0
  },
  "partial": {
-  "done": 12,
+  "done": 18,
   "planned": 263
  }
 }
