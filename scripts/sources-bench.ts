@@ -432,6 +432,103 @@ function pairedP(diffs: number[]): number {
   return hits / total;
 }
 
+/** Paired sign-flip test by Monte Carlo (seeded, reproducible) for large n: two-sided p, add-one corrected. */
+function signFlipMC(diffs: number[], iters = 20000): number {
+  const n = diffs.length;
+  if (!n) return 1;
+  const obs = Math.abs(meanOf(diffs));
+  let seed = 0x9e3779b9;
+  const rnd = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  let hits = 0;
+  for (let k = 0; k < iters; k++) {
+    let sum = 0;
+    for (const d of diffs) sum += rnd() < 0.5 ? -d : d;
+    if (Math.abs(sum / n) >= obs - 1e-9) hits++;
+  }
+  return (hits + 1) / (iters + 1);
+}
+const tCrit = (n: number) => (n <= 1 ? NaN : n - 1 <= 10 ? T95[n - 1]! : n - 1 <= 30 ? 2.06 : 1.97);
+const ciLarge = (xs: number[]) => {
+  const m = meanOf(xs);
+  const sd = xs.length > 1 ? Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / (xs.length - 1)) : 0;
+  return { mean: m, half: (tCrit(xs.length) * sd) / Math.sqrt(Math.max(1, xs.length)) };
+};
+
+/** improvement.json "scale" block: the latest scale run of each version, paired per trend against v1. */
+function scaleBlock() {
+  if (!existsSync(RUNS)) return null;
+  const runs = readdirSync(RUNS).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(RUNS, f), "utf8")) as RunFile).filter((r) => r.split === "scale");
+  if (!runs.length) return null;
+  const latest = new Map<number, RunFile>();
+  for (const r of runs.sort((x, y) => x.startedAt.localeCompare(y.startedAt))) latest.set(r.version, r);
+  const { trends } = load();
+  const meta = new Map(trends.map((t) => [t.id, t]));
+  const core = coreIds();
+  const r2 = (x: number) => Math.round(x * 100) / 100;
+  const versions = [...latest.values()].sort((x, y) => x.version - y.version).map((r) => {
+    const qs = r.questions;
+    const c = ciLarge(qs.map((q) => q.score.sourceScore));
+    const leads = qs.map((q) => q.score.leadDays).filter((x): x is number => x != null).sort((x, y) => x - y);
+    return {
+      version: r.version,
+      change: VERSIONS.find((v) => v.version === r.version)?.change ?? "",
+      runId: r.runId,
+      model: r.model,
+      trends: qs.length,
+      sourceScoreMean: r2(c.mean),
+      sourceScoreCi95: r2(c.half),
+      recallSeen: r2(meanOf(qs.map((q) => q.score.recallSeen))),
+      recallOpened: r2(meanOf(qs.map((q) => q.score.recallOpened))),
+      recallCited: r2(meanOf(qs.map((q) => q.score.recallCited))),
+      weightedRecall: r2(meanOf(qs.map((q) => q.score.weightedRecall))),
+      precision: r2(meanOf(qs.map((q) => q.score.precision))),
+      leadDaysMedian: leads.length ? leads[Math.floor(leads.length / 2)]! : null,
+      questionsWithAValidEarlySource: qs.filter((q) => q.score.leadDays != null).length,
+      invented: qs.reduce((t, q) => t + q.score.invented, 0),
+      failedQuestions: qs.filter((q) => q.error).length,
+      costUsd: r.summary.costUsd,
+      llmCalls: r.summary.llmCalls,
+      wallMin: r2(r.wallMs / 60000),
+    };
+  });
+  const base = latest.get(1);
+  const paired = !base
+    ? []
+    : [...latest.values()].filter((r) => r.version !== 1).map((r) => {
+        const by = new Map(base.questions.map((q) => [q.trendId, q.score.sourceScore]));
+        const rows = r.questions.filter((q) => by.has(q.trendId)).map((q) => ({ id: q.trendId, d: q.score.sourceScore - by.get(q.trendId)! }));
+        const sub = (f: (id: string) => boolean) => {
+          const ds = rows.filter((x) => f(x.id)).map((x) => x.d);
+          const c = ciLarge(ds);
+          return { trends: ds.length, deltaMean: r2(c.mean), deltaCi95: r2(c.half), better: ds.filter((d) => d > 0).length, worse: ds.filter((d) => d < 0).length, pSignFlip: Math.round(signFlipMC(ds) * 10000) / 10000 };
+        };
+        const all = sub(() => true);
+        return {
+          version: r.version,
+          vs: 1,
+          ...all,
+          significantAt05: all.pSignFlip < 0.05,
+          test: "paired sign-flip on per-trend score differences, 20,000 seeded Monte Carlo flips, two-sided",
+          bySubset: {
+            coreSet2024: sub((id) => core.has(id)),
+            shards: sub((id) => !core.has(id)),
+            exploded: sub((id) => meta.get(id)?.outcome === "exploded"),
+            faded: sub((id) => meta.get(id)?.outcome === "faded"),
+          },
+        };
+      });
+  return {
+    what: `Scale evaluation: every trend of the dataset (core 2024 set + SOURCES shards) that was not used to design the fixes and has at least one right place before D = reference date − ${LEAD_DAYS} days; one live run per version (temperature 0), all versions on the same trends, paired per trend.`,
+    versions,
+    paired,
+  };
+}
+
 const binom = (n: number, k: number): number => (k === 0 ? 1 : (binom(n - 1, k - 1) * n) / k);
 
 function report() {
@@ -527,6 +624,7 @@ function report() {
     dataset: { trends: ds.trends.length, exploded: ds.trends.filter((t) => t.outcome === "exploded").length, faded: ds.trends.filter((t) => t.outcome === "faded").length, places: places.length },
     rows,
     significance,
+    scale: scaleBlock(),
     series: rows.map((r) => ({ version: `v${r.version}`, label: r.change, devMean: r.dev.sourceScoreMean, devCiLow: r.dev.sourceScoreCi95 == null ? null : r2(r.dev.sourceScoreMean - r.dev.sourceScoreCi95), devCiHigh: r.dev.sourceScoreCi95 == null ? null : r2(r.dev.sourceScoreMean + r.dev.sourceScoreCi95), devScores: r.dev.runs.map((x) => x.sourceScore), heldoutMean: r.heldout?.sourceScoreMean ?? null, heldoutCiLow: r.heldout?.sourceScoreCi95 == null ? null : r2(r.heldout.sourceScoreMean - r.heldout.sourceScoreCi95), heldoutCiHigh: r.heldout?.sourceScoreCi95 == null ? null : r2(r.heldout.sourceScoreMean + r.heldout.sourceScoreCi95), heldoutScores: r.heldout?.runs.map((x) => x.sourceScore) ?? [] })),
   };
   writeFileSync("data/demo/improvement.json", JSON.stringify(out, null, 1) + "\n");
@@ -546,6 +644,15 @@ function report() {
   if (heldoutVsV1.length) {
     md.push("", "**Held-out, every version vs v1** (paired sign-flip on per-trend mean scores, same unseen trends):", "", "| Version | Δ vs v1 (points) | Trends better / worse | p | Verdict |", "|---|---|---|---|---|");
     for (const h of heldoutVsV1) md.push(`| v${h.version} | ${h.deltaMean > 0 ? "+" : ""}${h.deltaMean} | ${h.trendsBetter} / ${h.trendsWorse} of ${h.trends} | ${h.pPairedSignFlip} | ${h.significantAt05 ? "significant at 5%" : "not significant at 5%"} |`);
+  }
+  const sc = out.scale;
+  if (sc) {
+    md.push("", "## Scale evaluation", "", sc.what, "", "| Version | Trends | Source score mean ± 95% CI | Recall seen / opened / cited | Precision | Median lead | Questions with a valid early source | Invented | Failed | Cost | Run |", "|---|---|---|---|---|---|---|---|---|---|---|");
+    for (const v of sc.versions) md.push(`| v${v.version} ${v.change} | ${v.trends} | ${v.sourceScoreMean} ± ${v.sourceScoreCi95} | ${v.recallSeen} / ${v.recallOpened} / ${v.recallCited} | ${v.precision} | ${v.leadDaysMedian ?? "n/a"} d | ${v.questionsWithAValidEarlySource} | ${v.invented} | ${v.failedQuestions} | $${v.costUsd} | \`${v.runId}\` |`);
+    for (const p of sc.paired) {
+      md.push("", `**v${p.version} vs v1, paired on ${p.trends} trends**: Δ ${p.deltaMean > 0 ? "+" : ""}${p.deltaMean} ± ${p.deltaCi95} points (95% CI), better on ${p.better}, worse on ${p.worse}; sign-flip p = ${p.pSignFlip} → **${p.significantAt05 ? "significant at 5%" : "not significant at 5%"}**.`, "", "| Subset | Trends | Δ mean ± 95% CI | Better / worse | p |", "|---|---|---|---|---|");
+      for (const [k, x] of Object.entries(p.bySubset)) md.push(`| ${k} | ${x.trends} | ${x.deltaMean > 0 ? "+" : ""}${x.deltaMean} ± ${x.deltaCi95} | ${x.better} / ${x.worse} | ${x.pSignFlip} |`);
+    }
   }
   writeFileSync("data/demo/IMPROVEMENT.md", md.join("\n") + "\n");
   console.log(md.join("\n"));
