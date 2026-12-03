@@ -247,3 +247,19 @@ Examples from the memory probe: at 2025-03-01, deepseek-4-1-flash already knew "
 
 ### Debug
 `scripts/diagnose-run.ts [runId] [benchmark]`, `scripts/recheck-decision.ts <decisionId>`, `scripts/record-from-state.ts <runId> [--red-team]`, `scripts/time-smoke.ts`. Run vitest from PowerShell (`c:\` paths); under Git Bash it fails with "failed to find the runner".
+
+## UI status
+
+_Updated 2026-12-03 15:15 EET by SHOW. Screenshots (1440 px, light and dark): `docs/screenshots/<screen>-<light|dark>.jpg` for home, run, report, autopilot, arena, wallet._
+
+**What changed**
+- **Design system** (`src/app/globals.css`): three colours only — Seal Blue `#DBF2FC` surfaces, Navy `#072D59` ink (and the dark-mode base), Crimson Pink `#FD7592` for the primary CTA and cheating only — as light and dark tokens. Inter (optical sizes) + Geist Mono, two weights, tabular numbers, 8px grid, AA contrast, focus rings, `prefers-reduced-motion`. Gone: hairline grid, dotted background, bracketed buttons, mono labels, scramble text, animated ASCII hero.
+- **Navigation**: 4 items (Live run, Autopilot, Arena, Wallet) + a floating **Demo path** bar (Home → Run → Report → Autopilot → Wallet, keys `[` / `]`).
+- **Home**: one-sentence hero with a CSS fluted-glass sphere, the 3 demo moments, one ASCII signature (the archive split at day D), Mini + Markets featured, roadmap compact, recorded runs, built-for-agents (API / MCP / 402), sponsor credits as plain text.
+- **Live run**: the raw vs proven chart is the hero (gap shaded pink, labelled "memory + cheating"), huge calm simulated date, one counter row, decision feed with stamps ("From the future · first seen 2025-09-29"), red-team badge, **Agent transactions** panel (402 → checkout → retry → reserved → settled / refund, from real API answers and billing events; recorded runs say "not billed").
+- **Report**: score formula term by term, signed vs "Recorded · unsigned" certificate, diagnosis and recommendation cards with Apply (POST config) / Copy patch, costs, sources, calibration.
+- **Autopilot**: version timeline with parallel branches, budget meter, hidden-period climax, transactions. No session → empty state + the **recorded Markets lineage** (v1 → v2 → v3, hidden period v1 +4.08% vs v3 −5.31%: "the hidden period caught it"), labelled as hand-tuned and not billed.
+- **Wallet**: state machine (connect / create test account / refused key / connected / offline), CREEM packs, ledger. **Arena**: new leaderboard page on `GET /api/v1/arena/leaderboard`.
+- **No sample data anywhere on the demo path**: `_fixtures/run.ts`, `autopilot.ts`, `wallet.ts` deleted; unknown runs show an empty state.
+
+**Not verified on screen**: a live autopilot session (none in the local DB; `/api/v1/autopilot/demo` currently answers 500 here because the local `autopilot_sessions` table has an older schema), a real CREEM checkout round trip.
