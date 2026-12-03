@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   description: "We send your research agent back to the web as it was, and score whether it found where trends started, before everyone else.",
 };
 
-// Saved theme, then ?theme=, then the OS preference. Runs before paint: no flash.
-const THEME_SCRIPT = `try{var q=new URLSearchParams(location.search).get("theme");var t=q||localStorage.getItem("hindsight_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");t=t==="dark"?"dark":"light";window.__hsTheme=t;document.documentElement.dataset.theme=t}catch(e){}`;
+// ?theme=, then the saved theme, else light. Runs before paint: no flash.
+const THEME_SCRIPT = `try{var q=new URLSearchParams(location.search).get("theme");var t=q||localStorage.getItem("hindsight_theme")||"light";t=t==="dark"?"dark":"light";window.__hsTheme=t;document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
