@@ -80,6 +80,8 @@ export class LlmError extends Error {
     message: string,
     public readonly status?: number,
     public readonly retryable = false,
+    /** Server hint (x-ratelimit-reset-requests / retry-after) on a 429, in ms. */
+    public readonly retryAfterMs?: number,
   ) {
     super(message);
     this.name = "LlmError";
@@ -108,6 +110,61 @@ export class Semaphore {
 }
 
 const limiter = new Semaphore(Math.max(1, config.LLM_MAX_CONCURRENCY));
+
+/**
+ * Sliding-window requests-per-minute gate, FIFO. Verda Inference enforces 100 requests / minute per tenant and answers
+ * 429 "tenant rpm" beyond it; without this gate two parallel runs starve each other (every call of one run failed).
+ * `pause(ms)` holds every caller after a 429, for the server's reset hint.
+ */
+export class RateGate {
+  private stamps: number[] = [];
+  private pausedUntil = 0;
+  private tail: Promise<void> = Promise.resolve();
+  constructor(
+    public rpm: number,
+    private readonly windowMs = 60_000,
+    private readonly now: () => number = () => Date.now(),
+    private readonly wait: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
+  ) {}
+  take(): Promise<void> {
+    const turn = this.tail.then(() => this.acquire());
+    this.tail = turn.catch(() => undefined);
+    return turn;
+  }
+  pause(ms: number) {
+    this.pausedUntil = Math.max(this.pausedUntil, this.now() + ms);
+  }
+  private async acquire() {
+    for (;;) {
+      const t = this.now();
+      this.stamps = this.stamps.filter((s) => s > t - this.windowMs);
+      const full = this.stamps.length >= this.rpm ? this.stamps[0]! + this.windowMs - t : 0;
+      const ms = Math.max(this.pausedUntil - t, full);
+      if (ms <= 0) {
+        this.stamps.push(t);
+        return;
+      }
+      await this.wait(ms);
+    }
+  }
+}
+
+const gate = new RateGate(Math.max(1, config.LLM_MAX_RPM));
+/** Extra retries reserved for quota 429s (each one waits for the server's reset hint). */
+export const RATE_LIMIT_RETRIES = 8;
+
+/** "25s", "1m30s", "500ms", or a bare number of seconds (retry-after) → ms. */
+export function parseResetMs(v: string | null | undefined): number | undefined {
+  if (!v) return undefined;
+  if (/^\d+(\.\d+)?$/.test(v.trim())) return Math.round(Number(v) * 1000);
+  let ms = 0;
+  let matched = false;
+  for (const [, n, u] of v.matchAll(/(\d+(?:\.\d+)?)(ms|h|m|s)/g)) {
+    matched = true;
+    ms += Number(n) * (u === "ms" ? 1 : u === "s" ? 1000 : u === "m" ? 60_000 : 3_600_000);
+  }
+  return matched ? Math.round(ms) : undefined;
+}
 
 // ---------- transport ----------
 
@@ -141,7 +198,8 @@ const httpTransport: Transport = async (body, { timeoutMs, signal }) => {
     const text = await res.text();
     if (!res.ok) {
       const retryable = res.status === 429 || res.status >= 500;
-      throw new LlmError(`Verda HTTP ${res.status}: ${text.slice(0, 300)}`, res.status, retryable);
+      const hint = res.status === 429 ? (parseResetMs(res.headers.get("x-ratelimit-reset-requests")) ?? parseResetMs(res.headers.get("retry-after"))) : undefined;
+      throw new LlmError(`Verda HTTP ${res.status}: ${text.slice(0, 300)}`, res.status, retryable, hint);
     }
     try {
       return JSON.parse(text) as RawCompletion;
@@ -211,12 +269,23 @@ export async function chat(p: ChatParams): Promise<ChatResult> {
 
   const retries = p.retries ?? 3;
   const timeoutMs = p.timeoutMs ?? config.LLM_TIMEOUT_MS;
+  // the RPM gate only guards the real endpoint (tests inject a transport; the local provider has no quota)
+  const gated = transport === httpTransport && !local;
+  gate.rpm = Math.max(1, config.LLM_MAX_RPM);
   let lastErr: unknown;
-  for (let attempt = 1; attempt <= retries + 1; attempt++) {
-    const t0 = Date.now();
+  let rateLimited = 0;
+  for (let attempt = 1; attempt <= retries + 1 + rateLimited; attempt++) {
+    let t0 = Date.now();
     try {
       let fromCache = false;
-      const call = () => limiter.run(() => transport(body, { timeoutMs, signal: p.signal }));
+      const call = async () => {
+        if (gated) await gate.take();
+        p.signal?.throwIfAborted();
+        return limiter.run(() => {
+          t0 = Date.now(); // latency = the HTTP call only, not the time queued behind the quota
+          return transport(body, { timeoutMs, signal: p.signal });
+        });
+      };
       let raw: RawCompletion;
       if (config.DEMO_MODE === "live" || transport !== httpTransport) raw = await call();
       else {
@@ -244,7 +313,7 @@ export async function chat(p: ChatParams): Promise<ChatResult> {
         message,
         usage,
         usd: local ? 0 : costUsd(String(p.model), usage),
-        latencyMs: Date.now() - t0,
+        latencyMs: fromCache ? 0 : Date.now() - t0,
         attempts: attempt,
         model: String(model),
         finishReason: choice.finish_reason,
@@ -253,10 +322,18 @@ export async function chat(p: ChatParams): Promise<ChatResult> {
     } catch (e) {
       lastErr = e;
       const retryable = e instanceof LlmError ? e.retryable : true;
-      if (!retryable || attempt > retries || p.signal?.aborted) break;
+      if (!retryable || p.signal?.aborted) break;
       const status = e instanceof LlmError ? e.status : undefined;
-      const base = status === 429 ? 2000 : 600;
-      await sleep(base * 2 ** (attempt - 1) + Math.random() * 300);
+      // A quota 429 is not a failure of the call: wait for the server's reset and retry, on a separate budget.
+      if (status === 429 && rateLimited < RATE_LIMIT_RETRIES) {
+        rateLimited++;
+        const hint = (e as LlmError).retryAfterMs ?? 2000 * 2 ** (rateLimited - 1);
+        if (gated) gate.pause(hint + Math.random() * 500);
+        else await sleep(hint);
+        continue;
+      }
+      if (attempt > retries + rateLimited) break;
+      await sleep(600 * 2 ** (attempt - rateLimited - 1) + Math.random() * 300);
     }
   }
   throw lastErr instanceof Error ? lastErr : new LlmError(String(lastErr));

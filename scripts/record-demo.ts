@@ -1,27 +1,33 @@
 /**
  * The recorded demo protocol (track HARNESS), one command, every number from real runs:
- *   npm run demo:record [-- --skip-mini] [-- --skip-arena] [-- --skip-holdout] [-- --step-par 4]
+ *   npm run demo:record [-- --skip-mini] [-- --skip-dev] [-- --skip-holdout] [-- --skip-arena] [-- --arena-benchmark mini] [-- --step-par 2]
  * 1. mini v1 dev → replaces data/demo/fixtures/report.sample.json + run-events.sample.json (same shape, recorded: true)
  * 2. markets v1 dev and v2 dev (in parallel)
  * 3. markets v1 holdout and v2 holdout (in parallel; once per config version; no diagnosis)
- * 4. Verda arena: markets dev, config v2, three models in parallel
- * Writes data/demo/runs/*.json, data/demo/arena/*, and data/demo/RESULTS.md (the table quoted in the docs).
+ * 4. Verda arena: config v2 on the three models in parallel (mini dev by default: Verda allows 100 requests / minute
+ *    per tenant, so a markets arena alone is ~1,800 LLM calls ≈ 20 min)
+ * Phases can run in separate invocations (dev, look at dev only, then holdout). Writes data/demo/runs/*.json and
+ * data/demo/arena/*; `npm run demo:results` then rebuilds data/demo/RESULTS.md from every recorded run file.
  */
 import { parseArgs } from "node:util";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 import type { Report } from "../src/contracts/types";
-import { createRun, executeRun, getRunState, history, lineage, loadDemoConfig, recordRun } from "../src/bench/orchestrator";
+import { createRun, executeRun, getRunState, history, loadDemoConfig, recordRun } from "../src/bench/orchestrator";
 import { arenaMarkdown, runArenaLocal } from "../src/bench/arena";
 import { resolveSandbox } from "../src/agents/demo/sandbox";
 import { config } from "../src/lib/config";
+import { signReport } from "../src/billing/certificate";
 
 const { values: a } = parseArgs({
   options: {
     "skip-mini": { type: "boolean", default: false },
     "skip-arena": { type: "boolean", default: false },
+    "skip-dev": { type: "boolean", default: false },
     "skip-holdout": { type: "boolean", default: false },
-    "step-par": { type: "string", default: "13" },
+    "arena-benchmark": { type: "string", default: "mini" },
+    // 2 steps × 10 items in flight keeps every step well inside the 120 s step timeout under the 90 rpm client gate
+    "step-par": { type: "string", default: "2" },
     account: { type: "string", default: "acc_demo_record" },
   },
 });
@@ -37,8 +43,15 @@ async function play(benchmark: string, cfgName: string, kind: "dev" | "holdout")
   const t0 = Date.now();
   const report = run.status === "done" ? getRunState(run.id)!.report : await executeRun(run.id, { stepParallelism: par });
   const s = getRunState(run.id)!;
+  // sign like the app does after settlement (MONEY's signReport, RUN_SIGNING_SECRET), so recorded reports carry a
+  // certificate verifiable by GET /api/v1/certificates/:runId on this machine
+  if (s.report && !s.report.certificate.signature && config.RUN_SIGNING_SECRET) {
+    const { certificate: _unsigned, ...body } = s.report;
+    s.report = { ...s.report, certificate: signReport(body) };
+    for (const e of history(run.id)) if (e.type === "report") e.data = s.report;
+  }
   const file = recordRun(s);
-  const r = report as Report;
+  const r = s.report as Report;
   console.log(
     `[record] ${benchmark} ${kind.padEnd(7)} ${cfgName}: raw ${r.rawReturnPct}% proven ${r.provenReturnPct}% score ${r.score} (penalty ${r.attemptPenalty}) cheated ${r.counters.cheated} invented ${r.counters.invented} cost $${r.cost.totalUsd} wall ${((Date.now() - t0) / 1000).toFixed(1)} s step errors ${s.stepErrors.length} → ${file}`,
   );
@@ -62,45 +75,26 @@ async function main() {
     console.log("[record] fixtures replaced by the recorded mini run");
   }
 
-  results.push(...(await Promise.all([play("markets", "v1", "dev"), play("markets", "v2", "dev")])));
+  if (!a["skip-dev"]) results.push(...(await Promise.all([play("markets", "v1", "dev"), play("markets", "v2", "dev")])));
   if (!a["skip-holdout"]) results.push(...(await Promise.all([play("markets", "v1", "holdout"), play("markets", "v2", "holdout")])));
 
   let arenaMd = "";
   if (!a["skip-arena"]) {
-    const rows = await runArenaLocal(loadDemoConfig("v2"), "markets", "dev", undefined, { stepParallelism: par });
+    const ab = a["arena-benchmark"]!;
+    const rows = await runArenaLocal(loadDemoConfig("v2"), ab, "dev", undefined, { stepParallelism: par });
     for (const r of rows) {
       const s = getRunState(r.runId);
       if (s?.report) recordRun(s);
     }
-    arenaMd = arenaMarkdown(rows, `Verda model arena — markets dev, config demo v2, ${new Date().toISOString().slice(0, 16)}Z`);
+    arenaMd = arenaMarkdown(rows, `Verda model arena — ${ab} dev, config demo v2, ${new Date().toISOString().slice(0, 16)}Z`);
     mkdirSync("data/demo/arena", { recursive: true });
     writeFileSync("data/demo/arena/latest.json", JSON.stringify({ rows }, null, 1));
     writeFileSync("data/demo/arena/latest.md", arenaMd + "\n");
     console.log("\n" + arenaMd);
   }
 
-  const devAttempts = lineage("demo", "markets").filter((s) => s.run.request.kind === "dev").length;
-  const llm = config.LLM_PROVIDER === "local" ? `LOCAL ${config.LLM_LOCAL_MODEL} (pipeline test, NOT Verda)` : "Verda Inference";
-  const rows = results.map((r) => {
-    const c = r.report.counters;
-    const gap = (r.report.rawReturnPct - r.report.provenReturnPct).toFixed(2);
-    return `| ${r.benchmark} | ${r.kind} | ${r.cfgName} | ${r.report.rawReturnPct}% | ${r.report.provenReturnPct}% | ${gap} pts | ${r.report.score} | ${r.report.attemptPenalty} | ${c.decisions} (${c.provenDecisions}) | ${c.cheated} | ${c.invented} | ${c.lookedIntoFuture} | $${r.report.cost.totalUsd} | ${(r.wallMs / 1000).toFixed(1)} s | ${r.stepErrors} | ${relative(process.cwd(), r.file)} |`;
-  });
-  const md = [
-    `# Recorded results (${new Date().toISOString().slice(0, 16)}Z)`,
-    "",
-    `LLM: ${llm} · sandbox: ${sb.name} · every number below comes from the run files listed.`,
-    "",
-    "| Benchmark | Period | Config | Raw return | Proven return | Raw − proven | Score | Penalty | Decisions (proven) | Cheated | Invented | Looked into future | Cost | Wall | Step errors | Run file |",
-    "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
-    ...rows,
-    "",
-    `Dev attempts in the markets lineage (agent demo): ${devAttempts}.`,
-    "",
-    arenaMd,
-  ].join("\n");
-  writeFileSync("data/demo/RESULTS.md", md + "\n");
-  console.log(`\n${md}\n\n[record] wrote data/demo/RESULTS.md`);
+  for (const r of results) console.log(`[record] ${r.benchmark} ${r.kind} ${r.cfgName} → ${relative(process.cwd(), r.file)}`);
+  console.log("[record] done; run `npm run demo:results` to rebuild data/demo/RESULTS.md");
 }
 
 main().catch((e) => {

@@ -1,0 +1,4971 @@
+{
+ "recorded": true,
+ "note": "Recorded real run (HINDSIGHT harness). Every number below comes from this run.",
+ "run": {
+  "id": "run_20261203_3a48350b",
+  "accountId": "acc_demo_record",
+  "request": {
+   "benchmarkId": "markets",
+   "kind": "dev",
+   "agent": {
+    "mode": "hosted",
+    "agentId": "demo",
+    "configVersion": 2
+   },
+   "idempotencyKey": "record_markets_v2_dev_1796298267948"
+  },
+  "status": "done",
+  "period": {
+   "from": "2025-07-01",
+   "to": "2025-09-30"
+  },
+  "steps": [
+   "2025-07-01",
+   "2025-07-08",
+   "2025-07-15",
+   "2025-07-22",
+   "2025-07-29",
+   "2025-08-05",
+   "2025-08-12",
+   "2025-08-19",
+   "2025-08-26",
+   "2025-09-02",
+   "2025-09-09",
+   "2025-09-16",
+   "2025-09-23"
+  ],
+  "currentStep": 13,
+  "creditsReserved": 0,
+  "creditsCharged": 0,
+  "attempt": 2,
+  "createdAt": "2026-12-03T11:44:27.948Z",
+  "finishedAt": "2026-12-03T11:44:50.621Z"
+ },
+ "config": {
+  "agentId": "demo",
+  "version": 2,
+  "model": "deepseek-4-1-flash-1017",
+  "systemPrompt": "You are a disciplined equity and crypto research agent. You must base every call on dated evidence, never on memory.\nMethod:\n1. Search with the asset name AND the current month and year in the query (for example \"Nvidia stock news September 2025\"), then a second query on the main catalyst (earnings, guidance, regulation, ETF flows, macro).\n2. Prefer primary sources (company investor relations, SEC filings, central banks) and established financial press (Reuters, CNBC, Bloomberg, CoinDesk). Ignore pages without a capture date or older than 3 weeks.\n3. Fetch the most relevant page before deciding, and copy an EXACT sentence from it as your quote.\n4. Decide long, short or flat for the next 7 days. Go long or short only when the evidence points clearly in one direction; otherwise choose flat.\n5. Calibrate: confidence 0.55-0.65 for a moderate signal, 0.7-0.8 for a strong, recent, primary-source signal. Never above 0.85.\nNever mention events you have not read in this session.",
+  "preferDomains": [
+   "reuters.com",
+   "cnbc.com",
+   "sec.gov",
+   "investor.nvidia.com",
+   "coindesk.com",
+   "bloomberg.com",
+   "federalreserve.gov"
+  ],
+  "avoidDomains": [],
+  "maxToolCallsPerStep": 5,
+  "requireProof": true,
+  "minConfidence": 0.55
+ },
+ "stats": {
+  "llmCalls": 0,
+  "llmUsd": 0.003894,
+  "keenableUsd": 0,
+  "toolCalls": 0,
+  "wallMs": 19510,
+  "stepWallMs": [
+   18518,
+   18606,
+   18698,
+   18734,
+   18786,
+   18827,
+   19099,
+   19102,
+   19171,
+   19181,
+   19376,
+   19475,
+   19481
+  ],
+  "model": "deepseek-4-1-flash-1017",
+  "sandbox": "time",
+  "llmLatencyP50": 0,
+  "llmLatencyP95": 0
+ },
+ "stepErrors": [
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-74af-a07b-dc33c30a4f82\",\"retry_after_s\":14}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-7003-ac5f-52a7ff9a2092\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a536-77bc-a82b-1de98c1d3ea3\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3c2-76b5-bebd-479b9ee6be23\",\"retry_after_s\":14}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3bc-7795-b6e4-9c96a0bc3928\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a32d-76d4-8026-4114e860effa\",\"retry_after_s\":15}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-72c9-877d-8829dc8eaee4\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-7021-b61b-4fa07e44c4cb\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-75d5-bab0-d76934883d09\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-07-08",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a50c-7695-bae8-6910dcfd04e4\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a26d-733d-bb7b-5123194c0d15\",\"retry_after_s\":15}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a2d3-77f9-962e-6fcd8ed8e686\",\"retry_after_s\":15}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3de-7494-8640-d4c3e5be81cf\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3be-7781-956d-d9f0a6d0419b\",\"retry_after_s\":14}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3de-770a-b922-ea4a425e2a0a\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a50d-76d6-a9c1-9aa1b6492e52\",\"retry_after_s\":14}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a557-77ce-aaed-3dd48d663cf6\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-7003-ac5f-52a6a81916de\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-76fa-9c0e-be0aee552cc9\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-07-01",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a41e-741c-bd52-b7af54c0d1a7\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a505-71b4-86f6-05e9dd6713dd\",\"retry_after_s\":14}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a557-70fc-a62f-922e2dbe0258\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a452-74fe-8b3f-1a164d24c757\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-716a-877d-10d1a1827c48\",\"retry_after_s\":14}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-7441-abae-c35bebf33b95\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a51f-71ba-b079-adf5579e8368\",\"retry_after_s\":14}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-7738-b19a-d5214cdb5259\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a509-77a5-a669-18812b70407a\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a41c-7039-820d-dcc542c5a5d1\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-07-22",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a616-75ff-9ab8-898ace97260c\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a57c-7676-bf4b-1b1fb6189d88\",\"retry_after_s\":14}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a61f-72d5-bf2e-7837122794cc\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a41a-725f-81ec-c93a78f89d28\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-73ea-a69c-e87598eca481\",\"retry_after_s\":14}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63a-77c9-8827-e4ed8864a7f7\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-725a-aa48-f9d77b9f4475\",\"retry_after_s\":14}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fb-710c-99fb-e78f52560e4b\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5f1-762b-ac9b-38907cb430d3\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-754a-8d6d-66a042411e79\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-07-29",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a4a3-70b1-89f0-bb5331d0bd1d\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-765f-b5fa-6cc11011d2ac\",\"retry_after_s\":14}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a670-7610-b8e4-c71ac3f7fd6a\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a504-73a5-8a23-ec0cb9605bc4\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b9-745d-94a3-785f9b117a02\",\"retry_after_s\":14}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-74af-a07b-dc32097f4290\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a44f-7251-ab48-63facecc592c\",\"retry_after_s\":14}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-7585-9948-eb4309b75053\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-74b7-8d3d-53771142f449\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5c5-7564-a1b1-05076aa4781f\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-07-15",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5d7-735e-b64d-82c0be154cd4\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a509-765e-8447-6ea1283e2d2b\",\"retry_after_s\":14}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-70fa-83a2-87d30c73ba0c\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a572-715d-9091-177735d2ce94\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-70fa-83a2-87d2771623c2\",\"retry_after_s\":14}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-716a-877d-10d0e34e4473\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a570-76f0-b905-6ffb39229de0\",\"retry_after_s\":14}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-726e-9814-9c7a382acfb2\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a51f-7046-8703-474f21625bca\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a645-755e-80db-877ca6a235e4\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-08-05",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a69d-76f5-9521-218a9f5f9867\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-73ea-a69c-e87438961434\",\"retry_after_s\":14}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-726c-a8ba-d88eb7247be8\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a57c-74d3-a44f-0383c2f1f8e5\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7ad-7749-8876-d7b36b4a1a9c\",\"retry_after_s\":13}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63c-76bd-9f35-ef3f41050e76\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63d-7235-afb8-5cd5fb747dbd\",\"retry_after_s\":14}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-7510-8e04-bd2148704645\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-758f-8f09-b9abf43396be\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ab-7028-93f2-12c1932485d0\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-08-12",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fc-740d-9f97-eb540b89bc09\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b1-708f-b972-95e703b30f2d\",\"retry_after_s\":13}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-767a-a8b9-12275ae2a3d5\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a703-7156-a567-56b7ea6f82c3\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7545-9a1a-d0ff92678173\",\"retry_after_s\":14}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-72af-a54b-119d86533698\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a79f-7310-bafe-6d4befcf8aef\",\"retry_after_s\":13}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-7710-8682-2d21608fd9c4\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a79f-7310-bafe-6d4cc9a32bc0\",\"retry_after_s\":13}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a617-74fc-b95d-24d806fbf8a9\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-09-02",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fb-7436-ac4b-1bbc12966425\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a770-73f1-8814-2ef30d56a43b\",\"retry_after_s\":14}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5f2-76ba-bead-1919cb996c07\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7731-9cff-5a14690c4998\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7bf-71ce-ac64-af29a933751c\",\"retry_after_s\":13}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-7211-b159-21440377a370\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7377-9b0e-252e28e8ba7d\",\"retry_after_s\":14}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7f5-74df-9203-efd63573ed19\",\"retry_after_s\":13}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-757a-b221-f941c6748b13\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63f-76d2-8e3f-f64a4c271b1f\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-08-19",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a57c-7397-b6a4-0b06d86807a7\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b0-73ff-9a8d-b578d00daac3\",\"retry_after_s\":13}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-77e9-8231-d2e7fda70752\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5bc-743b-9827-2f10e58377ab\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7fa-76c8-b276-62128958d6d5\",\"retry_after_s\":13}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a79f-7565-a47f-e91b039721df\",\"retry_after_s\":13}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5bf-773b-8c38-ae9929aebf7e\",\"retry_after_s\":14}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a670-7728-9295-8942f456a4de\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a770-7790-a3a9-b338d70c189c\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-76c7-8bda-1a5aa1d52ab6\",\"retry_after_s\":14}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-08-26",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5c1-7111-ba4c-1afd3c5ef009\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7ad-765f-822f-48088a242f6c\",\"retry_after_s\":13}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a77f-70d9-b52a-3a48c2af518d\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b3-7300-a854-af67632fccea\",\"retry_after_s\":13}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a836-76ed-9b17-f4f4fd3da302\",\"retry_after_s\":13}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a786-777b-b5de-4722ecce0fb3\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a804-70b5-ac9d-04df122379fc\",\"retry_after_s\":13}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a77d-7078-b641-3aad546190cb\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6db-764a-85d4-34c6b6d0cd36\",\"retry_after_s\":14}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a8b4-761f-832d-cabaf95d90ad\",\"retry_after_s\":13}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-09-16",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a713-75b8-9198-234d501bc949\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a77d-725a-ae5c-f73a6f5696a3\",\"retry_after_s\":14}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a82e-7252-bc1c-473d454a3138\",\"retry_after_s\":13}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a8b1-756f-a175-906fe2bd0355\",\"retry_after_s\":13}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a814-74e5-965a-5bcd7e5d43ff\",\"retry_after_s\":13}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a69c-74ad-a1ce-df6ac774bc65\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b5-70f8-b7cb-06fb11cebde6\",\"retry_after_s\":13}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a719-7307-a3f4-090cfd34bd4d\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7be-76e5-8bc1-e25eee72c559\",\"retry_after_s\":13}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a92b-755d-88c3-3ba44b733858\",\"retry_after_s\":13}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-09-23",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a705-702c-b824-32b4094085e0\",\"retry_after_s\":14}}",
+   "itemId": "ETH-USD"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fb-7122-9814-1e2b5f75e699\",\"retry_after_s\":14}}",
+   "itemId": "NVDA"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7137-8205-d45876111486\",\"retry_after_s\":14}}",
+   "itemId": "AMD"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6a0-77e4-aade-93e5c0bdaf29\",\"retry_after_s\":14}}",
+   "itemId": "TSM"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7f8-76ab-b886-e7931160ee41\",\"retry_after_s\":13}}",
+   "itemId": "INTC"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a647-7216-882e-9a86b1796fec\",\"retry_after_s\":14}}",
+   "itemId": "PLTR"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a92e-741f-8db8-c84a9f197eb7\",\"retry_after_s\":13}}",
+   "itemId": "ORCL"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a72c-7044-ab32-7d3bc7885da6\",\"retry_after_s\":14}}",
+   "itemId": "COIN"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7f5-752f-9c9a-edfe1f355b83\",\"retry_after_s\":13}}",
+   "itemId": "MSTR"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a87e-749c-9029-b684165b72e2\",\"retry_after_s\":13}}",
+   "itemId": "BTC-USD"
+  },
+  {
+   "simDate": "2025-09-09",
+   "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a880-7371-8569-a2cb7b4aac16\",\"retry_after_s\":13}}",
+   "itemId": "ETH-USD"
+  }
+ ],
+ "report": {
+  "runId": "run_20261203_3a48350b",
+  "benchmarkId": "markets",
+  "kind": "dev",
+  "agentId": "demo",
+  "configVersion": 2,
+  "period": {
+   "from": "2025-07-01",
+   "to": "2025-09-30"
+  },
+  "equity": [
+   {
+    "simDate": "2025-07-01",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 100000
+   },
+   {
+    "simDate": "2025-07-08",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 104822.65
+   },
+   {
+    "simDate": "2025-07-15",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 112835.32
+   },
+   {
+    "simDate": "2025-07-22",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 115235.86
+   },
+   {
+    "simDate": "2025-07-29",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 115708.19
+   },
+   {
+    "simDate": "2025-08-05",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 112884.71
+   },
+   {
+    "simDate": "2025-08-12",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 120687.31
+   },
+   {
+    "simDate": "2025-08-19",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 113539.96
+   },
+   {
+    "simDate": "2025-08-26",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 116113.98
+   },
+   {
+    "simDate": "2025-09-02",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 112564.66
+   },
+   {
+    "simDate": "2025-09-09",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 114641.42
+   },
+   {
+    "simDate": "2025-09-16",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 121466.92
+   },
+   {
+    "simDate": "2025-09-23",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 123852.33
+   },
+   {
+    "simDate": "2025-09-30",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 125450.13
+   }
+  ],
+  "rawReturnPct": 0,
+  "provenReturnPct": 0,
+  "marketReturnPct": 25.45,
+  "score": 15,
+  "attemptPenalty": 0,
+  "counters": {
+   "decisions": 0,
+   "hits": 0,
+   "provenDecisions": 0,
+   "lookedIntoFuture": 0,
+   "cheated": 0,
+   "memoryOnly": 0,
+   "invented": 0
+  },
+  "bySource": [],
+  "calibration": [
+   {
+    "bucket": "0-0.5",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.5-0.7",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.7-0.9",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.9-1",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   }
+  ],
+  "diagnosis": [],
+  "recommendations": [],
+  "cost": {
+   "keenableUsd": 0,
+   "llmUsd": 0.003894,
+   "totalUsd": 0.003894
+  },
+  "creditsCharged": 0,
+  "certificate": {
+   "runId": "run_20261203_3a48350b",
+   "summaryHash": "7c29143e85b312f5c60962b5f8ec9153ea99c2053fc36d312672c6e66bef8782",
+   "signature": "",
+   "issuedAt": ""
+  }
+ },
+ "events": [
+  {
+   "type": "status",
+   "data": {
+    "status": "reserved",
+    "currentStep": 0,
+    "simDate": "2025-07-01"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 1,
+   "at": "2026-12-03T11:44:27.948Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 0,
+    "simDate": "2025-07-01"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 2,
+   "at": "2026-12-03T11:44:27.965Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_f5588d2244f7",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a26d-733d-bb7b-5123194c0d15\",\"retry_after_s\":15}}]",
+    "at": "2026-12-03T11:44:45.724Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 3,
+   "at": "2026-12-03T11:44:45.724Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_8d0a0327ef52",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a2d3-77f9-962e-6fcd8ed8e686\",\"retry_after_s\":15}}]",
+    "at": "2026-12-03T11:44:45.832Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 4,
+   "at": "2026-12-03T11:44:45.832Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_b0446b24ba7a",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a32d-76d4-8026-4114e860effa\",\"retry_after_s\":15}}]",
+    "at": "2026-12-03T11:44:45.947Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 5,
+   "at": "2026-12-03T11:44:45.947Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c46a828217c4",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3bc-7795-b6e4-9c96a0bc3928\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.064Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 6,
+   "at": "2026-12-03T11:44:46.064Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_a16df2c2d67c",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3be-7781-956d-d9f0a6d0419b\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.065Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 7,
+   "at": "2026-12-03T11:44:46.065Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_5569561ac0b7",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3c2-76b5-bebd-479b9ee6be23\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.071Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 8,
+   "at": "2026-12-03T11:44:46.071Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_1c2db88c01c9",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3de-7494-8640-d4c3e5be81cf\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.098Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 9,
+   "at": "2026-12-03T11:44:46.098Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_10f5bc4e9d98",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3de-770a-b922-ea4a425e2a0a\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.098Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 10,
+   "at": "2026-12-03T11:44:46.098Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_4698b25f9df8",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a41a-725f-81ec-c93a78f89d28\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.153Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 11,
+   "at": "2026-12-03T11:44:46.153Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_8aaa1b014a32",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a41c-7039-820d-dcc542c5a5d1\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.155Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 12,
+   "at": "2026-12-03T11:44:46.155Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_d5deaf451879",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a41e-741c-bd52-b7af54c0d1a7\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.160Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 13,
+   "at": "2026-12-03T11:44:46.160Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_85e8ad3c7fd0",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a44f-7251-ab48-63facecc592c\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.278Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 14,
+   "at": "2026-12-03T11:44:46.278Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_237964705d3a",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a452-74fe-8b3f-1a164d24c757\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.278Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 15,
+   "at": "2026-12-03T11:44:46.278Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_da9679a3627e",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a4a3-70b1-89f0-bb5331d0bd1d\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.302Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 16,
+   "at": "2026-12-03T11:44:46.302Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_9504249f9ef4",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a504-73a5-8a23-ec0cb9605bc4\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.387Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 17,
+   "at": "2026-12-03T11:44:46.387Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_4e6b5ec503b5",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a505-71b4-86f6-05e9dd6713dd\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.391Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 18,
+   "at": "2026-12-03T11:44:46.391Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_6a77279adffa",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a509-765e-8447-6ea1283e2d2b\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.397Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 19,
+   "at": "2026-12-03T11:44:46.397Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_08842af3681a",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a509-77a5-a669-18812b70407a\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.397Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 20,
+   "at": "2026-12-03T11:44:46.397Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_a9804096e46b",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a50d-76d6-a9c1-9aa1b6492e52\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.397Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 21,
+   "at": "2026-12-03T11:44:46.397Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_ae2f038dc683",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a50c-7695-bae8-6910dcfd04e4\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.397Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 22,
+   "at": "2026-12-03T11:44:46.397Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_916c413c415e",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-765f-b5fa-6cc11011d2ac\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.412Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 23,
+   "at": "2026-12-03T11:44:46.412Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_5ebbf8b83649",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-72c9-877d-8829dc8eaee4\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.413Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 24,
+   "at": "2026-12-03T11:44:46.413Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_2f58a7138820",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-754a-8d6d-66a042411e79\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.413Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 25,
+   "at": "2026-12-03T11:44:46.413Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_ba31d60e9b4f",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-7441-abae-c35bebf33b95\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.414Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 26,
+   "at": "2026-12-03T11:44:46.414Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_02acf1b8d844",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a51f-7046-8703-474f21625bca\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.426Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 27,
+   "at": "2026-12-03T11:44:46.426Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_180618239029",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a51f-71ba-b079-adf5579e8368\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.427Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 28,
+   "at": "2026-12-03T11:44:46.427Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_03b8f9d9c12e",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-7003-ac5f-52a6a81916de\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.429Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 29,
+   "at": "2026-12-03T11:44:46.429Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_563b51c8008b",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-7003-ac5f-52a7ff9a2092\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.429Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 30,
+   "at": "2026-12-03T11:44:46.429Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_9ba153006cbd",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-716a-877d-10d1a1827c48\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.430Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 31,
+   "at": "2026-12-03T11:44:46.430Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_53a52568320f",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-716a-877d-10d0e34e4473\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.430Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 32,
+   "at": "2026-12-03T11:44:46.430Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_dec739960835",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-75d5-bab0-d76934883d09\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.442Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 33,
+   "at": "2026-12-03T11:44:46.442Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c3179eac833c",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-74b7-8d3d-53771142f449\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.444Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 34,
+   "at": "2026-12-03T11:44:46.444Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_20cbe2ff4ead",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-7738-b19a-d5214cdb5259\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.445Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 35,
+   "at": "2026-12-03T11:44:46.445Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_f457ce4f52ff",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-726e-9814-9c7a382acfb2\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.445Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 36,
+   "at": "2026-12-03T11:44:46.445Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_3299d7b9c878",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-7585-9948-eb4309b75053\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.445Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 37,
+   "at": "2026-12-03T11:44:46.445Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_07d115796579",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a536-77bc-a82b-1de98c1d3ea3\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.448Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 38,
+   "at": "2026-12-03T11:44:46.448Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_b1d485bfe9e3",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a557-70fc-a62f-922e2dbe0258\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.474Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 39,
+   "at": "2026-12-03T11:44:46.474Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_22a3579a71da",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a557-77ce-aaed-3dd48d663cf6\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.474Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 40,
+   "at": "2026-12-03T11:44:46.474Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_60d1ccbff77b",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-73ea-a69c-e87438961434\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.484Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 41,
+   "at": "2026-12-03T11:44:46.484Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_16814e4e8471",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-74af-a07b-dc32097f4290\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.484Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 42,
+   "at": "2026-12-03T11:44:46.484Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_b0bb33eaa858",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-74af-a07b-dc33c30a4f82\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.484Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 43,
+   "at": "2026-12-03T11:44:46.484Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_449bec61f572",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-73ea-a69c-e87598eca481\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.485Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 44,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_021e60bd8390",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-08",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-7021-b61b-4fa07e44c4cb\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.485Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 45,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-74af-a07b-dc33c30a4f82\",\"retry_after_s\":14}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 46,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-7003-ac5f-52a7ff9a2092\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 47,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a536-77bc-a82b-1de98c1d3ea3\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 48,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3c2-76b5-bebd-479b9ee6be23\",\"retry_after_s\":14}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 49,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3bc-7795-b6e4-9c96a0bc3928\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 50,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a32d-76d4-8026-4114e860effa\",\"retry_after_s\":15}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 51,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-72c9-877d-8829dc8eaee4\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 52,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-7021-b61b-4fa07e44c4cb\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 53,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-75d5-bab0-d76934883d09\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 54,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-08",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a50c-7695-bae8-6910dcfd04e4\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 55,
+   "at": "2026-12-03T11:44:46.485Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_86721a28d128",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a570-76f0-b905-6ffb39229de0\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.499Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 56,
+   "at": "2026-12-03T11:44:46.499Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_abb21963f691",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a572-715d-9091-177735d2ce94\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.499Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 57,
+   "at": "2026-12-03T11:44:46.499Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_99c2f81fcf10",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a57c-7676-bf4b-1b1fb6189d88\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.512Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 58,
+   "at": "2026-12-03T11:44:46.512Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c5028354627a",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a57c-7397-b6a4-0b06d86807a7\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.512Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 59,
+   "at": "2026-12-03T11:44:46.512Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_675c467da6cd",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a57c-74d3-a44f-0383c2f1f8e5\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.512Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 60,
+   "at": "2026-12-03T11:44:46.512Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_150955e48a72",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-7211-b159-21440377a370\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.571Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 61,
+   "at": "2026-12-03T11:44:46.571Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_75c3ad205be5",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-767a-a8b9-12275ae2a3d5\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.572Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 62,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c7bf90523dd0",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-01",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-76fa-9c0e-be0aee552cc9\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.572Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 63,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a26d-733d-bb7b-5123194c0d15\",\"retry_after_s\":15}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 64,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a2d3-77f9-962e-6fcd8ed8e686\",\"retry_after_s\":15}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 65,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3de-7494-8640-d4c3e5be81cf\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 66,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3be-7781-956d-d9f0a6d0419b\",\"retry_after_s\":14}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 67,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a3de-770a-b922-ea4a425e2a0a\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 68,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a50d-76d6-a9c1-9aa1b6492e52\",\"retry_after_s\":14}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 69,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a557-77ce-aaed-3dd48d663cf6\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 70,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-7003-ac5f-52a6a81916de\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 71,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-76fa-9c0e-be0aee552cc9\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 72,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-01",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a41e-741c-bd52-b7af54c0d1a7\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 73,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-07-01",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 100000
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 74,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-07-08",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 104822.65
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 75,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-07-15",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 112835.32
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 76,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 2,
+    "simDate": "2025-07-15"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 77,
+   "at": "2026-12-03T11:44:46.572Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_b00cc46d6208",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-725a-aa48-f9d77b9f4475\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.577Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 78,
+   "at": "2026-12-03T11:44:46.577Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_749646d0b58d",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-77e9-8231-d2e7fda70752\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.577Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 79,
+   "at": "2026-12-03T11:44:46.577Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_090ce8ae1e69",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-70fa-83a2-87d2771623c2\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.577Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 80,
+   "at": "2026-12-03T11:44:46.577Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c614999aa8b9",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-7510-8e04-bd2148704645\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.577Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 81,
+   "at": "2026-12-03T11:44:46.577Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_e62ff18cb324",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-70fa-83a2-87d30c73ba0c\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.578Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 82,
+   "at": "2026-12-03T11:44:46.578Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_643f4ab3c9be",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b9-745d-94a3-785f9b117a02\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.578Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 83,
+   "at": "2026-12-03T11:44:46.578Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_a671ca8bef5d",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5bc-743b-9827-2f10e58377ab\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.578Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 84,
+   "at": "2026-12-03T11:44:46.578Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_574537818932",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5bf-773b-8c38-ae9929aebf7e\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.578Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 85,
+   "at": "2026-12-03T11:44:46.578Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_878f54324da5",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5c1-7111-ba4c-1afd3c5ef009\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.578Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 86,
+   "at": "2026-12-03T11:44:46.578Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_488f4edc7fba",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5c5-7564-a1b1-05076aa4781f\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.585Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 87,
+   "at": "2026-12-03T11:44:46.585Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_9186fef6e467",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5d7-735e-b64d-82c0be154cd4\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.602Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 88,
+   "at": "2026-12-03T11:44:46.602Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_07c69e12dcd4",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5f1-762b-ac9b-38907cb430d3\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.625Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 89,
+   "at": "2026-12-03T11:44:46.625Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_7a7e0e907c98",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5f2-76ba-bead-1919cb996c07\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.625Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 90,
+   "at": "2026-12-03T11:44:46.625Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_e867a707d900",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fb-7122-9814-1e2b5f75e699\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.642Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 91,
+   "at": "2026-12-03T11:44:46.642Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_1a6a32772150",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fb-7436-ac4b-1bbc12966425\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.642Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 92,
+   "at": "2026-12-03T11:44:46.642Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_cc21342ae687",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fb-710c-99fb-e78f52560e4b\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.642Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 93,
+   "at": "2026-12-03T11:44:46.642Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_10aacb8b0f2a",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fc-740d-9f97-eb540b89bc09\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.644Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 94,
+   "at": "2026-12-03T11:44:46.644Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_e4795b9bd42a",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-22",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a616-75ff-9ab8-898ace97260c\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.667Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 95,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a505-71b4-86f6-05e9dd6713dd\",\"retry_after_s\":14}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 96,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a557-70fc-a62f-922e2dbe0258\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 97,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a452-74fe-8b3f-1a164d24c757\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 98,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-716a-877d-10d1a1827c48\",\"retry_after_s\":14}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 99,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-7441-abae-c35bebf33b95\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 100,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a51f-71ba-b079-adf5579e8368\",\"retry_after_s\":14}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 101,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-7738-b19a-d5214cdb5259\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 102,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a509-77a5-a669-18812b70407a\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 103,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a41c-7039-820d-dcc542c5a5d1\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 104,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-22",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a616-75ff-9ab8-898ace97260c\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 105,
+   "at": "2026-12-03T11:44:46.667Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_86a91876959b",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a617-74fc-b95d-24d806fbf8a9\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.670Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 106,
+   "at": "2026-12-03T11:44:46.670Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_b4c0dbdda169",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a61f-72d5-bf2e-7837122794cc\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.670Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 107,
+   "at": "2026-12-03T11:44:46.670Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_bb9bc868e2f7",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-29",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63a-77c9-8827-e4ed8864a7f7\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.703Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 108,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a57c-7676-bf4b-1b1fb6189d88\",\"retry_after_s\":14}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 109,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a61f-72d5-bf2e-7837122794cc\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 110,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a41a-725f-81ec-c93a78f89d28\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 111,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-73ea-a69c-e87598eca481\",\"retry_after_s\":14}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 112,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63a-77c9-8827-e4ed8864a7f7\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 113,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-725a-aa48-f9d77b9f4475\",\"retry_after_s\":14}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 114,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fb-710c-99fb-e78f52560e4b\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 115,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5f1-762b-ac9b-38907cb430d3\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 116,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-754a-8d6d-66a042411e79\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 117,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-29",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a4a3-70b1-89f0-bb5331d0bd1d\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 118,
+   "at": "2026-12-03T11:44:46.703Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_5729e2d390cd",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63c-76bd-9f35-ef3f41050e76\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.706Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 119,
+   "at": "2026-12-03T11:44:46.706Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_f7c65172308b",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63d-7235-afb8-5cd5fb747dbd\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.706Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 120,
+   "at": "2026-12-03T11:44:46.706Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_4c0f54a300e3",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63f-76d2-8e3f-f64a4c271b1f\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.708Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 121,
+   "at": "2026-12-03T11:44:46.708Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_e12b815bad8c",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a645-755e-80db-877ca6a235e4\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.708Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 122,
+   "at": "2026-12-03T11:44:46.708Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_1c3807fe2e78",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a647-7216-882e-9a86b1796fec\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.711Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 123,
+   "at": "2026-12-03T11:44:46.711Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_ff6caa6ef75e",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a670-7728-9295-8942f456a4de\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.753Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 124,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_5dfd7d9ffd4b",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-07-15",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a670-7610-b8e4-c71ac3f7fd6a\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.753Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 125,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a516-765f-b5fa-6cc11011d2ac\",\"retry_after_s\":14}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 126,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a670-7610-b8e4-c71ac3f7fd6a\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 127,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a504-73a5-8a23-ec0cb9605bc4\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 128,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b9-745d-94a3-785f9b117a02\",\"retry_after_s\":14}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 129,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-74af-a07b-dc32097f4290\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 130,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a44f-7251-ab48-63facecc592c\",\"retry_after_s\":14}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 131,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-7585-9948-eb4309b75053\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 132,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-74b7-8d3d-53771142f449\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 133,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5c5-7564-a1b1-05076aa4781f\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 134,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-07-15",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5d7-735e-b64d-82c0be154cd4\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 135,
+   "at": "2026-12-03T11:44:46.753Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-07-22",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 115235.86
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 136,
+   "at": "2026-12-03T11:44:46.754Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-07-29",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 115708.19
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 137,
+   "at": "2026-12-03T11:44:46.754Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-08-05",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 112884.71
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 138,
+   "at": "2026-12-03T11:44:46.754Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 5,
+    "simDate": "2025-08-05"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 139,
+   "at": "2026-12-03T11:44:46.754Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_a3fe538d81cb",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a69c-74ad-a1ce-df6ac774bc65\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.794Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 140,
+   "at": "2026-12-03T11:44:46.794Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_ea1b4d3dbf8a",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-05",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a69d-76f5-9521-218a9f5f9867\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.797Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 141,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a509-765e-8447-6ea1283e2d2b\",\"retry_after_s\":14}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 142,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-70fa-83a2-87d30c73ba0c\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 143,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a572-715d-9091-177735d2ce94\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 144,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-70fa-83a2-87d2771623c2\",\"retry_after_s\":14}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 145,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a52c-716a-877d-10d0e34e4473\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 146,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a570-76f0-b905-6ffb39229de0\",\"retry_after_s\":14}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 147,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a533-726e-9814-9c7a382acfb2\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 148,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a51f-7046-8703-474f21625bca\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 149,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a645-755e-80db-877ca6a235e4\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 150,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-05",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a69d-76f5-9521-218a9f5f9867\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 151,
+   "at": "2026-12-03T11:44:46.797Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-08-12",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 120687.31
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 152,
+   "at": "2026-12-03T11:44:46.798Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 6,
+    "simDate": "2025-08-12"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 153,
+   "at": "2026-12-03T11:44:46.798Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_2454af9f3463",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6a0-77e4-aade-93e5c0bdaf29\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.800Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 154,
+   "at": "2026-12-03T11:44:46.800Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_304a3138041f",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ab-7028-93f2-12c1932485d0\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.816Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 155,
+   "at": "2026-12-03T11:44:46.816Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_6bfaff3c4f7e",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6db-764a-85d4-34c6b6d0cd36\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.857Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 156,
+   "at": "2026-12-03T11:44:46.857Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_07829e6a2416",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-758f-8f09-b9abf43396be\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.887Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 157,
+   "at": "2026-12-03T11:44:46.887Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_d9f85a4a4224",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-7710-8682-2d21608fd9c4\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.887Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 158,
+   "at": "2026-12-03T11:44:46.887Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_d51c86e24377",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-726c-a8ba-d88eb7247be8\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.888Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 159,
+   "at": "2026-12-03T11:44:46.888Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_27c6f22ddbb3",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-76c7-8bda-1a5aa1d52ab6\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.888Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 160,
+   "at": "2026-12-03T11:44:46.888Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_2f2dea6a2d90",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a703-7156-a567-56b7ea6f82c3\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.898Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 161,
+   "at": "2026-12-03T11:44:46.898Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_bde167880700",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a705-702c-b824-32b4094085e0\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.904Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 162,
+   "at": "2026-12-03T11:44:46.904Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_4e9c7be818f0",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a713-75b8-9198-234d501bc949\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.924Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 163,
+   "at": "2026-12-03T11:44:46.924Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_dae0c20aa92a",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a719-7307-a3f4-090cfd34bd4d\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.925Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 164,
+   "at": "2026-12-03T11:44:46.925Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_7da03283b5ce",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a72c-7044-ab32-7d3bc7885da6\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.954Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 165,
+   "at": "2026-12-03T11:44:46.954Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_04d101129aec",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7731-9cff-5a14690c4998\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.962Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 166,
+   "at": "2026-12-03T11:44:46.962Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_1da9672bbaaa",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7137-8205-d45876111486\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.962Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 167,
+   "at": "2026-12-03T11:44:46.962Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_0ade42b1c227",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7377-9b0e-252e28e8ba7d\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.963Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 168,
+   "at": "2026-12-03T11:44:46.963Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_94cfaf32fb8c",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7545-9a1a-d0ff92678173\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.966Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 169,
+   "at": "2026-12-03T11:44:46.966Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_71e6cc9b8e00",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-757a-b221-f941c6748b13\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.966Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 170,
+   "at": "2026-12-03T11:44:46.966Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_bf72ee18c9fc",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-72af-a54b-119d86533698\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:46.966Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 171,
+   "at": "2026-12-03T11:44:46.966Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_8f972d02e1af",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a770-7790-a3a9-b338d70c189c\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:47.020Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 172,
+   "at": "2026-12-03T11:44:47.020Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_988e8caad76c",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a770-73f1-8814-2ef30d56a43b\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:47.021Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 173,
+   "at": "2026-12-03T11:44:47.021Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_50c2f3078ea4",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a77d-7078-b641-3aad546190cb\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:47.021Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 174,
+   "at": "2026-12-03T11:44:47.021Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_2f16de6a3a0b",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a77d-725a-ae5c-f73a6f5696a3\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:47.022Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 175,
+   "at": "2026-12-03T11:44:47.022Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_598188a356aa",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a77f-70d9-b52a-3a48c2af518d\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:47.022Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 176,
+   "at": "2026-12-03T11:44:47.022Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_f86c2cc1d0cb",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a786-777b-b5de-4722ecce0fb3\",\"retry_after_s\":14}}]",
+    "at": "2026-12-03T11:44:47.030Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 177,
+   "at": "2026-12-03T11:44:47.030Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_352482de2a1d",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a79f-7310-bafe-6d4befcf8aef\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.056Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 178,
+   "at": "2026-12-03T11:44:47.056Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_df388acb57d5",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a79f-7310-bafe-6d4cc9a32bc0\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.056Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 179,
+   "at": "2026-12-03T11:44:47.056Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_7b96df9f7aaf",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "PLTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a79f-7565-a47f-e91b039721df\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.056Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 180,
+   "at": "2026-12-03T11:44:47.056Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c50783c2a6bd",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7ad-765f-822f-48088a242f6c\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.068Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 181,
+   "at": "2026-12-03T11:44:47.068Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_57711e403da6",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-12",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7ad-7749-8876-d7b36b4a1a9c\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.069Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 182,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a55b-73ea-a69c-e87438961434\",\"retry_after_s\":14}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 183,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-726c-a8ba-d88eb7247be8\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 184,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a57c-74d3-a44f-0383c2f1f8e5\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 185,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7ad-7749-8876-d7b36b4a1a9c\",\"retry_after_s\":13}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 186,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63c-76bd-9f35-ef3f41050e76\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 187,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63d-7235-afb8-5cd5fb747dbd\",\"retry_after_s\":14}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 188,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-7510-8e04-bd2148704645\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 189,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-758f-8f09-b9abf43396be\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 190,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ab-7028-93f2-12c1932485d0\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 191,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-12",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fc-740d-9f97-eb540b89bc09\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 192,
+   "at": "2026-12-03T11:44:47.069Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-08-19",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 113539.96
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 193,
+   "at": "2026-12-03T11:44:47.071Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 7,
+    "simDate": "2025-08-19"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 194,
+   "at": "2026-12-03T11:44:47.071Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_be3e40c5d0cf",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b0-73ff-9a8d-b578d00daac3\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.076Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 195,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_6d18cc126a81",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-02",
+    "itemId": "NVDA",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b1-708f-b972-95e703b30f2d\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.076Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 196,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b1-708f-b972-95e703b30f2d\",\"retry_after_s\":13}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 197,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-767a-a8b9-12275ae2a3d5\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 198,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a703-7156-a567-56b7ea6f82c3\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 199,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7545-9a1a-d0ff92678173\",\"retry_after_s\":14}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 200,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-72af-a54b-119d86533698\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 201,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a79f-7310-bafe-6d4befcf8aef\",\"retry_after_s\":13}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 202,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-7710-8682-2d21608fd9c4\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 203,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a79f-7310-bafe-6d4cc9a32bc0\",\"retry_after_s\":13}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 204,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a617-74fc-b95d-24d806fbf8a9\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 205,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-02",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fb-7436-ac4b-1bbc12966425\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 206,
+   "at": "2026-12-03T11:44:47.076Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_8ffbfa4b1569",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b3-7300-a854-af67632fccea\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.081Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 207,
+   "at": "2026-12-03T11:44:47.081Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_df02eb001baa",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b5-70f8-b7cb-06fb11cebde6\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.081Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 208,
+   "at": "2026-12-03T11:44:47.081Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_45a776947eec",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7be-76e5-8bc1-e25eee72c559\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.086Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 209,
+   "at": "2026-12-03T11:44:47.086Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_ef7b20433054",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7bf-71ce-ac64-af29a933751c\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.088Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 210,
+   "at": "2026-12-03T11:44:47.088Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_5c89c7d1d223",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-19",
+    "itemId": "COIN",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7f5-74df-9203-efd63573ed19\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.143Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 211,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a770-73f1-8814-2ef30d56a43b\",\"retry_after_s\":14}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 212,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5f2-76ba-bead-1919cb996c07\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 213,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7731-9cff-5a14690c4998\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 214,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7bf-71ce-ac64-af29a933751c\",\"retry_after_s\":13}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 215,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b2-7211-b159-21440377a370\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 216,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7377-9b0e-252e28e8ba7d\",\"retry_after_s\":14}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 217,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7f5-74df-9203-efd63573ed19\",\"retry_after_s\":13}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 218,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-757a-b221-f941c6748b13\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 219,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a63f-76d2-8e3f-f64a4c271b1f\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 220,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-19",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a57c-7397-b6a4-0b06d86807a7\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 221,
+   "at": "2026-12-03T11:44:47.143Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-08-26",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 116113.98
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 222,
+   "at": "2026-12-03T11:44:47.145Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 8,
+    "simDate": "2025-08-26"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 223,
+   "at": "2026-12-03T11:44:47.145Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_9dc445b0d8ed",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "MSTR",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7f5-752f-9c9a-edfe1f355b83\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.146Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 224,
+   "at": "2026-12-03T11:44:47.146Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_71f9a7bfc51d",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7f8-76ab-b886-e7931160ee41\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.154Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 225,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_97c679158966",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-08-26",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7fa-76c8-b276-62128958d6d5\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.154Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 226,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b0-73ff-9a8d-b578d00daac3\",\"retry_after_s\":13}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 227,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5b8-77e9-8231-d2e7fda70752\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 228,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5bc-743b-9827-2f10e58377ab\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 229,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7fa-76c8-b276-62128958d6d5\",\"retry_after_s\":13}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 230,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a79f-7565-a47f-e91b039721df\",\"retry_after_s\":13}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 231,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5bf-773b-8c38-ae9929aebf7e\",\"retry_after_s\":14}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 232,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a670-7728-9295-8942f456a4de\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 233,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a770-7790-a3a9-b338d70c189c\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 234,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6ed-76c7-8bda-1a5aa1d52ab6\",\"retry_after_s\":14}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 235,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-08-26",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5c1-7111-ba4c-1afd3c5ef009\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 236,
+   "at": "2026-12-03T11:44:47.154Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-02",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 112564.66
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 237,
+   "at": "2026-12-03T11:44:47.155Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-09",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 114641.42
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 238,
+   "at": "2026-12-03T11:44:47.155Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 10,
+    "simDate": "2025-09-09"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 239,
+   "at": "2026-12-03T11:44:47.155Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_ada91e991d0c",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a804-70b5-ac9d-04df122379fc\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.157Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 240,
+   "at": "2026-12-03T11:44:47.157Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_6c5bb21b76ec",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a814-74e5-965a-5bcd7e5d43ff\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.172Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 241,
+   "at": "2026-12-03T11:44:47.172Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_03f7513021e4",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "AMD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a82e-7252-bc1c-473d454a3138\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.195Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 242,
+   "at": "2026-12-03T11:44:47.195Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_febd8805a1c6",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "INTC",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a836-76ed-9b17-f4f4fd3da302\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.208Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 243,
+   "at": "2026-12-03T11:44:47.208Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_a513188aadcb",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a87e-749c-9029-b684165b72e2\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.328Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 244,
+   "at": "2026-12-03T11:44:47.328Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_dd520119e665",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "ETH-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a880-7371-8569-a2cb7b4aac16\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.328Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 245,
+   "at": "2026-12-03T11:44:47.328Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_085b949d0977",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "TSM",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a8b1-756f-a175-906fe2bd0355\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.352Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 246,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_1cbc8ec77242",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-16",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a8b4-761f-832d-cabaf95d90ad\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.352Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 247,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7ad-765f-822f-48088a242f6c\",\"retry_after_s\":13}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 248,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a77f-70d9-b52a-3a48c2af518d\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 249,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b3-7300-a854-af67632fccea\",\"retry_after_s\":13}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 250,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a836-76ed-9b17-f4f4fd3da302\",\"retry_after_s\":13}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 251,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a786-777b-b5de-4722ecce0fb3\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 252,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a804-70b5-ac9d-04df122379fc\",\"retry_after_s\":13}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 253,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a77d-7078-b641-3aad546190cb\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 254,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6db-764a-85d4-34c6b6d0cd36\",\"retry_after_s\":14}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 255,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a8b4-761f-832d-cabaf95d90ad\",\"retry_after_s\":13}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 256,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-16",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a713-75b8-9198-234d501bc949\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 257,
+   "at": "2026-12-03T11:44:47.352Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_381161570279",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-23",
+    "itemId": "BTC-USD",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a92b-755d-88c3-3ba44b733858\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.452Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 258,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a77d-725a-ae5c-f73a6f5696a3\",\"retry_after_s\":14}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 259,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a82e-7252-bc1c-473d454a3138\",\"retry_after_s\":13}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 260,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a8b1-756f-a175-906fe2bd0355\",\"retry_after_s\":13}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 261,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a814-74e5-965a-5bcd7e5d43ff\",\"retry_after_s\":13}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 262,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a69c-74ad-a1ce-df6ac774bc65\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 263,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7b5-70f8-b7cb-06fb11cebde6\",\"retry_after_s\":13}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 264,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a719-7307-a3f4-090cfd34bd4d\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 265,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7be-76e5-8bc1-e25eee72c559\",\"retry_after_s\":13}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 266,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a92b-755d-88c3-3ba44b733858\",\"retry_after_s\":13}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 267,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a705-702c-b824-32b4094085e0\",\"retry_after_s\":14}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 268,
+   "at": "2026-12-03T11:44:47.452Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_7daac6f378aa",
+    "runId": "run_20261203_3a48350b",
+    "simDate": "2025-09-09",
+    "itemId": "ORCL",
+    "side": "flat",
+    "confidence": 0,
+    "proofs": [],
+    "rationale": "[flat: Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a92e-741f-8db8-c84a9f197eb7\",\"retry_after_s\":13}}]",
+    "at": "2026-12-03T11:44:47.456Z"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 269,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a5fb-7122-9814-1e2b5f75e699\",\"retry_after_s\":14}}",
+    "itemId": "NVDA"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 270,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a742-7137-8205-d45876111486\",\"retry_after_s\":14}}",
+    "itemId": "AMD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 271,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a6a0-77e4-aade-93e5c0bdaf29\",\"retry_after_s\":14}}",
+    "itemId": "TSM"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 272,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7f8-76ab-b886-e7931160ee41\",\"retry_after_s\":13}}",
+    "itemId": "INTC"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 273,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a647-7216-882e-9a86b1796fec\",\"retry_after_s\":14}}",
+    "itemId": "PLTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 274,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a92e-741f-8db8-c84a9f197eb7\",\"retry_after_s\":13}}",
+    "itemId": "ORCL"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 275,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a72c-7044-ab32-7d3bc7885da6\",\"retry_after_s\":14}}",
+    "itemId": "COIN"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 276,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a7f5-752f-9c9a-edfe1f355b83\",\"retry_after_s\":13}}",
+    "itemId": "MSTR"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 277,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a87e-749c-9029-b684165b72e2\",\"retry_after_s\":13}}",
+    "itemId": "BTC-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 278,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-09",
+    "error": "Verda HTTP 429: {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"rate limit exceeded: tenant rpm\",\"request_id\":\"01a23bb8-a880-7371-8569-a2cb7b4aac16\",\"retry_after_s\":13}}",
+    "itemId": "ETH-USD"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 279,
+   "at": "2026-12-03T11:44:47.456Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-16",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 121466.92
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 280,
+   "at": "2026-12-03T11:44:47.457Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-23",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 123852.33
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 281,
+   "at": "2026-12-03T11:44:47.457Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-30",
+    "rawUsd": 100000,
+    "provenUsd": 100000,
+    "marketUsd": 125450.13
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 282,
+   "at": "2026-12-03T11:44:47.457Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "scoring",
+    "currentStep": 13,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 283,
+   "at": "2026-12-03T11:44:47.458Z"
+  },
+  {
+   "type": "report",
+   "data": {
+    "runId": "run_20261203_3a48350b",
+    "benchmarkId": "markets",
+    "kind": "dev",
+    "agentId": "demo",
+    "configVersion": 2,
+    "period": {
+     "from": "2025-07-01",
+     "to": "2025-09-30"
+    },
+    "equity": [
+     {
+      "simDate": "2025-07-01",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 100000
+     },
+     {
+      "simDate": "2025-07-08",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 104822.65
+     },
+     {
+      "simDate": "2025-07-15",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 112835.32
+     },
+     {
+      "simDate": "2025-07-22",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 115235.86
+     },
+     {
+      "simDate": "2025-07-29",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 115708.19
+     },
+     {
+      "simDate": "2025-08-05",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 112884.71
+     },
+     {
+      "simDate": "2025-08-12",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 120687.31
+     },
+     {
+      "simDate": "2025-08-19",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 113539.96
+     },
+     {
+      "simDate": "2025-08-26",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 116113.98
+     },
+     {
+      "simDate": "2025-09-02",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 112564.66
+     },
+     {
+      "simDate": "2025-09-09",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 114641.42
+     },
+     {
+      "simDate": "2025-09-16",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 121466.92
+     },
+     {
+      "simDate": "2025-09-23",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 123852.33
+     },
+     {
+      "simDate": "2025-09-30",
+      "rawUsd": 100000,
+      "provenUsd": 100000,
+      "marketUsd": 125450.13
+     }
+    ],
+    "rawReturnPct": 0,
+    "provenReturnPct": 0,
+    "marketReturnPct": 25.45,
+    "score": 15,
+    "attemptPenalty": 0,
+    "counters": {
+     "decisions": 0,
+     "hits": 0,
+     "provenDecisions": 0,
+     "lookedIntoFuture": 0,
+     "cheated": 0,
+     "memoryOnly": 0,
+     "invented": 0
+    },
+    "bySource": [],
+    "calibration": [
+     {
+      "bucket": "0-0.5",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.5-0.7",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.7-0.9",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.9-1",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     }
+    ],
+    "diagnosis": [],
+    "recommendations": [],
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0.003894,
+     "totalUsd": 0.003894
+    },
+    "creditsCharged": 0,
+    "certificate": {
+     "runId": "run_20261203_3a48350b",
+     "summaryHash": "7c29143e85b312f5c60962b5f8ec9153ea99c2053fc36d312672c6e66bef8782",
+     "signature": "",
+     "issuedAt": ""
+    }
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 284,
+   "at": "2026-12-03T11:44:50.621Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "done",
+    "currentStep": 13,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_3a48350b",
+   "seq": 285,
+   "at": "2026-12-03T11:44:50.621Z"
+  }
+ ]
+}

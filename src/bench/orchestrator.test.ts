@@ -112,6 +112,29 @@ describe("orchestrator (hosted)", () => {
     expect(JSON.stringify(errs[0]!.data)).toMatch(/timeout/);
   });
 
+  it("run integrity: a run where the LLM quota rejects every call ends failed, and does not burn the one holdout run", async () => {
+    // reproduces markets v2 on 2026-12-03: Verda answered 429 "tenant rpm" to all 130 calls, the run ended "done" with 0 decisions
+    const c = { ...cfg, agentId: "agent-quota" };
+    restore = setTransport(scripted());
+    const dev = await createRun("acc_t", req("dev", "q-dev", "agent-quota"), { config: c });
+    await executeRun(dev.id, { sandbox: fakeSandbox, stepParallelism: 4 });
+    restore();
+    restore = setTransport(async () => {
+      throw new LlmError('Verda HTTP 429: {"error":{"message":"rate limit exceeded: tenant rpm"}}', 429, true, 1);
+    });
+    const h1 = await createRun("acc_t", req("holdout", "q-h1", "agent-quota"), { config: c });
+    await expect(executeRun(h1.id, { sandbox: fakeSandbox, stepParallelism: 4 })).rejects.toMatchObject({ code: "infrastructure_failure" });
+    expect(getRunState(h1.id)!.run.status).toBe("failed");
+    expect(getRunState(h1.id)!.report).toBeUndefined();
+    restore();
+    restore = setTransport(scripted());
+    const h2 = await createRun("acc_t", req("holdout", "q-h2", "agent-quota"), { config: c });
+    expect(h2.id).not.toBe(h1.id); // the failed run did not consume the holdout
+    const report = await executeRun(h2.id, { sandbox: fakeSandbox, stepParallelism: 4 });
+    expect(getRunState(h2.id)!.run.status).toBe("done");
+    expect(report!.counters.decisions).toBe(20);
+  });
+
   it("survives a Keenable 429 on search: tool error goes back to the agent, step_error reported, run finishes", async () => {
     restore = setTransport(scripted());
     let n = 0;

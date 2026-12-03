@@ -81,6 +81,23 @@ const DEMO_RUNS_DIR = () => join(process.cwd(), "data/demo/runs");
 const g = globalThis as unknown as { __hindsightRuns?: { runs: Map<string, RunState>; idem: Map<string, string>; loaded: boolean } };
 const mem = (g.__hindsightRuns ??= { runs: new Map(), idem: new Map(), loaded: false });
 
+/** Platform-side failures (LLM quota / 5xx / timeouts / network), as opposed to mistakes of the agent under test. */
+const INFRA_ERROR = /Verda HTTP (429|5\d\d)|(?<!step )timeout after \d+ ms|network error|empty completion/;
+/** Share of (step × item) cells that hit a platform-side error. */
+export function infraFailureShare(s: Pick<RunState, "run" | "stepErrors">): number {
+  const items = getBenchmarkSync(s.run.request.benchmarkId)?.universe.length ?? 0;
+  const cells = s.run.steps.length * items;
+  if (!cells) return 0;
+  const hit = new Set(s.stepErrors.filter((e) => e.itemId && INFRA_ERROR.test(e.error)).map((e) => `${e.simDate}|${e.itemId}`));
+  return hit.size / cells;
+}
+/**
+ * Run integrity: when half or more of the (step × item) cells failed on OUR side, the run measures the platform, not the
+ * agent. It ends `failed` (no report, credits not settled), so it does not count as an attempt nor as the one holdout run
+ * of its config version. Recorded case: markets runs on 2026-12-03 where Verda answered 429 "tenant rpm" to every call.
+ */
+export const INFRA_FAILURE_THRESHOLD = 0.5;
+
 function loadPersisted() {
   if (mem.loaded) return;
   mem.loaded = true;
@@ -90,6 +107,9 @@ function loadPersisted() {
     if (!f.endsWith(".json")) continue;
     try {
       const s = JSON.parse(readFileSync(join(dir, f), "utf8")) as RunState;
+      // runs persisted before the integrity rule existed get the same verdict
+      if (s.run.status === "done" && infraFailureShare(s) >= INFRA_FAILURE_THRESHOLD)
+        s.run = { ...s.run, status: "failed", error: `infrastructure_failure: ${Math.round(infraFailureShare(s) * 100)}% of step × item cells failed on the platform side` };
       if (!mem.runs.has(s.run.id)) mem.runs.set(s.run.id, s);
       mem.idem.set(idemKey(s.run.accountId, s.run.request.idempotencyKey), s.run.id);
     } catch (e) {
@@ -184,7 +204,7 @@ export const defaultConfigResolver: ConfigResolver = async (agentId, version) =>
 
 export class RunError extends Error {
   constructor(
-    public readonly code: "unknown_benchmark" | "benchmark_not_live" | "holdout_requires_finished_dev_run" | "unknown_agent_config" | "bad_request",
+    public readonly code: "unknown_benchmark" | "benchmark_not_live" | "holdout_requires_finished_dev_run" | "unknown_agent_config" | "bad_request" | "infrastructure_failure",
     message?: string,
   ) {
     super(message ?? code);
@@ -454,6 +474,8 @@ async function executeRunInner(runId: string, opts: ExecuteOptions): Promise<Rep
       }
     });
     s.stats.wallMs += Date.now() - t0;
+    const share = infraFailureShare(s);
+    if (share >= INFRA_FAILURE_THRESHOLD) throw new RunError("infrastructure_failure", `infrastructure_failure: ${Math.round(share * 100)}% of step × item cells failed on the platform side`);
     return await finish(s, b, opts);
   } catch (e) {
     s.stats.wallMs += Date.now() - t0;

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { config } from "@/lib/config";
-import { chat, costUsd, LlmError, parseJsonLoose, Semaphore } from "./client";
+import { chat, costUsd, LlmError, parseJsonLoose, parseResetMs, RateGate, Semaphore } from "./client";
 
 const completion = (content: string) =>
   new Response(JSON.stringify({ choices: [{ message: { role: "assistant", content }, finish_reason: "stop" }], usage: { prompt_tokens: 1_000_000, completion_tokens: 1_000_000 } }), { status: 200 });
@@ -80,4 +80,56 @@ describe("llm client", () => {
     expect(parseJsonLoose('```json\n{"a":1}\n```')).toEqual({ a: 1 });
     expect(parseJsonLoose('Sure! {"ok": true} hope it helps')).toEqual({ ok: true });
   });
+
+  it("parses Verda's rate-limit reset hints", () => {
+    expect(parseResetMs("25s")).toBe(25_000);
+    expect(parseResetMs("1m30s")).toBe(90_000);
+    expect(parseResetMs("500ms")).toBe(500);
+    expect(parseResetMs("2")).toBe(2000);
+    expect(parseResetMs("soon")).toBeUndefined();
+    expect(parseResetMs(null)).toBeUndefined();
+  });
+
+  it("RateGate: at most `rpm` grants per sliding window, FIFO, and pause() holds everyone", async () => {
+    let t = 0;
+    const waits: number[] = [];
+    const gate = new RateGate(3, 60_000, () => t, async (ms) => {
+      waits.push(ms);
+      t += ms;
+    });
+    const granted: number[] = [];
+    await Promise.all([0, 1, 2, 3, 4].map((i) => gate.take().then(() => granted.push(i))));
+    expect(granted).toEqual([0, 1, 2, 3, 4]);
+    expect(waits).toEqual([60_000]); // the 4th and 5th wait one window, then all 3 slots are free again
+    gate.pause(5000);
+    await gate.take();
+    expect(waits.at(-1)).toBe(5000);
+  });
+
+  it("regression (markets v2: 130 / 130 calls failed with 429 tenant rpm): two parallel runs against a quota both finish", async () => {
+    // A fake Verda enforcing 100 requests / minute per tenant, answering 429 + x-ratelimit-reset-requests like the real one.
+    Object.assign(config, { VERDA_INFERENCE_API_KEY: "test", LLM_PROVIDER: "verda", DEMO_MODE: "live", LLM_MAX_RPM: 90 });
+    vi.useFakeTimers();
+    const stamps: number[] = [];
+    let rejected = 0;
+    vi.stubGlobal("fetch", async () => {
+      const t = Date.now();
+      while (stamps.length && stamps[0]! <= t - 60_000) stamps.shift();
+      if (stamps.length >= 100) {
+        rejected++;
+        return new Response('{"error":{"code":"rate_limit_exceeded","message":"rate limit exceeded: tenant rpm"}}', { status: 429, headers: { "x-ratelimit-reset-requests": "20s" } });
+      }
+      stamps.push(t);
+      return completion("ok");
+    });
+    const run = (n: number) => Promise.all(Array.from({ length: n }, () => chat({ model: "deepseek-4-1-flash-1017", messages: [{ role: "user", content: "hi" }] })));
+    let done = false;
+    const both = Promise.all([run(80), run(80)]).finally(() => (done = true));
+    for (let i = 0; i < 600 && !done; i++) await vi.advanceTimersByTimeAsync(1000); // drive the simulated clock
+    const [a, b] = await both;
+    vi.useRealTimers();
+    expect(a.every((r) => r.message.content === "ok")).toBe(true);
+    expect(b.every((r) => r.message.content === "ok")).toBe(true);
+    expect(rejected).toBe(0); // the client-side gate keeps us under the quota, so the server never says 429
+  }, 30_000);
 });
