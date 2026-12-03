@@ -4,7 +4,7 @@
  */
 import type { AutopilotSession, Benchmark, Report, Run } from "@/contracts/types";
 
-export type ApiResult<T> = { ok: true; data: T } | { ok: false; status: number; error?: string; body?: unknown };
+export type ApiResult<T> = { ok: true; data: T; status: number; error?: undefined } | { ok: false; status: number; error?: string; body?: unknown };
 
 export const API_KEY_STORAGE = "hindsight_api_key";
 
@@ -47,7 +47,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
         body && typeof body === "object" && "error" in body ? String((body as { error: unknown }).error) : undefined;
       return { ok: false, status: res.status, error: err, body };
     }
-    return { ok: true, data: body as T };
+    return { ok: true, data: body as T, status: res.status };
   } catch (e) {
     return { ok: false, status: 0, error: e instanceof Error ? e.message : "network_error" };
   }
@@ -83,7 +83,7 @@ export async function getWalletEntries(): Promise<ApiResult<WalletEntry[]>> {
   const r = await apiFetch<WalletEntry[] | { entries: WalletEntry[] }>("/api/v1/wallet/entries");
   if (!r.ok) return r;
   const list = Array.isArray(r.data) ? r.data : (r.data?.entries ?? []);
-  return { ok: true, data: list };
+  return { ok: true, data: list, status: r.status };
 }
 
 export type PackId = "credits_100" | "credits_1000" | "fund_monthly";
