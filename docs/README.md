@@ -2,8 +2,8 @@
 
 | Fichier | Contenu |
 | --- | --- |
-| [IDEA.md](IDEA.md) | **Le produit retenu** (HINDSIGHT) : rapport, diagnostic, boucle v1 → v2, CREEM, démo, risques |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Archi HINDSIGHT : modules, contrats proposés, API, flux CREEM, planning |
+| [IDEA.md](IDEA.md) | **Description du projet** (HINDSIGHT) : rapport, diagnostic, auto-amélioration de l'agent, catalogue de benchmarks, publics, CREEM, démo, risques |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Spec technique : **à réécrire** à partir d'IDEA.md (auto-amélioration et catalogue pas encore intégrés) |
 | [QUESTIONS.md](QUESTIONS.md) | Questions tranchées et ouvertes (workshops CREEM 10:30, Keenable 11:30, équipe) |
 | [hackathon-official.md](hackathon-official.md) | Page officielle Hackiterate (planning, règles, jugement, crédits) |
 | [context/](context/) | Toute la recherche de la veille, copiée depuis `~/doc-contexct-arctic` (commit `d2edc5d`, 2 déc. 23:59) |

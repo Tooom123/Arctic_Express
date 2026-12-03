@@ -2,7 +2,7 @@
 
 > Arctic Express Hackathon 2026 · main track **Keenable × CREEM**. 🚧 En construction (nom de travail).
 
-HINDSIGHT renvoie l'agent de prédiction d'un trader ou d'un fonds dans le passé, avec seulement le web de chaque jour (**Keenable Time Machine**). Il rend la courbe d'argent brute et prouvée, compte les fois où l'agent a triché avec le futur ou inventé une preuve, et dit quoi changer. Les agents clients paient leurs backtests à l'usage en crédits **CREEM**. Les modèles tournent sur **Verda Inference**.
+HINDSIGHT est une salle d'entraînement pour agents de prédiction. L'agent part dans le passé avec seulement le web de chaque jour (**Keenable Time Machine**). Il reçoit sa courbe d'argent brute et prouvée, ses tricheries avec le futur et quoi changer. Puis il peut se relancer et s'améliorer tout seul, en payant lui-même ses benchmarks en crédits **CREEM**. Plusieurs benchmarks : Markets, Mini, Prediction Markets, Startups, Trends. Les modèles tournent sur **Verda Inference**.
 
 ## Démarrage
 

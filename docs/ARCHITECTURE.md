@@ -1,5 +1,7 @@
 # Architecture — HINDSIGHT (nom de travail)
 
+> ⚠️ **À réécrire** : [IDEA.md](IDEA.md) a ajouté l'auto-amélioration de l'agent (§3.4) et le catalogue de benchmarks (§4), qui ne sont pas encore intégrés ici. La base ci-dessous (bac à sable, rapport, CREEM) reste valable.
+>
 > Le produit est décrit dans [IDEA.md](IDEA.md). Ce fichier dit **comment le construire** : modules, contrats, API, flux CREEM, planning.
 > L'ancienne architecture ZERO × PROSPECTOR est dans l'historique git (commit `2aebf6d`). Les couches `lib/` (Keenable, CREEM, LLM, cache), `config.ts` et les scripts restent valables. `engine/`, `agent/prospector` et les routes `trace`/`emerging` sont des restes de ZERO, à réaffecter ou supprimer.
 

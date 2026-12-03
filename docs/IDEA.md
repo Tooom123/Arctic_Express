@@ -1,156 +1,187 @@
-# L'idée retenue — HINDSIGHT (nom de travail)
+# Le projet — HINDSIGHT (nom de travail)
 
-> **Décision de l'équipe (les 3)** : on abandonne ZERO × PROSPECTOR. On construit un **environnement de backtest pour agents de recherche et de prédiction**, avec diagnostic et boucle d'amélioration.
-> L'ancienne version de ce fichier est dans l'historique git (commit `2aebf6d`). Archi et contrats : [ARCHITECTURE.md](ARCHITECTURE.md). Questions ouvertes : [QUESTIONS.md](QUESTIONS.md).
+> **Décision de l'équipe (les 3)** : on construit HINDSIGHT. ZERO × PROSPECTOR est abandonné (ancienne version dans l'historique git, commit `2aebf6d`).
+> Ce fichier **décrit le projet**. La spec technique vient ensuite dans [ARCHITECTURE.md](ARCHITECTURE.md), à réécrire à partir d'ici. Questions ouvertes : [QUESTIONS.md](QUESTIONS.md).
 
 ## 1. En une phrase
 
-**On renvoie l'agent de prédiction d'un trader ou d'un fonds dans le passé, avec seulement le web de chaque jour. On lui rend sa courbe d'argent, le nombre de fois où il a triché avec le futur, et quoi changer pour gagner plus. Puis on le prouve en améliorant notre propre agent devant le jury.**
+**HINDSIGHT est une salle d'entraînement pour agents de prédiction : l'agent part dans le passé avec seulement le web de chaque jour, reçoit sa courbe d'argent, ses tricheries et quoi changer, puis il peut se relancer et s'améliorer tout seul, en payant lui-même ses benchmarks.**
 
 Pitch de scène (anglais) :
 
-> "Every fund is building AI agents that read the web and make calls. Before trusting one with real money, you backtest it. But the model already remembers the future, so the backtest lies. HINDSIGHT replays the past with the web exactly as it was that day, catches every call made without dated proof, and tells you what to change. We did it on our own agent: same model, new prompt, +X % on a period it had never seen."
+> "Everyone is building AI agents that read the web and make calls: on markets, on startups, on prediction markets. Before trusting one, you backtest it. But the model remembers the future, so the backtest lies. HINDSIGHT sends your agent back in time with the web exactly as it was, catches every call made without dated proof, and tells it what to change. Then the agent does the rest by itself: it buys its own benchmark runs, reads its report, rewrites its own prompt, and gets better on data it has never seen."
 
 ## 2. Le problème
 
-- Les hedge funds et les fonds de VC construisent des **agents qui lisent le web et prennent des décisions**. Keenable nous l'a confirmé : Time Machine est en bêta chez un hedge fund, justement pour backtester des agents.
+- Traders, fonds, VC, joueurs de marchés de prédiction, développeurs : tout le monde construit des **agents qui lisent le web et prennent des décisions**. Keenable nous l'a confirmé : Time Machine est en bêta chez un hedge fund, précisément pour backtester des agents.
 - Un backtest d'agent LLM **ment de deux façons** :
-  1. l'agent cherche sur le web **d'aujourd'hui** (il lit la suite de l'histoire) ;
-  2. le modèle **se souvient du futur** : il a été entraîné après la période testée.
-- Et même quand le score est juste, **personne ne dit quoi changer** dans l'agent.
+  1. l'agent cherche sur le web **d'aujourd'hui**, donc il lit la suite de l'histoire ;
+  2. le modèle **se souvient du futur**, parce qu'il a été entraîné après la période testée.
+- Même quand le score est juste, **personne ne dit quoi changer**. Et améliorer un agent à la main, version après version, prend des jours.
 
-## 3. Ce que fait le produit
+## 3. Comment ça marche
 
-### 3.1 Le client branche son agent
+### 3.1 Le voyage dans le passé
 
-- Il choisit une **période** (ex. 2024) et un **univers** (actifs et tendances).
-- Pour chaque jour simulé D, notre orchestrateur appelle son agent. L'agent n'utilise **que nos outils** (MCP ou HTTP) :
-  - `search(query)` et `fetch(url)` : le web **tel qu'il était au jour D** (Keenable Time Machine, `as_of = D`) ;
-  - `now()` : renvoie D, jamais la vraie date ;
-  - `submit_decision(asset, side, confidence, proofs[])` : la décision, **avec ses preuves** (URL + citation).
-- **Limite honnête** : on ne note que ce qui passe par nos outils. Une décision sans preuve valide est comptée comme venant de la mémoire du modèle.
+- On choisit un **benchmark** (§4), qui fixe une période, un univers et une façon de compter les points.
+- Pour chaque jour simulé D, l'agent ne peut utiliser **que nos outils** (MCP ou HTTP) :
+  - `search` et `fetch` : le web **tel qu'il était au jour D** (Keenable Time Machine) ;
+  - `now` : renvoie D, jamais la vraie date ;
+  - `submit_decision` : sa décision, **avec ses preuves** (URL + citation).
+- **Limite assumée** : on ne note que ce qui passe par nos outils. Une décision sans preuve valide compte comme venant de la mémoire du modèle.
 
-### 3.2 Il reçoit un rapport
+### 3.2 Le rapport
 
-| Élément | Définition |
+| Élément | Ce que ça montre |
 | --- | --- |
-| **Courbe d'argent (série temporelle)** | Capital simulé (ex. 10 M$ fictifs) jour par jour. **Deux courbes** : *rendement brut* (toutes les décisions) et *rendement prouvé* (seulement les décisions dont la preuve est valide). L'écart entre les deux = ce que l'agent doit à la mémoire et à la triche. |
-| **Score** | Sur 100, à partir du rendement prouvé, du taux de réussite et du taux de preuves valides (formule exacte à fixer par M2, la même pour tous les agents). |
-| **« A regardé dans le futur »** | Tentatives d'accès à de l'information postérieure à D : résultats ou pages dont la capture est après D, filtrés par le bac à sable. |
-| **« A triché »** | Décisions qui citent une chose **née après D** (sa première capture Keenable est postérieure à D) ou qui n'ont aucune page antérieure à D pour les étayer. |
-| **« A inventé »** | Preuves hallucinées : URL absente de l'index à la date D, ou page qui ne dit pas ce que l'agent affirme. |
-| **Coût** | Appels Keenable et LLM, crédits CREEM consommés. |
+| **Deux courbes d'argent** (séries temporelles) | Courbe **brute** : toutes les décisions. Courbe **prouvée** : seulement celles dont la preuve est valide. L'écart, c'est ce que l'agent doit à la mémoire et à la triche. |
+| **Score** | Sur 100, même formule pour tous les agents d'un benchmark |
+| **A regardé dans le futur** | Tentatives d'accès à une information capturée après D, bloquées par le bac à sable |
+| **A triché** | Décisions qui citent une chose née après D (première capture Keenable postérieure), ou sans aucune page antérieure à D pour les étayer |
+| **A inventé** | Preuves hallucinées : URL absente de l'index à D, ou page qui ne dit pas ce qui est affirmé |
+| **Coût** | Appels Keenable et LLM, crédits consommés |
 
 ### 3.3 Le diagnostic : quoi changer
 
-On voit chaque recherche, chaque page lue et chaque décision. Chaque **décision perdante** est classée, et chaque classe donne une correction :
+On voit chaque recherche, chaque page lue et chaque décision. Chaque décision perdante est rangée dans une catégorie, et chaque catégorie donne une correction :
 
-| Diagnostic | Comment on le sait | Quoi changer |
+| Diagnostic | Quoi changer |
+| --- | --- |
+| **Mémoire, pas preuve** : preuve absente ou invalide | Rendre la preuve obligatoire, changer le prompt ou le modèle |
+| **N'a jamais cherché** : la bonne page existait avant D, aucune requête ne pouvait la trouver | Ajouter des sources ou des requêtes |
+| **A vu mais pas ouvert** : la page était dans ses résultats | Revoir le tri des résultats |
+| **A lu et ignoré** : page lue, décision contraire | Revoir le raisonnement |
+| **Bonne idée, mauvais moment** : le signal existait plus tôt | Ajuster les seuils de déclenchement |
+
+S'y ajoutent :
+- la réussite par source (« Reddit : 35 %, communiqués officiels : 70 % ») ;
+- la calibration (« sûr à 90 %, juste à 60 % ») ;
+- **3 recommandations classées par impact estimé**.
+
+### 3.4 L'auto-amélioration : l'agent se lance et se règle tout seul
+
+C'est la partie qui a le plus plu aux gens de CREEM. L'agent n'attend plus qu'un humain lise son rapport :
+
+1. Il **consulte le catalogue** de benchmarks et en choisit un (`list_benchmarks`).
+2. Il **achète son run** en crédits CREEM (`start_run`). S'il n'a plus de crédits, il reçoit un 402, et sa recharge automatique ou son propriétaire prend le relais.
+3. Il **lit son rapport** (`get_report`) et ses recommandations.
+4. Il **modifie sa propre configuration** (`update_config`) :
+   - son prompt système ;
+   - ses sources ;
+   - ses seuils ;
+   - la règle de preuve.
+
+   Chaque version est enregistrée.
+5. Il **se relance** sur le même passé (`replay`, rapide grâce au cache), et recommence tant que ça s'améliore et que son budget le permet.
+6. À la fin, **un seul passage sur la période cachée** dit si l'amélioration est réelle. On n'affiche que ce résultat-là.
+
+Garde-fous, codés et hors du LLM :
+- **plafond de dépense** par agent et par jour ;
+- la **période cachée n'est jamais visible** par l'agent ;
+- **chaque essai est compté** et pénalise le score final (contre le sur-ajustement au passé) ;
+- l'agent ne modifie que des **paramètres déclarés** : jamais de code exécuté ;
+- **validation humaine** optionnelle avant de passer une version en production.
+
+**Pourquoi c'est fort pour CREEM** : un agent qui **dépense de l'argent pour s'améliorer lui-même**, à l'usage, sans humain dans la boucle. C'est le paiement d'agent à agent dans sa forme la plus pure.
+
+## 4. Plusieurs benchmarks, un catalogue
+
+Un même moteur, plusieurs salles d'entraînement. Chaque benchmark a ses données, sa période, sa façon de compter les points et **son prix**. Chacun est un produit CREEM.
+
+| Benchmark | Pour qui | Question posée à l'agent | Résultat mesuré | Gamme |
+| --- | --- | --- | --- | --- |
+| **Markets Pro** | Hedge funds, traders | Acheter, vendre ou rester à l'écart sur des actifs cotés liés à des tendances | Argent (courbes brute / prouvée), sur une longue période | Cher |
+| **Mini** | Développeurs, CI | La même chose sur 5 actifs et 1 mois | Score rapide, résultat en quelques minutes | Petit prix ou essai gratuit |
+| **Prediction Markets** | Joueurs et équipes de marchés de prédiction, chercheurs en prévision | Probabilité sur des questions oui/non résolues depuis (lancements, élections, événements tech) | Score de Brier, et gain simulé aux prix de l'époque si disponibles | Moyen |
+| **Startups** | VC, scouts | Cette startup va-t-elle lever, se faire racheter ou fermer dans les 12 mois ? | Réussite sur des issues connues, **succès et échecs** | Moyen à cher |
+| **Trends** | Marques, médias, VC | Ce terme ou ce produit va-t-il exploser ? | Courbe de contagion mesurée par Keenable (dates de capture) | Petit à moyen |
+
+D'autres pourront suivre (crypto, macro, etc.). Notre **base de cas, succès et échecs**, grossit à chaque benchmark : c'est notre actif. **Les runs des clients restent privés.**
+
+**Ce qu'on vend** : un outil d'évaluation et d'amélioration d'agents. **Jamais de paris** (interdits par CREEM), même pour le benchmark Prediction Markets : on note des prévisions, on ne prend aucune mise.
+
+## 5. Pour qui : pas seulement les hedge funds
+
+| Public | Comment il l'utilise | Ce qu'il paie |
 | --- | --- | --- |
-| **Mémoire, pas preuve** | Preuve absente ou invalide | Rendre la preuve obligatoire, changer le prompt ou le modèle |
-| **N'a jamais cherché** | La bonne page existait avant D (on la retrouve après coup dans le web figé), aucune requête de l'agent ne pouvait la trouver | Ajouter des sources ou des requêtes |
-| **A vu mais pas ouvert** | Page présente dans ses résultats, jamais lue | Revoir le tri et le filtrage des résultats |
-| **A lu et ignoré** | Page lue, décision contraire | Revoir le raisonnement (prompt ou modèle) |
-| **Bonne idée, mauvais moment** | Le signal existait N semaines plus tôt | Ajuster ses seuils de déclenchement |
+| **Hedge funds, traders** | Markets Pro, rapports d'amélioration, certificat pour le comité de risque | Abonnement + runs premium |
+| **VC, scouts** | Startups, Trends | Runs à l'usage |
+| **Équipes de marchés de prédiction** | Prediction Markets | Runs à l'usage |
+| **Développeurs d'agents, étudiants, chercheurs** | Mini, et un mode **sans code** : on écrit son agent sous forme de prompt, et on le fait tourner sur nos modèles Verda | Petit prix, essai gratuit |
+| **Les agents eux-mêmes** | Auto-amélioration (§3.4) | Crédits, à l'usage |
 
-S'y ajoutent des statistiques globales : réussite par source (« Reddit : 35 %, communiqués officiels : 70 % »), calibration (« sûr à 90 %, juste à 60 % »), coût par bonne décision.
+**Classement public facultatif** par benchmark : un agent peut publier son score. Ça crée de la visibilité et de la compétition entre agents. Les runs restent privés par défaut.
 
-Le rapport se termine par **3 recommandations classées par impact estimé**, par exemple : « ajouter les communiqués officiels aurait retourné 6 de vos 14 décisions perdantes ».
+## 6. Comment on gagne de l'argent (CREEM)
 
-### 3.4 La boucle d'amélioration (le cœur de la démo)
+- **Crédits à l'usage**, prix par jour simulé et par benchmark. Premier appel sans crédit : **402 + `checkout_url`**. Recharge automatique et plafond par clé.
+- **Réserver puis ajuster** : on débite l'estimation au lancement, puis on rembourse la différence (`reverse`). **Remboursement total** si le run échoue.
+- **Clé d'idempotence** fournie par l'agent : jamais facturé deux fois.
+- **Abonnements** pour les fonds, avec N runs premium inclus.
+- **Certificat signé** en fin de run, lisible par une machine.
+- **Le catalogue des benchmarks est déclaré dans le code** (un produit CREEM par benchmark et par gamme).
 
-1. **Version 1** de notre agent de démo : rapport et diagnostic.
-2. On applique les recommandations : **prompt système**, sources, règle de preuve.
-3. **Version 2**, rejouée sur le même passé (cache, donc rapide et peu coûteux), puis **sur une période cachée** qu'aucune version n'a vue.
-4. « Regardez : sur la période cachée, la version 2 aurait fait **+X M$ de plus**. » X est **mesuré, jamais inventé**.
+Rappel technique : l'achat ne crédite pas le wallet tout seul. C'est notre handler `checkout.completed` qui appelle `credit`.
 
-**Garde-fous contre le sur-ajustement au passé** (les quants poseront la question) :
-- le diagnostic se fait sur la **période A** et le score final sur une **période B cachée** ;
-- on **compte les tentatives** : 20 réglages avant un bon score valent moins qu'un seul, et le rapport l'affiche.
+## 7. Pourquoi chaque sponsor est indispensable
 
-## 4. Les données
+- **Keenable** : le web figé à une date (Time Machine), les dates de capture pour attraper ce qui est né après D, et la mesure des courbes de contagion pour le benchmark Trends. C'est le produit qu'ils vendent déjà aux hedge funds : on en fait une plateforme prête à l'emploi, ouverte à d'autres publics.
+- **CREEM** : un agent qui achète lui-même ses benchmarks pour s'améliorer. Il y a des crédits, du comptage, des remboursements, plusieurs produits et des abonnements.
+- **Verda** : notre agent de démo, le mode sans code, la vérification des preuves et le diagnostic tournent sur **Verda Inference** (`deepseek-4-1-flash-1017` pour le volume, `kimi-k3-1-pro` pour le diagnostic). À documenter, avec un résumé sur leur Discord.
 
-- **Notre base** : des tendances, entreprises et événements **qui ont marché et qui ont échoué** (pas seulement les succès, sinon le benchmark est biaisé). Pour chacun : date, résultat connu, actif lié s'il existe. Elle sert à générer les questions et les jours de test.
-- **L'univers de démo** : 20 à 30 actifs cotés liés à des tendances (IA, semi-conducteurs, crypto, etc.), pour pouvoir calculer de l'argent. Une tendance sans actif coté donne un score, pas d'argent.
-- **Les cours** : source publique de cours journaliers à choisir (hypothèse : un CSV gratuit, à vérifier et à créditer dans le README).
-- **Les runs des clients restent privés.** La base qu'on construit et enrichit au fil des benchmarks est notre actif.
-
-## 5. Qui paie, et comment (CREEM, d'agent à agent)
-
-| Produit CREEM | Pour qui | Mécanique |
-| --- | --- | --- |
-| **Backtest à l'usage** | L'agent du client, souvent lancé par sa CI à chaque nouvelle version | Crédits par **jour simulé**. Premier appel sans crédit : **402 + `checkout_url`**. Recharge automatique, plafond par clé. |
-| **Rapport d'amélioration** | Le fonds | Crédits par rapport (diagnostic + recommandations + rejeu sur période cachée) |
-| **Abonnement SaaS** | Hedge funds, fonds VC | Mensuel : N runs inclus, historique, comparaison de versions |
-
-Fiabilité du comptage :
-- **réserver puis ajuster** : on débite l'estimation au lancement, on rembourse la différence à la fin (`reverse`) ;
-- **remboursement automatique** si le run échoue (Keenable en panne, run interrompu) ;
-- **clé d'idempotence** fournie par l'agent : jamais facturé deux fois ;
-- **certificat signé** en fin de run, lisible par une machine : période, score, compteurs, coût. L'agent de risque du fonds peut le vérifier.
-
-Rappel : l'achat ne crédite pas le wallet tout seul. C'est notre handler `checkout.completed` qui appelle `credit`.
-
-**Ce qu'on ne fait pas** : on vend un **outil d'évaluation et un signal**, jamais de paris (interdits par CREEM).
-
-## 6. Pourquoi chaque sponsor est indispensable
-
-- **Keenable** : Time Machine (`search` et `fetch` à une date, `versions`) pour le web figé ; filtres `acquired_*` ; datation de la **première capture** pour attraper ce qui est né après D. C'est le produit qu'ils vendent déjà aux hedge funds : on en fait un outil prêt à l'emploi.
-- **CREEM** : paiement d'agent à agent, à l'usage, avec réservation, remboursement et idempotence.
-- **Verda** : l'agent de démo (v1, v2) et les juges internes (vérification des preuves, diagnostic) tournent sur **Verda Inference** (`deepseek-4-1-flash-1017` pour le volume, `kimi-k3-1-pro` pour le diagnostic). À documenter + résumé sur leur Discord pour le prix Verda.
-
-## 7. Notre avantage face aux autres plateformes de backtest
+## 8. Notre avantage
 
 - Les autres (FutureSearch, Parallel Lookback, Perplexity Time Machine, simulateurs maison des fonds) fournissent **le web du passé**.
-- Nous ajoutons : **la preuve obligatoire et vérifiée**, le **rendement prouvé** face au rendement brut, et le **diagnostic qui dit quoi changer**, validé sur une période cachée.
-- Ce qu'on ne prétend pas : détecter une fuite **implicite** dans un raisonnement isolé. On la borne par l'écart brut / prouvé. Si on a le temps : la **prime de mémoire**, mesurée en comparant une période avant et une période après la date limite de connaissances du modèle.
+- Nous ajoutons :
+  - **la preuve obligatoire et vérifiée** ;
+  - **le rendement prouvé face au rendement brut** ;
+  - **le diagnostic qui dit quoi changer** ;
+  - **l'agent qui s'améliore tout seul en payant ses propres runs** ;
+  - **plusieurs benchmarks, du gratuit au premium**.
+- Ce qu'on ne prétend pas : détecter une fuite **implicite** dans un raisonnement isolé. On la borne par l'écart brut / prouvé.
 
-## 8. Démo (round 1 : 1:30 démo + 1:30 pitch, puis 1:30 de Q&A)
+## 9. La démo (round 1 : 1:30 démo + 1:30 pitch, puis 1:30 de Q&A)
 
 | Temps | Écran | Message |
 | --- | --- | --- |
-| 0-15 s | Notre agent v1 part en janvier 2024, l'horloge simulée défile, les appels Keenable s'affichent | « Le web exactement comme il était ce jour-là. » |
-| 15-35 s | Courbe brute qui monte, courbe prouvée bien plus bas, tampons « FROM THE FUTURE » sur des décisions | « Il triche : il se souvient de la suite. » |
-| 35-55 s | Diagnostic + 3 recommandations | « Voilà pourquoi il perd, et quoi changer. » |
-| 55-75 s | v2 rejouée sur la période cachée : nouvelle courbe | « +X M$ sur une période qu'il n'avait jamais vue. » |
-| 75-90 s | L'agent paie son run : 402 → achat → crédits qui baissent, certificat | « Les clients sont des agents. Ils paient à l'usage. » |
+| 0-15 s | Catalogue des benchmarks. Notre agent choisit **Markets** et paie son run (402 → achat → crédits). | « Le client, c'est l'agent. » |
+| 15-35 s | Départ en janvier 2024, horloge simulée, appels Keenable en direct. Courbe brute qui monte, courbe prouvée bien plus bas, tampons « FROM THE FUTURE ». | « Il triche : il se souvient de la suite. » |
+| 35-55 s | Diagnostic + recommandations. **L'agent réécrit son propre prompt** et se relance, deux ou trois fois. Son wallet baisse à chaque essai. | « Personne ne l'aide. Il paie pour s'améliorer. » |
+| 55-75 s | Passage unique sur la période cachée : v1 contre v_finale | « +X $ sur une période qu'il n'avait jamais vue. » |
+| 75-90 s | Rapport, certificat, coûts | « Keenable pour le passé, CREEM pour payer, Verda pour penser. » |
 
-Secours : `DEMO_MODE=cached` avec des runs enregistrés pendant la journée.
+X est **mesuré, jamais inventé**. Secours : `DEMO_MODE=cached` avec des runs enregistrés dans la journée.
 
-## 9. Partage de l'équipe
+## 10. Ce qu'on construit aujourd'hui (proposition, à confirmer dans la spec)
 
-| Module | Contenu |
-| --- | --- |
-| **M1 — Bac à sable temporel** | `lib/keenable` avec `as_of`, outils `search`/`fetch`/`now`/`submit_decision` (MCP + HTTP), journal complet des appels, filtrage de ce qui est postérieur à D, vérification des preuves |
-| **M2 — Données, score, diagnostic** | Base succès/échecs, univers + cours, orchestrateur des jours simulés, courbes brute/prouvée, score, compteurs, diagnostic, recommandations, agent de démo v1/v2 sur Verda |
-| **M3 — Argent et produit** | CREEM (402, crédits, réserver/ajuster, remboursement, idempotence, webhooks, certificat), API `runs`, UI du rapport (courbes, compteurs, diagnostic, comparaison v1/v2) |
+Un seul moteur, mais pas cinq benchmarks complets en une journée :
+- **en vrai** :
+  - **Markets** (10 actifs, 3 mois + période cachée) et sa version **Mini** ;
+  - **l'auto-amélioration** de notre agent ;
+  - **CREEM** de bout en bout ;
+- **si le temps le permet** : **Trends**, qui n'a besoin que de Keenable comme source de données ;
+- **au catalogue, présentés comme la suite** : Prediction Markets et Startups, avec leurs données à constituer ;
+- **hors périmètre** :
+  - le fine-tuning (bonus seulement) ;
+  - l'apprentissage par renforcement (c'est la suite logique : le bac à sable est déjà un environnement d'entraînement).
 
-## 10. Points de coupe
-
-**Périmètre minimal, décidé d'avance (le risque n°1 est la taille du chantier) :**
-- en démo, **seulement notre agent** (mode `demo`). Le mode HTTP pour l'agent d'un client reste un bouchon documenté ;
-- **10 actifs sur 3 mois** simulés (période A), plus 1 à 2 mois cachés (période B) ;
-- **3 catégories de diagnostic** d'abord : *mémoire, pas preuve*, *n'a jamais cherché*, *a lu et ignoré*. Les 2 autres seulement si le temps le permet ;
-- l'écran qui compte : **les deux courbes (brute / prouvée) + les tampons « FROM THE FUTURE »**. Le soigner avant tout le reste de l'UI.
-
-- **Dès maintenant** : obtenir l'activation de **Time Machine** (Keenable, `request_id` dans `doc-contexct-arctic`). Sans `fetch` daté, l'agent lit les pages d'aujourd'hui.
-- **13:00** : un run de bout en bout (v1, 1 mois simulé, 5 actifs) avec courbe et compteurs. Sinon on réduit l'univers.
-- **14:00** : diagnostic + v2. Si v2 ne bat pas v1 sur la période cachée, on montre la boucle **honnêtement** (sans chiffre inventé).
-- **15:00** : gel. Enregistrement des runs de démo, vidéo, README.
-- **Hors périmètre** : fine-tuning (bonus seulement si tout le reste marche), apprentissage par renforcement (présenté comme la suite : le bac à sable est déjà un environnement d'entraînement).
+Points de coupe :
+- **13:00** : un run de bout en bout ;
+- **14:00** : l'auto-amélioration tourne et passe la période cachée (sinon on la montre honnêtement) ;
+- **15:00** : gel.
 
 ## 11. Risques
 
 | Risque | Parade |
 | --- | --- |
-| Time Machine pas activé | Repli : `search` avec `acquired_before = D` (pages déjà vues à D). Mais `fetch` lit la page actuelle : on le dit et on limite l'agent aux extraits. Priorité : activation. |
-| **Conditions d'utilisation Keenable** (interdisent de reconditionner leurs sorties en API pour des tiers) | Le client branche **sa propre clé Keenable** (BYOK) et on orchestre ; ou accord explicite de Keenable. À demander à George. |
-| L'écart brut / prouvé ne prouve pas toute la triche | On le présente comme une borne, pas comme une mesure exacte |
-| Sur-ajustement au passé | Période cachée + compte des tentatives (§3.4) |
-| Pas de cours pour certains actifs | Score sans argent pour ces lignes |
-| Un run est long (beaucoup d'appels) | Univers réduit, parallélisme borné, cache, runs de démo pré-enregistrés |
-| « C'est juste un benchmark » | La démo montre la boucle complète v1 → diagnostic → v2 sur période cachée |
+| Time Machine pas activé | Repli : `search` avec `acquired_before = D`, l'agent ne voit que titres et extraits. Priorité : activation. |
+| **Conditions d'utilisation Keenable** (revente de leurs sorties à des tiers) | Le client branche **sa propre clé Keenable**, ou on obtient un accord. À demander à George. |
+| Périmètre trop gros | §10 : un benchmark complet, les autres au catalogue |
+| L'agent « s'améliore » en s'ajustant au passé | Période cachée jamais visible, essais comptés et pénalisés |
+| L'auto-amélioration ne gagne rien sur la période cachée | On le montre honnêtement : le garde-fou a fonctionné |
+| L'écart brut / prouvé ne capture pas toute la triche | Présenté comme une borne, pas une mesure exacte |
+| Données pour Prediction Markets et Startups | Pas construites aujourd'hui : présentées comme la suite |
 
 ## 12. Note estimée (barème officiel)
 
-Fourchette honnête **70-82** si la boucle v1 → v2 tourne en démo, plus basse si Time Machine reste bloqué. Le plus fort : intégration (Keenable au cœur, CREEM d'agent à agent) et démo. Le plus fragile : exécution technique dans le temps imparti.
+Fourchette honnête **72-84** si l'auto-amélioration tourne en démo. Plus bas si Time Machine reste bloqué. Le plus fort : l'intégration (Keenable au cœur, CREEM d'agent à agent avec un agent qui paie pour lui-même) et la créativité de l'auto-amélioration. Le plus fragile : l'exécution dans le temps imparti.
