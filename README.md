@@ -189,6 +189,7 @@ Demo path in the app: Home → Run → Improvement → Cheat detection → Walle
 - [docs/MONEY-API.md](docs/MONEY-API.md) — CREEM integration, billing, MCP
 - [docs/VERDA.md](docs/VERDA.md) — Verda Inference: models, roles, measured latency and cost
 - [docs/TRACKS.md](docs/TRACKS.md) — measured status of each part
+- [docs/DEPLOY.md](docs/DEPLOY.md) — deployment: Docker image, Fly.io, production environment
 
 ## Credits
 
