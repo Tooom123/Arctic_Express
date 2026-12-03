@@ -82,7 +82,7 @@ const g = globalThis as unknown as { __hindsightRuns?: { runs: Map<string, RunSt
 const mem = (g.__hindsightRuns ??= { runs: new Map(), idem: new Map(), loaded: false });
 
 /** Platform-side failures (LLM quota / 5xx / timeouts / network), as opposed to mistakes of the agent under test. */
-const INFRA_ERROR = /Verda HTTP (429|5\d\d)|(?<!step )timeout after \d+ ms|network error|empty completion/;
+const INFRA_ERROR = /offline_cache_miss|Verda HTTP (429|5\d\d)|(?<!step )timeout after \d+ ms|network error|empty completion/;
 /** Share of (step × item) cells that hit a platform-side error. */
 export function infraFailureShare(s: Pick<RunState, "run" | "stepErrors">): number {
   const items = getBenchmarkSync(s.run.request.benchmarkId)?.universe.length ?? 0;

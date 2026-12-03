@@ -88,7 +88,7 @@ async function main() {
     }
     arenaMd = arenaMarkdown(rows, `Verda model arena — ${ab} dev, config demo v2, ${new Date().toISOString().slice(0, 16)}Z`);
     mkdirSync("data/demo/arena", { recursive: true });
-    writeFileSync("data/demo/arena/latest.json", JSON.stringify({ rows }, null, 1));
+    writeFileSync("data/demo/arena/latest.json", JSON.stringify({ benchmarkId: ab, kind: "dev", config: "demo v2", rows }, null, 1));
     writeFileSync("data/demo/arena/latest.md", arenaMd + "\n");
     console.log("\n" + arenaMd);
   }

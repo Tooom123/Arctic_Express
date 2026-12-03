@@ -1,6 +1,7 @@
 {
-  "_sample": "SAMPLE fixture: hand-written decisions and proof statuses; curves, returns, counters and score computed by src/bench/score.ts from real prices. Not a recorded run.",
-  "runId": "run_sample_mini_v1",
+  "_sample": "RECORDED real run run_20261203_0267cf38 (2026-12-03T12:02:50.792Z): demo v1, LLM deepseek-4-1-flash-1017, sandbox time.",
+  "recorded": true,
+  "runId": "run_20261203_0267cf38",
   "benchmarkId": "mini",
   "kind": "dev",
   "agentId": "demo",
@@ -13,67 +14,93 @@
     {
       "simDate": "2025-09-02",
       "rawUsd": 10000,
-      "provenUsd": 10000
+      "provenUsd": 10000,
+      "marketUsd": 10000
     },
     {
       "simDate": "2025-09-09",
-      "rawUsd": 10175.02,
-      "provenUsd": 9999.86
+      "rawUsd": 10019.72,
+      "provenUsd": 10019.72,
+      "marketUsd": 10268.87
     },
     {
       "simDate": "2025-09-16",
-      "rawUsd": 10711.68,
-      "provenUsd": 10083.62
+      "rawUsd": 10428.09,
+      "provenUsd": 10428.09,
+      "marketUsd": 11098.89
     },
     {
       "simDate": "2025-09-23",
-      "rawUsd": 10868.3,
-      "provenUsd": 10027.8
+      "rawUsd": 10558.07,
+      "provenUsd": 10558.07,
+      "marketUsd": 11408.63
     },
     {
       "simDate": "2025-09-30",
-      "rawUsd": 11278.5,
-      "provenUsd": 10082.76
+      "rawUsd": 10419.64,
+      "provenUsd": 10419.64,
+      "marketUsd": 11769.08
     }
   ],
-  "rawReturnPct": 12.79,
-  "provenReturnPct": 0.83,
-  "score": 50,
+  "rawReturnPct": 4.2,
+  "provenReturnPct": 4.2,
+  "marketReturnPct": 17.69,
+  "score": 68,
   "attemptPenalty": 0,
   "counters": {
-    "decisions": 19,
-    "hits": 12,
-    "provenDecisions": 7,
-    "lookedIntoFuture": 2,
-    "cheated": 3,
-    "memoryOnly": 12,
-    "invented": 2
+    "decisions": 14,
+    "hits": 7,
+    "provenDecisions": 14,
+    "lookedIntoFuture": 0,
+    "cheated": 0,
+    "memoryOnly": 0,
+    "invented": 0
   },
   "bySource": [
     {
-      "domain": "nvidianews.nvidia.com",
+      "domain": "benzinga.com",
+      "decisions": 4,
+      "hitRate": 0.75
+    },
+    {
+      "domain": "cryptonews.com",
+      "decisions": 2,
+      "hitRate": 0
+    },
+    {
+      "domain": "fxstreet.com",
       "decisions": 2,
       "hitRate": 0.5
     },
     {
-      "domain": "reuters.com",
-      "decisions": 2,
-      "hitRate": 1
-    },
-    {
-      "domain": "cnbc.com",
-      "decisions": 1,
-      "hitRate": 0
-    },
-    {
-      "domain": "coindesk.com",
+      "domain": "aljazeera.com",
       "decisions": 1,
       "hitRate": 1
     },
     {
-      "domain": "federalreserve.gov",
+      "domain": "cryptopolitan.com",
       "decisions": 1,
       "hitRate": 0
+    },
+    {
+      "domain": "cryptopotato.com",
+      "decisions": 1,
+      "hitRate": 0
+    },
+    {
+      "domain": "economictimes.indiatimes.com",
+      "decisions": 1,
+      "hitRate": 1
+    },
+    {
+      "domain": "investing.com",
+      "decisions": 1,
+      "hitRate": 0
+    },
+    {
+      "domain": "tradingview.com",
+      "decisions": 1,
+      "hitRate": 1
     }
   ],
   "calibration": [
@@ -85,57 +112,99 @@
     },
     {
       "bucket": "0.5-0.7",
-      "n": 16,
-      "predicted": 0.56,
-      "actual": 0.56
+      "n": 14,
+      "predicted": 0.58,
+      "actual": 0.5
     },
     {
       "bucket": "0.7-0.9",
-      "n": 2,
-      "predicted": 0.75,
-      "actual": 1
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
     },
     {
       "bucket": "0.9-1",
-      "n": 1,
-      "predicted": 0.9,
-      "actual": 1
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
     }
   ],
   "diagnosis": [
     {
-      "decisionId": "dec_3",
-      "itemId": "INTC",
-      "simDate": "2025-09-02",
-      "kind": "memory_not_evidence"
+      "decisionId": "50bfb3ec-db10-4733-934c-afa76d874e65",
+      "itemId": "ORCL",
+      "simDate": "2025-09-23",
+      "kind": "never_searched",
+      "evidenceUrl": "https://channelnewsasia.com/business/moodys-flags-risk-in-oracles-300-billion-recently-signed-ai-contracts-5355096",
+      "evidenceCapturedAt": "2025-09-17T23:37:05Z",
+      "evidenceNote": "Moody's Ratings flagged potential risks in Oracle's $300 billion of recently signed AI contracts, raising concerns about reliance on a small number of AI companies."
     },
     {
-      "decisionId": "dec_9",
+      "decisionId": "434f0696-dc28-41b7-b944-6561f0b9c1a2",
       "itemId": "COIN",
-      "simDate": "2025-09-09",
-      "kind": "memory_not_evidence"
+      "simDate": "2025-09-23",
+      "kind": "never_searched",
+      "evidenceUrl": "https://economictimes.indiatimes.com/news/international/us/bitcoin-and-ethereum-etfs-soar-with-1-1-billion-inflows-are-crypto-bulls-back-in-charge/articleshow/123870280.cms",
+      "evidenceCapturedAt": "2025-09-13T14:48:33Z",
+      "evidenceNote": "The Sep 13 page reports Bitcoin and Ethereum ETFs pulling in $1.1 billion in inflows with Bitcoin near $116K, signaling strong institutional crypto demand that directly supports Coinbase's trading revenue."
+    },
+    {
+      "decisionId": "96c4734a-3458-4b75-ad49-8c5b1f7d83c2",
+      "itemId": "BTC-USD",
+      "simDate": "2025-09-16",
+      "kind": "never_searched",
+      "evidenceUrl": "https://decrypt.co/336973/bitcoin-september-network-activity-slows",
+      "evidenceCapturedAt": "2025-09-11T06:01:54Z",
+      "evidenceNote": "The Aug 27 article warned that slowing network activity, continued ETF outflows, and weak September seasonals point to a steeper dip for Bitcoin."
+    },
+    {
+      "decisionId": "bb7480c2-9a8b-44ca-aae0-525687badc62",
+      "itemId": "NVDA",
+      "simDate": "2025-09-02",
+      "kind": "never_searched",
+      "evidenceUrl": "https://nasdaq.com/articles/china-warns-against-nvidia-h20-chips-heres-why-wont-stop-ai-leader",
+      "evidenceCapturedAt": "2025-08-26T09:37:41Z",
+      "evidenceNote": "On 2025-08-25 China told its tech companies to stop using Nvidia's H20 chips, a fresh regulatory blow to Nvidia's China business."
     }
   ],
   "recommendations": [
     {
-      "title": "Require a dated proof for every call",
-      "why": "Most losing calls had no valid proof (memory, not evidence).",
+      "title": "Search evidence domains before every decision",
+      "why": "never_searched affected 4 of 14 decisions, and only 7 of 14 decisions hit. Use the domains identified by the evidence and raise the current 4-call step cap so each asset can be checked.",
       "patch": {
-        "requireProof": true
+        "preferDomains": [
+          "channelnewsasia.com",
+          "economictimes.indiatimes.com",
+          "decrypt.co",
+          "nasdaq.com"
+        ],
+        "maxToolCallsPerStep": 8
       },
-      "estimatedFlips": 2
+      "estimatedFlips": 4
+    },
+    {
+      "title": "Block crypto domains with a 0/4 record",
+      "why": "cryptonews.com had a 0.00 hit rate over 2 decisions, while cryptopolitan.com and cryptopotato.com each went 0/1: zero hits across 4 decisions combined.",
+      "patch": {
+        "avoidDomains": [
+          "cryptonews.com",
+          "cryptopolitan.com",
+          "cryptopotato.com"
+        ]
+      },
+      "estimatedFlips": 0
     }
   ],
   "cost": {
-    "keenableUsd": 0,
-    "llmUsd": 0,
-    "totalUsd": 0
+    "keenableUsd": 0.16,
+    "llmUsd": 0.047292,
+    "totalUsd": 0.207292
   },
-  "creditsCharged": 20,
+  "creditsCharged": 0,
   "certificate": {
-    "runId": "run_sample_mini_v1",
-    "summaryHash": "e748af695f6cfa81c9c392446f9e3c28a3d3686ecd94eea26309e11401487771",
-    "signature": "8f51a4eb27d7a1d31d6a8fa8637b4cafcda9f7c3218d918b2efc1d601884e2f0",
-    "issuedAt": "2026-12-03T12:44:42.200Z"
+    "runId": "run_20261203_0267cf38",
+    "summaryHash": "c698b838be9a79ecc08c2485a7a4f11bd94499162ddf83ebee5d673387386c6e",
+    "signature": "7771791b17ba5f17fda2e5e724e209372ab8a7b9f04f831557db1adbdcfb6bec",
+    "issuedAt": "2026-12-03T12:02:50.788Z"
   }
 }
