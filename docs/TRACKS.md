@@ -261,7 +261,7 @@ Examples from the memory probe: at 2025-03-01, deepseek-4-1-flash already knew "
 
 ## UI status
 
-_Updated 2026-12-03 16:15 EET by SHOW. Story = IDEA §9 (trend sources first, cheating as the guardrail). Tagline "Backtesting for research agents." Palette: Astryx neutral black and white + grainy lime aura behind glass._
+_Updated 2026-12-03 15:55 EET by SHOW. Story = IDEA §9 (trend sources first, cheating as the guardrail). Tagline "Backtesting for research agents." Palette: Astryx neutral black and white + grainy lime aura behind glass._
 
 **Demo path (90 s, `]` / `[`)**: Home → Run (`/sources/demo`) → Improvement → Guardrail → Pricing → Wallet. Nav: Run · Improvement · Guardrail · Pricing; Arena, Wallet, theme on the right. Every number is read from data files at request time (nothing hardcoded).
 - **Home**: tagline + exact sentence; hero = the (trend, recorded run) pair where a real run found the most early places (now Suno: v4 found 5 of 25, first one 199 days ahead), hits lime / misses grey / day asked dashed / mainstream solid; scale strip (trends, took off · faded, dated early places from `loadTrendSources()`; false accusations from `time-eval.json`); RL-environment positioning line; how it works; who it is for (incl. AI labs); benchmark cards (Trend Sources priced from its catalog entry: 120 credits per 60-question run).
