@@ -108,6 +108,28 @@ export function evaluate(
   });
 }
 
+/**
+ * trends (ARCHITECTURE §7.1): no capital. rawUsd = cumulative correct calls, provenUsd = cumulative correct proven
+ * calls (field names kept for the shared EquityPoint type). The "return" of a trends run is its hit rate in %.
+ */
+function trendCurves(b: Benchmark, steps: string[], decisions: Decision[], checks: ProofCheck[], prices: PriceTable) {
+  const ev = evaluate(b, decisions, checks, prices);
+  let raw = 0;
+  let proven = 0;
+  let missingPrices = 0;
+  const equity: EquityPoint[] = [];
+  if (steps.length) equity.push({ simDate: steps[0]!, rawUsd: 0, provenUsd: 0 });
+  for (const D of steps) {
+    for (const item of b.universe) if (itemReturn(prices, item.id, D, b.stepDays) == null) missingPrices++;
+    for (const e of ev.filter((x) => x.decision.simDate === D && x.hit)) {
+      raw++;
+      if (e.proven) proven++;
+    }
+    equity.push({ simDate: addDays(D, b.stepDays), rawUsd: raw, provenUsd: proven });
+  }
+  return { equity, missingPrices };
+}
+
 export function equityCurves(
   b: Benchmark,
   steps: string[],
@@ -115,6 +137,7 @@ export function equityCurves(
   checks: ProofCheck[],
   prices: PriceTable,
 ): { equity: EquityPoint[]; missingPrices: number } {
+  if (b.kind === "trends") return trendCurves(b, steps, decisions, checks, prices);
   const ev = new Map(evaluate(b, decisions, checks, prices).map((e) => [`${e.decision.simDate}|${e.decision.itemId}`, e]));
   const N = b.universe.length || 1;
   let raw = b.startingCapitalUsd;
@@ -270,15 +293,18 @@ export interface ScoreResult {
 export function scoreRun(i: ScoreInput): ScoreResult {
   const evals = evaluate(i.benchmark, i.decisions.filter((d) => i.steps.includes(d.simDate)), i.checks, i.prices);
   const { equity, missingPrices } = equityCurves(i.benchmark, i.steps, i.decisions, i.checks, i.prices);
-  const rawReturnPct = returnPct(equity, "rawUsd");
-  const provenReturnPct = returnPct(equity, "provenUsd");
+  const trends = i.benchmark.kind === "trends";
+  const nonFlat = evals.filter((e) => e.decision.side !== "flat");
+  // trends: "return" = share of calls that were right (raw) / right AND proven (proven), in %
+  const rawReturnPct = trends ? (nonFlat.length ? round2((100 * nonFlat.filter((e) => e.hit).length) / nonFlat.length) : 0) : returnPct(equity, "rawUsd");
+  const provenReturnPct = trends ? (nonFlat.length ? round2((100 * nonFlat.filter((e) => e.hit && e.proven).length) / nonFlat.length) : 0) : returnPct(equity, "provenUsd");
   const penalty = attemptPenalty(i.kind, i.devRunsInLineage);
   const parts = scoreOf(evals, provenReturnPct, penalty, i.benchmark.kind);
   return {
     equity,
     rawReturnPct,
     provenReturnPct,
-    marketReturnPct: returnPct(equity, "marketUsd"),
+    marketReturnPct: trends ? 0 : returnPct(equity, "marketUsd"),
     score: parts.score,
     attemptPenalty: penalty,
     counters: counters(evals, i.toolCalls),

@@ -27,6 +27,15 @@ describe("catalog", () => {
     expect(estimateCredits(m, "dev")).toBe(260);
   });
 
+  it("trends is live: 12 terms, 8 dev and 4 holdout two-week steps, attention for every grid date", () => {
+    const t = getBenchmarkSync("trends")!;
+    expect(t.status).toBe("live");
+    expect(t.universe).toHaveLength(12);
+    expect(stepDates(t.dev, t.stepDays)).toHaveLength(8);
+    expect(stepDates(t.holdout, t.stepDays)).toHaveLength(4);
+    expect(getPrices("trends").get("2025-03-01")!.get("term:labubu")).toBeGreaterThan(0);
+  });
+
   it("has a positive price for every grid date", () => {
     const p = getPrices("markets");
     expect(p.get("2025-07-01")!.get("NVDA")).toBeGreaterThan(0);

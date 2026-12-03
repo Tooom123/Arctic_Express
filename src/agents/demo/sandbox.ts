@@ -21,6 +21,8 @@ export interface SandboxCtx {
   signal?: AbortSignal;
   remainingToolCalls?: number;
   assertActive?: () => void;
+  benchmarkKind?: "markets" | "trends" | "prediction" | "startups"; // shapes the agent's task prompt
+  stepDays?: number;
 }
 
 /** `toolCall` set = the sandbox already logged AND emitted this call (time backend). */

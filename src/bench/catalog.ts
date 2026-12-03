@@ -36,8 +36,9 @@ export function loadCatalog(dir = BENCHMARKS_DIR): Map<string, Loaded> {
     if (b.id !== id) throw new Error(`benchmark ${id}: id "${b.id}" does not match its folder`);
     let prices: PriceTable | null = null;
     const csv = join(dir, id, "prices.csv");
-    if (b.kind === "markets" && b.status === "live") {
-      if (!existsSync(csv)) throw new Error(`benchmark ${id}: live markets benchmark without prices.csv`);
+    // markets: closes; trends: attention level (Wikipedia pageviews, scripts/fetch-trends.ts) — scored the same way
+    if ((b.kind === "markets" || b.kind === "trends") && b.status === "live") {
+      if (!existsSync(csv)) throw new Error(`benchmark ${id}: live ${b.kind} benchmark without prices.csv`);
       prices = parsePricesCsv(readFileSync(csv, "utf8"));
       const missing: string[] = [];
       for (const p of [b.dev, b.holdout])

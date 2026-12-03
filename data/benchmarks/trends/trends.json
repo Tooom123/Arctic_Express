@@ -1,0 +1,170 @@
+[
+ {
+  "itemId": "term:labubu",
+  "period": "dev",
+  "outcome": "exploded",
+  "ratio": 17.59,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:labubu",
+  "period": "holdout",
+  "outcome": "steady",
+  "ratio": 0.87,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:deepseek",
+  "period": "dev",
+  "outcome": "faded",
+  "ratio": 0.26,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:deepseek",
+  "period": "holdout",
+  "outcome": "steady",
+  "ratio": 1.08,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:squid-game",
+  "period": "dev",
+  "outcome": "faded",
+  "ratio": 0.48,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:squid-game",
+  "period": "holdout",
+  "outcome": "faded",
+  "ratio": 0.15,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:studio-ghibli",
+  "period": "dev",
+  "outcome": "steady",
+  "ratio": 1.02,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:studio-ghibli",
+  "period": "holdout",
+  "outcome": "steady",
+  "ratio": 1.08,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:bluesky",
+  "period": "dev",
+  "outcome": "faded",
+  "ratio": 0.36,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:bluesky",
+  "period": "holdout",
+  "outcome": "steady",
+  "ratio": 0.73,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:perplexity-ai",
+  "period": "dev",
+  "outcome": "faded",
+  "ratio": 0.42,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:perplexity-ai",
+  "period": "holdout",
+  "outcome": "exploded",
+  "ratio": 2.99,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:cursor",
+  "period": "dev",
+  "outcome": "exploded",
+  "ratio": 2.73,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:cursor",
+  "period": "holdout",
+  "outcome": "steady",
+  "ratio": 0.74,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:ozempic",
+  "period": "dev",
+  "outcome": "faded",
+  "ratio": 0.66,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:ozempic",
+  "period": "holdout",
+  "outcome": "steady",
+  "ratio": 0.96,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:nintendo-switch-2",
+  "period": "dev",
+  "outcome": "exploded",
+  "ratio": 2.62,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:nintendo-switch-2",
+  "period": "holdout",
+  "outcome": "faded",
+  "ratio": 0.53,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:severance",
+  "period": "dev",
+  "outcome": "faded",
+  "ratio": 0.13,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:severance",
+  "period": "holdout",
+  "outcome": "steady",
+  "ratio": 1.13,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:grok",
+  "period": "dev",
+  "outcome": "faded",
+  "ratio": 0.41,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:grok",
+  "period": "holdout",
+  "outcome": "steady",
+  "ratio": 1.19,
+  "measuredAt": "2025-08-26"
+ },
+ {
+  "itemId": "term:matcha",
+  "period": "dev",
+  "outcome": "steady",
+  "ratio": 0.92,
+  "measuredAt": "2025-06-21"
+ },
+ {
+  "itemId": "term:matcha",
+  "period": "holdout",
+  "outcome": "steady",
+  "ratio": 0.91,
+  "measuredAt": "2025-08-26"
+ }
+]

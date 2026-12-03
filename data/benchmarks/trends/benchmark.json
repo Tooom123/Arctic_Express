@@ -2,12 +2,79 @@
   "id": "trends",
   "name": "Trends",
   "kind": "trends",
-  "status": "catalog",
+  "status": "live",
   "tier": "free",
-  "description": "Twenty emerging terms, successes and failures: will it blow up or fade? Scored on cumulative correct calls, with proofs from the web of the day.",
-  "universe": [],
-  "dev": { "from": "2025-03-01", "to": "2025-06-30" },
-  "holdout": { "from": "2025-07-01", "to": "2025-08-31" },
+  "description": "Twelve 2025 topics, successes and failures (AI tools, toys, games, shows). Every two weeks: will public attention blow up or fade over the next 14 days? Scored on correct calls, with proofs from the web of the day. Attention = English Wikipedia pageviews.",
+  "universe": [
+    {
+      "id": "term:labubu",
+      "label": "Labubu",
+      "theme": "Collectible toys"
+    },
+    {
+      "id": "term:deepseek",
+      "label": "DeepSeek",
+      "theme": "AI models"
+    },
+    {
+      "id": "term:squid-game",
+      "label": "Squid Game",
+      "theme": "Streaming"
+    },
+    {
+      "id": "term:studio-ghibli",
+      "label": "Studio Ghibli",
+      "theme": "AI images"
+    },
+    {
+      "id": "term:bluesky",
+      "label": "Bluesky",
+      "theme": "Social networks"
+    },
+    {
+      "id": "term:perplexity-ai",
+      "label": "Perplexity AI",
+      "theme": "AI search"
+    },
+    {
+      "id": "term:cursor",
+      "label": "Cursor (code editor)",
+      "theme": "AI tools"
+    },
+    {
+      "id": "term:ozempic",
+      "label": "Ozempic (semaglutide)",
+      "theme": "Health"
+    },
+    {
+      "id": "term:nintendo-switch-2",
+      "label": "Nintendo Switch 2",
+      "theme": "Gaming"
+    },
+    {
+      "id": "term:severance",
+      "label": "Severance (TV series)",
+      "theme": "Streaming"
+    },
+    {
+      "id": "term:grok",
+      "label": "Grok (chatbot)",
+      "theme": "AI models"
+    },
+    {
+      "id": "term:matcha",
+      "label": "Matcha",
+      "theme": "Food trends"
+    }
+  ],
+  "dev": {
+    "from": "2025-03-01",
+    "to": "2025-06-30"
+  },
+  "holdout": {
+    "from": "2025-07-01",
+    "to": "2025-08-31"
+  },
   "stepDays": 14,
   "creditsPerStepItem": 1,
   "startingCapitalUsd": 0

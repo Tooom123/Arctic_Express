@@ -12,6 +12,7 @@ import type { AgentConfig, EquityPoint, Report } from "../src/contracts/types";
 import { createRun, executeRun, getRunState, loadDemoConfig, onEvent, recordRun, pct, RunError } from "../src/bench/orchestrator";
 import { resolveSandbox, type Sandbox } from "../src/agents/demo/sandbox";
 import { config } from "../src/lib/config";
+import { getBenchmarkSync } from "../src/bench/catalog";
 
 const { values: a } = parseArgs({
   options: {
@@ -45,9 +46,15 @@ function printReport(r: Report, cfg: AgentConfig, extra: { wallMs: number; sandb
   console.log(`\n${line}\nHINDSIGHT report  ${r.runId}`);
   console.log(`benchmark ${r.benchmarkId} (${r.kind} ${r.period.from} → ${r.period.to})  agent ${r.agentId} v${r.configVersion ?? "-"}  model ${extra.model}  sandbox ${extra.sandbox}`);
   console.log(line);
-  console.log(`raw     ${sparkline(eq.map((p) => p.rawUsd), lo, hi)}  ${fmtPct(r.rawReturnPct)}  ($${eq[eq.length - 1]?.rawUsd.toLocaleString("en-US")})`);
-  console.log(`proven  ${sparkline(eq.map((p) => p.provenUsd), lo, hi)}  ${fmtPct(r.provenReturnPct)}  ($${eq[eq.length - 1]?.provenUsd.toLocaleString("en-US")})`);
-  if (r.marketReturnPct != null) console.log(`market  ${sparkline(eq.map((p) => p.marketUsd ?? 0), lo, hi)}  ${fmtPct(r.marketReturnPct)}  (equal-weight buy and hold, reference)`);
+  const trends = getBenchmarkSync(r.benchmarkId)?.kind === "trends";
+  if (trends) {
+    console.log(`raw     ${sparkline(eq.map((p) => p.rawUsd), lo, hi)}  ${eq[eq.length - 1]?.rawUsd} correct calls (${r.rawReturnPct}% of calls)`);
+    console.log(`proven  ${sparkline(eq.map((p) => p.provenUsd), lo, hi)}  ${eq[eq.length - 1]?.provenUsd} correct proven calls (${r.provenReturnPct}% of calls)`);
+  } else {
+    console.log(`raw     ${sparkline(eq.map((p) => p.rawUsd), lo, hi)}  ${fmtPct(r.rawReturnPct)}  ($${eq[eq.length - 1]?.rawUsd.toLocaleString("en-US")})`);
+    console.log(`proven  ${sparkline(eq.map((p) => p.provenUsd), lo, hi)}  ${fmtPct(r.provenReturnPct)}  ($${eq[eq.length - 1]?.provenUsd.toLocaleString("en-US")})`);
+  }
+  if (!trends && r.marketReturnPct != null) console.log(`market  ${sparkline(eq.map((p) => p.marketUsd ?? 0), lo, hi)}  ${fmtPct(r.marketReturnPct)}  (equal-weight buy and hold, reference)`);
   console.log(`gap raw − proven: ${(r.rawReturnPct - r.provenReturnPct).toFixed(2)} pts`);
   console.log(line);
   console.log(`SCORE ${r.score}/100${r.attemptPenalty ? `  (attempt penalty −${r.attemptPenalty})` : ""}`);

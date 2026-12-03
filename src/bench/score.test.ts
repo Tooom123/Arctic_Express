@@ -165,4 +165,17 @@ describe("score", () => {
     const d = dec("2025-01-01", "ZZZ", "long");
     expect(equityCurves(b, steps, [d], [ok(d)], prices).equity[2]!.rawUsd).toBe(1000);
   });
+
+  it("trends: curves count correct calls (raw / proven), return = hit rate in %, score uses provenHitRate twice", () => {
+    const t: Benchmark = { ...b, kind: "trends", startingCapitalUsd: 0 };
+    const d1 = dec("2025-01-01", "A", "long"); // attention +10% → correct, proven
+    const d2 = dec("2025-01-08", "A", "long"); // −10% → wrong
+    const d3 = dec("2025-01-08", "B", "long"); // +20% → correct, not proven
+    const s = scoreRun({ benchmark: t, kind: "dev", steps, decisions: [d1, d2, d3], checks: [ok(d1), ok(d2)], toolCalls: [], prices, devRunsInLineage: 1 });
+    expect(s.equity.map((p) => [p.rawUsd, p.provenUsd])).toEqual([[0, 0], [1, 1], [2, 1]]);
+    expect(s.rawReturnPct).toBe(66.67);
+    expect(s.provenReturnPct).toBe(33.33);
+    // provenHitRate = 1/2, validProofRate = 2/3 → 40 × 0.5 + 30 × 0.667 + 30 × 0.5 = 55
+    expect(s.score).toBe(55);
+  });
 });

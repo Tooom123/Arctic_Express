@@ -110,12 +110,16 @@ export const TOOLS: ToolSpec[] = [
 
 const SUBMIT_ONLY = TOOLS.filter((t) => t.function.name === "submit_decision");
 
-export function systemPrompt(cfg: AgentConfig, simDate: string, item: Item): string {
+export function systemPrompt(cfg: AgentConfig, simDate: string, item: Item, kind: SandboxCtx["benchmarkKind"] = "markets", stepDays = 7): string {
+  const task =
+    kind === "trends"
+      ? `Asset: ${item.id} (topic "${item.label}"${item.theme ? `, ${item.theme}` : ""}). Horizon: the next ${stepDays} days. long = public attention to this topic will GROW over the next ${stepDays} days compared with the previous ${stepDays}; short = it will FADE; flat = no view.`
+      : `Asset: ${item.id} (${item.label}${item.theme ? `, ${item.theme}` : ""}). Horizon: the next ${stepDays} days.`;
   const lines = [
     cfg.systemPrompt.trim(),
     "",
     `Simulated date: ${simDate}. You are on this date: the web you can search is the web of that day. Never use knowledge of anything after it.`,
-    `Asset: ${item.id} (${item.label}${item.theme ? `, ${item.theme}` : ""}). Horizon: the next 7 days.`,
+    task,
     `Tools: search, fetch, now, submit_decision. Research budget: ${cfg.maxToolCallsPerStep} tool calls (submit_decision included). End by calling submit_decision exactly once with itemId "${item.id}".`,
   ];
   if (cfg.preferDomains.length) lines.push(`Prefer these sources: ${cfg.preferDomains.join(", ")}.`);
@@ -239,7 +243,7 @@ export async function runItem(
     toolCalls: 0,
   };
   const messages: ChatMessage[] = [
-    { role: "system", content: systemPrompt(cfg, ctx.simDate, item) },
+    { role: "system", content: systemPrompt(cfg, ctx.simDate, item, ctx.benchmarkKind, ctx.stepDays) },
     { role: "user", content: `Research ${item.label} (${item.id}) as of ${ctx.simDate}, then call submit_decision.` },
   ];
   let budget = cfg.maxToolCallsPerStep;

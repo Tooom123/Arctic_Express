@@ -388,7 +388,7 @@ async function runHostedStep(s: RunState, b: Benchmark, cfg: AgentConfig, sandbo
   const decided = new Set(s.decisions.filter((d) => d.simDate === simDate).map((d) => d.itemId));
   const items = b.universe.filter((i) => !decided.has(i.id));
   const seen = new Map(Object.entries(s.seen));
-  const ctx: SandboxCtx = { runId: s.run.id, simDate, universe: b.universe.map((i) => i.id), signal: ac.signal };
+  const ctx: SandboxCtx = { runId: s.run.id, simDate, universe: b.universe.map((i) => i.id), signal: ac.signal, benchmarkKind: b.kind, stepDays: b.stepDays };
   try {
     const runner = opts.itemRunner ?? (cfg.agentId === "baseline" ? runBaselineItem : runItem);
     const results = await mapLimit(items, opts.itemConcurrency ?? config.ITEM_CONCURRENCY, (item) =>

@@ -57,7 +57,7 @@ export async function runBaselineItem(_cfg: AgentConfig, item: Item, ctx: Sandbo
   };
   let meta: { id?: string; alreadyEmitted: boolean } = { alreadyEmitted: false };
   try {
-    const query = `${item.label} stock news ${monthYear(ctx.simDate)}`;
+    const query = ctx.benchmarkKind === "trends" ? `${item.label} ${monthYear(ctx.simDate)}` : `${item.label} stock news ${monthYear(ctx.simDate)}`;
     const s = await sandbox.search(ctx, query, 8);
     r.keenableUsd += s.cost.keenableUsd;
     for (const p of s.pages) if (!hooks.seen.has(p.url)) hooks.seen.set(p.url, p);
