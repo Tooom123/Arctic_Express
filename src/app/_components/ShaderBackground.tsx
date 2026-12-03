@@ -132,7 +132,7 @@ export function ShaderBackground({ variant = "page", seed = 0 }: { variant?: "pa
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(u.r, canvas.width, canvas.height);
-      gl.uniform1f(u.t, tile ? 12 + (seconds - 12) * 0.25 : seconds); // tiles drift 4× slower: text sits on them
+      gl.uniform1f(u.t, 12 + (seconds - 12) * (tile ? 0.25 : 0.5)); // tiles drift 4× slower: text sits on them
       gl.uniform3f(u.ink, dark ? 1 : 0.06, dark ? 1 : 0.06, dark ? 1 : 0.06);
       gl.uniform1f(u.lineA, tile ? (dark ? 0.08 : 0.075) : dark ? 0.07 : 0.085);
       gl.uniform1f(u.limeA, tile ? (dark ? 0.18 : 0.34) : dark ? 0.12 : 0.24);

@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { normUrl } from "@/bench/sources";
 import { RewindTicker } from "./_components/RewindTicker";
 import { SignalStrip } from "./_components/SignalStrip";
+import { GroundTruthField, type FieldRow } from "./_components/GroundTruthField";
 import type { TimelineAgent, TimelinePlace, TimelineTrend } from "./_components/TrendTimeline";
 import { modelDisplay } from "./_lib/format";
 import { homeStats, type Figure } from "./_lib/homeStats";
@@ -103,8 +104,31 @@ function heroTrend(): { trend: TimelineTrend; places: TimelinePlace[]; agent?: T
   }
 }
 
+/** Every trend that went mainstream as a row of early pages (days before mainstream), lime where a recorded run found it. */
+function groundTruthField(): { rows: FieldRow[]; pages: number } | null {
+  try {
+    const { trends, places } = loadTrendSources();
+    const found = new Set<string>();
+    for (const run of recordedRuns()) {
+      for (const q of run.questions) {
+        const touched = new Set([...(q.cited ?? []), ...(q.opened ?? []), ...(q.toolCalls ?? []).filter((t) => t.tool === "fetch").map((t) => t.args?.url ?? "")].map(normUrl));
+        for (const p of places) if (p.trendId === q.trendId && p.capturedAt.slice(0, 10) < q.d && touched.has(normUrl(p.url))) found.add(p.url);
+      }
+    }
+    const rows: FieldRow[] = trends
+      .filter((t) => t.mainstreamDate)
+      .map((t) => ({ id: t.id, label: t.label, dots: places.filter((p) => p.trendId === t.id).map((p) => ({ lead: p.leadDays, found: found.has(p.url) })) }))
+      .filter((r) => r.dots.length);
+    return { rows, pages: rows.reduce((a, r) => a + r.dots.length, 0) };
+  } catch (e) {
+    console.error("[home] groundTruthField failed", e);
+    return null;
+  }
+}
+
 export default function Home() {
   const hero = heroTrend();
+  const field = groundTruthField();
   const { headline, soFar } = homeStats();
   const strip = hero
     ? hero.places.map((p) => ({ url: p.url, capturedAt: p.capturedAt, title: p.title, domain: p.domain, found: !!hero.agent?.found.includes(p.url) }))
@@ -130,14 +154,14 @@ export default function Home() {
                 <Button variant="primary" size="lg" label="Watch a run" href="/sources/demo" />
               </span>
             </VStack>
-            {hero && (
+            {field ? (
               <div className="glass" style={{ padding: "32px 36px 28px" }}>
                 <VStack gap={6}>
                   <Heading level={2} textWrap="balance">
-                    The first signal appeared {lead} days before {hero.trend.label} went mainstream.
-                    {hero.agent ? ` Our agent found ${hits} of these ${strip.length} early pages.` : ""}
+                    {field.pages >= 1000 ? `${(Math.floor(field.pages / 100) * 100).toLocaleString("en-US")}+` : field.pages} dated early pages across {field.rows.length} trends,
+                    months before they went mainstream.
                   </Heading>
-                  <SignalStrip label={hero.trend.label} mainstreamDate={hero.trend.mainstreamDate} places={strip} />
+                  <GroundTruthField rows={field.rows} />
                   <HStack gap={6}>
                     <HStack gap={2} vAlign="center">
                       <span className="key-dot key-grey" aria-hidden />
@@ -145,18 +169,20 @@ export default function Home() {
                         an early page that existed
                       </Text>
                     </HStack>
-                    {hero.agent && (
-                      <HStack gap={2} vAlign="center">
-                        <span className="key-dot key-lime" aria-hidden />
-                        <Text type="supporting" color="secondary">
-                          found by the agent
-                        </Text>
-                      </HStack>
-                    )}
+                    <HStack gap={2} vAlign="center">
+                      <span className="key-dot key-lime" aria-hidden />
+                      <Text type="supporting" color="secondary">
+                        found by one of our recorded agent runs
+                      </Text>
+                    </HStack>
                   </HStack>
                 </VStack>
               </div>
-            )}
+            ) : hero ? (
+              <div className="glass" style={{ padding: "32px 36px 28px" }}>
+                <SignalStrip label={hero.trend.label} mainstreamDate={hero.trend.mainstreamDate} places={strip} />
+              </div>
+            ) : null}
           </VStack>
         </section>
 

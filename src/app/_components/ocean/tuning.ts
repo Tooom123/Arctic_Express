@@ -6,7 +6,7 @@ export const OCEAN_TUNING = {
   simulation: {
     oceanSize: 200,
     worldSize: 400,
-    timeScale: 0.6,
+    timeScale: 0.3, // Creemable: halved (was 0.6) so the home background drifts slowly behind text
     spectrumTimeScale: 0.5,
     windSpeed: 12.9,
     windAngle: 4.83,
