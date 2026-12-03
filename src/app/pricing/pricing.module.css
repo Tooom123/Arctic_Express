@@ -26,7 +26,16 @@
   border-radius: 28px;
 }
 
+.plain {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  isolation: isolate;
+}
+
 .plain > .plan {
+  position: relative;
+  z-index: 1;
   padding: 38px;
   border-radius: 28px;
 }

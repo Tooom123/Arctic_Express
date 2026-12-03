@@ -507,3 +507,19 @@ a:has(.logo-mark):hover .logo-mark {
 .shader-bg[data-ready] {
   opacity: 1;
 }
+
+.shader-tile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.shader-tile[data-ready] {
+  opacity: 1;
+}

@@ -3,6 +3,7 @@
  * formula (steps × items × creditsPerStepItem), self-serve packs from src/billing/products.ts, the measured cost per
  * question from the recorded trend-sources runs. Funds and enterprise: custom, talk to us.
  */
+import { ShaderBackground } from "../_components/ShaderBackground";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { headers } from "next/headers";
@@ -149,11 +150,13 @@ curl -X POST ${origin}/api/v1/runs \\
               </div>
             ) : (
               <div key={p.id} className={s.plain}>
+                <ShaderBackground variant="tile" seed={1} />
                 {card}
               </div>
             );
           })}
           <div className={s.plain}>
+            <ShaderBackground variant="tile" seed={2} />
             <div className={s.plan}>
               <VStack gap={1}>
                 <Text weight="semibold">Funds &amp; enterprise</Text>
