@@ -64,7 +64,7 @@ function trendSourcesCard(): CardData | null {
         "How many of the known early places your agent finds (seen, opened, cited), weighted by how early they are, and how many days before the mainstream its first good source is.",
       audience: "Funds, VCs, brands, research-agent builders",
       facts: `${n(trends.length)} past trends (${n(exploded)} took off, ${n(trends.length - exploded)} faded) · ${n(places.length)} dated early places`,
-      price: "Pricing soon",
+      price: "Not in the price list yet: see Pricing",
       href: "/sources/demo",
       cta: "Watch a run",
     };

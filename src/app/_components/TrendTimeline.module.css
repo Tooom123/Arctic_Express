@@ -140,8 +140,63 @@
   }
 }
 
+/* the recorded agent's run: the day it was asked, its hits in lime, misses in grey; mainstream line then hits come in after the marks */
+.dLine {
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.mIn,
+.later {
+  animation: fadeIn 400ms ease 1.2s both;
+}
+
+.foundHalo {
+  fill: var(--lime-3);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+  animation: fadeIn 500ms ease 1.9s both;
+}
+
+.missed {
+  opacity: 0.28;
+  transition: opacity 400ms ease;
+}
+
+.agentLine {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-text-primary);
+  animation: fadeIn 500ms ease 2.2s both;
+}
+
+.agentKey {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lime-3);
+  box-shadow: inset 0 0 0 1.5px var(--color-text-primary);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .dot {
+  .dot,
+  .mIn,
+  .later,
+  .foundHalo,
+  .agentLine {
     animation: none;
   }
 }

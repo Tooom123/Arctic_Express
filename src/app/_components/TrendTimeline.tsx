@@ -16,6 +16,13 @@ export interface TimelinePlace {
   title?: string;
 }
 
+/** A recorded agent run on the same trend: which early places it found, and the day it was asked. */
+export interface TimelineAgent {
+  label: string; // e.g. "A recorded agent (v3, DeepSeek 4.1 Flash)"
+  askedOn: string; // D, YYYY-MM-DD
+  found: string[]; // urls of the places it cited or opened
+}
+
 export interface TimelineTrend {
   label: string;
   mainstreamDate: string;
@@ -65,7 +72,7 @@ function Mark({ type, x, y, first }: { type: string; x: number; y: number; first
   }
 }
 
-export function TrendTimeline({ trend, places }: { trend: TimelineTrend; places: TimelinePlace[] }) {
+export function TrendTimeline({ trend, places, agent }: { trend: TimelineTrend; places: TimelinePlace[]; agent?: TimelineAgent }) {
   const sorted = useMemo(() => [...places].sort((a, b) => a.capturedAt.localeCompare(b.capturedAt)), [places]);
   const [active, setActive] = useState<number | null>(null);
 
@@ -83,6 +90,10 @@ export function TrendTimeline({ trend, places }: { trend: TimelineTrend; places:
   const axisY = TOP + types.length * ROW + 8;
   const xm = x(m);
   const leadDays = Math.round(span / DAY);
+  const found = new Set(agent?.found ?? []);
+  const xd = agent ? x(Date.parse(`${agent.askedOn}T00:00:00Z`)) : 0;
+  const hits = sorted.filter((p) => found.has(p.url));
+  const firstHit = hits[0];
 
   // Month ticks: every 2 or 3 months depending on span.
   const ticks: number[] = [];
@@ -135,8 +146,16 @@ export function TrendTimeline({ trend, places }: { trend: TimelineTrend; places:
         ))}
         <line x1={LEFT - 8} x2={W - 8} y1={axisY - 4} y2={axisY - 4} className={s.axis} />
 
+        {agent && (
+          <g className={s.later}>
+            <line x1={xd} x2={xd} y1={TOP - 14} y2={axisY - 4} className={s.dLine} />
+            <text x={xd - 8} y={axisY + 20} textAnchor="end" className={s.axisText}>
+              asked
+            </text>
+          </g>
+        )}
         {/* mainstream marker */}
-        <line x1={xm} x2={xm} y1={TOP - 14} y2={axisY - 4} className={s.mLine} />
+        <line x1={xm} x2={xm} y1={TOP - 14} y2={axisY - 4} className={`${s.mLine} ${s.mIn}`} />
         <text x={xm + 12} y={TOP + 2} className={s.mTitle}>
           Mainstream
         </text>
@@ -181,12 +200,22 @@ export function TrendTimeline({ trend, places }: { trend: TimelineTrend; places:
             >
               <title>{`${p.title ?? p.domain}\n${p.domain} · ${fmt(Date.parse(p.capturedAt))}`}</title>
               <circle cx={px} cy={y} r={14} className={s.hit} />
-              <Mark type={p.type} x={px} y={y} first={i === 0} />
+              {agent && found.has(p.url) && <circle cx={px} cy={y} r={11} className={s.foundHalo} />}
+              <g className={agent && !found.has(p.url) ? s.missed : undefined}>
+                <Mark type={p.type} x={px} y={y} first={!agent && i === 0} />
+              </g>
             </g>
           );
         })}
-        <circle cx={x(t0)} cy={firstY} r={13} className={s.firstRing} />
+        {!agent && <circle cx={x(t0)} cy={firstY} r={13} className={s.firstRing} />}
       </svg>
+      {agent && (
+        <p className={s.agentLine}>
+          <span className={s.agentKey} aria-hidden />
+          {agent.label} found <strong>{hits.length} of {sorted.length}</strong> early places
+          {firstHit ? `, the first one ${Math.round((m - Date.parse(firstHit.capturedAt)) / DAY)} days ahead` : ""}. Grey = missed.
+        </p>
+      )}
       <figcaption className={s.caption}>
         <span className={s.capMeta}>
           {active === null ? "First signal" : `${sp.leadDays} days before`} · {sp.domain} · {fmt(Date.parse(sp.capturedAt))}
