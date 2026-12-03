@@ -36,7 +36,9 @@ export default function ImprovementPage() {
   const { versions, headline, single, beforeAfter, scale } = data;
 
   // The headline: the scale evaluation (unseen trends) when it exists, else the design-set result.
-  const hero: { delta: number; best: number; base: number; line: string; significant: boolean; p: number } | null = scale
+  // Rule (lead): a partial, non-significant scale result never takes the headline; it shows as a secondary line.
+  const scaleLeads = !!scale && scale.delta > 0 && scale.significant;
+  const hero: { delta: number; best: number; base: number; line: string; significant: boolean; p: number } | null = scale && (scaleLeads || !headline)
     ? { delta: scale.delta, best: scale.version, base: 1, line: `v1 → v${scale.version}, on ${scale.trends.toLocaleString("en-US")} trends it had never seen`, significant: scale.delta > 0 && scale.significant, p: scale.p }
     : headline
       ? {
@@ -52,7 +54,18 @@ export default function ImprovementPage() {
         }
       : null;
 
-  const bars: Bar[] = scale && scale.bars.length >= 2 ? scale.bars : versions.filter((v) => v.dev.n >= 2).map((v) => ({ v: v.v, mean: v.dev.mean, ci: v.dev.ci }));
+  // Second huge figure: lead days. Unseen trends if HARNESS recorded a significant paired lead test, else the design set.
+  const designBest = versions.find((v) => v.v === hero?.best);
+  const designBase = versions.find((v) => v.v === (hero?.base ?? 1));
+  const lead =
+    scale?.leadTest?.significant && scale.best?.lead != null && scale.base?.lead != null
+      ? { best: scale.best.lead, base: scale.base.lead, where: `on ${scale.trends.toLocaleString("en-US")} unseen trends` }
+      : designBest?.dev.lead != null && designBase?.dev.lead != null && !scaleLeads
+        ? { best: designBest.dev.lead, base: designBase.dev.lead, where: "on the same trends" }
+        : null;
+  const about = (x: number) => `~${Math.round(x / 10) * 10}`;
+
+  const bars: Bar[] = scaleLeads && scale && scale.bars.length >= 2 ? scale.bars : versions.filter((v) => v.dev.n >= 2).map((v) => ({ v: v.v, mean: v.dev.mean, ci: v.dev.ci }));
 
   return (
     <main className="shell">
@@ -64,6 +77,11 @@ export default function ImprovementPage() {
             <span className={css.sub}>
               {hero.line}
               <span className={hero.significant ? css.pillYes : css.pillNo}>{hero.significant ? "significant" : "not significant"}</span>
+              {scale && !scaleLeads ? (
+                <span className={css.partial}>
+                  On {scale.trends.toLocaleString("en-US")} unseen trends so far: {signed(scale.delta)}, not yet significant.
+                </span>
+              ) : null}
             </span>
           ) : (
             "Source score of each version of our trend-sources agent."
@@ -71,9 +89,23 @@ export default function ImprovementPage() {
         }
       />
 
+      {lead && hero ? (
+        <div className={css.second}>
+          <span className={css.secondBig}>
+            {about(lead.best)} <span className={css.secondVs}>vs {about(lead.base)}</span>
+          </span>
+          <span className={css.secondLabel}>
+            days ahead of the mainstream, v{hero.best} vs v{hero.base}, {lead.where} (median per run)
+          </span>
+        </div>
+      ) : null}
+
       <section className={`aura ${css.stage}`}>
         <div className={`glass ${css.panel}`}>
           <Chart bars={bars} highlight={hero?.best ?? null} base={hero?.base ?? 1} />
+          <p className={css.caption}>
+            Source score of each agent version, 0–100 (mean of its {scaleLeads ? "run on the unseen trends" : "live runs"}); the dashed line is v1, the whiskers a 95% confidence interval.
+          </p>
         </div>
       </section>
 

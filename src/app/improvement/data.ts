@@ -33,7 +33,7 @@ export interface Run {
 export interface Version {
   v: number;
   plain: string;
-  dev: { n: number; mean: number; ci: number | null; runs: Run[]; invented: number | null };
+  dev: { n: number; mean: number; ci: number | null; runs: Run[]; invented: number | null; lead: number | null };
   ho: { n: number; mean: number; ci: number | null; runs: Run[]; trends: number | null; perTrend: Map<string, number> } | null;
 }
 export interface Headline {
@@ -62,6 +62,8 @@ export interface ScaleHeadline {
   base: { mean: number; ci: number | null; lead: number | null; invented: number | null } | null;
   /** Every version of the scale evaluation (one run each, smoke runs of a single trend left out), for the chart. */
   bars: { v: number; mean: number; ci: number | null }[];
+  /** A paired test on lead days in the scale block, when HARNESS records one (any `lead*` object with significantAt05). */
+  leadTest: { significant: boolean; p: number | null } | null;
 }
 
 export interface Place {
@@ -144,6 +146,21 @@ const questionCount = (runId: string): number => {
   }
 };
 
+/** Mean over runs of each run's median lead days (summary.leadDaysMedian in its run file); null when none has one. */
+function leadOf(runs: Run[]): number | null {
+  const xs = runs
+    .map((r) => {
+      try {
+        const f = join(RUNS_DIR, `${r.runId}.json`);
+        return existsSync(f) ? num(obj(obj(JSON.parse(readFileSync(f, "utf8"))).summary).leadDaysMedian) : null;
+      } catch {
+        return null;
+      }
+    })
+    .filter((x): x is number => x != null);
+  return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+}
+
 function scaleOf(raw: Obj, prefer: number | null): ScaleHeadline | null {
   if (!raw.scale || typeof raw.scale !== "object") return null;
   const sc = obj(raw.scale);
@@ -172,6 +189,13 @@ function scaleOf(raw: Obj, prefer: number | null): ScaleHeadline | null {
       .filter((x) => num(x.version) != null && num(x.sourceScoreMean) != null && (num(x.trends) ?? 0) > 1)
       .map((x) => ({ v: num(x.version)!, mean: num(x.sourceScoreMean)!, ci: num(x.sourceScoreCi95) ?? null }))
       .sort((a, b) => a.v - b.v),
+    leadTest: (() => {
+      const k = Object.keys(pick).find((key) => /lead/i.test(key) && typeof pick[key] === "object" && pick[key] !== null);
+      if (!k) return null;
+      const t = obj(pick[k]);
+      if (typeof t.significantAt05 !== "boolean") return null;
+      return { significant: t.significantAt05, p: num(t.pSignFlip) ?? num(t.p) };
+    })(),
   };
 }
 
@@ -219,6 +243,7 @@ export function loadImprovement(): {
           ci: sameDev ? num(dev.sourceScoreCi95) : ci(devRuns.map((x) => x.score)),
           runs: devRuns,
           invented: num(dev.invented),
+          lead: leadOf(devRuns),
         },
         ho:
           ho && hoRuns.length

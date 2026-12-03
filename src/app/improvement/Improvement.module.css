@@ -45,6 +45,45 @@
   color: var(--color-text-secondary);
 }
 
+.sub {
+  justify-content: center;
+}
+
+.partial {
+  flex-basis: 100%;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Second figure: lead days ---------- */
+.second {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: -16px 0 40px;
+  text-align: center;
+}
+
+.secondBig {
+  font-family: var(--font-family-heading);
+  font-size: clamp(44px, 5.5vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.secondVs {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.secondLabel {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
 /* ---------- Chart ---------- */
 .stage {
   padding: 28px;
@@ -278,4 +317,11 @@
   min-width: 28px;
   font-weight: 600;
   color: var(--color-text-primary);
+}
+
+.caption {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-secondary);
 }
