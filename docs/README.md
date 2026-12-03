@@ -2,6 +2,7 @@
 
 | Fichier | Contenu |
 | --- | --- |
+| [IDEA.md](IDEA.md) | **L'idée à débattre** (ZERO × PROSPECTOR) + résultats des tests de clés du matin |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Archi ZERO × PROSPECTOR, contrats, flux CREEM, arbre GO / NO-GO, planning |
 | [QUESTIONS.md](QUESTIONS.md) | Questions tranchées et ouvertes (workshops CREEM 10:30, Keenable 11:30, équipe) |
 | [hackathon-official.md](hackathon-official.md) | Page officielle Hackiterate (planning, règles, jugement, crédits) |

@@ -46,6 +46,7 @@ const schema = z.object({
   PROSPECTOR_KILL_SWITCH: bool,
 
   BOAT_API_KEY: z.string().default(""),
+  VERDA_INFERENCE_API_KEY: z.string().default(""),
   VERDA_CLIENT_ID: z.string().default(""),
   VERDA_CLIENT_SECRET: z.string().default(""),
 });
