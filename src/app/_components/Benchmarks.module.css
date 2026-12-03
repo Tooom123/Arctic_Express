@@ -1,0 +1,96 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-background-body);
+}
+
+.flagship {
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: 56px;
+  row-gap: 20px;
+  border-color: var(--color-text-primary);
+}
+
+.flagship .head,
+.flagship .question {
+  grid-column: 1;
+}
+
+.flagship .dl {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.question {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.flagship .question {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dl dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.dl dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .flagship {
+    display: flex;
+    padding: 28px;
+  }
+}

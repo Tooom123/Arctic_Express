@@ -1,97 +1,165 @@
-"use client";
-/** The benchmarks an agent can be sent into (owner: SHOW): GET /api/v1/benchmarks, best recorded honest run of each. */
-import { useEffect, useState } from "react";
+/**
+ * The benchmarks explained in plain words (owner: SHOW), server component. Trend Sources first (counts from the
+ * ground truth on disk), then the live catalog benchmarks with their price per run (same formula as the server:
+ * estimateCredits = steps x items x creditsPerStepItem) and a link to their best recorded honest run.
+ */
 import type { Benchmark } from "@/contracts/types";
 import { Button } from "@astryxdesign/core/Button";
 import { Heading } from "@astryxdesign/core/Heading";
-import { Table, pixel, proportional } from "@astryxdesign/core/Table";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
-import { SAMPLE_BENCHMARKS as BUNDLED } from "../_fixtures/benchmarks";
-import { getBenchmarks } from "../_lib/api";
-import { dayDate, pct } from "../_lib/format";
-import { bestHonest, useDemoRuns } from "../_lib/useDemoRuns";
+import { listRecorded } from "@/api/recorded";
+import { estimateCredits } from "@/bench/catalog";
+import { loadTrendSources } from "@/bench/trend-sources-data";
+import { PRODUCTS } from "@/billing/products";
+import { SAMPLE_BENCHMARKS, AUDIENCE } from "../_fixtures/benchmarks";
+import { isRedTeam } from "../_lib/format";
+import s from "./Benchmarks.module.css";
 
-type Row = {
+interface CardData {
   id: string;
   name: string;
-  about: string;
-  items: string;
-  period: string;
-  best: string;
+  question: string;
+  measure: string;
+  audience: string;
+  facts: string;
+  price: string;
   href: string | null;
-} & Record<string, unknown>;
+  cta: string;
+}
 
-const firstSentence = (s: string) => s.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? s;
-const monthYear = (d: string) => dayDate(d).split(" ").slice(1).join(" ");
+const month = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const n = (v: number) => v.toLocaleString("en-US");
 
-function itemsLabel(b: Benchmark): string {
-  const ids = b.universe.map((i) => (b.kind === "trends" ? i.label : i.id));
-  return ids.length > 6 ? `${ids.slice(0, 5).join(", ")} +${ids.length - 5}` : ids.join(", ");
+/** Plain-words question and measure per catalog kind (from each benchmark's description). */
+function wording(b: Benchmark): { question: string; measure: string } {
+  if (b.kind === "trends")
+    return {
+      question: `Every ${b.stepDays} days: will public attention on this topic blow up or fade over the next ${b.stepDays} days?`,
+      measure: "Correct calls, counting only the ones backed by a page that existed that day.",
+    };
+  return {
+    question: `Every ${b.stepDays === 7 ? "week" : `${b.stepDays} days`}: buy, sell or stay out of each asset, with a dated source.`,
+    measure: "Return of the calls, counting only the ones backed by a page that existed that day.",
+  };
+}
+
+/** Cheapest euro price of a credit, from the one-off packs sold. */
+function eurPerCredit(): number | null {
+  const packs = PRODUCTS.filter((p) => p.product.billingType === "onetime");
+  if (!packs.length) return null;
+  return Math.max(...packs.map((p) => p.product.priceCents / 100 / p.credits));
+}
+
+function trendSourcesCard(): CardData | null {
+  try {
+    const { trends, places } = loadTrendSources();
+    if (!trends.length) return null;
+    const exploded = trends.filter((t) => t.outcome === "exploded").length;
+    return {
+      id: "trend-sources",
+      name: "Trend Sources",
+      question: "As of day D, where is this topic being discussed? Cite the best, earliest sources.",
+      measure:
+        "How many of the known early places your agent finds (seen, opened, cited), weighted by how early they are, and how many days before the mainstream its first good source is.",
+      audience: "Funds, VCs, brands, research-agent builders",
+      facts: `${n(trends.length)} past trends (${n(exploded)} took off, ${n(trends.length - exploded)} faded) · ${n(places.length)} dated early places`,
+      price: "Pricing soon",
+      href: "/sources/demo",
+      cta: "Watch a run",
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function Benchmarks() {
-  const [list, setList] = useState<Benchmark[]>(BUNDLED);
-  const demo = useDemoRuns();
-  useEffect(() => {
-    void getBenchmarks().then((r) => {
-      if (r.ok && Array.isArray(r.data) && r.data.length) setList(r.data);
-    });
-  }, []);
+  const runs = (() => {
+    try {
+      return listRecorded();
+    } catch {
+      return [];
+    }
+  })();
+  const perCredit = eurPerCredit();
+  const live = SAMPLE_BENCHMARKS.filter((b) => b.status === "live" && b.universe.length);
+  const next = SAMPLE_BENCHMARKS.filter((b) => b.status !== "live" || !b.universe.length);
 
-  const live = list.filter((b) => b.status === "live" && b.universe.length);
-  const next = list.filter((b) => b.status !== "live" || !b.universe.length);
-  const rows: Row[] = live.map((b) => {
-    const best = demo ? bestHonest(demo.runs, b.id) : undefined;
-    const step = b.stepDays === 7 ? "weekly" : `every ${b.stepDays} days`;
+  const cards: CardData[] = live.map((b) => {
+    const credits = estimateCredits(b, "dev");
+    const best = runs
+      .filter((r) => r.benchmarkId === b.id && r.kind === "dev" && !isRedTeam(r.agentId))
+      .sort((x, y) => (y.decisions ?? 0) - (x.decisions ?? 0) || (y.score ?? 0) - (x.score ?? 0))[0];
+    const items = b.universe.length;
     return {
       id: b.id,
       name: b.name,
-      about: firstSentence(b.description),
-      items: itemsLabel(b),
-      period: `${monthYear(b.dev.from)} → ${monthYear(b.dev.to)} · ${step}`,
-      best: best ? `${best.score}/100 · ${pct(best.provenReturnPct ?? 0)} proven` : demo ? "Red team only" : "…",
-      href: best ? `/runs/${best.runId}` : demo?.featured && !best ? `/runs/${demo.featured}` : null,
+      ...wording(b),
+      audience: AUDIENCE[b.kind],
+      facts: `${items} ${b.kind === "trends" ? "topics" : "assets"} · ${month(b.dev.from)} to ${month(b.dev.to)}`,
+      price: `${n(credits)} credits per run${perCredit ? ` (about €${(credits * perCredit).toFixed(credits * perCredit < 10 ? 2 : 0)})` : ""}`,
+      href: best ? `/runs/${best.runId}` : null,
+      cta: "See the best run",
     };
   });
 
+  const flagship = trendSourcesCard();
+
   return (
-    <VStack gap={3}>
-      <Heading level={2}>Benchmarks</Heading>
-      <Table<Row>
-        data={rows}
-        idKey="id"
-        columns={[
-          {
-            key: "name",
-            header: "Benchmark",
-            width: proportional(1.6),
-            renderCell: (r) => (
-              <VStack gap={0.5}>
-                <Text weight="semibold">{r.name}</Text>
-                <Text type="supporting" color="secondary">
-                  {r.about}
-                </Text>
-              </VStack>
-            ),
-          },
-          { key: "items", header: "Assets", width: proportional(1), renderCell: (r) => <Text color="secondary">{r.items}</Text> },
-          { key: "period", header: "Period", width: pixel(210), renderCell: (r) => <Text color="secondary" hasTabularNumbers>{r.period}</Text> },
-          { key: "best", header: "Best honest run", width: pixel(190), align: "end", renderCell: (r) => <Text hasTabularNumbers>{r.best}</Text> },
-          {
-            key: "href",
-            header: "",
-            width: pixel(100),
-            align: "end",
-            renderCell: (r) => (r.href ? <Button variant="ghost" size="sm" label="Replay" href={r.href} /> : null),
-          },
-        ]}
-      />
+    <VStack gap={6}>
+      <VStack gap={2}>
+        <Heading level={2}>Benchmarks</Heading>
+        <Text color="secondary">Each one asks your agent a question about the past, on the web as it was that day.</Text>
+      </VStack>
+
+      {flagship && <Card c={flagship} flagship />}
+
+      <div className={s.grid}>
+        {cards.map((c) => (
+          <Card key={c.id} c={c} />
+        ))}
+      </div>
+
       {next.length > 0 && (
         <Text type="supporting" color="secondary">
           Coming next: {next.map((b) => b.name).join(", ")}
         </Text>
       )}
     </VStack>
+  );
+}
+
+function Card({ c, flagship = false }: { c: CardData; flagship?: boolean }) {
+  return (
+    <article className={flagship ? `${s.card} ${s.flagship}` : s.card}>
+      <div className={s.head}>
+        <Heading level={3} type={flagship ? "display-3" : undefined}>
+          {c.name}
+        </Heading>
+        <Text type="supporting" color="secondary" hasTabularNumbers>
+          {c.facts}
+        </Text>
+      </div>
+      <p className={s.question}>&ldquo;{c.question}&rdquo;</p>
+      <dl className={s.dl}>
+        <div>
+          <dt>What we measure</dt>
+          <dd>{c.measure}</dd>
+        </div>
+        <div>
+          <dt>For</dt>
+          <dd>{c.audience}</dd>
+        </div>
+        <div>
+          <dt>Price</dt>
+          <dd className={s.num}>{c.price}</dd>
+        </div>
+      </dl>
+      {c.href && (
+        <div>
+          <Button variant={flagship ? "primary" : "secondary"} size="sm" label={c.cta} href={c.href} />
+        </div>
+      )}
+    </article>
   );
 }

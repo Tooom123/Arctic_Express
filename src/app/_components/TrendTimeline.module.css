@@ -1,0 +1,175 @@
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.rowLine {
+  stroke: var(--color-text-primary);
+  stroke-opacity: 0.12;
+  stroke-width: 1;
+}
+
+.rowLabel {
+  font-size: 13px;
+  fill: var(--color-text-secondary);
+}
+
+.axis {
+  stroke: var(--color-text-primary);
+  stroke-opacity: 0.35;
+}
+
+.tick {
+  stroke: var(--color-text-primary);
+  stroke-opacity: 0.35;
+}
+
+.axisText {
+  font-size: 12px;
+  fill: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lead line {
+  stroke: var(--color-text-primary);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+}
+
+.leadPill {
+  fill: var(--color-text-primary);
+}
+
+.leadText {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--color-background-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.mLine {
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+}
+
+.mTitle {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--color-text-primary);
+}
+
+.mText {
+  font-size: 13px;
+  fill: var(--color-text-secondary);
+}
+
+.mNum {
+  font-size: 24px;
+  font-weight: 600;
+  fill: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.mark {
+  fill: var(--color-text-primary);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+  transition: transform 120ms ease;
+}
+
+.first {
+  fill: var(--lime-3);
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+}
+
+.firstRing {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  pointer-events: none;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.dot {
+  cursor: pointer;
+  outline: none;
+  animation: dotIn 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.dot.on .mark,
+.dot:focus-visible .mark {
+  fill: var(--lime-3);
+  stroke-width: 2.5;
+}
+
+.dot:focus-visible .hit {
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+}
+
+@keyframes dotIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  padding-left: 0;
+}
+
+.capMeta {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.capTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capTitle:hover {
+  text-decoration: underline;
+}
