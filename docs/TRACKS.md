@@ -136,3 +136,36 @@ Ambition after that: make the demo screens beautiful and smooth; they are 20 poi
 | 14:30 | Autopilot with branches; boat run; arena |
 | 15:00 | **Freeze**. Record demo runs (`DEMO_MODE=record`), video, README, Verda Discord post |
 | 18:00 | Submission |
+
+---
+
+## HARNESS status
+
+_Updated 2026-12-03 13:30 EET by HARNESS. Every number below comes from a recorded run in `data/demo/runs/`._
+
+**Blocker**: `VERDA_INFERENCE_API_KEY` is empty in Emile's `.env`, so no Verda (LLM) run has been recorded yet. As soon as it is set: `npm run llm:check`, then `npm run demo:record` (mini v1 → replaces the sample fixtures, markets v1/v2 dev + holdout, Verda arena → `data/demo/RESULTS.md`).
+
+**Works (tested, pushed)**
+- Benchmarks `mini` (5 assets) and `markets` (10 assets): weekly closes from Yahoo Finance, crypto cross-checked against Coinbase (max gap 0.10%), `npm run fetch-prices`. Catalog entries: markets-pro, prediction-markets, startups, trends. zod-validated catalog; `listPublicBenchmarks()` hides the holdout.
+- Score engine (`src/bench/score.ts`): raw/proven curves, counters, §7.2 score, attempt penalty, bySource, calibration. Exhaustive tests.
+- LLM client (`src/lib/llm`): Verda, tool calling, JSON mode, retries/backoff, timeouts, limiter, exact cost per call.
+- Demo agent v1 (naive) / v2 (proof-first) + a **keyword baseline agent without LLM** (`agentId: baseline`).
+- Orchestrator: full lifecycle, hosted + external pull mode (tested through the real API: next-step → search → submit → end-step), 120 s step timeout, holdout rules, idempotency, all steps and items in parallel, events on `src/bench/events.ts` (bridged by MONEY), persistence + `resumeRuns()`, recording to `data/demo/runs/`.
+- Real API integration: `POST /api/v1/runs` (mini, hosted demo) → orchestrator → SSE `billing/status/decision/equity/step_error/report/end`, credits reserved 20 then settled.
+- Robustness tests: Verda timeout, Keenable 429, malformed tool calls, whole-step timeout (`src/bench/orchestrator.test.ts`).
+- Arena: `POST/GET /api/v1/arena`, `npm run arena`; `docs/VERDA.md` (no numbers until real runs).
+
+**Real numbers (baseline agent, no LLM, Keenable Time Machine)**
+| Run | Wall | Tool calls | Keenable cost | Return (raw = proven) | Score |
+| --- | --- | --- | --- | --- | --- |
+| mini dev `run_20261203_07d7f05e` | 5.7 s | 60 | $0.16 | +3.87% | 80 |
+| markets dev `run_20261203_825904e5` | 40.2 s | 390 | $1.10 | +7.09% | 75 |
+| markets holdout `run_20261203_15dc4123` | 21.6 s | 240 | $0.68 | −8.17% | 48 |
+
+Finding: an end-of-day `as_of` let the baseline read Oracle's after-hours earnings story on the decision day (+8.66% instead of +3.87% on mini dev). The boundary is D 00:00 UTC everywhere.
+
+**For the other tracks**
+- SHOW: recorded runs `data/demo/runs/<runId>.json` = `{ run, config, stats, stepErrors, report, events }` (same `events` shape as `run-events.sample.json`). The sample fixtures stay until the Verda mini v1 run replaces them.
+- MONEY: to let the API run the no-LLM baseline (useful for a demo without Verda), `getConfig("baseline")` could return `src/agents/demo/configs/baseline.json`; the orchestrator already routes `agentId: baseline` to the keyword runner. Call `resumeRuns()` from the orchestrator at server start to resume runs after a crash.
+
+**Left**: Verda runs (key), v2 vs v1 on the holdout, arena table, boat numbers (boat agent in progress: executor + worker + boat-bench pushed).
