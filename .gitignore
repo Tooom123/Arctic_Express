@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# deps / build
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# local data (cache Keenable, SQLite, traces enregistrées hors démo)
+data/*
+!data/.gitkeep
+!data/demo/
+
+# misc
+.DS_Store
+*.log
+.vercel
