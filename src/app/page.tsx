@@ -7,7 +7,7 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { loadTrendSources } from "@/bench/trend-sources-data";
 import { Benchmarks } from "./_components/Benchmarks";
 import { PixelIcon, SectionHead, type IconName } from "./_components/home/Blocks";
-import { ShaderBackground } from "./_components/ShaderBackground";
+import { OceanBackground } from "./_components/OceanBackground";
 import h from "./home.module.css";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -111,7 +111,7 @@ export default function Home() {
   const hits = strip.filter((p) => p.found).length;
   return (
     <main className="shell">
-      <ShaderBackground />
+      <OceanBackground />
       <VStack gap={10} style={{ rowGap: 112 }}>
         <section className="aura" style={{ padding: "88px 56px 56px" }}>
           <VStack gap={10} style={{ rowGap: 64 }}>

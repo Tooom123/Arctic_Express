@@ -533,3 +533,32 @@ a:has(.logo-mark):hover .logo-mark {
 .shader-tile[data-ready] {
   opacity: 1;
 }
+
+/* ---------- Home: vgpu particle ocean (OceanBackground) ---------- */
+.ocean-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ocean-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+
+.ocean-bg canvas[data-ready] {
+  opacity: 0.9;
+}
+
+/* white particles on transparent: inverted to ink on the light theme, softer so text stays readable */
+[data-theme="light"] .ocean-bg canvas {
+  filter: invert(1);
+}
+
+[data-theme="light"] .ocean-bg canvas[data-ready] {
+  opacity: 0.6;
+}
