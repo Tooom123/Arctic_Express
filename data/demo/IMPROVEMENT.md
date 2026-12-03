@@ -2,7 +2,7 @@
 
 Targeted questions: "As of D, where is <trend> being discussed? Cite the best, earliest sources", D = mainstream date − 14 days, web as of D only (Keenable Time Machine). Source score = 100 × (0.4 × earliness-weighted recall [0.2 seen + 0.3 opened + 0.5 cited] + 0.3 × precision + 0.3 × lead-time score). Each version: 1 run (lineage sources) + reruns (lineage sources-noise) on the design trends, live, temperature 0, deepseek-4-1-flash-1017; then the same configs on held-out trends never used to design the fixes (1 run + reruns each). The best version is picked on dev, then tested on held-out. A question that fails on the platform side (network, timeout, 429/5xx) is replayed up to 2 times: from v4 dev on and in every held-out run (v1–v3 dev runs predate it; their failed questions score near 0).
 
-Dataset: 244 trends of 2024 (157 exploded, 87 faded), 5233 right places (`data/benchmarks/trend-sources/`).
+Dataset: 317 trends of 2024 (200 exploded, 117 faded), 6662 right places (`data/benchmarks/trend-sources/`).
 
 | Version | Change | Why (diagnosis) | Dev source score mean ± 95% CI (n runs) | Held-out source score mean ± 95% CI (n runs) | Held-out recall seen / opened / cited | Held-out precision | Held-out median lead | Held-out invented | Held-out failed questions (after retries) | Cost per held-out run |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -16,3 +16,21 @@ v2 was rejected on dev (mean 51 < v1's 52.88) and not taken to held-out; its dia
 Runs: v1: dev `src_20261203_3dee485c` 53, `src_20261203_9817b6b1` 51.3, `src_20261203_dc5bd7fe` 54.6, `src_20261203_e2aa09d5` 52.6; held-out `src_20261203_014958ab` 54.4, `src_20261203_64de869f` 57.6, `src_20261203_b79c6e4c` 60.7 · v2: dev `src_20261203_0145c7f0` 51.5, `src_20261203_80d9fff4` 53.6, `src_20261203_baf34a4b` 51.1, `src_20261203_cd3ea7a3` 47.8 · v3: dev `src_20261203_0c5356e2` 57.9, `src_20261203_bf6b0463` 55.4, `src_20261203_d5bd3819` 52.5, `src_20261203_ed71e6ce` 52 · v4: dev `src_20261203_4461954f` 61.3, `src_20261203_a050cc6f` 63.3, `src_20261203_ad712705` 63.3, `src_20261203_e9e6aa24` 63.5
 
 **Significance (dev)**: v1 vs v4, 4 vs 4 live runs on the design trends: Δ 9.97 points, exact permutation p = 0.03 → **significant at 5%**.
+
+## Scale evaluation
+
+Scale evaluation: every trend of the dataset (core 2024 set + SOURCES shards) that was not used to design the fixes and has at least one right place before D = reference date − 14 days; one live run per version (temperature 0), all versions on the same trends, paired per trend.
+
+| Version | Trends | Source score mean ± 95% CI | Recall seen / opened / cited | Precision | Median lead | Questions with a valid early source | Invented | Failed | Cost | Run |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v1 naive research agent | 12 | 55.25 ± 7.98 | 0.23 / 0.03 / 0.16 | 0.96 | 211 d | 12 | 0 | 0 | $0.051 | `src_20261203_a015e039` |
+| v4 + grounded citations (agent drops any URL it never saw) | 12 | 58.42 ± 5.45 | 0.33 / 0.06 / 0.17 | 0.92 | 347 d | 12 | 0 | 0 | $0.224 | `src_20261203_896c414e` |
+
+**v4 vs v1, paired on 12 trends**: Δ +3.17 ± 6.67 points (95% CI), better on 5, worse on 6; sign-flip p = 0.3584 → **not significant at 5%**.
+
+| Subset | Trends | Δ mean ± 95% CI | Better / worse | p |
+|---|---|---|---|---|
+| coreSet2024 | 3 | +13.67 ± 36.18 | 2 / 1 | 0.4981 |
+| shards | 9 | -0.33 ± 6.21 | 3 / 5 | 0.9471 |
+| exploded | 9 | +6.22 ± 8.76 | 5 / 3 | 0.1939 |
+| faded | 3 | -6 ± 6.57 | 0 / 3 | 0.25 |

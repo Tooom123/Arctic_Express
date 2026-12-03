@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-03T13:57:57.627Z",
+ "generatedAt": "2026-12-03T14:37:49.867Z",
  "benchmark": "trend-sources: does a research agent find the right places to spot a trend early?",
  "method": "Targeted questions: \"As of D, where is <trend> being discussed? Cite the best, earliest sources\", D = mainstream date − 14 days, web as of D only (Keenable Time Machine). Source score = 100 × (0.4 × earliness-weighted recall [0.2 seen + 0.3 opened + 0.5 cited] + 0.3 × precision + 0.3 × lead-time score). Each version: 1 run (lineage sources) + reruns (lineage sources-noise) on the design trends, live, temperature 0, deepseek-4-1-flash-1017; then the same configs on held-out trends never used to design the fixes (1 run + reruns each). The best version is picked on dev, then tested on held-out. A question that fails on the platform side (network, timeout, 429/5xx) is replayed up to 2 times: from v4 dev on and in every held-out run (v1–v3 dev runs predate it; their failed questions score near 0).",
  "dataset": {
-  "trends": 244,
-  "exploded": 157,
-  "faded": 87,
-  "places": 5233
+  "trends": 317,
+  "exploded": 200,
+  "faded": 117,
+  "places": 6662
  },
  "rows": [
   {
@@ -259,6 +259,103 @@
    "significantAt05": true
   },
   "heldoutVsV1": []
+ },
+ "scale": {
+  "what": "Scale evaluation: every trend of the dataset (core 2024 set + SOURCES shards) that was not used to design the fixes and has at least one right place before D = reference date − 14 days; one live run per version (temperature 0), all versions on the same trends, paired per trend.",
+  "versions": [
+   {
+    "version": 1,
+    "change": "naive research agent",
+    "runId": "src_20261203_a015e039",
+    "model": "deepseek-4-1-flash-1017",
+    "trends": 12,
+    "sourceScoreMean": 55.25,
+    "sourceScoreCi95": 7.98,
+    "recallSeen": 0.23,
+    "recallOpened": 0.03,
+    "recallCited": 0.16,
+    "weightedRecall": 0.14,
+    "precision": 0.96,
+    "leadDaysMedian": 211,
+    "questionsWithAValidEarlySource": 12,
+    "invented": 0,
+    "failedQuestions": 0,
+    "costUsd": 0.051,
+    "llmCalls": 38,
+    "wallMin": 9.11,
+    "partial": "stopped at the hard end after 36 of 263 trends (fixed shuffled order: an unbiased sample)"
+   },
+   {
+    "version": 4,
+    "change": "+ grounded citations (agent drops any URL it never saw)",
+    "runId": "src_20261203_896c414e",
+    "model": "deepseek-4-1-flash-1017",
+    "trends": 12,
+    "sourceScoreMean": 58.42,
+    "sourceScoreCi95": 5.45,
+    "recallSeen": 0.33,
+    "recallOpened": 0.06,
+    "recallCited": 0.17,
+    "weightedRecall": 0.17,
+    "precision": 0.92,
+    "leadDaysMedian": 347,
+    "questionsWithAValidEarlySource": 12,
+    "invented": 0,
+    "failedQuestions": 0,
+    "costUsd": 0.224,
+    "llmCalls": 72,
+    "wallMin": 6.16,
+    "partial": "stopped at the hard end after 12 of 263 trends (fixed shuffled order: an unbiased sample)"
+   }
+  ],
+  "paired": [
+   {
+    "version": 4,
+    "vs": 1,
+    "trends": 12,
+    "deltaMean": 3.17,
+    "deltaCi95": 6.67,
+    "better": 5,
+    "worse": 6,
+    "pSignFlip": 0.3584,
+    "significantAt05": false,
+    "test": "paired sign-flip on per-trend score differences, 20,000 seeded Monte Carlo flips, two-sided",
+    "bySubset": {
+     "coreSet2024": {
+      "trends": 3,
+      "deltaMean": 13.67,
+      "deltaCi95": 36.18,
+      "better": 2,
+      "worse": 1,
+      "pSignFlip": 0.4981
+     },
+     "shards": {
+      "trends": 9,
+      "deltaMean": -0.33,
+      "deltaCi95": 6.21,
+      "better": 3,
+      "worse": 5,
+      "pSignFlip": 0.9471
+     },
+     "exploded": {
+      "trends": 9,
+      "deltaMean": 6.22,
+      "deltaCi95": 8.76,
+      "better": 5,
+      "worse": 3,
+      "pSignFlip": 0.1939
+     },
+     "faded": {
+      "trends": 3,
+      "deltaMean": -6,
+      "deltaCi95": 6.57,
+      "better": 0,
+      "worse": 3,
+      "pSignFlip": 0.25
+     }
+    }
+   }
+  ]
  },
  "series": [
   {

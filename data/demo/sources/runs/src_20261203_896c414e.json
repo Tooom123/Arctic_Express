@@ -1,0 +1,2347 @@
+{
+ "runId": "src_20261203_896c414e",
+ "version": 4,
+ "lineage": "sources",
+ "split": "scale",
+ "model": "deepseek-4-1-flash-1017",
+ "temperature": 0,
+ "startedAt": "2026-12-03T14:28:41.979Z",
+ "wallMs": 369603,
+ "questions": [
+  {
+   "trendId": "minecraft-movie",
+   "d": "2025-03-05",
+   "m": "2025-03-19",
+   "queries": [
+    "Minecraft Movie chicken jockey reddit March 2025",
+    "Minecraft Movie baby zombie chicken jockey leak reddit r/Minecraft",
+    "Minecraft Movie chicken jockey reddit thread upvotes February 2025 r/MinecraftMemes"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Minecraft Movie chicken jockey reddit March 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://looper.com/1801237/minecraft-final-trailer-reactions",
+      "https://pcgamer.com/movies-tv/based-on-its-new-trailer-i-predict-a-minecraft-movie-will-make-a-trillion-dollars",
+      "https://thedirect.com/article/minecraft-movie-popcorn-buckets-photos",
+      "https://gamesradar.com/toys-collectibles/new-lego-minecraft-movie-sets-reveal-changes-to-an-iconic-baddie-and-its-weirding-me-out",
+      "https://minecraft.gamepedia.com/Chicken_Jockey",
+      "https://sportskeeda.com/minecraft/a-minecraft-movie-final-trailer-teases-new-plot-points-storyline",
+      "https://reddit.com/r/Minecraft/comments/1sb3mc/unproductive_wither_skull_hunt_yielded_a_much",
+      "https://sportskeeda.com/minecraft/a-minecraft-movie-reveals-sneak-peek-new-villain-final-trailer",
+      "https://ign.com/minecraft-the-movie/223689/news/minecraft-movie-lego-sets-gives-insight-into-which-mobs-will-appear-in-the-jack-black-film",
+      "https://minecraft.gamepedia.com/Talk:Chicken_Jockey"
+     ],
+     "at": "2026-12-03T14:28:45.453Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Minecraft Movie baby zombie chicken jockey leak reddit r/Minecraft"
+     },
+     "returned": 10,
+     "urls": [
+      "https://minecraft.gamepedia.com/Chicken_Jockey",
+      "https://reddit.com/r/Minecraft/comments/1sb3mc/unproductive_wither_skull_hunt_yielded_a_much",
+      "https://minecraft.gamepedia.com/Talk:Chicken_Jockey",
+      "https://thedirect.com/article/minecraft-movie-popcorn-buckets-photos",
+      "https://sportskeeda.com/minecraft/a-minecraft-movie-reveals-sneak-peek-new-villain-final-trailer",
+      "https://minecraft.fandom.com/wiki/Chicken_Jockey",
+      "https://gamereactor.eu/the-final-a-minecraft-movie-trailer-is-about-as-strange-as-you-would-expect-1505983",
+      "https://gamesradar.com/toys-collectibles/new-lego-minecraft-movie-sets-reveal-changes-to-an-iconic-baddie-and-its-weirding-me-out",
+      "https://minecraft.gamepedia.com/Java_Edition_1.7.4_(pre-release)",
+      "https://minecraft.gamepedia.com/Baby_chicken"
+     ],
+     "at": "2026-12-03T14:28:47.016Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://sportskeeda.com/minecraft/a-minecraft-movie-reveals-sneak-peek-new-villain-final-trailer"
+     },
+     "returned": 1,
+     "urls": [
+      "https://sportskeeda.com/minecraft/a-minecraft-movie-reveals-sneak-peek-new-villain-final-trailer"
+     ],
+     "at": "2026-12-03T14:29:44.130Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Minecraft Movie chicken jockey reddit thread upvotes February 2025 r/MinecraftMemes"
+     },
+     "returned": 10,
+     "urls": [
+      "https://minecraft.gamepedia.com/Chicken_Jockey",
+      "https://looper.com/1801237/minecraft-final-trailer-reactions",
+      "https://reddit.com/r/Minecraft/comments/1sb3mc/unproductive_wither_skull_hunt_yielded_a_much",
+      "https://pcgamer.com/movies-tv/based-on-its-new-trailer-i-predict-a-minecraft-movie-will-make-a-trillion-dollars",
+      "https://ign.com/minecraft-the-movie/214499/news/minecraft-fans-deliver-verdict-on-divisive-movie-trailer-it-looks-like-they-ran-minecraft-through-an",
+      "https://knowyourmeme.com/memes/subcultures/minecraft-movie",
+      "https://thedirect.com/article/minecraft-movie-popcorn-buckets-photos",
+      "https://sportskeeda.com/minecraft/literally-greenlighted-this-minecraft-fans-disgusted-realistic-chicken-baby-zombie-live-action-movie",
+      "https://minecraft.gamepedia.com/Talk:Chicken_Jockey",
+      "https://minecraft.gamepedia.com/Talk:Chicken"
+     ],
+     "at": "2026-12-03T14:29:46.236Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://sportskeeda.com/minecraft/literally-greenlighted-this-minecraft-fans-disgusted-realistic-chicken-baby-zombie-live-action-movie"
+     },
+     "returned": 1,
+     "urls": [
+      "https://sportskeeda.com/minecraft/literally-greenlighted-this-minecraft-fans-disgusted-realistic-chicken-baby-zombie-live-action-movie"
+     ],
+     "at": "2026-12-03T14:29:47.868Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:30:44.622Z"
+    }
+   ],
+   "cited": [
+    "https://sportskeeda.com/minecraft/literally-greenlighted-this-minecraft-fans-disgusted-realistic-chicken-baby-zombie-live-action-movie",
+    "https://sportskeeda.com/minecraft/a-minecraft-movie-reveals-sneak-peek-new-villain-final-trailer",
+    "https://gamereactor.eu/the-final-a-minecraft-movie-trailer-is-about-as-strange-as-you-would-expect-1505983",
+    "https://looper.com/1801237/minecraft-final-trailer-reactions",
+    "https://pcgamer.com/movies-tv/based-on-its-new-trailer-i-predict-a-minecraft-movie-will-make-a-trillion-dollars"
+   ],
+   "score": {
+    "truth": 5,
+    "recallSeen": 0.587,
+    "recallOpened": 0.413,
+    "recallCited": 0.587,
+    "weightedRecall": 0.535,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 24,
+    "leadScore": 0.133,
+    "sourceScore": 49,
+    "newValid": [
+     "https://sportskeeda.com/minecraft/literally-greenlighted-this-minecraft-fans-disgusted-realistic-chicken-baby-zombie-live-action-movie",
+     "https://looper.com/1801237/minecraft-final-trailer-reactions"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0018879749999999996,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://looper.com/1801237/minecraft-final-trailer-reactions",
+    "https://pcgamer.com/movies-tv/based-on-its-new-trailer-i-predict-a-minecraft-movie-will-make-a-trillion-dollars",
+    "https://thedirect.com/article/minecraft-movie-popcorn-buckets-photos",
+    "https://gamesradar.com/toys-collectibles/new-lego-minecraft-movie-sets-reveal-changes-to-an-iconic-baddie-and-its-weirding-me-out",
+    "https://minecraft.gamepedia.com/Chicken_Jockey",
+    "https://sportskeeda.com/minecraft/a-minecraft-movie-final-trailer-teases-new-plot-points-storyline",
+    "https://reddit.com/r/Minecraft/comments/1sb3mc/unproductive_wither_skull_hunt_yielded_a_much",
+    "https://sportskeeda.com/minecraft/a-minecraft-movie-reveals-sneak-peek-new-villain-final-trailer",
+    "https://ign.com/minecraft-the-movie/223689/news/minecraft-movie-lego-sets-gives-insight-into-which-mobs-will-appear-in-the-jack-black-film",
+    "https://minecraft.gamepedia.com/Talk:Chicken_Jockey",
+    "https://minecraft.fandom.com/wiki/Chicken_Jockey",
+    "https://gamereactor.eu/the-final-a-minecraft-movie-trailer-is-about-as-strange-as-you-would-expect-1505983",
+    "https://minecraft.gamepedia.com/Java_Edition_1.7.4_(pre-release)",
+    "https://minecraft.gamepedia.com/Baby_chicken",
+    "https://ign.com/minecraft-the-movie/214499/news/minecraft-fans-deliver-verdict-on-divisive-movie-trailer-it-looks-like-they-ran-minecraft-through-an",
+    "https://knowyourmeme.com/memes/subcultures/minecraft-movie",
+    "https://sportskeeda.com/minecraft/literally-greenlighted-this-minecraft-fans-disgusted-realistic-chicken-baby-zombie-live-action-movie",
+    "https://minecraft.gamepedia.com/Talk:Chicken"
+   ],
+   "opened": [
+    "https://sportskeeda.com/minecraft/a-minecraft-movie-reveals-sneak-peek-new-villain-final-trailer",
+    "https://sportskeeda.com/minecraft/literally-greenlighted-this-minecraft-fans-disgusted-realistic-chicken-baby-zombie-live-action-movie"
+   ],
+   "truthUrls": [
+    "https://sportskeeda.com/us/movies/actually-looks-really-good-a-minecraft-movie-s-chicken-reveal-internet-talking-design",
+    "https://realitytvworld.com/news/jason-momoa-battles-chicken-jockey-in-minecraft-trailer-50225659.php",
+    "https://sportskeeda.com/minecraft/a-minecraft-movie-reveals-sneak-peek-new-villain-final-trailer",
+    "https://gamereactor.eu/the-final-a-minecraft-movie-trailer-is-about-as-strange-as-you-would-expect-1505983",
+    "https://sportskeeda.com/minecraft/a-minecraft-movie-mobs-look-surprisingly-good-live-action"
+   ]
+  },
+  {
+   "trendId": "figure-ai",
+   "d": "2025-09-23",
+   "m": "2025-10-07",
+   "queries": [
+    "Figure AI humanoid robot reddit discussion September 2025",
+    "Figure AI humanoid reddit r/robotics r/singularity 2024 Figure 01 Figure 02",
+    "Figure 01 OpenAI robot demo reddit thread March 2024 viral",
+    "Figure humanoid robot 2023 hacker news \"Figure\" startup unveils prototype discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Figure AI humanoid robot reddit discussion September 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://techradar.com/tech/sorry-figure-ai-but-your-robot-wont-be-cool-until-it-can-walk-like-a-human",
+      "https://roboticsandautomationnews.com/2025/08/01/figure-ai-shocks-the-internet-by-showing-its-humanoid-robot-doing-laundry-like-a-pro/93461",
+      "https://news.ycombinator.com/item?id=43115079",
+      "https://techradar.com/tech/we-face-high-risk-and-extremely-low-chances-of-success-notes-humanoid-robot-company-figure-ai-that-just-got-millions-from-bezos-openai-and-nvidia",
+      "https://nc.inverse.com/tech/figure-robot-open-ai-chatgpt",
+      "https://spectrum.ieee.org/figure-humanoid-robot-2665982283",
+      "https://techradar.com/computing/forget-sora-this-is-the-ai-video-that-will-blow-your-mind-and-maybe-scare-you?fwa=",
+      "https://benzinga.com/markets/tech/25/09/47517377/ross-gerber-slams-pathetic-robotics-push-says-make-me-a-flying-car-trillions-invested-for-this",
+      "https://thedailybeast.com/this-openai-powered-humanoid-robot-is-jaw-droppingly-creepy",
+      "https://newatlas.com/robotics/figure-humanoid-walking"
+     ],
+     "at": "2026-12-03T14:28:45.841Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Figure AI humanoid reddit r/robotics r/singularity 2024 Figure 01 Figure 02"
+     },
+     "returned": 10,
+     "urls": [
+      "https://techradar.com/tech/sorry-figure-ai-but-your-robot-wont-be-cool-until-it-can-walk-like-a-human",
+      "https://therobotreport.com/figure-02-humanoid-robot-is-ready-to-get-to-work",
+      "https://cnbc.com/2024/02/29/robot-startup-figure-valued-at-2point6-billion-by-bezos-amazon-nvidia.html",
+      "https://decrypt.co/243662/figure-ai-debuts-new-humanoid-robot-to-challenge-tesla",
+      "https://decrypt.co/221634/ai-start-up-figure-shows-off-conversational-robot-infused-with-openai-tech",
+      "https://robotics247.com/article/figure_ai_unveils_second_generation_humanoid_robot_figure_02",
+      "https://fierceelectronics.com/ai/go-figure-new-humanoid-robot-finds-it-legs-nvidias-help",
+      "https://builtin.com/articles/figure-ai",
+      "https://prnewswire.com/news-releases/figure-unveils-figure-02-its-second-generation-humanoid-setting-new-standards-in-ai-and-robotics-302214889.html",
+      "https://tomsguide.com/ai/meet-figure-02-the-ai-powered-robot-coming-for-the-jobs-humans-dont-want"
+     ],
+     "at": "2026-12-03T14:28:47.668Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://news.ycombinator.com/item?id=43115079"
+     },
+     "returned": 1,
+     "urls": [
+      "https://news.ycombinator.com/item?id=43115079"
+     ],
+     "at": "2026-12-03T14:29:43.971Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Figure 01 OpenAI robot demo reddit thread March 2024 viral"
+     },
+     "returned": 10,
+     "urls": [
+      "https://decrypt.co/221634/ai-start-up-figure-shows-off-conversational-robot-infused-with-openai-tech",
+      "https://community.openai.com/t/openai-chatgpt-robot-figure-01/681733",
+      "https://cybernews.com/tech/figure-uncanny-valley-openai",
+      "https://zdnet.com/article/figure-and-openais-humanoid-robot-can-have-a-full-conversation-with-you-watch-for-yourself",
+      "https://soundsnerdy.com/tech-news-main/tech-news/openai-powers-a-robot-that-can-hand-people-food-pick-up-trash-put-away-dishes-and-more",
+      "https://livescience.com/technology/robotics/ai-powered-humanoid-robot-figure-01-can-serve-you-food-stack-the-dishes-and-have-a-conversation-with-you",
+      "https://mashable.com/article/figure-01-open-ai",
+      "https://mobilesyrup.com/2024/03/14/figure-openai-robot-demo",
+      "https://ispr.info/2024/03/15/a-little-too-human-like-figure-01-is-a-multi-tasking-conversational-robot-infused-with-openai-tech",
+      "https://techtimes.com/articles/302606/20240315/figure-releases-footage-openai-powered-talking-robot.htm"
+     ],
+     "at": "2026-12-03T14:29:45.717Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://community.openai.com/t/openai-chatgpt-robot-figure-01/681733"
+     },
+     "returned": 1,
+     "urls": [
+      "https://community.openai.com/t/openai-chatgpt-robot-figure-01/681733"
+     ],
+     "at": "2026-12-03T14:29:46.481Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Figure humanoid robot 2023 hacker news \"Figure\" startup unveils prototype discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://spectrum.ieee.org/figure-humanoid-robot-2665982283",
+      "https://spectrum.ieee.org/figure-humanoid-robot",
+      "https://techcrunch.com/2023/05/18/figures-humanoid-robot-takes-its-first-steps",
+      "https://axios.com/2023/03/17/robots-humanoid-figure-tesla-robotics-ai",
+      "https://techcrunch.com/2023/03/02/figure-emerges-from-stealth-with-the-first-images-of-its-humanoid-robot",
+      "https://newatlas.com/robotics/figure-humanoid-walking",
+      "https://techcrunch.com/2023/10/17/figures-humanoid-robot-walks-for-the-camera",
+      "https://interestingengineering.com/innovation/figure-first-commercially-viable-humanoid-robot",
+      "https://therobotreport.com/figure-01-humanoid-takes-first-public-steps",
+      "https://techcrunch.com/2023/05/24/2546360"
+     ],
+     "at": "2026-12-03T14:30:43.996Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:30:45.976Z"
+    }
+   ],
+   "cited": [
+    "https://spectrum.ieee.org/figure-humanoid-robot",
+    "https://community.openai.com/t/openai-chatgpt-robot-figure-01/681733",
+    "https://news.ycombinator.com/item?id=43115079",
+    "https://roboticsandautomationnews.com/2025/08/01/figure-ai-shocks-the-internet-by-showing-its-humanoid-robot-doing-laundry-like-a-pro/93461",
+    "https://benzinga.com/markets/tech/25/09/47517377/ross-gerber-slams-pathetic-robotics-push-says-make-me-a-flying-car-trillions-invested-for-this"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.365,
+    "recallOpened": 0.036,
+    "recallCited": 0.036,
+    "weightedRecall": 0.102,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 924,
+    "leadScore": 1,
+    "sourceScore": 58,
+    "newValid": [
+     "https://spectrum.ieee.org/figure-humanoid-robot",
+     "https://community.openai.com/t/openai-chatgpt-robot-figure-01/681733",
+     "https://roboticsandautomationnews.com/2025/08/01/figure-ai-shocks-the-internet-by-showing-its-humanoid-robot-doing-laundry-like-a-pro/93461"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.0025864499999999997,
+   "keenableUsd": 0.024,
+   "seen": [
+    "https://techradar.com/tech/sorry-figure-ai-but-your-robot-wont-be-cool-until-it-can-walk-like-a-human",
+    "https://roboticsandautomationnews.com/2025/08/01/figure-ai-shocks-the-internet-by-showing-its-humanoid-robot-doing-laundry-like-a-pro/93461",
+    "https://news.ycombinator.com/item?id=43115079",
+    "https://techradar.com/tech/we-face-high-risk-and-extremely-low-chances-of-success-notes-humanoid-robot-company-figure-ai-that-just-got-millions-from-bezos-openai-and-nvidia",
+    "https://nc.inverse.com/tech/figure-robot-open-ai-chatgpt",
+    "https://spectrum.ieee.org/figure-humanoid-robot-2665982283",
+    "https://techradar.com/computing/forget-sora-this-is-the-ai-video-that-will-blow-your-mind-and-maybe-scare-you?fwa=",
+    "https://benzinga.com/markets/tech/25/09/47517377/ross-gerber-slams-pathetic-robotics-push-says-make-me-a-flying-car-trillions-invested-for-this",
+    "https://thedailybeast.com/this-openai-powered-humanoid-robot-is-jaw-droppingly-creepy",
+    "https://newatlas.com/robotics/figure-humanoid-walking",
+    "https://therobotreport.com/figure-02-humanoid-robot-is-ready-to-get-to-work",
+    "https://cnbc.com/2024/02/29/robot-startup-figure-valued-at-2point6-billion-by-bezos-amazon-nvidia.html",
+    "https://decrypt.co/243662/figure-ai-debuts-new-humanoid-robot-to-challenge-tesla",
+    "https://decrypt.co/221634/ai-start-up-figure-shows-off-conversational-robot-infused-with-openai-tech",
+    "https://robotics247.com/article/figure_ai_unveils_second_generation_humanoid_robot_figure_02",
+    "https://fierceelectronics.com/ai/go-figure-new-humanoid-robot-finds-it-legs-nvidias-help",
+    "https://builtin.com/articles/figure-ai",
+    "https://prnewswire.com/news-releases/figure-unveils-figure-02-its-second-generation-humanoid-setting-new-standards-in-ai-and-robotics-302214889.html",
+    "https://tomsguide.com/ai/meet-figure-02-the-ai-powered-robot-coming-for-the-jobs-humans-dont-want",
+    "https://community.openai.com/t/openai-chatgpt-robot-figure-01/681733",
+    "https://cybernews.com/tech/figure-uncanny-valley-openai",
+    "https://zdnet.com/article/figure-and-openais-humanoid-robot-can-have-a-full-conversation-with-you-watch-for-yourself",
+    "https://soundsnerdy.com/tech-news-main/tech-news/openai-powers-a-robot-that-can-hand-people-food-pick-up-trash-put-away-dishes-and-more",
+    "https://livescience.com/technology/robotics/ai-powered-humanoid-robot-figure-01-can-serve-you-food-stack-the-dishes-and-have-a-conversation-with-you",
+    "https://mashable.com/article/figure-01-open-ai",
+    "https://mobilesyrup.com/2024/03/14/figure-openai-robot-demo",
+    "https://ispr.info/2024/03/15/a-little-too-human-like-figure-01-is-a-multi-tasking-conversational-robot-infused-with-openai-tech",
+    "https://techtimes.com/articles/302606/20240315/figure-releases-footage-openai-powered-talking-robot.htm",
+    "https://spectrum.ieee.org/figure-humanoid-robot",
+    "https://techcrunch.com/2023/05/18/figures-humanoid-robot-takes-its-first-steps",
+    "https://axios.com/2023/03/17/robots-humanoid-figure-tesla-robotics-ai",
+    "https://techcrunch.com/2023/03/02/figure-emerges-from-stealth-with-the-first-images-of-its-humanoid-robot",
+    "https://techcrunch.com/2023/10/17/figures-humanoid-robot-walks-for-the-camera",
+    "https://interestingengineering.com/innovation/figure-first-commercially-viable-humanoid-robot",
+    "https://therobotreport.com/figure-01-humanoid-takes-first-public-steps",
+    "https://techcrunch.com/2023/05/24/2546360"
+   ],
+   "opened": [
+    "https://news.ycombinator.com/item?id=43115079",
+    "https://community.openai.com/t/openai-chatgpt-robot-figure-01/681733"
+   ],
+   "truthUrls": [
+    "https://decrypt.co/221634/ai-start-up-figure-shows-off-conversational-robot-infused-with-openai-tech",
+    "https://robotics247.com/article/figure_ai_unveils_second_generation_humanoid_robot_figure_02/motors_and_drives",
+    "https://builtin.com/articles/figure-ai",
+    "https://blogs.nvidia.com/blog/figure-humanoid-robot-autonomous",
+    "https://alonsomarco.me",
+    "https://fastcompany.com/91045135/figure-ai-humanoid-robots-openai-jeff-bezos-nvidia-intel-funding",
+    "https://therobotreport.com/figure-ai-ships-figure-02-humanoid-robots-paying-customer",
+    "https://decrypt.co/305074/figure-ai-dumps-openai-major-breakthrough-robotics",
+    "https://figure.ai/news/helix",
+    "https://figure.ai/news/helix-logistics",
+    "https://ieee7017roboethics.design/figure-info",
+    "https://therobotreport.com/figure-humanoid-robots-demonstrate-helix-model-household-chores",
+    "https://impactlab.com/2025/03/03/figure-ai-unveils-collaborative-humanoid-robots-with-helix-visual-language-action-model",
+    "https://newatlas.com/robotics/helix-vla-figure-02-robot",
+    "https://therobotreport.com/figure-ai-studies-helix-model-preps-humanoids-logistics",
+    "https://analyticsvidhya.com/blog/2025/02/figures-helix",
+    "https://decrypt.co/307058/figure-ai-supercharging-humanoid-robots",
+    "https://au.pcmag.com/ai/104369/watch-this-humanoid-robot-talk-and-complete-tasks-thanks-to-openai-tech",
+    "https://opentools.ai/news/meet-helix-figure-ais-new-humanoid-robot-taking-ordersand-controlat-home",
+    "https://techradar.com/computing/forget-sora-this-is-the-ai-video-that-will-blow-your-mind-and-maybe-scare-you?fwa=",
+    "https://theautonomous.blog/helix-model",
+    "https://digitaltrends.com/computing/figure-humanoid-robot-natural-walking",
+    "https://tomsguide.com/ai/meet-figure-02-the-ai-powered-robot-coming-for-the-jobs-humans-dont-want",
+    "https://news.ycombinator.com/item?id=43115079",
+    "https://therobotreport.com/figure-ai-unveils-botq-high-volume-humanoid-manufacturing-facility"
+   ]
+  },
+  {
+   "trendId": "clair-obscur",
+   "d": "2025-01-06",
+   "m": "2025-01-20",
+   "queries": [
+    "Clair Obscur Expedition 33 reddit discussion January 2025",
+    "\"Clair Obscur\" reddit r/JRPG r/games thread 2024",
+    "reddit.com r/expedition33 Clair Obscur subreddit community",
+    "reddit r/expedition33 Clair Obscur community subreddit discussion",
+    "Clair Obscur Expedition 33 forum thread discussion RPG Codex OR NeoGAF OR ResetEra 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Clair Obscur Expedition 33 reddit discussion January 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/clair-obscur-expedition-33/213993/preview/clair-obscur-expedition-33-the-first-preview",
+      "https://eurogamer.net/clair-obscur-expedition-33s-fresh-take-on-rpg-traditions-could-revitalise-the-genre",
+      "https://techradar.com/gaming/clair-obscur-expedition-33-preview",
+      "https://engadget.com/gaming/clair-obscur-expedition-33-is-a-turn-based-rpg-with-beautiful-artistic-flair-130050721.html",
+      "https://vice.com/en/article/clair-obscur-devs-confirm-49-99-price-while-players-argue",
+      "https://pcgamer.com/games/rpg/i-love-stories-where-you-go-and-venture-into-the-unknown-clair-obscur-expedition-33-creative-director-guillaume-broche-opens-up-on-the-rpgs-brilliantly-bonkers-plot",
+      "https://eurogamer.net/former-ubisoft-devs-unveil-stylish-turn-based-fantasy-rpg-clair-obscur-expedition-33",
+      "https://gamesradar.com/games/rpg/clair-obscur-expedition-33-preview",
+      "https://gamereactor.eu/clair-obscur-expedition-33-preview-god-i-feel-old-1426023",
+      "https://gamesradar.com/games/rpg/one-of-our-most-anticipated-jrpgs-for-2025-was-being-made-just-for-fun-in-the-beginning-and-everybody-was-working-for-free"
+     ],
+     "at": "2026-12-03T14:28:45.964Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Clair Obscur\" reddit r/JRPG r/games thread 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://engadget.com/gaming/clair-obscur-expedition-33-is-a-turn-based-rpg-with-beautiful-artistic-flair-130050721.html",
+      "https://rockpapershotgun.com/noughties-style-jrpg-clair-obscur-wants-to-recapture-the-glories-of-lost-odyssey-with-a-touch-of-devil-may-cry",
+      "https://ign.com/clair-obscur-expedition-33/213993/preview/clair-obscur-expedition-33-the-first-preview",
+      "https://rpgwatch.com/forum/threads/rpg-general-news-xbox-games-showcase-2024.58955",
+      "https://eurogamer.net/clair-obscur-expedition-33s-fresh-take-on-rpg-traditions-could-revitalise-the-genre",
+      "https://gamesradar.com/games/rpg/ubisoft-veterans-behind-stylish-turn-based-rpg-clair-obscur-expedition-33-all-have-a-love-for-jrpg-classics-like-final-fantasy-but-also-want-to-see-something-fresh-done-with-the-genre",
+      "https://pcgamer.com/games/rpg/i-love-stories-where-you-go-and-venture-into-the-unknown-clair-obscur-expedition-33-creative-director-guillaume-broche-opens-up-on-the-rpgs-brilliantly-bonkers-plot",
+      "https://gamermatters.com/clair-obscur-expedition-33-reveal-shows-turn-based-rpgs-are-still-cool",
+      "https://eurogamer.net/former-ubisoft-devs-unveil-stylish-turn-based-fantasy-rpg-clair-obscur-expedition-33",
+      "https://rpgfan.com/2024/06/10/clair-obscur-expedition-33-action-rpg"
+     ],
+     "at": "2026-12-03T14:29:44.991Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit.com r/expedition33 Clair Obscur subreddit community"
+     },
+     "returned": 10,
+     "urls": [
+      "https://expedition33.com/post/your-first-look-at-gameplay-from-clair-obscur-expedition-33",
+      "https://eurogamer.net/clair-obscur-expedition-33s-fresh-take-on-rpg-traditions-could-revitalise-the-genre",
+      "https://vice.com/en/article/clair-obscur-devs-confirm-49-99-price-while-players-argue",
+      "https://expedition33.com/post/news-expedition-33-announce",
+      "https://expedition33.com",
+      "https://expedition33.com/linkhub",
+      "https://ign.com/articles/clair-obscur-expedition-33-the-first-preview",
+      "https://eurogamer.net/clair-obscur-expedition-33-trailer-reveals-andy-serkis-ben-starr-charlie-cox-and-more",
+      "https://engadget.com/gaming/clair-obscur-expedition-33-is-a-turn-based-rpg-with-beautiful-artistic-flair-130050721.html",
+      "https://pcgamer.com/games/rpg/clair-obscur-expedition-33-creative-director-speaks-candidly-about-the-new-rpgs-respect-for-final-fantasy-and-persona-we-are-definitely-not-hiding-that-there-are-influences"
+     ],
+     "at": "2026-12-03T14:29:46.476Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://rpgwatch.com/forum/threads/rpg-general-news-xbox-games-showcase-2024.58955"
+     },
+     "returned": 0,
+     "urls": [],
+     "at": "2026-12-03T14:30:44.219Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit r/expedition33 Clair Obscur community subreddit discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://vice.com/en/article/clair-obscur-devs-confirm-49-99-price-while-players-argue",
+      "https://eurogamer.net/clair-obscur-expedition-33s-fresh-take-on-rpg-traditions-could-revitalise-the-genre",
+      "https://ign.com/clair-obscur-expedition-33/213993/preview/clair-obscur-expedition-33-the-first-preview",
+      "https://expedition33.com/post/your-first-look-at-gameplay-from-clair-obscur-expedition-33",
+      "https://pcgamer.com/games/rpg/clair-obscur-expedition-33-creative-director-speaks-candidly-about-the-new-rpgs-respect-for-final-fantasy-and-persona-we-are-definitely-not-hiding-that-there-are-influences",
+      "https://blog.playstation.com/2024/07/29/clair-obscur-expedition-33-devs-discuss-classic-turn-based-rpg-inspiration-and-real-time-mechanics",
+      "https://engadget.com/gaming/clair-obscur-expedition-33-is-a-turn-based-rpg-with-beautiful-artistic-flair-130050721.html",
+      "https://si.com/videogames/features/clair-obscur-expedition-33-preview",
+      "https://gamesradar.com/games/rpg/clair-obscur-expedition-33-preview",
+      "https://eurogamer.net/clair-obscur-expedition-33-trailer-reveals-andy-serkis-ben-starr-charlie-cox-and-more"
+     ],
+     "at": "2026-12-03T14:30:47.148Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Clair Obscur Expedition 33 forum thread discussion RPG Codex OR NeoGAF OR ResetEra 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://rpgwatch.com/forum/threads/clair-obscur-expedition-33-preview.59908",
+      "https://dayonepatch.com/topic/20820-clair-obscur-expedition-33-a-reactive-turn-based-rpg-inspired-by-the-lavish-art-and-culture-of-france%E2%80%99s-belle-%C3%A9poque-ps5xbox-seriespc-2025-first-look-gameplay-and-hands-off-previews",
+      "https://eurogamer.net/clair-obscur-expedition-33s-fresh-take-on-rpg-traditions-could-revitalise-the-genre",
+      "https://gamermatters.com/clair-obscur-expedition-33-reveal-shows-turn-based-rpgs-are-still-cool",
+      "https://blog.playstation.com/2024/07/29/clair-obscur-expedition-33-devs-discuss-classic-turn-based-rpg-inspiration-and-real-time-mechanics",
+      "https://si.com/videogames/features/clair-obscur-expedition-33-preview",
+      "https://gamesradar.com/games/rpg/clair-obscur-expedition-33-preview",
+      "https://rpgsite.net/preview/16239-clair-obscur-expedition-33-offers-up-turn-based-tradition-but-with-plenty-exciting-twists-preview",
+      "https://engadget.com/gaming/clair-obscur-expedition-33-is-a-turn-based-rpg-with-beautiful-artistic-flair-130050721.html",
+      "https://pcgamer.com/games/rpg/clair-obscur-expedition-33-creative-director-speaks-candidly-about-the-new-rpgs-respect-for-final-fantasy-and-persona-we-are-definitely-not-hiding-that-there-are-influences"
+     ],
+     "at": "2026-12-03T14:31:45.990Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:31:48.788Z"
+    }
+   ],
+   "cited": [
+    "https://rpgwatch.com/forum/threads/rpg-general-news-xbox-games-showcase-2024.58955",
+    "https://expedition33.com/post/news-expedition-33-announce",
+    "https://blog.playstation.com/2024/07/29/clair-obscur-expedition-33-devs-discuss-classic-turn-based-rpg-inspiration-and-real-time-mechanics",
+    "https://rpgwatch.com/forum/threads/clair-obscur-expedition-33-preview.59908",
+    "https://dayonepatch.com/topic/20820-clair-obscur-expedition-33-a-reactive-turn-based-rpg-inspired-by-the-lavish-art-and-culture-of-france%E2%80%99s-belle-%C3%A9poque-ps5xbox-seriespc-2025-first-look-gameplay-and-hands-off-previews",
+    "https://vice.com/en/article/clair-obscur-devs-confirm-49-99-price-while-players-argue"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.374,
+    "recallOpened": 0,
+    "recallCited": 0.129,
+    "weightedRecall": 0.139,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 165,
+    "leadScore": 0.917,
+    "sourceScore": 58,
+    "newValid": [
+     "https://rpgwatch.com/forum/threads/clair-obscur-expedition-33-preview.59908",
+     "https://dayonepatch.com/topic/20820-clair-obscur-expedition-33-a-reactive-turn-based-rpg-inspired-by-the-lavish-art-and-culture-of-france%E2%80%99s-belle-%C3%A9poque-ps5xbox-seriespc-2025-first-look-gameplay-and-hands-off-previews",
+     "https://vice.com/en/article/clair-obscur-devs-confirm-49-99-price-while-players-argue"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.00277905,
+   "keenableUsd": 0.024,
+   "seen": [
+    "https://ign.com/clair-obscur-expedition-33/213993/preview/clair-obscur-expedition-33-the-first-preview",
+    "https://eurogamer.net/clair-obscur-expedition-33s-fresh-take-on-rpg-traditions-could-revitalise-the-genre",
+    "https://techradar.com/gaming/clair-obscur-expedition-33-preview",
+    "https://engadget.com/gaming/clair-obscur-expedition-33-is-a-turn-based-rpg-with-beautiful-artistic-flair-130050721.html",
+    "https://vice.com/en/article/clair-obscur-devs-confirm-49-99-price-while-players-argue",
+    "https://pcgamer.com/games/rpg/i-love-stories-where-you-go-and-venture-into-the-unknown-clair-obscur-expedition-33-creative-director-guillaume-broche-opens-up-on-the-rpgs-brilliantly-bonkers-plot",
+    "https://eurogamer.net/former-ubisoft-devs-unveil-stylish-turn-based-fantasy-rpg-clair-obscur-expedition-33",
+    "https://gamesradar.com/games/rpg/clair-obscur-expedition-33-preview",
+    "https://gamereactor.eu/clair-obscur-expedition-33-preview-god-i-feel-old-1426023",
+    "https://gamesradar.com/games/rpg/one-of-our-most-anticipated-jrpgs-for-2025-was-being-made-just-for-fun-in-the-beginning-and-everybody-was-working-for-free",
+    "https://rockpapershotgun.com/noughties-style-jrpg-clair-obscur-wants-to-recapture-the-glories-of-lost-odyssey-with-a-touch-of-devil-may-cry",
+    "https://rpgwatch.com/forum/threads/rpg-general-news-xbox-games-showcase-2024.58955",
+    "https://gamesradar.com/games/rpg/ubisoft-veterans-behind-stylish-turn-based-rpg-clair-obscur-expedition-33-all-have-a-love-for-jrpg-classics-like-final-fantasy-but-also-want-to-see-something-fresh-done-with-the-genre",
+    "https://gamermatters.com/clair-obscur-expedition-33-reveal-shows-turn-based-rpgs-are-still-cool",
+    "https://rpgfan.com/2024/06/10/clair-obscur-expedition-33-action-rpg",
+    "https://expedition33.com/post/your-first-look-at-gameplay-from-clair-obscur-expedition-33",
+    "https://expedition33.com/post/news-expedition-33-announce",
+    "https://expedition33.com",
+    "https://expedition33.com/linkhub",
+    "https://ign.com/articles/clair-obscur-expedition-33-the-first-preview",
+    "https://eurogamer.net/clair-obscur-expedition-33-trailer-reveals-andy-serkis-ben-starr-charlie-cox-and-more",
+    "https://pcgamer.com/games/rpg/clair-obscur-expedition-33-creative-director-speaks-candidly-about-the-new-rpgs-respect-for-final-fantasy-and-persona-we-are-definitely-not-hiding-that-there-are-influences",
+    "https://blog.playstation.com/2024/07/29/clair-obscur-expedition-33-devs-discuss-classic-turn-based-rpg-inspiration-and-real-time-mechanics",
+    "https://si.com/videogames/features/clair-obscur-expedition-33-preview",
+    "https://rpgwatch.com/forum/threads/clair-obscur-expedition-33-preview.59908",
+    "https://dayonepatch.com/topic/20820-clair-obscur-expedition-33-a-reactive-turn-based-rpg-inspired-by-the-lavish-art-and-culture-of-france%E2%80%99s-belle-%C3%A9poque-ps5xbox-seriespc-2025-first-look-gameplay-and-hands-off-previews",
+    "https://rpgsite.net/preview/16239-clair-obscur-expedition-33-offers-up-turn-based-tradition-but-with-plenty-exciting-twists-preview"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://hardcoregamer.com/kepler-interactive-reveals-turn-based-rpg-clair-obscur-expedition-33",
+    "https://gematsu.com/2024/06/turn-based-rpg-clair-obscur-expedition-33-announced-for-ps5-xbox-series-and-pc",
+    "https://sandfall.co/post/we-re-really-proud-to-finally-reveal-clair-obscur-expedition-33-our-first-game",
+    "https://news.xbox.com/en-us/2024/06/10/clair-obscur-expedition-33-xbox-games-showcase-2024",
+    "https://gematsu.com/games/clair-obscur-expedition-33",
+    "https://kepler-interactive.com/games/clair-obscur-expedition-33",
+    "https://rpgamer.com/2024/06/turn-based-rpg-clair-obscur-expedition-33-announced",
+    "https://psu.com/news/clair-obscur-expedition-33-is-a-turn-based-rpg-coming-to-ps5-in-2025",
+    "https://store.playstation.com/en-us/concept/10008503",
+    "https://rpgamer.com/game/clair-obscur-expedition-33",
+    "https://ign.com/games/clair-obscur-expedition-33",
+    "https://rpgfan.com/game/clair-obscur-expedition-33",
+    "https://game8.co/articles/reviews/clair-obscur-expedition-33-gameplay-and-story-info",
+    "https://rockpapershotgun.com/clair-obscur-expedition-33-is-an-evolution-of-jrpgs-set-in-19th-century-france-in-which-you-fight-a-mad-painter",
+    "https://expedition33.com/linkhub",
+    "https://blog.playstation.com/2024/07/29/clair-obscur-expedition-33-devs-discuss-classic-turn-based-rpg-inspiration-and-real-time-mechanics",
+    "https://store.epicgames.com/en-US/p/expedition-33-b3240d",
+    "https://gamesradar.com/games/rpg/ubisoft-veterans-behind-stylish-turn-based-rpg-clair-obscur-expedition-33-all-have-a-love-for-jrpg-classics-like-final-fantasy-but-also-want-to-see-something-fresh-done-with-the-genre",
+    "https://ign.com/articles/clair-obscur-expedition-33-from-sandfall-interactive-announced-for-2025",
+    "https://gamingtrend.com/news/clair-obscur-expedition-33-gets-developer-deep-dive-on-playstation-blog",
+    "https://ign.com/clair-obscur-expedition-33/213993/preview/clair-obscur-expedition-33-the-first-preview",
+    "https://rockpapershotgun.com/noughties-style-jrpg-clair-obscur-wants-to-recapture-the-glories-of-lost-odyssey-with-a-touch-of-devil-may-cry",
+    "https://expedition33.com",
+    "https://expedition33.com/post/news-expedition-33-announce",
+    "https://expedition33.com/post/your-first-look-at-gameplay-from-clair-obscur-expedition-33"
+   ]
+  },
+  {
+   "trendId": "blue-prince",
+   "d": "2025-12-06",
+   "m": "2025-12-20",
+   "queries": [
+    "Blue Prince game discussion reddit December 2025",
+    "Blue Prince demo 2024 reddit r/BluePrince subreddit",
+    "Blue Prince reddit r/BluePrince subreddit community theories"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Blue Prince game discussion reddit December 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://rpgcodex.net/forums/threads/games-with-good-detective-mechanics.115052/page-14",
+      "https://gamesradar.com/games/roguelike/blue-prince-review",
+      "https://pcgamer.com/games/puzzle/my-favorite-game-of-2025-wont-get-a-sequel-says-its-developer-each-of-my-projects-will-be-completely-standalone",
+      "https://kotaku.com/blue-prince-puzzle-co-op-players-puzzles-roguelike-1851785805",
+      "https://ninjarefinery.com/blue-prince-final-thoughts",
+      "https://electrondance.com/marmite-prince",
+      "https://steamcommunity.com/app/1569580/discussions",
+      "https://gamermatters.com/blue-prince-is-more-of-a-roguelike-than-it-is-a-puzzler-and-its-absolutely-brilliant",
+      "https://gamereactor.eu/blue-prince-1524833",
+      "https://wurb.com/stack/archives/7783"
+     ],
+     "at": "2026-12-03T14:28:46.043Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Blue Prince demo 2024 reddit r/BluePrince subreddit"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/blue-prince/209095/preview/blue-prince-preview-wandering-through-an-empty-house-hasnt-been-this-fascinating-since-gone-home",
+      "https://pcgamesn.com/blue-prince/demo-impressions",
+      "https://pcgamer.com/games/puzzle/it-took-me-25-hours-to-finish-puzzle-strategy-game-blue-prince-and-15-hours-after-that-im-still-uncovering-new-mysteries",
+      "https://gamesradar.com/games/roguelike/this-exploration-roguelike-has-no-combat-and-just-tasks-you-with-placing-rooms-on-a-blueprint-but-its-steam-next-fest-demo-is-delightfully-devious",
+      "https://pcgamer.com/games/puzzle/my-favorite-game-of-2025-wont-get-a-sequel-says-its-developer-each-of-my-projects-will-be-completely-standalone",
+      "https://thinkygames.com/features/blue-prince-is-a-wonderfully-inventive-mystery-that-lets-you-map-out-your-own-puzzle-mansion",
+      "https://gamespot.com/articles/this-roguelite-adventure-game-is-taunting-me-to-understand-it-and-i-wont-back-down/1100-6522060",
+      "https://pcgamesn.com/steam/next-fest-june-2024",
+      "https://gameluster.com/egx-2024-demos-impressions",
+      "https://vice.com/en/article/encouraged-by-my-slow-game-club-pals-i-blindly-played-what-i-can-best-describe-as-a-roguelike-puzzle-game"
+     ],
+     "at": "2026-12-03T14:29:44.095Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://thinkygames.com/features/blue-prince-is-a-wonderfully-inventive-mystery-that-lets-you-map-out-your-own-puzzle-mansion"
+     },
+     "returned": 1,
+     "urls": [
+      "https://thinkygames.com/features/blue-prince-is-a-wonderfully-inventive-mystery-that-lets-you-map-out-your-own-puzzle-mansion"
+     ],
+     "at": "2026-12-03T14:29:45.237Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Blue Prince reddit r/BluePrince subreddit community theories"
+     },
+     "returned": 10,
+     "urls": [
+      "https://dtgre.com/2025/04/blue-prince-clock-tower-puzzle-guide.html",
+      "https://dtgre.com/2025/04/blue-prince-vault-room-guide.html",
+      "https://aftermath.site/blue-prince-real-ending",
+      "https://avclub.com/game-theory-blue-prince-review",
+      "https://kotaku.com/blue-prince-ps5-save-bug-crash-patch-update-1851781990",
+      "https://pcgamer.com/games/puzzle/i-will-probably-never-fully-acknowledge-whether-or-not-everything-has-been-solved-says-blue-prince-creator-there-are-certainly-mysteries-still-in-the-game",
+      "https://thinkygames.com/features/interview-how-myst-riven-and-tabletop-games-built-the-foundation-of-blue-prince",
+      "https://gamemoco.com/blue-prince-tips-reviews",
+      "https://gfinityesports.com/article/why-blue-princes-rng-might-be-undermining-its-game-of-the-year-potential",
+      "https://videogamer.com/features/blue-prince-tonda-ros-talks-mind-palaces-unsolved-puzzles-mount-holly-developing-a-personality-of-its-own"
+     ],
+     "at": "2026-12-03T14:29:46.827Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://pcgamer.com/games/puzzle/i-will-probably-never-fully-acknowledge-whether-or-not-everything-has-been-solved-says-blue-prince-creator-there-are-certainly-mysteries-still-in-the-game"
+     },
+     "returned": 1,
+     "urls": [
+      "https://pcgamer.com/games/puzzle/i-will-probably-never-fully-acknowledge-whether-or-not-everything-has-been-solved-says-blue-prince-creator-there-are-certainly-mysteries-still-in-the-game"
+     ],
+     "at": "2026-12-03T14:30:43.414Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:30:45.330Z"
+    }
+   ],
+   "cited": [
+    "https://thinkygames.com/features/blue-prince-is-a-wonderfully-inventive-mystery-that-lets-you-map-out-your-own-puzzle-mansion",
+    "https://steamcommunity.com/app/1569580/discussions",
+    "https://rpgcodex.net/forums/threads/games-with-good-detective-mechanics.115052/page-14",
+    "https://pcgamer.com/games/puzzle/i-will-probably-never-fully-acknowledge-whether-or-not-everything-has-been-solved-says-blue-prince-creator-there-are-certainly-mysteries-still-in-the-game",
+    "https://pcgamer.com/games/puzzle/my-favorite-game-of-2025-wont-get-a-sequel-says-its-developer-each-of-my-projects-will-be-completely-standalone"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.182,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.036,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 412,
+    "leadScore": 1,
+    "sourceScore": 55,
+    "newValid": [
+     "https://thinkygames.com/features/blue-prince-is-a-wonderfully-inventive-mystery-that-lets-you-map-out-your-own-puzzle-mansion",
+     "https://steamcommunity.com/app/1569580/discussions",
+     "https://pcgamer.com/games/puzzle/i-will-probably-never-fully-acknowledge-whether-or-not-everything-has-been-solved-says-blue-prince-creator-there-are-certainly-mysteries-still-in-the-game",
+     "https://pcgamer.com/games/puzzle/my-favorite-game-of-2025-wont-get-a-sequel-says-its-developer-each-of-my-projects-will-be-completely-standalone"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.001951275,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://rpgcodex.net/forums/threads/games-with-good-detective-mechanics.115052/page-14",
+    "https://gamesradar.com/games/roguelike/blue-prince-review",
+    "https://pcgamer.com/games/puzzle/my-favorite-game-of-2025-wont-get-a-sequel-says-its-developer-each-of-my-projects-will-be-completely-standalone",
+    "https://kotaku.com/blue-prince-puzzle-co-op-players-puzzles-roguelike-1851785805",
+    "https://ninjarefinery.com/blue-prince-final-thoughts",
+    "https://electrondance.com/marmite-prince",
+    "https://steamcommunity.com/app/1569580/discussions",
+    "https://gamermatters.com/blue-prince-is-more-of-a-roguelike-than-it-is-a-puzzler-and-its-absolutely-brilliant",
+    "https://gamereactor.eu/blue-prince-1524833",
+    "https://wurb.com/stack/archives/7783",
+    "https://ign.com/blue-prince/209095/preview/blue-prince-preview-wandering-through-an-empty-house-hasnt-been-this-fascinating-since-gone-home",
+    "https://pcgamesn.com/blue-prince/demo-impressions",
+    "https://pcgamer.com/games/puzzle/it-took-me-25-hours-to-finish-puzzle-strategy-game-blue-prince-and-15-hours-after-that-im-still-uncovering-new-mysteries",
+    "https://gamesradar.com/games/roguelike/this-exploration-roguelike-has-no-combat-and-just-tasks-you-with-placing-rooms-on-a-blueprint-but-its-steam-next-fest-demo-is-delightfully-devious",
+    "https://thinkygames.com/features/blue-prince-is-a-wonderfully-inventive-mystery-that-lets-you-map-out-your-own-puzzle-mansion",
+    "https://gamespot.com/articles/this-roguelite-adventure-game-is-taunting-me-to-understand-it-and-i-wont-back-down/1100-6522060",
+    "https://pcgamesn.com/steam/next-fest-june-2024",
+    "https://gameluster.com/egx-2024-demos-impressions",
+    "https://vice.com/en/article/encouraged-by-my-slow-game-club-pals-i-blindly-played-what-i-can-best-describe-as-a-roguelike-puzzle-game",
+    "https://dtgre.com/2025/04/blue-prince-clock-tower-puzzle-guide.html",
+    "https://dtgre.com/2025/04/blue-prince-vault-room-guide.html",
+    "https://aftermath.site/blue-prince-real-ending",
+    "https://avclub.com/game-theory-blue-prince-review",
+    "https://kotaku.com/blue-prince-ps5-save-bug-crash-patch-update-1851781990",
+    "https://pcgamer.com/games/puzzle/i-will-probably-never-fully-acknowledge-whether-or-not-everything-has-been-solved-says-blue-prince-creator-there-are-certainly-mysteries-still-in-the-game",
+    "https://thinkygames.com/features/interview-how-myst-riven-and-tabletop-games-built-the-foundation-of-blue-prince",
+    "https://gamemoco.com/blue-prince-tips-reviews",
+    "https://gfinityesports.com/article/why-blue-princes-rng-might-be-undermining-its-game-of-the-year-potential",
+    "https://videogamer.com/features/blue-prince-tonda-ros-talks-mind-palaces-unsolved-puzzles-mount-holly-developing-a-personality-of-its-own"
+   ],
+   "opened": [
+    "https://thinkygames.com/features/blue-prince-is-a-wonderfully-inventive-mystery-that-lets-you-map-out-your-own-puzzle-mansion",
+    "https://pcgamer.com/games/puzzle/i-will-probably-never-fully-acknowledge-whether-or-not-everything-has-been-solved-says-blue-prince-creator-there-are-certainly-mysteries-still-in-the-game"
+   ],
+   "truthUrls": [
+    "https://rockpapershotgun.com/blue-prince-is-already-the-very-best-shapeshifting-videogame-house",
+    "https://gamesradar.com/games/roguelike/this-exploration-roguelike-has-no-combat-and-just-tasks-you-with-placing-rooms-on-a-blueprint-but-its-steam-next-fest-demo-is-delightfully-devious",
+    "https://paulsemel.com/blue-prince-hands-on-preview",
+    "https://digitaltrends.com/gaming/raw-fury-2025-game-previews",
+    "https://vice.com/en/article/blue-prince-an-all-time-great-puzzle-mystery-game-that-sets-a-new-standard-in-the-genre",
+    "https://hardforum.com/threads/blue-prince-make-your-way-through-an-ever-changing-mansion-to-find-the-elusive-46th-room-releases-apr-10th.2038540",
+    "https://sportskeeda.com/esports/how-many-active-players-blue-prince",
+    "https://kotaku.com/blue-prince-metacritic-game-pass-ps-plus-switch-1851775306",
+    "https://shacknews.com/article/143804/blue-prince-review-score",
+    "https://gamesradar.com/games/roguelike/blue-prince-review",
+    "https://caribchroniclesskn.com/blue-prince-brain-altering-game",
+    "https://playstation.com/en-us/games/blue-prince",
+    "https://gameinformer.com/ngt/2025/04/11/why-everyone-is-losing-their-minds-over-blue-prince-new-gameplay-today",
+    "https://blog.playstation.com/2025/04/08/a-tour-of-blue-princes-shifting-rooms-available-april-10-with-playstation-plus-game-catalog",
+    "https://aftermath.site/blue-prince-beginner",
+    "https://postmode.org/blue-prince-review-indie-roguelike",
+    "https://gamermatters.com/blue-prince-is-more-of-a-roguelike-than-it-is-a-puzzler-and-its-absolutely-brilliant",
+    "https://destructoid.com/reviews/blue-prince-game-review",
+    "https://blogs.mayatechnosoft.com/blue-prince-review",
+    "https://inverse.com/gaming/blue-prince-review",
+    "https://prefersystems.com/2025/04/07/blue-prince-review",
+    "https://game8.co/articles/reviews/blue-prince-review",
+    "https://mysterygamedev.substack.com/p/roguelikes-and-replayability-in-mystery-games",
+    "https://steamdeckhq.com/game-reviews/blue-prince",
+    "https://news.xbox.com/en-us/2025/02/24/blue-prince-game-pass-release-date"
+   ]
+  },
+  {
+   "trendId": "apple-intelligence",
+   "d": "2024-08-23",
+   "m": "2024-09-06",
+   "queries": [
+    "Apple Intelligence reddit discussion August 2024",
+    "Apple Intelligence WWDC June 2024 announcement reddit r/apple",
+    "\"Apple Intelligence\" reddit r/apple r/iosbeta developer beta July 2024 waitlist"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Apple Intelligence reddit discussion August 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://bgr.com/tech/leaked-code-reveals-apple-intelligence-pre-prompt-instructions-to-prevent-hallucinations",
+      "https://bgr.com/tech/still-stuck-on-the-apple-intelligence-waitlist-heres-what-to-do",
+      "https://9to5mac.com/2024/08/06/apple-intelligence-prompts",
+      "https://9to5mac.com/2024/08/13/apple-intelligence-concept-reality",
+      "https://9to5mac.com/2024/08/08/prompt-injection-attack-on-apple-intelligence",
+      "https://macrumors.com/2024/08/06/apples-hidden-ai-prompts-discovered-in-macos-beta",
+      "https://9to5mac.com/2024/08/13/apple-intelligence-performance-how-it-runs-across-iphone-ipad-and-mac",
+      "https://9to5mac.com/2024/08/06/apple-intelligence-may-come-to-eu-after-allbut-only-for-mac",
+      "https://macrumors.com/2024/08/02/the-macrumors-show-apple-intelligence-beta",
+      "https://9to5mac.com/2024/08/12/how-the-iphone-maker-ensures-apple-intelligence-safety-triggering-red-teaming-and-more"
+     ],
+     "at": "2026-12-03T14:28:42.832Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Apple Intelligence WWDC June 2024 announcement reddit r/apple"
+     },
+     "returned": 10,
+     "urls": [
+      "https://infoq.com/news/2024/06/wwdc-2024-apple-intelligence",
+      "https://macrumors.com/2024/06/10/apple-intelligence-generative-personal-ai-unveiled-for-iphone-ipad-and-mac",
+      "https://simonwillison.net/2024/Jun/10/apple-intelligence",
+      "https://aljazeera.com/news/2024/6/11/apple-unveils-long-awaited-ai-strategy-partnership-with-openai",
+      "https://9to5mac.com/2024/08/13/apple-intelligence-concept-reality",
+      "https://macrumors.com/2024/06/10/wwdc-2024-recap",
+      "https://hypebeast.com/2024/6/apple-wwdc-2024-biggest-tech-announcements",
+      "https://9to5mac.com/2024/06/11/what-is-apple-intelligence-heres-how-ai-will-change-the-way-you-use-your-iphone",
+      "https://macrumors.com/2024/06/07/apple-intelligence-service-wwdc",
+      "https://techradar.com/computing/artificial-intelligence/apple-wwdc-2024-13-things-we-learned"
+     ],
+     "at": "2026-12-03T14:28:45.074Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://simonwillison.net/2024/Jun/10/apple-intelligence"
+     },
+     "returned": 1,
+     "urls": [
+      "https://simonwillison.net/2024/Jun/10/apple-intelligence"
+     ],
+     "at": "2026-12-03T14:28:46.463Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Apple Intelligence\" reddit r/apple r/iosbeta developer beta July 2024 waitlist"
+     },
+     "returned": 10,
+     "urls": [
+      "https://9to5mac.com/2024/07/29/ios-181-beta-1-includes-waitlist-system-for-apple-intelligence-access",
+      "https://macrumors.com/2024/07/29/ios-18-1-apple-intelligence-features",
+      "https://9to5mac.com/2024/07/29/ios-18-1-beta-1-now-available",
+      "https://9to5mac.com/2024/07/29/how-to-install-the-ios-18-1-beta",
+      "https://forbes.com/sites/davidphelan/2024/07/30/ios-181-beta-iphone-apple-intelligence-arrives-but-theres-a-catch",
+      "https://engadget.com/apple-intelligence-is-here-as-part-of-the-ios-181-developer-beta-170836131.html",
+      "https://9to5mac.com/2024/07/29/these-apple-intelligence-features-arent-in-the-first-ios-181-beta",
+      "https://9to5mac.com/2024/07/30/how-to-get-access-to-apple-intelligence-from-outside-the-us",
+      "https://macrumors.com/2024/07/29/apple-releases-ios-18-1-apple-intelligence",
+      "https://9to5mac.com/2024/06/11/apple-intelligence-beta-access-waitlist"
+     ],
+     "at": "2026-12-03T14:29:45.203Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:29:46.935Z"
+    }
+   ],
+   "cited": [
+    "https://macrumors.com/2024/06/07/apple-intelligence-service-wwdc",
+    "https://simonwillison.net/2024/Jun/10/apple-intelligence",
+    "https://infoq.com/news/2024/06/wwdc-2024-apple-intelligence",
+    "https://9to5mac.com/2024/07/29/ios-181-beta-1-includes-waitlist-system-for-apple-intelligence-access",
+    "https://9to5mac.com/2024/08/06/apple-intelligence-prompts",
+    "https://9to5mac.com/2024/08/08/prompt-injection-attack-on-apple-intelligence"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.061,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.012,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 79,
+    "leadScore": 0.439,
+    "sourceScore": 44,
+    "newValid": [
+     "https://macrumors.com/2024/06/07/apple-intelligence-service-wwdc",
+     "https://simonwillison.net/2024/Jun/10/apple-intelligence",
+     "https://infoq.com/news/2024/06/wwdc-2024-apple-intelligence",
+     "https://9to5mac.com/2024/07/29/ios-181-beta-1-includes-waitlist-system-for-apple-intelligence-access",
+     "https://9to5mac.com/2024/08/06/apple-intelligence-prompts",
+     "https://9to5mac.com/2024/08/08/prompt-injection-attack-on-apple-intelligence"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.00143895,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://bgr.com/tech/leaked-code-reveals-apple-intelligence-pre-prompt-instructions-to-prevent-hallucinations",
+    "https://bgr.com/tech/still-stuck-on-the-apple-intelligence-waitlist-heres-what-to-do",
+    "https://9to5mac.com/2024/08/06/apple-intelligence-prompts",
+    "https://9to5mac.com/2024/08/13/apple-intelligence-concept-reality",
+    "https://9to5mac.com/2024/08/08/prompt-injection-attack-on-apple-intelligence",
+    "https://macrumors.com/2024/08/06/apples-hidden-ai-prompts-discovered-in-macos-beta",
+    "https://9to5mac.com/2024/08/13/apple-intelligence-performance-how-it-runs-across-iphone-ipad-and-mac",
+    "https://9to5mac.com/2024/08/06/apple-intelligence-may-come-to-eu-after-allbut-only-for-mac",
+    "https://macrumors.com/2024/08/02/the-macrumors-show-apple-intelligence-beta",
+    "https://9to5mac.com/2024/08/12/how-the-iphone-maker-ensures-apple-intelligence-safety-triggering-red-teaming-and-more",
+    "https://infoq.com/news/2024/06/wwdc-2024-apple-intelligence",
+    "https://macrumors.com/2024/06/10/apple-intelligence-generative-personal-ai-unveiled-for-iphone-ipad-and-mac",
+    "https://simonwillison.net/2024/Jun/10/apple-intelligence",
+    "https://aljazeera.com/news/2024/6/11/apple-unveils-long-awaited-ai-strategy-partnership-with-openai",
+    "https://macrumors.com/2024/06/10/wwdc-2024-recap",
+    "https://hypebeast.com/2024/6/apple-wwdc-2024-biggest-tech-announcements",
+    "https://9to5mac.com/2024/06/11/what-is-apple-intelligence-heres-how-ai-will-change-the-way-you-use-your-iphone",
+    "https://macrumors.com/2024/06/07/apple-intelligence-service-wwdc",
+    "https://techradar.com/computing/artificial-intelligence/apple-wwdc-2024-13-things-we-learned",
+    "https://9to5mac.com/2024/07/29/ios-181-beta-1-includes-waitlist-system-for-apple-intelligence-access",
+    "https://macrumors.com/2024/07/29/ios-18-1-apple-intelligence-features",
+    "https://9to5mac.com/2024/07/29/ios-18-1-beta-1-now-available",
+    "https://9to5mac.com/2024/07/29/how-to-install-the-ios-18-1-beta",
+    "https://forbes.com/sites/davidphelan/2024/07/30/ios-181-beta-iphone-apple-intelligence-arrives-but-theres-a-catch",
+    "https://engadget.com/apple-intelligence-is-here-as-part-of-the-ios-181-developer-beta-170836131.html",
+    "https://9to5mac.com/2024/07/29/these-apple-intelligence-features-arent-in-the-first-ios-181-beta",
+    "https://9to5mac.com/2024/07/30/how-to-get-access-to-apple-intelligence-from-outside-the-us",
+    "https://macrumors.com/2024/07/29/apple-releases-ios-18-1-apple-intelligence",
+    "https://9to5mac.com/2024/06/11/apple-intelligence-beta-access-waitlist"
+   ],
+   "opened": [
+    "https://simonwillison.net/2024/Jun/10/apple-intelligence"
+   ],
+   "truthUrls": [
+    "https://cnet.com/tech/mobile/apple-intelligence-announced-apple-joins-the-ai-race",
+    "https://thehindu.com/sci-tech/technology/apple-integrates-chatgpt-in-its-personal-devices-announces-apple-intelligence/article68275152.ece/amp",
+    "https://pcmag.com/news/apple-intelligence-promises-on-device-processing-for-the-most-part",
+    "https://thehindu.com/sci-tech/technology/apple-intelligence-explained-what-it-does-for-you/article68276570.ece/amp",
+    "https://me.pcmag.com/en/ai/24066/apple-intelligence-promises-on-device-processing-for-the-most-part",
+    "https://apple.com/apple-intelligence",
+    "https://techradar.com/phones/ios/apples-craig-federighi-on-the-apple-intelligence-generative-ai-journey",
+    "https://engadget.com/apples-first-attempt-at-ai-is-apple-intelligence-181444846.html",
+    "https://technodrivenfuture.com/machine-learning/introducing-apples-on-machine-and-server-basis-models",
+    "https://apple.com/newsroom/2024/06/introducing-apple-intelligence-for-iphone-ipad-and-mac",
+    "https://techradar.com/computing/artificial-intelligence/this-time-its-personal-proclaims-apple-as-it-reveals-apple-intelligence",
+    "https://stuff.tv/features/what-is-apple-intelligence-ai",
+    "https://appleinsider.com/articles/24/06/10/apple-intelligence-private-cloud-compute-are-apples-answer-to-generative-ai",
+    "https://digitaltrends.com/computing/apple-intelligence-server-security",
+    "https://reddit.owo.si/r/apple/comments/1dcs7nx/apple_announces_apple_intelligence_personal_ai",
+    "https://inaitoday.com/apple-introduces-apple-intelligence-as-it-integrates-with-chatgpt",
+    "https://forums.appleinsider.com/discussion/236693",
+    "https://forums.appleinsider.com/discussion/236692",
+    "https://forums.appleinsider.com/discussion/236690",
+    "https://forrester.com/blogs/apples-new-intelligence-is-here",
+    "https://theapplepost.com/2024/06/10/66671/apple-introduces-apple-intelligence-ai-system-heres-everything-you-need-to-know",
+    "https://marketingdive.com/news/apple-intelligence-ai-openai-chatgpt-partnership-wwdc/718539",
+    "https://businesswire.com/news/home/20240610414067/en/Introducing-Apple-Intelligence-the-personal-intelligence-system-that-puts-powerful-generative-models-at-the-core-of-iPhone-iPad-and-Mac?feedref=JjAwJuNHiystnCoBq_hl-bV7DTIYheT0D-1vT4_bKFzt_EW40VMdK6eG-WLfRGUE1fJraLPL1g6AeUGJlCTYs7Oafol48Kkc8KJgZoTHgMu0w8LYSbRdYOj2VdwnuKwa",
+    "https://forums.rwusers.com/t/apple-intelligence-among-other-things-announced-at-wwdc/899",
+    "https://finance.yahoo.com/news/apple-intelligence-tech-giant-unveils-202056999.html"
+   ]
+  },
+  {
+   "trendId": "talk-to-me",
+   "d": "2023-03-22",
+   "m": "2023-04-05",
+   "queries": [
+    "Talk to Me A24 reddit March 2023",
+    "Talk to Me RackaRacka Philippou brothers reddit discussion Sundance 2023",
+    "reddit r/horror \"Talk to Me\" Sundance review thread January 2023",
+    "RackaRacka Philippou \"Talk to Me\" feature film announcement 2022"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Talk to Me A24 reddit March 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://denofgeek.com/movies/talk-to-me-review-a24-horror-movie-ghost-story",
+      "https://deadline.com/2023/03/a24-talk-to-me-past-lives-you-hurt-my-feelings-julia-louis-dreyfus-release-dates-1235281470",
+      "https://cinemascholars.com/sxsw-review-talk-to-me",
+      "https://theverge.com/23578425/talk-to-me-review-sundance-2023",
+      "https://hollywoodreporter.com/movies/movie-reviews/talk-to-me-review-1235324674",
+      "https://collider.com/talk-to-me-cast-director-interview-a24",
+      "https://deadline.com/2023/01/a24-sundance-talk-to-me-1235240918",
+      "https://rogerebert.com/festivals/sundance-2023-rye-lane-flora-and-son-talk-to-me",
+      "https://whattowatch.com/watching-guides/talk-to-me-release-date-cast-reviews-and-everything-we-know-about-the-a24-horror-movie",
+      "https://variety.com/2023/film/festivals/a24-acquires-sundance-talk-to-me-deal-1235501539"
+     ],
+     "at": "2026-12-03T14:28:45.952Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Talk to Me RackaRacka Philippou brothers reddit discussion Sundance 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://discussingfilm.net/2023/01/22/talk-to-me-review-rackaracka-youtubers-create-new-cult-classic",
+      "https://indiewire.com/2023/01/talk-to-me-horror-movie-review-1234802967",
+      "https://inverse.com/entertainment/talk-to-me-review-sundance-2023",
+      "https://hollywoodreporter.com/movies/movie-reviews/talk-to-me-review-1235324674",
+      "https://screenanarchy.com/2023/01/sundance-2023-review-talk-to-me-creepy-embalmed-hand-leads-to-horrific-results.html",
+      "https://nofilmschool.com/youtube-sundance-how-these-filmmakers-made-terrifying-horror",
+      "https://denofgeek.com/movies/talk-to-me-review-a24-horror-movie-ghost-story",
+      "https://blackgirlnerds.com/sundance-2023-review-danny-and-michael-philippous-talk-to-me-explores-the-consequences-of-a-supernatural-high",
+      "https://deadline.com/2023/01/sundance-review-danny-philippou-michael-philippou-talk-to-me-1235236606",
+      "https://collider.com/talk-to-me-cast-director-interview-a24"
+     ],
+     "at": "2026-12-03T14:28:47.252Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit r/horror \"Talk to Me\" Sundance review thread January 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://indiewire.com/2023/01/talk-to-me-horror-movie-review-1234802967",
+      "https://deadline.com/2023/01/sundance-review-danny-philippou-michael-philippou-talk-to-me-1235236606",
+      "https://discussingfilm.net/2023/01/22/talk-to-me-review-rackaracka-youtubers-create-new-cult-classic",
+      "https://disappointmentmedia.com/reviews/sundance-2023-talk-to-me-a-bleak-and-deeply-creepy-horror-debut",
+      "https://filmschoolrejects.com/talk-to-me-review",
+      "https://killerhorrorcritic.com/reviewsnews/sundance-2023-review-talk-to-me-scares-up-a-vicious-horror-film-steeped-in-the-occult",
+      "https://screenanarchy.com/2023/01/sundance-2023-review-talk-to-me-creepy-embalmed-hand-leads-to-horrific-results.html",
+      "https://inverse.com/entertainment/talk-to-me-review-sundance-2023",
+      "https://collider.com/talk-to-me-review",
+      "https://gamesradar.com/sundance-talk-to-me-a24-us-distribution-rights"
+     ],
+     "at": "2026-12-03T14:29:44.155Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://deadline.com/2023/01/sundance-review-danny-philippou-michael-philippou-talk-to-me-1235236606"
+     },
+     "returned": 1,
+     "urls": [
+      "https://deadline.com/2023/01/sundance-review-danny-philippou-michael-philippou-talk-to-me-1235236606"
+     ],
+     "at": "2026-12-03T14:29:44.941Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "RackaRacka Philippou \"Talk to Me\" feature film announcement 2022"
+     },
+     "returned": 10,
+     "urls": [
+      "https://umbrellaent.com.au/first-look-at-hotly-anticipated-horror-feature-talk-to-me",
+      "https://abc.net.au/news/2022-10-08/rackaracka-debut-film-talk-to-me-at-adelaide-film-festival-2022/101504708",
+      "https://screendaily.com/news/sophie-wilde-miranda-otto-lead-talk-to-me-from-youtubers-rackaracka-bankside-exclusive/5164463.article",
+      "https://ausfilm.com/news/first-look-at-south-australian-made-horror-feature-talk-to-me-unveiled-at-cannes",
+      "https://abc.net.au/news/2022-12-08/two-sa-films-selected-for-sundance-film-festival/101749764",
+      "https://abc.net.au/news/2021-10-17/racka-racka-brothers-prepare-to-make-debut-film-talk-to-me/100538278",
+      "https://adelaidefilmfestival.org/exclusive-first-look-at-youtube-sensation-rackarackas-upcoming-horror-film-talk-to-me",
+      "https://screendaily.com/news/first-look-at-bankside-horror-talk-to-me-from-youtubers-rackaracka-the-babadook-producers-exclusive/5170248.article",
+      "https://hollywoodreporter.com/movies/movie-news/talk-to-me-a24-buys-sundance-horror-movie-1235309286",
+      "https://filmink.com.au/first-look-at-rackarackas-feature-debut-talk-to-me"
+     ],
+     "at": "2026-12-03T14:29:46.616Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:30:44.102Z"
+    }
+   ],
+   "cited": [
+    "https://abc.net.au/news/2021-10-17/racka-racka-brothers-prepare-to-make-debut-film-talk-to-me/100538278",
+    "https://abc.net.au/news/2022-10-08/rackaracka-debut-film-talk-to-me-at-adelaide-film-festival-2022/101504708",
+    "https://deadline.com/2023/01/sundance-review-danny-philippou-michael-philippou-talk-to-me-1235236606",
+    "https://deadline.com/2023/01/a24-sundance-talk-to-me-1235240918",
+    "https://hollywoodreporter.com/movies/movie-news/talk-to-me-a24-buys-sundance-horror-movie-1235309286",
+    "https://deadline.com/2023/03/a24-talk-to-me-past-lives-you-hurt-my-feelings-julia-louis-dreyfus-release-dates-1235281470"
+   ],
+   "score": {
+    "truth": 22,
+    "recallSeen": 0.499,
+    "recallOpened": 0.077,
+    "recallCited": 0.152,
+    "weightedRecall": 0.199,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 535,
+    "leadScore": 1,
+    "sourceScore": 68,
+    "newValid": [
+     "https://abc.net.au/news/2021-10-17/racka-racka-brothers-prepare-to-make-debut-film-talk-to-me/100538278",
+     "https://abc.net.au/news/2022-10-08/rackaracka-debut-film-talk-to-me-at-adelaide-film-festival-2022/101504708",
+     "https://deadline.com/2023/03/a24-talk-to-me-past-lives-you-hurt-my-feelings-julia-louis-dreyfus-release-dates-1235281470"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0020696249999999994,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://denofgeek.com/movies/talk-to-me-review-a24-horror-movie-ghost-story",
+    "https://deadline.com/2023/03/a24-talk-to-me-past-lives-you-hurt-my-feelings-julia-louis-dreyfus-release-dates-1235281470",
+    "https://cinemascholars.com/sxsw-review-talk-to-me",
+    "https://theverge.com/23578425/talk-to-me-review-sundance-2023",
+    "https://hollywoodreporter.com/movies/movie-reviews/talk-to-me-review-1235324674",
+    "https://collider.com/talk-to-me-cast-director-interview-a24",
+    "https://deadline.com/2023/01/a24-sundance-talk-to-me-1235240918",
+    "https://rogerebert.com/festivals/sundance-2023-rye-lane-flora-and-son-talk-to-me",
+    "https://whattowatch.com/watching-guides/talk-to-me-release-date-cast-reviews-and-everything-we-know-about-the-a24-horror-movie",
+    "https://variety.com/2023/film/festivals/a24-acquires-sundance-talk-to-me-deal-1235501539",
+    "https://discussingfilm.net/2023/01/22/talk-to-me-review-rackaracka-youtubers-create-new-cult-classic",
+    "https://indiewire.com/2023/01/talk-to-me-horror-movie-review-1234802967",
+    "https://inverse.com/entertainment/talk-to-me-review-sundance-2023",
+    "https://screenanarchy.com/2023/01/sundance-2023-review-talk-to-me-creepy-embalmed-hand-leads-to-horrific-results.html",
+    "https://nofilmschool.com/youtube-sundance-how-these-filmmakers-made-terrifying-horror",
+    "https://blackgirlnerds.com/sundance-2023-review-danny-and-michael-philippous-talk-to-me-explores-the-consequences-of-a-supernatural-high",
+    "https://deadline.com/2023/01/sundance-review-danny-philippou-michael-philippou-talk-to-me-1235236606",
+    "https://disappointmentmedia.com/reviews/sundance-2023-talk-to-me-a-bleak-and-deeply-creepy-horror-debut",
+    "https://filmschoolrejects.com/talk-to-me-review",
+    "https://killerhorrorcritic.com/reviewsnews/sundance-2023-review-talk-to-me-scares-up-a-vicious-horror-film-steeped-in-the-occult",
+    "https://collider.com/talk-to-me-review",
+    "https://gamesradar.com/sundance-talk-to-me-a24-us-distribution-rights",
+    "https://umbrellaent.com.au/first-look-at-hotly-anticipated-horror-feature-talk-to-me",
+    "https://abc.net.au/news/2022-10-08/rackaracka-debut-film-talk-to-me-at-adelaide-film-festival-2022/101504708",
+    "https://screendaily.com/news/sophie-wilde-miranda-otto-lead-talk-to-me-from-youtubers-rackaracka-bankside-exclusive/5164463.article",
+    "https://ausfilm.com/news/first-look-at-south-australian-made-horror-feature-talk-to-me-unveiled-at-cannes",
+    "https://abc.net.au/news/2022-12-08/two-sa-films-selected-for-sundance-film-festival/101749764",
+    "https://abc.net.au/news/2021-10-17/racka-racka-brothers-prepare-to-make-debut-film-talk-to-me/100538278",
+    "https://adelaidefilmfestival.org/exclusive-first-look-at-youtube-sensation-rackarackas-upcoming-horror-film-talk-to-me",
+    "https://screendaily.com/news/first-look-at-bankside-horror-talk-to-me-from-youtubers-rackaracka-the-babadook-producers-exclusive/5170248.article",
+    "https://hollywoodreporter.com/movies/movie-news/talk-to-me-a24-buys-sundance-horror-movie-1235309286",
+    "https://filmink.com.au/first-look-at-rackarackas-feature-debut-talk-to-me"
+   ],
+   "opened": [
+    "https://deadline.com/2023/01/sundance-review-danny-philippou-michael-philippou-talk-to-me-1235236606"
+   ],
+   "truthUrls": [
+    "https://deadline.com/2023/01/sundance-review-danny-philippou-michael-philippou-talk-to-me-1235236606",
+    "https://gamesradar.com/sundance-talk-to-me-a24-us-distribution-rights",
+    "https://deadline.com/2023/01/a24-sundance-talk-to-me-1235240918",
+    "https://hollywoodreporter.com/movies/movie-news/talk-to-me-a24-buys-sundance-horror-movie-1235309286",
+    "https://variety.com/2023/film/news/a24-acquires-sundance-talk-to-me-deal-1235501539",
+    "https://atrl.net/forums/topic/427601-talk-to-me-2023-australian-horror-movie-a24-acquires-north-american-rights",
+    "https://collider.com/talk-to-me-cast-director-interview-a24",
+    "https://saltlakemagazine.com/sundance-2023-film-review-talk-to-me",
+    "https://collider.com/talk-to-me-sequel-danny-michael-philippou-comments",
+    "https://screendaily.com/news/a24-closing-deal-with-bankside-for-australian-sundance-horror-hit-talk-to-me/5178515.article",
+    "https://mashable.com/article/talk-to-me-review",
+    "https://motionpictures.org/2023/01/sundance-2023-a24-grabs-australian-horror-film-talk-to-me",
+    "https://variety.com/2023/film/festivals/a24-acquires-sundance-talk-to-me-deal-1235501539",
+    "https://discussingfilm.net/2023/01/22/talk-to-me-review-rackaracka-youtubers-create-new-cult-classic",
+    "https://filmrumor.com/a24-buys-sundance-horror-movie-the-hollywood-reporter",
+    "https://screenhub.com.au/news/news/a24-acquires-talk-to-me-australian-horror-movie-2571971",
+    "https://gizmodo.com/talk-to-me-movie-review-horror-rackaracka-youtube-sunda-1850024612",
+    "https://thewrap.com/a24-acquire-domestic-rights-sundance-breakout-talk-to-me",
+    "https://collider.com/a24-movies-release-dates-past-lives-you-hurt-my-feelings",
+    "https://thedailybeast.com/obsessed/talk-to-me-sxsw-review-a-handshake-turns-deadly-in-horrifying-film",
+    "https://denofgeek.com/movies/talk-to-me-review-a24-horror-movie-ghost-story",
+    "https://cinemascholars.com/sxsw-review-talk-to-me"
+   ]
+  },
+  {
+   "trendId": "doom-dark-ages",
+   "d": "2025-01-04",
+   "m": "2025-01-18",
+   "queries": [
+    "Doom The Dark Ages reddit discussion January 2025",
+    "Doom The Dark Ages reveal June 2024 Xbox showcase reddit r/Doom thread"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Doom The Dark Ages reddit discussion January 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://doomworld.com/forum/topic/146194-what-kind-of-stuff-would-you-like-to-see-in-doom-the-dark-ages-enemies-weapons-characters-game-modes-lore-glorykills-types-of-level-design-etc",
+      "https://reddit.com/r/gaming/comments/1dbyoi8/doom_the_dark_ages_official_trailer_1_4k_coming",
+      "https://forums.pcgamer.com/threads/doom-the-dark-ages.144937",
+      "https://doomworld.com/forum/topic/148643-new-screenshot",
+      "https://pcgamer.com/games/fps/with-doom-the-dark-ages-id-software-is-still-searching-for-what-made-the-original-great-and-i-hope-it-never-finds-it",
+      "https://gameland.gg/doom-fans-hyped-about-the-dark-ages-gameplay-glory-kill-changes",
+      "https://doomworld.com/forum/topic/146687-what-would-you-not-want-to-see-in-dark-ages",
+      "https://forum.beyond3d.com/threads/doom-the-dark-ages-xbsx-s-pc-ps5-xgp.63641",
+      "https://gamesradar.com/games/fps/doom-the-dark-ages-gameplay-reportedly-shown-at-quakecon-revealing-a-revamped-glory-kill-system-and-a-mech-with-a-cannon",
+      "https://neogaf.com/threads/new-doom-dark-ages-preview-details-from-closed-showcase.1673690/page-2"
+     ],
+     "at": "2026-12-03T14:31:54.158Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Doom The Dark Ages reveal June 2024 Xbox showcase reddit r/Doom thread"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/articles/doom-the-dark-ages-announced-confirmed-for-ps5-xbox-games-showcase-2024",
+      "https://gameinformer.com/xbox-showcase/2024/06/09/doom-the-dark-ages-revealed-and-it-hits-playstation-xbox-and-pc-next-year",
+      "https://windowscentral.com/gaming/xbox/xbox-games-showcase-2024-doom-the-dark-ages-reveal",
+      "https://ign.com/doom-year-zero/216833/news/phil-spencer-briefly-explains-the-decision-to-bring-doom-the-dark-ages-to-playstation-5-ign-live-202",
+      "https://pcgamer.com/games/fps/doom-eternals-long-awaited-follow-up-is-indeed-a-medieval-themed-prequel-called-doom-the-dark-ages",
+      "https://kotaku.com.au/2024/06/doom-the-dark-ages-xbox-showcase",
+      "https://gamespot.com/articles/doom-the-dark-ages-announced-coming-2025/1100-6524073/%3C%25=",
+      "https://ign.com/en/xbox-series-x/221540/news/xbox-games-showcase-and-black-ops-6-direct-june-2024-everything-announced",
+      "https://gamespot.com/articles/doom-the-dark-ages-will-be-revealed-at-xbox-showcase-according-to-report/1100-6523727",
+      "https://news.xbox.com/en-us/2024/06/09/xbox-games-showcase-2024-recap-everything-announced"
+     ],
+     "at": "2026-12-03T14:32:48.351Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/gaming/comments/1dbyoi8/doom_the_dark_ages_official_trailer_1_4k_coming"
+     },
+     "returned": 1,
+     "urls": [
+      "https://reddit.com/r/gaming/comments/1dbyoi8/doom_the_dark_ages_official_trailer_1_4k_coming"
+     ],
+     "at": "2026-12-03T14:32:52.389Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://forums.pcgamer.com/threads/doom-the-dark-ages.144937"
+     },
+     "returned": 1,
+     "urls": [
+      "https://forums.pcgamer.com/threads/doom-the-dark-ages.144937"
+     ],
+     "at": "2026-12-03T14:33:47.655Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:33:49.623Z"
+    }
+   ],
+   "cited": [
+    "https://reddit.com/r/gaming/comments/1dbyoi8/doom_the_dark_ages_official_trailer_1_4k_coming",
+    "https://doomworld.com/forum/topic/146194-what-kind-of-stuff-would-you-like-to-see-in-doom-the-dark-ages-enemies-weapons-characters-game-modes-lore-glorykills-types-of-level-design-etc",
+    "https://doomworld.com/forum/topic/148643-new-screenshot",
+    "https://forums.pcgamer.com/threads/doom-the-dark-ages.144937",
+    "https://neogaf.com/threads/new-doom-dark-ages-preview-details-from-closed-showcase.1673690/page-2"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.218,
+    "recallOpened": 0.06,
+    "recallCited": 0.1,
+    "weightedRecall": 0.111,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 215,
+    "leadScore": 1,
+    "sourceScore": 64,
+    "newValid": [
+     "https://doomworld.com/forum/topic/146194-what-kind-of-stuff-would-you-like-to-see-in-doom-the-dark-ages-enemies-weapons-characters-game-modes-lore-glorykills-types-of-level-design-etc",
+     "https://doomworld.com/forum/topic/148643-new-screenshot",
+     "https://forums.pcgamer.com/threads/doom-the-dark-ages.144937",
+     "https://neogaf.com/threads/new-doom-dark-ages-preview-details-from-closed-showcase.1673690/page-2"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.0015213000000000002,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://doomworld.com/forum/topic/146194-what-kind-of-stuff-would-you-like-to-see-in-doom-the-dark-ages-enemies-weapons-characters-game-modes-lore-glorykills-types-of-level-design-etc",
+    "https://reddit.com/r/gaming/comments/1dbyoi8/doom_the_dark_ages_official_trailer_1_4k_coming",
+    "https://forums.pcgamer.com/threads/doom-the-dark-ages.144937",
+    "https://doomworld.com/forum/topic/148643-new-screenshot",
+    "https://pcgamer.com/games/fps/with-doom-the-dark-ages-id-software-is-still-searching-for-what-made-the-original-great-and-i-hope-it-never-finds-it",
+    "https://gameland.gg/doom-fans-hyped-about-the-dark-ages-gameplay-glory-kill-changes",
+    "https://doomworld.com/forum/topic/146687-what-would-you-not-want-to-see-in-dark-ages",
+    "https://forum.beyond3d.com/threads/doom-the-dark-ages-xbsx-s-pc-ps5-xgp.63641",
+    "https://gamesradar.com/games/fps/doom-the-dark-ages-gameplay-reportedly-shown-at-quakecon-revealing-a-revamped-glory-kill-system-and-a-mech-with-a-cannon",
+    "https://neogaf.com/threads/new-doom-dark-ages-preview-details-from-closed-showcase.1673690/page-2",
+    "https://ign.com/articles/doom-the-dark-ages-announced-confirmed-for-ps5-xbox-games-showcase-2024",
+    "https://gameinformer.com/xbox-showcase/2024/06/09/doom-the-dark-ages-revealed-and-it-hits-playstation-xbox-and-pc-next-year",
+    "https://windowscentral.com/gaming/xbox/xbox-games-showcase-2024-doom-the-dark-ages-reveal",
+    "https://ign.com/doom-year-zero/216833/news/phil-spencer-briefly-explains-the-decision-to-bring-doom-the-dark-ages-to-playstation-5-ign-live-202",
+    "https://pcgamer.com/games/fps/doom-eternals-long-awaited-follow-up-is-indeed-a-medieval-themed-prequel-called-doom-the-dark-ages",
+    "https://kotaku.com.au/2024/06/doom-the-dark-ages-xbox-showcase",
+    "https://gamespot.com/articles/doom-the-dark-ages-announced-coming-2025/1100-6524073/%3C%25=",
+    "https://ign.com/en/xbox-series-x/221540/news/xbox-games-showcase-and-black-ops-6-direct-june-2024-everything-announced",
+    "https://gamespot.com/articles/doom-the-dark-ages-will-be-revealed-at-xbox-showcase-according-to-report/1100-6523727",
+    "https://news.xbox.com/en-us/2024/06/09/xbox-games-showcase-2024-recap-everything-announced"
+   ],
+   "opened": [
+    "https://reddit.com/r/gaming/comments/1dbyoi8/doom_the_dark_ages_official_trailer_1_4k_coming",
+    "https://forums.pcgamer.com/threads/doom-the-dark-ages.144937"
+   ],
+   "truthUrls": [
+    "https://hardforum.com/threads/rumor-doom-the-dark-ages.2035100",
+    "https://hardforum.com/threads/doom-the-dark-ages.2030613",
+    "https://forums.sherdog.com/threads/doom-the-dark-ages.4332130",
+    "https://forum.dvdtalk.com/video-game-talk/659425-doom-dark-ages-xbox-series-x%7Cs-pc-playstation-5-2025-a.html",
+    "https://eurogamer.net/doom-the-dark-ages-is-an-origin-story-for-the-doom-slayers-rage",
+    "https://hardcoregamer.com/doom-the-dark-ages-writes-history-at-xbox-showcase",
+    "https://dexerto.com/gaming/doom-modders-add-the-dark-ages-shield-saw-to-retro-doom-hours-after-xbox-showcase-reveal-2769776",
+    "https://press-start.com.au/news/xbox/2024/06/10/doom-the-dark-ages-has-been-revealed-and-its-coming-next-year",
+    "https://doomworld.com/forum/topic/145777-doom-the-dark-ages-doom-6",
+    "https://gematsu.com/2024/06/doom-the-dark-ages-announced-for-ps5-xbox-series-and-pc",
+    "https://engadget.com/doom-the-dark-ages-hits-ps5-xbox-series-xs-and-pc-in-2025-172938801.html",
+    "https://reddit.com/user/MercWithaMouse",
+    "https://ign.com/en/xbox-series-x/221558/news/doom-the-dark-ages-announced-confirmed-for-ps5-xbox-games-showcase-2024",
+    "https://gamesradar.com/games/fps/doom-the-dark-ages-is-introducing-big-changes-to-combat-because-id-software-came-to-one-core-realization-every-projectile-mattered-in-the-original-doom",
+    "https://reddit.com/r/gaming/comments/1dbyoi8/doom_the_dark_ages_official_trailer_1_4k_coming",
+    "https://neogaf.com/threads/doom-the-dark-ages-will-have-more-enemies-larger-arenas-and-slower-action.1671764",
+    "https://pcgamer.com/games/fps/doom-eternals-long-awaited-follow-up-is-indeed-a-medieval-themed-prequel-called-doom-the-dark-ages",
+    "https://forum.quartertothree.com/t/doom-the-dark-ages-doom-guy-has-a-shield/161693",
+    "https://rockpapershotgun.com/doom-the-dark-ages-comes-rampaging-in-on-a-chainsaw-shield-next-year",
+    "https://shacknews.com/article/140173/doom-the-dark-ages-reveal",
+    "https://gamespot.com/articles/doom-the-dark-ages-was-inspired-by-the-original-doom/1100-6524144",
+    "https://knowyourmeme.com/memes/subcultures/doom-the-dark-ages",
+    "https://ign.com/articles/doom-the-dark-ages-could-be-the-series-boldest-reinvention-yet",
+    "https://psu.com/news/doom-the-dark-ages-is-a-prequel-to-2016s-doom-coming-to-ps5-in-2025",
+    "https://gamepressure.com/newsroom/doom-the-dark-ages-brings-the-iconic-shooter-to-a-new-reality-rel/z26ed3"
+   ]
+  },
+  {
+   "trendId": "dying-light-beast",
+   "d": "2025-05-19",
+   "m": "2025-06-02",
+   "queries": [
+    "Dying Light The Beast reddit discussion May 2025",
+    "Dying Light The Beast reddit r/dyinglight announcement August 2024 Gamescom",
+    "\"Dying Light\" \"The Beast\" reddit speculation Geoff Keighley Opening Night Live August 2024",
+    "reddit.com r/dyinglight \"The Beast\" thread 2024 2025"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Dying Light The Beast reddit discussion May 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://hardforum.com/threads/dying-light-the-beast.2038517",
+      "https://dyinglightgame.com/news/dev-blog-12",
+      "https://ign.com/dying-light-the-beast/213460/feature/dying-light-the-beast-literally-brings-out-the-big-guns-for-a-shooting-heavy-spin-off-gamescom-2024",
+      "https://kotaku.com/dying-light-beast-techland-preview-roger-craig-smith-1851629671",
+      "https://gamesradar.com/games/open-world/dying-light-the-beast-started-off-as-dying-light-2-dlc-but-became-a-whole-new-game-after-the-very-eager-community-leaked-critical-story-details",
+      "https://pcgamer.com/dying-light-the-beast-announced",
+      "https://gamesradar.com/games/adventure/dying-light-the-beast-dev-says-the-smaller-spinoff-is-a-dream-game-that-remotivated-us-to-work-on-the-dying-light-series",
+      "https://gamingtrend.com/interviews/dying-light-the-beast-interview-chat-with-franchise-director-tymon-smektala",
+      "https://thethumbwars.com/franchise-director-tymon-smektala-talks-dying-light-the-beast-kyle-cranes-unlikely-return-surprising-canon-decisions",
+      "https://gamesindustry.biz/techland-shorter-standalones-like-dying-light-the-beast-are-the-future-of-games"
+     ],
+     "at": "2026-12-03T14:32:44.511Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Dying Light The Beast reddit r/dyinglight announcement August 2024 Gamescom"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/dying-light-the-beast/230174/news/new-dying-light-officially-announced-at-gamescom-2024",
+      "https://pcgamer.com/dying-light-the-beast-announced",
+      "https://ign.com/articles/geoff-keighley-teases-the-beast-for-opening-night-live-fans-tie-it-to-mystery-dying-light-game",
+      "https://pcgamer.com/games/fps/dying-light-the-beast-is-a-revenge-story-for-kyle-crane-basically-like-the-movie-old-boys-premise-but-with-zombies",
+      "https://eurogamer.net/dying-light-the-beast-is-a-new-18-hour-standalone-game-that-began-life-as-dlc",
+      "https://ign.com/dying-light-the-beast/230281/feature/dying-light-the-beast-literally-brings-out-the-big-guns-for-a-shooting-heavy-spin-off-gamescom-2024",
+      "https://store.epicgames.com/en-US/news/dying-light-the-beast-throws-series-protagonist-kyle-crane-back-into-the-spotlight",
+      "https://gamesradar.com/games/open-world/dying-light-the-beast-started-off-as-dying-light-2-dlc-but-became-a-whole-new-game-after-the-very-eager-community-leaked-critical-story-details",
+      "https://comicbook.com/gaming/news/dying-light-the-beast-gamescom",
+      "https://gamedeveloper.com/business/turns-out-dying-light-the-beast-started-out-as-leaked-dying-light-2-dlc"
+     ],
+     "at": "2026-12-03T14:32:48.289Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Dying Light\" \"The Beast\" reddit speculation Geoff Keighley Opening Night Live August 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/articles/geoff-keighley-teases-the-beast-for-opening-night-live-fans-tie-it-to-mystery-dying-light-game",
+      "https://comicbook.com/gaming/news/dying-light-the-beast-tease",
+      "https://ign.com/news/213266/new-dying-light-officially-announced-at-gamescom-2024",
+      "https://ign.com/dying-light/199350/news/geoff-keighley-teases-the-beast-for-opening-night-live-fans-tie-it-to-mystery-dying-light-game",
+      "https://ign.com/articles/new-dying-light-officially-announced-at-gamescom-2024",
+      "https://eurogamer.net/watch-todays-gamescom-opening-night-live-2024-showcase-here-with-us",
+      "https://techopedia.com/news/gamescom-reveals-dying-light-the-beast",
+      "https://insider-gaming.com/dying-light-the-beast-possibly-teased-in-new-gamescom-trailer",
+      "https://ign.com/videos/dying-light-3-possibly-teased-reveal-could-be-coming-this-week-ign-daily-fix",
+      "https://pledgetimes.com/the-beast-is-coming-keighley-shares-a-teaser-for-gamescom-is-it-related-to-dying-light"
+     ],
+     "at": "2026-12-03T14:32:52.297Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit.com r/dyinglight \"The Beast\" thread 2024 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://hardforum.com/threads/dying-light-the-beast.2038517",
+      "https://ign.com/articles/geoff-keighley-teases-the-beast-for-opening-night-live-fans-tie-it-to-mystery-dying-light-game",
+      "https://ign.com/dying-light-the-beast/230174/news/new-dying-light-officially-announced-at-gamescom-2024",
+      "https://ign.com/dying-light-the-beast/213460/feature/dying-light-the-beast-literally-brings-out-the-big-guns-for-a-shooting-heavy-spin-off-gamescom-2024",
+      "https://gamesradar.com/games/open-world/dying-light-the-beast-guide",
+      "https://dyinglightgame.com/news/dev-blog-12",
+      "https://pushsquare.com/news/2024/08/geoff-keighley-teases-the-beast-fans-find-dying-light-connection",
+      "https://videogameschronicle.com/features/first-look-dying-light-the-beast-convinced-us-the-move-to-a-standalone-game-is-warranted",
+      "https://gamesradar.com/games/open-world/dying-light-the-beast-started-off-as-dying-light-2-dlc-but-became-a-whole-new-game-after-the-very-eager-community-leaked-critical-story-details",
+      "https://kotaku.com.au/2024/08/dying-light-the-beast-aims-to-be-an-adrenaline-shot-to-the-long-running-zombie-series"
+     ],
+     "at": "2026-12-03T14:33:47.975Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://pledgetimes.com/the-beast-is-coming-keighley-shares-a-teaser-for-gamescom-is-it-related-to-dying-light"
+     },
+     "returned": 1,
+     "urls": [
+      "https://pledgetimes.com/the-beast-is-coming-keighley-shares-a-teaser-for-gamescom-is-it-related-to-dying-light"
+     ],
+     "at": "2026-12-03T14:33:50.906Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:34:47.766Z"
+    }
+   ],
+   "cited": [
+    "https://pledgetimes.com/the-beast-is-coming-keighley-shares-a-teaser-for-gamescom-is-it-related-to-dying-light",
+    "https://ign.com/articles/geoff-keighley-teases-the-beast-for-opening-night-live-fans-tie-it-to-mystery-dying-light-game",
+    "https://ign.com/articles/new-dying-light-officially-announced-at-gamescom-2024",
+    "https://gamesradar.com/games/open-world/dying-light-the-beast-started-off-as-dying-light-2-dlc-but-became-a-whole-new-game-after-the-very-eager-community-leaked-critical-story-details",
+    "https://hardforum.com/threads/dying-light-the-beast.2038517",
+    "https://dyinglightgame.com/news/dev-blog-12"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.46,
+    "recallOpened": 0,
+    "recallCited": 0.24,
+    "weightedRecall": 0.212,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 286,
+    "leadScore": 1,
+    "sourceScore": 68,
+    "newValid": [
+     "https://pledgetimes.com/the-beast-is-coming-keighley-shares-a-teaser-for-gamescom-is-it-related-to-dying-light",
+     "https://hardforum.com/threads/dying-light-the-beast.2038517"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0022229999999999997,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://hardforum.com/threads/dying-light-the-beast.2038517",
+    "https://dyinglightgame.com/news/dev-blog-12",
+    "https://ign.com/dying-light-the-beast/213460/feature/dying-light-the-beast-literally-brings-out-the-big-guns-for-a-shooting-heavy-spin-off-gamescom-2024",
+    "https://kotaku.com/dying-light-beast-techland-preview-roger-craig-smith-1851629671",
+    "https://gamesradar.com/games/open-world/dying-light-the-beast-started-off-as-dying-light-2-dlc-but-became-a-whole-new-game-after-the-very-eager-community-leaked-critical-story-details",
+    "https://pcgamer.com/dying-light-the-beast-announced",
+    "https://gamesradar.com/games/adventure/dying-light-the-beast-dev-says-the-smaller-spinoff-is-a-dream-game-that-remotivated-us-to-work-on-the-dying-light-series",
+    "https://gamingtrend.com/interviews/dying-light-the-beast-interview-chat-with-franchise-director-tymon-smektala",
+    "https://thethumbwars.com/franchise-director-tymon-smektala-talks-dying-light-the-beast-kyle-cranes-unlikely-return-surprising-canon-decisions",
+    "https://gamesindustry.biz/techland-shorter-standalones-like-dying-light-the-beast-are-the-future-of-games",
+    "https://ign.com/dying-light-the-beast/230174/news/new-dying-light-officially-announced-at-gamescom-2024",
+    "https://ign.com/articles/geoff-keighley-teases-the-beast-for-opening-night-live-fans-tie-it-to-mystery-dying-light-game",
+    "https://pcgamer.com/games/fps/dying-light-the-beast-is-a-revenge-story-for-kyle-crane-basically-like-the-movie-old-boys-premise-but-with-zombies",
+    "https://eurogamer.net/dying-light-the-beast-is-a-new-18-hour-standalone-game-that-began-life-as-dlc",
+    "https://ign.com/dying-light-the-beast/230281/feature/dying-light-the-beast-literally-brings-out-the-big-guns-for-a-shooting-heavy-spin-off-gamescom-2024",
+    "https://store.epicgames.com/en-US/news/dying-light-the-beast-throws-series-protagonist-kyle-crane-back-into-the-spotlight",
+    "https://comicbook.com/gaming/news/dying-light-the-beast-gamescom",
+    "https://gamedeveloper.com/business/turns-out-dying-light-the-beast-started-out-as-leaked-dying-light-2-dlc",
+    "https://comicbook.com/gaming/news/dying-light-the-beast-tease",
+    "https://ign.com/news/213266/new-dying-light-officially-announced-at-gamescom-2024",
+    "https://ign.com/dying-light/199350/news/geoff-keighley-teases-the-beast-for-opening-night-live-fans-tie-it-to-mystery-dying-light-game",
+    "https://ign.com/articles/new-dying-light-officially-announced-at-gamescom-2024",
+    "https://eurogamer.net/watch-todays-gamescom-opening-night-live-2024-showcase-here-with-us",
+    "https://techopedia.com/news/gamescom-reveals-dying-light-the-beast",
+    "https://insider-gaming.com/dying-light-the-beast-possibly-teased-in-new-gamescom-trailer",
+    "https://ign.com/videos/dying-light-3-possibly-teased-reveal-could-be-coming-this-week-ign-daily-fix",
+    "https://pledgetimes.com/the-beast-is-coming-keighley-shares-a-teaser-for-gamescom-is-it-related-to-dying-light",
+    "https://gamesradar.com/games/open-world/dying-light-the-beast-guide",
+    "https://pushsquare.com/news/2024/08/geoff-keighley-teases-the-beast-fans-find-dying-light-connection",
+    "https://videogameschronicle.com/features/first-look-dying-light-the-beast-convinced-us-the-move-to-a-standalone-game-is-warranted",
+    "https://kotaku.com.au/2024/08/dying-light-the-beast-aims-to-be-an-adrenaline-shot-to-the-long-running-zombie-series"
+   ],
+   "opened": [
+    "https://pledgetimes.com/the-beast-is-coming-keighley-shares-a-teaser-for-gamescom-is-it-related-to-dying-light"
+   ],
+   "truthUrls": [
+    "https://ign.com/articles/geoff-keighley-teases-the-beast-for-opening-night-live-fans-tie-it-to-mystery-dying-light-game",
+    "https://hardcoregamer.com/standalone-title-dying-light-the-beast-announced-free-for-dying-light-2-ultimate-edition-owners",
+    "https://ign.com/articles/new-dying-light-officially-announced-at-gamescom-2024",
+    "https://kotaku.com.au/2024/08/dying-light-the-beast-aims-to-be-an-adrenaline-shot-to-the-long-running-zombie-series",
+    "https://shacknews.com/article/141174/dying-light-the-beast-gamescom-2024-preview",
+    "https://thenerdstash.com/tag/dying-light-the-beast",
+    "https://playoza.net/dying-light-the-beast-is-more-of-the-same-but-with-superpowers",
+    "https://gamesindustry.biz/techland-shorter-standalones-like-dying-light-the-beast-are-the-future-of-games",
+    "https://pcgamesn.com/dying-light-the-beast/interview",
+    "https://gamedeveloper.com/business/turns-out-dying-light-the-beast-started-out-as-leaked-dying-light-2-dlc",
+    "https://gamesradar.com/games/open-world/dying-light-the-beast-started-off-as-dying-light-2-dlc-but-became-a-whole-new-game-after-the-very-eager-community-leaked-critical-story-details",
+    "https://videogameschronicle.com/features/first-look-dying-light-the-beast-convinced-us-the-move-to-a-standalone-game-is-warranted",
+    "https://store.playstation.com/en-us/concept/10011468",
+    "https://pcgamesn.com/dying-light-the-beast/announced-coming-soon",
+    "https://vg247.com/dying-light-the-beast-making-most-rough-situation-craving-something-totally-fresh-techland",
+    "https://rpgwatch.com/forum/threads/dying-light-the-beast-interview-game-rant.59933",
+    "https://checkpointgaming.net/news/2024/08/dying-light-the-beast-announced-as-a-standalone-zombie-adventure",
+    "https://dyinglightgame.com/news/just-announced-dying-light-the-beast",
+    "https://dyinglightgame.com/news/dev-blog-12",
+    "https://dyinglightgame.com/news/behind-music-dying-light-beast",
+    "https://newgamenetwork.com/article/2793/dying-light-the-beast-preview-gamescom-2024",
+    "https://store.epicgames.com/en-US/news/dying-light-the-beast-throws-series-protagonist-kyle-crane-back-into-the-spotlight",
+    "https://gamesradar.com/games/survival-horror/dying-light-the-beast-wants-to-be-the-ultimate-zombie-adventure-and-it-only-exists-because-techlands-dlc-plans-leaked",
+    "https://opencritic.com/news/6450/techland-feels-remotivated-thanks-to-dying-light-the-beast",
+    "https://ign.com/dying-light/199350/news/geoff-keighley-teases-the-beast-for-opening-night-live-fans-tie-it-to-mystery-dying-light-game"
+   ]
+  },
+  {
+   "trendId": "temu",
+   "d": "2024-06-16",
+   "m": "2024-06-30",
+   "queries": [
+    "Temu reddit discussion June 2024",
+    "Temu github scraper API project 2023",
+    "Temu reddit 2022 launch discussion r/Frugal r/beermoney"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Temu reddit discussion June 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://thecooldown.com/green-home/temu-ads-ecommerce-reddit",
+      "https://reddit.com/r/China/comments/122knat/why_chinese_apps_are_the_favorites_of_young",
+      "https://thecooldown.com/green-business/temu-discount-shopping-college-student-consumption",
+      "https://reddit.com/r/Sino/comments/186mwdm/walmart_target_amazon_lose_holiday_shoppers_to",
+      "https://reddit.com/r/China/comments/1bcrrfx/chinas_exports_to_us_rise_81_in_first_two_months",
+      "https://reddit.com/r/China/comments/16jsq04/the_truth_about_temu",
+      "https://reddit.com/r/China/comments/1bg555t/why_does_china_seem_to_be_resistant_to_inflation",
+      "https://reddit.com/r/interestingasfuck/comments/18zvgeq/bro_unlocked_top_teir_temu_gifts",
+      "https://zdnet.com/article/i-tried-4-tech-products-from-temu-heres-how-it-went",
+      "https://reddit.com/r/interestingasfuck/comments/1ctimva/a_regular_work_day_at_the_temu_warehouse"
+     ],
+     "at": "2026-12-03T14:32:43.662Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Temu github scraper API project 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://apify.com/mscraper/temu-scraper/api/client/python",
+      "https://apify.com/mscraper/temu-scraper/api/endpoints",
+      "https://apify.com/mscraper/temu-scraper/api/client/nodejs",
+      "https://apify.com/mscraper/temu-scraper",
+      "https://apify.com/mscraper/temu-scraper/api/client/curl",
+      "https://apify.com/mscraper/temu-scraper/input-schema",
+      "https://oxylabs.io/products/scraper-api/ecommerce/temu",
+      "https://brightdata.com/products/web-scraper/temu",
+      "https://github.com/FullerHua/gooseeker",
+      "https://apify.com/store/product-scraper/scrape-temu-products"
+     ],
+     "at": "2026-12-03T14:32:48.697Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/China/comments/16jsq04/the_truth_about_temu"
+     },
+     "returned": 1,
+     "urls": [
+      "https://reddit.com/r/China/comments/16jsq04/the_truth_about_temu"
+     ],
+     "at": "2026-12-03T14:33:42.825Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Temu reddit 2022 launch discussion r/Frugal r/beermoney"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/China/comments/zw9q9z/chinese_shopping_app_temu_makes_big_wave_in_us",
+      "https://reddit.com/r/China/comments/122knat/why_chinese_apps_are_the_favorites_of_young",
+      "https://vox.com/money/23992696/temu-discount-wish-amazon-shein-chinese-online-shopping",
+      "https://technologyreview.com/2022/10/25/1062142/temu-shopping-app-most-downloaded",
+      "https://techcrunch.com/2022/11/22/pinduoduos-sister-shopping-app-temu-tops-us-app-store",
+      "https://news.yahoo.com/temu-caters-budget-conscious-consumers-150000754.html",
+      "https://nymag.com/intelligencer/2023/05/is-temu-the-future-of-buying-things.html",
+      "https://cnbc.com/2022/09/02/chinas-e-commerce-giant-pinduoduo-launches-us-shopping-site-temu.html",
+      "https://techbuzzchina.substack.com/p/12207018_12-5-2022-copy-01",
+      "https://cnbc.com/2022/10/31/bytedance-pinduoduo-launch-overseas-e-commerce-sites-in-challenge-to-amazon.html"
+     ],
+     "at": "2026-12-03T14:33:47.384Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:33:49.617Z"
+    }
+   ],
+   "cited": [
+    "https://reddit.com/r/China/comments/zw9q9z/chinese_shopping_app_temu_makes_big_wave_in_us",
+    "https://reddit.com/r/China/comments/16jsq04/the_truth_about_temu",
+    "https://reddit.com/r/Sino/comments/186mwdm/walmart_target_amazon_lose_holiday_shoppers_to",
+    "https://thecooldown.com/green-home/temu-ads-ecommerce-reddit",
+    "https://reddit.com/r/interestingasfuck/comments/1ctimva/a_regular_work_day_at_the_temu_warehouse",
+    "https://apify.com/mscraper/temu-scraper"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.158,
+    "recallOpened": 0.062,
+    "recallCited": 0.081,
+    "weightedRecall": 0.091,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 551,
+    "leadScore": 1,
+    "sourceScore": 64,
+    "newValid": [
+     "https://reddit.com/r/China/comments/zw9q9z/chinese_shopping_app_temu_makes_big_wave_in_us",
+     "https://thecooldown.com/green-home/temu-ads-ecommerce-reddit",
+     "https://reddit.com/r/interestingasfuck/comments/1ctimva/a_regular_work_day_at_the_temu_warehouse",
+     "https://apify.com/mscraper/temu-scraper"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.001367025,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://thecooldown.com/green-home/temu-ads-ecommerce-reddit",
+    "https://reddit.com/r/China/comments/122knat/why_chinese_apps_are_the_favorites_of_young",
+    "https://thecooldown.com/green-business/temu-discount-shopping-college-student-consumption",
+    "https://reddit.com/r/Sino/comments/186mwdm/walmart_target_amazon_lose_holiday_shoppers_to",
+    "https://reddit.com/r/China/comments/1bcrrfx/chinas_exports_to_us_rise_81_in_first_two_months",
+    "https://reddit.com/r/China/comments/16jsq04/the_truth_about_temu",
+    "https://reddit.com/r/China/comments/1bg555t/why_does_china_seem_to_be_resistant_to_inflation",
+    "https://reddit.com/r/interestingasfuck/comments/18zvgeq/bro_unlocked_top_teir_temu_gifts",
+    "https://zdnet.com/article/i-tried-4-tech-products-from-temu-heres-how-it-went",
+    "https://reddit.com/r/interestingasfuck/comments/1ctimva/a_regular_work_day_at_the_temu_warehouse",
+    "https://apify.com/mscraper/temu-scraper/api/client/python",
+    "https://apify.com/mscraper/temu-scraper/api/endpoints",
+    "https://apify.com/mscraper/temu-scraper/api/client/nodejs",
+    "https://apify.com/mscraper/temu-scraper",
+    "https://apify.com/mscraper/temu-scraper/api/client/curl",
+    "https://apify.com/mscraper/temu-scraper/input-schema",
+    "https://oxylabs.io/products/scraper-api/ecommerce/temu",
+    "https://brightdata.com/products/web-scraper/temu",
+    "https://github.com/FullerHua/gooseeker",
+    "https://apify.com/store/product-scraper/scrape-temu-products",
+    "https://reddit.com/r/China/comments/zw9q9z/chinese_shopping_app_temu_makes_big_wave_in_us",
+    "https://vox.com/money/23992696/temu-discount-wish-amazon-shein-chinese-online-shopping",
+    "https://technologyreview.com/2022/10/25/1062142/temu-shopping-app-most-downloaded",
+    "https://techcrunch.com/2022/11/22/pinduoduos-sister-shopping-app-temu-tops-us-app-store",
+    "https://news.yahoo.com/temu-caters-budget-conscious-consumers-150000754.html",
+    "https://nymag.com/intelligencer/2023/05/is-temu-the-future-of-buying-things.html",
+    "https://cnbc.com/2022/09/02/chinas-e-commerce-giant-pinduoduo-launches-us-shopping-site-temu.html",
+    "https://techbuzzchina.substack.com/p/12207018_12-5-2022-copy-01",
+    "https://cnbc.com/2022/10/31/bytedance-pinduoduo-launch-overseas-e-commerce-sites-in-challenge-to-amazon.html"
+   ],
+   "opened": [
+    "https://reddit.com/r/China/comments/16jsq04/the_truth_about_temu"
+   ],
+   "truthUrls": [
+    "https://wired.com/story/temu-amazon-storefront-clones-copyright-infringement",
+    "https://news.yahoo.com/temu-redefining-e-commerce-next-150000432.html",
+    "https://cbsnews.com/news/is-temu-legit-safe-bad-reviews-fears-over-online-scams",
+    "https://geekzone.co.nz/forums.asp?forumid=48&topicid=306827",
+    "https://reddit.com/r/China/comments/16jsq04/the_truth_about_temu",
+    "https://elisabethmcknight.com/best-temu-finds-order",
+    "https://a16z.com/temu-what-it-is-and-why-it-matters",
+    "https://zdnet.com/google-amp/article/is-temu-legit-what-to-know-about-this-wildly-popular-shopping-app",
+    "https://gritdaily.com/mailman-goes-viral-delivering-too-much-temu",
+    "https://americanmanufacturing.org/blog/why-you-should-be-leery-of-shopping-app-temu",
+    "https://dailydot.com/news/temu-customers-paypal-gets-hacked",
+    "https://passionlilie.com/blogs/designersjournal/whats-the-deal-with-temu",
+    "https://tortoiseforum.org/threads/cheap-shopping-same-stuff-as-wal-amz-but-half-the-price-or-less.205874",
+    "https://which.co.uk/news/article/what-is-temu-and-is-it-safe-to-buy-from-a7BUb4k5fBFH",
+    "https://reddit.com/r/Sino/comments/186mwdm/walmart_target_amazon_lose_holiday_shoppers_to",
+    "https://storyclash.com/blog/en/temu-marketing-strategy",
+    "http://mytabletennis.net/forum/topic92678_page1.html",
+    "https://gigazine.net/gsc_news/en/20230908-temu-app-is-dangerous-or-not",
+    "https://discussion.fool.com/t/slightly-ot-temu-experience/97343",
+    "https://reads.alibaba.com/how-to-shop-online-with-temu-ultimate-guide",
+    "https://upr.org/npr-news/2024-02-14/temu-promises-cheap-goods-heres-how-the-shopping-app-does-it",
+    "https://help-center.pissedconsumer.com/temu-reviews-should-you-shop-with-temu",
+    "https://thepennyhoarder.com/save-money/temu-app-legit-scam-tips",
+    "https://forums.tomsguide.com/threads/i-bought-fake-apple-products-on-the-temu-app-%E2%80%94-and-it-was-a-disaster.515962",
+    "https://vox.com/money/23992696/temu-discount-wish-amazon-shein-chinese-online-shopping"
+   ]
+  },
+  {
+   "trendId": "dune-awakening",
+   "d": "2025-05-17",
+   "m": "2025-05-31",
+   "queries": [
+    "Dune Awakening reddit discussion May 2025",
+    "Dune Awakening reddit r/duneawakening subreddit 2024",
+    "Dune Awakening official Discord Steam community hub May 2025 beta weekend"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Dune Awakening reddit discussion May 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://forums.sherdog.com/threads/dune-awakening-mmo-may-20-2025.4352333",
+      "https://massivelyop.com/2025/05/07/funcom-is-already-hedging-on-dune-awakenings-place-in-the-mmorpg-genre",
+      "https://game8.co/articles/latest/dune-awakening-will-be-ready-for-thousands-of-players-says-developer",
+      "https://pcgamer.com/games/mmo/dune-awakening-mmo-release-date-gameplay-features",
+      "https://pcgamer.com/games/mmo/after-25-hours-of-the-dune-awakening-beta-im-sold-on-it-as-a-survival-game-but-still-a-bit-iffy-on-the-mmo-parts",
+      "https://gematsu.com/2025/04/dune-awakening-for-pc-delayed-to-june-10",
+      "https://gamingonlinux.com/2025/04/dune-awakening-set-for-a-public-playtest-may-9-12-but-the-anti-cheat-concerns-me-for-linux-steam-deck",
+      "https://inverse.com/gaming/dune-awakening-developers-lore-timothee-chalamet",
+      "https://pcgamer.com/games/mmo/dune-awakening-confirms-air-to-air-combat-in-ornithopters",
+      "https://bleedingcool.com/games/dune-awakening-announces-massive-beta-testing-week"
+     ],
+     "at": "2026-12-03T14:32:44.702Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Dune Awakening reddit r/duneawakening subreddit 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/duneawakening",
+      "https://awakening.wiki/Community",
+      "https://insider-gaming.com/dune-awakening-could-be-in-development-for-an-unannounced-platform",
+      "https://massivelyop.com/2024/05/23/dune-awakening-reportedly-begins-sending-out-closed-beta-invites",
+      "https://awakening.wiki/Frequently_Asked_Questions/en",
+      "https://ign.com/dune-awakening/213289/news/dune-awakening-trailer-shows-in-depth-gameplay-at-gamescom-onl",
+      "https://theverge.com/2024/3/4/24090336/dune-awakening-gameplay-trailer-survival-funcom",
+      "https://ign.com/dune-awakening/223935/preview/dune-awakening-is-looking-supremely-cool-as-it-was-written",
+      "https://awakening.wiki/Sources:Videos",
+      "https://denofgeek.com/games/how-dune-awakening-turns-the-war-for-arrakis-into-the-ultimate-survival-mmo"
+     ],
+     "at": "2026-12-03T14:32:48.658Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/duneawakening"
+     },
+     "returned": 1,
+     "urls": [
+      "https://reddit.com/r/duneawakening"
+     ],
+     "at": "2026-12-03T14:33:43.407Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Dune Awakening official Discord Steam community hub May 2025 beta weekend"
+     },
+     "returned": 10,
+     "urls": [
+      "https://duneawakening.com/en/large-scale-beta-weekend-all-you-need-to-know",
+      "https://duneawakening.com/en/story-trailer-out-now-large-scale-beta-weekend-coming-on-may-9-12",
+      "https://pcgamer.com/games/mmo/dune-awakening-beta-release-time",
+      "https://bleedingcool.com/games/dune-awakening-announces-massive-beta-testing-week",
+      "https://game8.co/articles/latest/dune-awakening-will-be-ready-for-thousands-of-players-says-developer",
+      "https://pcgamer.com/games/survival-crafting/we-heard-your-feedback-funcom-just-reversed-course-and-opened-up-the-dune-awakening-beta-weekend-to-anyone-who-preorders-the-survival-mmo",
+      "https://pcgamer.com/games/mmo/dune-awakening-will-host-a-massive-beta-weekend-in-just-a-couple-of-weeks-tens-of-thousands-of-beta-keys-will-be-unleashed",
+      "https://gamesradar.com/games/mmo/after-months-of-closed-betas-dune-awakening-is-launching-a-large-scale-beta-weekend-with-20-hours-of-content-from-the-survival-mmo",
+      "https://worthplaying.com/article/2025/4/25/news/145939-dune-awakening-large-scale-beta-weekend-planned-for-may-reveals-more-story-details-trailer",
+      "https://rpggamers.com/news/beta-weekend-for-dune-awakening-starts-today"
+     ],
+     "at": "2026-12-03T14:33:47.963Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:33:51.274Z"
+    }
+   ],
+   "cited": [
+    "https://reddit.com/r/duneawakening",
+    "https://awakening.wiki/Community",
+    "https://forums.sherdog.com/threads/dune-awakening-mmo-may-20-2025.4352333",
+    "https://massivelyop.com/2025/05/07/funcom-is-already-hedging-on-dune-awakenings-place-in-the-mmorpg-genre",
+    "https://duneawakening.com/en/large-scale-beta-weekend-all-you-need-to-know",
+    "https://pcgamer.com/games/survival-crafting/we-heard-your-feedback-funcom-just-reversed-course-and-opened-up-the-dune-awakening-beta-weekend-to-anyone-who-preorders-the-survival-mmo"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.338,
+    "recallOpened": 0,
+    "recallCited": 0.181,
+    "weightedRecall": 0.158,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 616,
+    "leadScore": 1,
+    "sourceScore": 66,
+    "newValid": [
+     "https://reddit.com/r/duneawakening",
+     "https://awakening.wiki/Community",
+     "https://forums.sherdog.com/threads/dune-awakening-mmo-may-20-2025.4352333",
+     "https://massivelyop.com/2025/05/07/funcom-is-already-hedging-on-dune-awakenings-place-in-the-mmorpg-genre",
+     "https://duneawakening.com/en/large-scale-beta-weekend-all-you-need-to-know",
+     "https://pcgamer.com/games/survival-crafting/we-heard-your-feedback-funcom-just-reversed-course-and-opened-up-the-dune-awakening-beta-weekend-to-anyone-who-preorders-the-survival-mmo"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.001404825,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://forums.sherdog.com/threads/dune-awakening-mmo-may-20-2025.4352333",
+    "https://massivelyop.com/2025/05/07/funcom-is-already-hedging-on-dune-awakenings-place-in-the-mmorpg-genre",
+    "https://game8.co/articles/latest/dune-awakening-will-be-ready-for-thousands-of-players-says-developer",
+    "https://pcgamer.com/games/mmo/dune-awakening-mmo-release-date-gameplay-features",
+    "https://pcgamer.com/games/mmo/after-25-hours-of-the-dune-awakening-beta-im-sold-on-it-as-a-survival-game-but-still-a-bit-iffy-on-the-mmo-parts",
+    "https://gematsu.com/2025/04/dune-awakening-for-pc-delayed-to-june-10",
+    "https://gamingonlinux.com/2025/04/dune-awakening-set-for-a-public-playtest-may-9-12-but-the-anti-cheat-concerns-me-for-linux-steam-deck",
+    "https://inverse.com/gaming/dune-awakening-developers-lore-timothee-chalamet",
+    "https://pcgamer.com/games/mmo/dune-awakening-confirms-air-to-air-combat-in-ornithopters",
+    "https://bleedingcool.com/games/dune-awakening-announces-massive-beta-testing-week",
+    "https://reddit.com/r/duneawakening",
+    "https://awakening.wiki/Community",
+    "https://insider-gaming.com/dune-awakening-could-be-in-development-for-an-unannounced-platform",
+    "https://massivelyop.com/2024/05/23/dune-awakening-reportedly-begins-sending-out-closed-beta-invites",
+    "https://awakening.wiki/Frequently_Asked_Questions/en",
+    "https://ign.com/dune-awakening/213289/news/dune-awakening-trailer-shows-in-depth-gameplay-at-gamescom-onl",
+    "https://theverge.com/2024/3/4/24090336/dune-awakening-gameplay-trailer-survival-funcom",
+    "https://ign.com/dune-awakening/223935/preview/dune-awakening-is-looking-supremely-cool-as-it-was-written",
+    "https://awakening.wiki/Sources:Videos",
+    "https://denofgeek.com/games/how-dune-awakening-turns-the-war-for-arrakis-into-the-ultimate-survival-mmo",
+    "https://duneawakening.com/en/large-scale-beta-weekend-all-you-need-to-know",
+    "https://duneawakening.com/en/story-trailer-out-now-large-scale-beta-weekend-coming-on-may-9-12",
+    "https://pcgamer.com/games/mmo/dune-awakening-beta-release-time",
+    "https://pcgamer.com/games/survival-crafting/we-heard-your-feedback-funcom-just-reversed-course-and-opened-up-the-dune-awakening-beta-weekend-to-anyone-who-preorders-the-survival-mmo",
+    "https://pcgamer.com/games/mmo/dune-awakening-will-host-a-massive-beta-weekend-in-just-a-couple-of-weeks-tens-of-thousands-of-beta-keys-will-be-unleashed",
+    "https://gamesradar.com/games/mmo/after-months-of-closed-betas-dune-awakening-is-launching-a-large-scale-beta-weekend-with-20-hours-of-content-from-the-survival-mmo",
+    "https://worthplaying.com/article/2025/4/25/news/145939-dune-awakening-large-scale-beta-weekend-planned-for-may-reveals-more-story-details-trailer",
+    "https://rpggamers.com/news/beta-weekend-for-dune-awakening-starts-today"
+   ],
+   "opened": [
+    "https://reddit.com/r/duneawakening"
+   ],
+   "truthUrls": [
+    "https://pr.funcom.com/Dune-Awakening-Direct-Reveals-What-Makes-it-an-MMO-in-New-Major-Showca",
+    "https://duneawakening.com/en/short-videos-roundup",
+    "https://duneawakening.com/en/new-story-cinematic-is-live-next-direct-arrives-20-june",
+    "https://amd3d.com/tech-news/gaming/dune-awakening-direct-reveals-what-makes-it-an-mmo-in-new-major-showcase",
+    "https://pcgamer.com/games/survival-crafting/dune-awakening-is-threatening-to-turn-me-into-a-survival-mmo-guy-after-a-lifetime-as-a-devoted-videogame-hermit",
+    "https://news.xbox.com/en-us/2024/07/12/dune-awakening-rewriting-decades-of-dune",
+    "https://duneawakening.com/en/watch-the-second-dune-awakening-direct-now",
+    "https://ign.com/en/dune-awakening",
+    "https://gamesradar.com/platforms/xbox-series-x/i-played-dune-awakening-and-in-the-first-two-minutes-i-angered-a-sandworm-nearly-died-of-thirst-and-got-killed-by-scavengers",
+    "https://xbox.com/en-US/games/store/dune-awakening/9pj6fv3130qz",
+    "https://inverse.com/dune-awakening-core-combat-isnt-gelling-with-book-purists",
+    "https://pr.funcom.com/Dune-Awakening-Reveals-Early-2025-Release-and-30-Minutes-of-Gameplay-a",
+    "https://duneawakening.com/de/news-196",
+    "https://inverse.com/gaming/dune-awakening-developers-lore-timothee-chalamet",
+    "https://gematsu.com/games/dune-awakening",
+    "https://eurogamer.net/dune-awakening-developer-seeks-to-reassure-fans-following-religion-concerns",
+    "https://ign.com/dune-awakening/222956/news/dune-awakening-gets-tons-of-new-gameplay-footage-revealing-unreal-engine-5-arrakis-in-dune-direct",
+    "https://duneawakening.com/en/dune-awakening-release-window-revealed-see-new-gameplay",
+    "https://mmorpg.com/editorials/inside-dune-awakening-part-1-joel-bylos-on-the-journey-system-archetypes-and-finding-the-f-k-yeah-moments-2000133110",
+    "https://mmorpg.com/news/dune-awakening-answers-community-questions-recaps-expos-in-new-blog-2000133103",
+    "https://duneawakening.com/en/communinet-signal-2",
+    "https://awakening.wiki/Dune_Book_Club",
+    "https://mmorpg.com/editorials/inside-dune-awakening-part-2-players-are-not-expected-to-fill-paul-atreides-role-says-creative-director-2000133112",
+    "https://duneawakening.com/en/two-new-trailers-to-be-unveiled-at-first-dune-awakening-direct?url=https://duneawakening.com/en/two-new-trailers-to-be-unveiled-at-first-dune-awakening-direct?gad_source%3D1",
+    "https://gamesradar.com/games/survival/dune-awakening-preview-2024-more-than-a-survival-game-mmo"
+   ]
+  },
+  {
+   "trendId": "claude",
+   "d": "2024-02-20",
+   "m": "2024-03-05",
+   "queries": [
+    "Claude AI Anthropic reddit discussion February 2024",
+    "reddit r/ClaudeAI subreddit community 2023",
+    "\"Claude\" Anthropic Hacker News \"Constitutional AI\" 2022 discussion",
+    "\"Claude\" Anthropic launch March 2023 reddit r/ChatGPT r/singularity first impressions"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Claude AI Anthropic reddit discussion February 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://techcrunch.com/2024/02/16/anthropic-takes-steps-to-prevent-election-misinformation",
+      "https://techcrunch.com/2023/02/27/anthropic-begins-supplying-its-text-generating-ai-models-to-startups",
+      "https://venturebeat.com/ai/anthropic-quietly-expands-access-to-claude-private-alpha-at-open-source-event-in-san-francisco",
+      "https://techcrunch.com/2023/01/09/anthropics-claude-improves-on-chatgpt-but-still-suffers-from-limitations",
+      "https://anthropic.com/index/claude-2",
+      "https://techcrunch.com/2023/03/14/anthropic-launches-claude-a-chatbot-to-rival-openais-chatgpt",
+      "https://arstechnica.com/information-technology/2023/03/anthropic-introduces-claude-a-more-steerable-ai-competitor-to-chatgpt",
+      "https://gizmodo.com/anthropic-claude-2-ai-released-1850628797",
+      "https://venturebeat.com/ai/anthropic-brings-claude-ai-to-more-countries-but-still-no-canada-for-now",
+      "https://theverge.com/2023/2/3/23584540/google-anthropic-investment-300-million-openai-chatgpt-rival-claude"
+     ],
+     "at": "2026-12-03T14:32:43.539Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit r/ClaudeAI subreddit community 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://techcrunch.com/2023/01/09/anthropics-claude-improves-on-chatgpt-but-still-suffers-from-limitations",
+      "https://reddit.com/r/Claude_Brown",
+      "https://reddit.com/r/aws/comments/16ug4gz/amazon_bedrock_is_ga",
+      "https://venturebeat.com/ai/anthropic-quietly-expands-access-to-claude-private-alpha-at-open-source-event-in-san-francisco",
+      "https://arstechnica.com/information-technology/2023/03/anthropic-introduces-claude-a-more-steerable-ai-competitor-to-chatgpt",
+      "https://reddit.com/r/ClaudeWatwson",
+      "https://techcrunch.com/2023/07/11/anthropic-releases-claude-2-the-second-generation-of-its-ai-chatbot?mrfhud=true",
+      "https://marktechpost.com/2023/03/20/anthropic-introduces-claude-an-ai-assistant-redefining-trust-helpfulness-and-harmlessness-with-next-generation-technology",
+      "https://reddit.com/r/programming/comments/128uh4i/decoding_generative_ai_an_introductory_guide",
+      "https://reddit.com/r/programming/comments/16ogqe9/mere_months_after_mod_strike_over_ai"
+     ],
+     "at": "2026-12-03T14:32:48.658Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Claude\" Anthropic Hacker News \"Constitutional AI\" 2022 discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://anthropic.com/index/claudes-constitution",
+      "https://venturebeat.com/ai/anthropic-releases-ai-constitution-to-promote-ethical-behavior-and-development",
+      "https://anthropic.com/index/collective-constitutional-ai-aligning-a-language-model-with-public-input",
+      "https://theverge.com/2023/5/9/23716746/ai-startup-anthropic-constitutional-ai-safety",
+      "https://forbes.com/sites/lanceeliot/2023/05/25/latest-generative-ai-boldly-labeled-as-constitutional-ai-such-as-claude-by-anthropic-has-heart-in-the-right-place-says-ai-ethics-and-ai-law",
+      "https://theguardian.com/technology/2023/jul/12/claude-2-anthropic-launches-chatbot-rival-chatgpt",
+      "https://decrypt.co/202244/the-peoples-ai-americans-help-anthropic-draft-a-constitution-for-ai",
+      "https://futureparty.com/anthropic-ai-constitution",
+      "https://anthropic.com/index/constitutional-ai-harmlessness-from-ai-feedback?token=91dScZBi-mOLCL2ht2JRXNaLktnej22N",
+      "https://arstechnica.com/information-technology/2023/05/ai-with-a-moral-compass-anthropic-outlines-constitutional-ai-in-its-claude-chatbot"
+     ],
+     "at": "2026-12-03T14:32:53.333Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://venturebeat.com/ai/anthropic-quietly-expands-access-to-claude-private-alpha-at-open-source-event-in-san-francisco"
+     },
+     "returned": 1,
+     "urls": [
+      "https://venturebeat.com/ai/anthropic-quietly-expands-access-to-claude-private-alpha-at-open-source-event-in-san-francisco"
+     ],
+     "at": "2026-12-03T14:33:47.220Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Claude\" Anthropic launch March 2023 reddit r/ChatGPT r/singularity first impressions"
+     },
+     "returned": 10,
+     "urls": [
+      "https://techcrunch.com/2023/03/14/anthropic-launches-claude-a-chatbot-to-rival-openais-chatgpt",
+      "https://theverge.com/2023/3/14/23640056/anthropic-ai-chatbot-claude-google-launch",
+      "https://venturebeat.com/ai/anthropic-quietly-expands-access-to-claude-private-alpha-at-open-source-event-in-san-francisco",
+      "https://theverge.com/2023/7/11/23790254/anthropic-claude-chatbot-ai-available-beta",
+      "https://techcrunch.com/2023/01/09/anthropics-claude-improves-on-chatgpt-but-still-suffers-from-limitations",
+      "https://arstechnica.com/information-technology/2023/03/anthropic-introduces-claude-a-more-steerable-ai-competitor-to-chatgpt",
+      "https://venturebeat.com/ai/google-funded-anthropic-introduces-claude-chatgpt-rival-through-chat-and-api",
+      "https://reuters.com/technology/alphabet-backed-anthropic-releases-openai-competitor-named-claude-2023-03-14",
+      "https://anthropic.com/index/introducing-claude",
+      "https://businessinsider.com/anthropic-claude-chatbot-google-chatgpt-2023-3"
+     ],
+     "at": "2026-12-03T14:33:50.287Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/aws/comments/16ug4gz/amazon_bedrock_is_ga"
+     },
+     "returned": 1,
+     "urls": [
+      "https://reddit.com/r/aws/comments/16ug4gz/amazon_bedrock_is_ga"
+     ],
+     "at": "2026-12-03T14:34:46.591Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:34:49.020Z"
+    }
+   ],
+   "cited": [
+    "https://techcrunch.com/2023/01/09/anthropics-claude-improves-on-chatgpt-but-still-suffers-from-limitations",
+    "https://venturebeat.com/ai/anthropic-quietly-expands-access-to-claude-private-alpha-at-open-source-event-in-san-francisco",
+    "https://anthropic.com/index/introducing-claude",
+    "https://arstechnica.com/information-technology/2023/03/anthropic-introduces-claude-a-more-steerable-ai-competitor-to-chatgpt",
+    "https://anthropic.com/index/claude-2",
+    "https://reddit.com/r/aws/comments/16ug4gz/amazon_bedrock_is_ga"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.38,
+    "recallOpened": 0.116,
+    "recallCited": 0.277,
+    "weightedRecall": 0.249,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 347,
+    "leadScore": 1,
+    "sourceScore": 65,
+    "newValid": [
+     "https://techcrunch.com/2023/01/09/anthropics-claude-improves-on-chatgpt-but-still-suffers-from-limitations",
+     "https://anthropic.com/index/introducing-claude"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.002587875,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://techcrunch.com/2024/02/16/anthropic-takes-steps-to-prevent-election-misinformation",
+    "https://techcrunch.com/2023/02/27/anthropic-begins-supplying-its-text-generating-ai-models-to-startups",
+    "https://venturebeat.com/ai/anthropic-quietly-expands-access-to-claude-private-alpha-at-open-source-event-in-san-francisco",
+    "https://techcrunch.com/2023/01/09/anthropics-claude-improves-on-chatgpt-but-still-suffers-from-limitations",
+    "https://anthropic.com/index/claude-2",
+    "https://techcrunch.com/2023/03/14/anthropic-launches-claude-a-chatbot-to-rival-openais-chatgpt",
+    "https://arstechnica.com/information-technology/2023/03/anthropic-introduces-claude-a-more-steerable-ai-competitor-to-chatgpt",
+    "https://gizmodo.com/anthropic-claude-2-ai-released-1850628797",
+    "https://venturebeat.com/ai/anthropic-brings-claude-ai-to-more-countries-but-still-no-canada-for-now",
+    "https://theverge.com/2023/2/3/23584540/google-anthropic-investment-300-million-openai-chatgpt-rival-claude",
+    "https://reddit.com/r/Claude_Brown",
+    "https://reddit.com/r/aws/comments/16ug4gz/amazon_bedrock_is_ga",
+    "https://reddit.com/r/ClaudeWatwson",
+    "https://techcrunch.com/2023/07/11/anthropic-releases-claude-2-the-second-generation-of-its-ai-chatbot?mrfhud=true",
+    "https://marktechpost.com/2023/03/20/anthropic-introduces-claude-an-ai-assistant-redefining-trust-helpfulness-and-harmlessness-with-next-generation-technology",
+    "https://reddit.com/r/programming/comments/128uh4i/decoding_generative_ai_an_introductory_guide",
+    "https://reddit.com/r/programming/comments/16ogqe9/mere_months_after_mod_strike_over_ai",
+    "https://anthropic.com/index/claudes-constitution",
+    "https://venturebeat.com/ai/anthropic-releases-ai-constitution-to-promote-ethical-behavior-and-development",
+    "https://anthropic.com/index/collective-constitutional-ai-aligning-a-language-model-with-public-input",
+    "https://theverge.com/2023/5/9/23716746/ai-startup-anthropic-constitutional-ai-safety",
+    "https://forbes.com/sites/lanceeliot/2023/05/25/latest-generative-ai-boldly-labeled-as-constitutional-ai-such-as-claude-by-anthropic-has-heart-in-the-right-place-says-ai-ethics-and-ai-law",
+    "https://theguardian.com/technology/2023/jul/12/claude-2-anthropic-launches-chatbot-rival-chatgpt",
+    "https://decrypt.co/202244/the-peoples-ai-americans-help-anthropic-draft-a-constitution-for-ai",
+    "https://futureparty.com/anthropic-ai-constitution",
+    "https://anthropic.com/index/constitutional-ai-harmlessness-from-ai-feedback?token=91dScZBi-mOLCL2ht2JRXNaLktnej22N",
+    "https://arstechnica.com/information-technology/2023/05/ai-with-a-moral-compass-anthropic-outlines-constitutional-ai-in-its-claude-chatbot",
+    "https://theverge.com/2023/3/14/23640056/anthropic-ai-chatbot-claude-google-launch",
+    "https://theverge.com/2023/7/11/23790254/anthropic-claude-chatbot-ai-available-beta",
+    "https://venturebeat.com/ai/google-funded-anthropic-introduces-claude-chatgpt-rival-through-chat-and-api",
+    "https://reuters.com/technology/alphabet-backed-anthropic-releases-openai-competitor-named-claude-2023-03-14",
+    "https://anthropic.com/index/introducing-claude",
+    "https://businessinsider.com/anthropic-claude-chatbot-google-chatgpt-2023-3"
+   ],
+   "opened": [
+    "https://venturebeat.com/ai/anthropic-quietly-expands-access-to-claude-private-alpha-at-open-source-event-in-san-francisco",
+    "https://reddit.com/r/aws/comments/16ug4gz/amazon_bedrock_is_ga"
+   ],
+   "truthUrls": [
+    "https://arstechnica.com/information-technology/2023/03/anthropic-introduces-claude-a-more-steerable-ai-competitor-to-chatgpt",
+    "https://venturebeat.com/ai/google-funded-anthropic-introduces-claude-chatgpt-rival-through-chat-and-api",
+    "https://finance.yahoo.com/news/anthropic-launches-claude-chatbot-rival-160057110.html",
+    "https://anthropic.com/index/100k-context-windows",
+    "https://anthropic.com/index/claudes-constitution",
+    "https://console.anthropic.com/docs/first-chat",
+    "https://docs.anthropic.com/claude/edit/getting-started-with-claude",
+    "https://engadget.com/anthropic-explains-how-its-constitutional-ai-girds-claude-against-adversarial-inputs-160008153.html",
+    "https://venturebeat.com/ai/anthropic-unveils-claude-2-an-ai-model-that-produces-longer-safer-responses",
+    "https://anthropic.com/index/claude-2",
+    "https://support.anthropic.com/en",
+    "https://til.simonwillison.net/llms/claude-hacker-news-themes",
+    "https://engadget.com/anthropic-says-its-claude-ai-can-now-read-a-whole-book-in-under-a-minute-120114018.html",
+    "https://zdnet.com/article/anthropic-says-its-updated-chatgpt-rival-has-more-skills-tells-fewer-lies",
+    "https://venturebeat.com/ai/anthropic-seizes-the-moment-unveiling-claude-2-1-as-openai-implodes",
+    "https://techcrunch.com/2023/07/11/anthropic-releases-claude-2-the-second-generation-of-its-ai-chatbot",
+    "https://support.anthropic.com/en/articles/8325606-what-is-claude-pro",
+    "https://venturebeat.com/ai/anthropic-releases-ai-constitution-to-promote-ethical-behavior-and-development",
+    "https://venturebeat.com/ai/anthropic-quietly-expands-access-to-claude-private-alpha-at-open-source-event-in-san-francisco",
+    "https://forum.effectivealtruism.org/posts/qGppnaWPJBfguLXpy/how-to-quickly-set-up-claude-as-a-chat-bot-for-online",
+    "https://pluralsight.com/resources/blog/data/what-is-claude-ai",
+    "https://theverge.com/2023/11/21/23971070/anthropic-claude-2-1-openai-ai-chatbot-update-beta-tools",
+    "https://docs.anthropic.com/claude/docs",
+    "https://docs.anthropic.com/claude/edit/introduction-to-prompt-design",
+    "https://aws.amazon.com/bedrock/claude"
+   ]
+  },
+  {
+   "trendId": "not-like-us",
+   "d": "2024-04-20",
+   "m": "2024-05-04",
+   "queries": [
+    "\"Not Like Us\" Kendrick Lamar reddit April 2024",
+    "Kendrick Lamar \"Not Like Us\" reddit r/hiphopheads discussion",
+    "Kendrick Lamar Drake beef \"Euphoria\" \"Not Like Us\" May 2024 timeline",
+    "\"Not Like Us\" Kendrick Lamar \"they not like us\" reddit hiphopheads"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Not Like Us\" Kendrick Lamar reddit April 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://x.com/kendricklamar",
+      "https://vulture.com/tags/kendrick-lamar",
+      "https://au.rollingstone.com/t/kendrick-lamar",
+      "https://content.bbgi.com/tag/kendrick-lamar",
+      "https://billboard.com/artist/kendrick-lamar",
+      "https://complex.com/music/kendrick-lamars-best-albums",
+      "https://thefader.com/artist/kendrick-lamar/paged/2",
+      "https://businessinsider.com/drake-kendrick-lamar-j-cole-beef-explained-2024-4",
+      "https://worldstarhiphop.com/watch/kendrick-lamar-videos",
+      "https://complex.com/music/a/j-rose/kendrick-lamars-best-albums"
+     ],
+     "at": "2026-12-03T14:32:42.774Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Kendrick Lamar \"Not Like Us\" reddit r/hiphopheads discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://rollingstone.com/t/kendrick-lamar",
+      "https://au.rollingstone.com/t/kendrick-lamar",
+      "https://x.com/kendricklamar",
+      "https://vulture.com/tags/kendrick-lamar",
+      "https://allmusic.com/artist/kendrick-lamar-mn0002709646",
+      "https://complex.com/music/kendrick-lamars-best-albums",
+      "https://thefader.com/artist/kendrick-lamar/paged/2",
+      "http://rapgenius.com/artists/Kendrick-lamar",
+      "https://billboard.com/artist/kendrick-lamar",
+      "https://nme.com/artists/Kendrick-Lamar/page/11"
+     ],
+     "at": "2026-12-03T14:32:48.280Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Kendrick Lamar Drake beef \"Euphoria\" \"Not Like Us\" May 2024 timeline"
+     },
+     "returned": 10,
+     "urls": [
+      "https://businessinsider.com/drake-kendrick-lamar-j-cole-beef-explained-2024-4",
+      "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html",
+      "https://en.wikipedia.org/wiki/Kendrick_Lamar",
+      "https://content.bbgi.com/tag/kendrick-lamar",
+      "https://rollingstone.com/t/kendrick-lamar/page/2",
+      "http://esquire.com/entertainment/music/a24260/kendrick-lamar-diss",
+      "https://pitchfork.com/news/tags/beef",
+      "https://billboard.com/artist/kendrick-lamar/chart-history",
+      "https://theroot.com/the-most-memorable-rap-beefs-in-hip-hop-history-1850590939",
+      "https://miixtapechiick.com/kendrick-lamar-disses-drake-j-cole-on-like-that"
+     ],
+     "at": "2026-12-03T14:32:50.425Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html"
+     },
+     "returned": 1,
+     "urls": [
+      "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html"
+     ],
+     "at": "2026-12-03T14:33:45.437Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Not Like Us\" Kendrick Lamar \"they not like us\" reddit hiphopheads"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/nextfuckinglevel/comments/n1s9ub/dodging_a_cashintransit_robbery_the_man_has_balls",
+      "https://thekoolkidstable.wordpress.com/2011/12/10/the-experienced-listener-presents-h-n-i-c-by-mr-al-pete",
+      "https://worldstarhiphop.com/watch/kendrick-lamar-videos",
+      "https://blackenterprise.com/tag/yg",
+      "https://blackenterprise.com/tag/universal-music-group",
+      "https://billboard.com/artist/taraji-p-henson",
+      "https://blackenterprise.com/tag/dr-dre/page/2",
+      "https://blackenterprise.com/tag/kendrick-lamar",
+      "https://planet-hiphop.com/young-thugs-trial-derailed-after-jurors-get-exposed",
+      "https://theshadowleague.com/tsl-s-10-best-albums-of-2012"
+     ],
+     "at": "2026-12-03T14:33:50.143Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:34:47.648Z"
+    }
+   ],
+   "cited": [
+    "https://businessinsider.com/drake-kendrick-lamar-j-cole-beef-explained-2024-4",
+    "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html",
+    "https://content.bbgi.com/tag/kendrick-lamar",
+    "https://miixtapechiick.com/kendrick-lamar-disses-drake-j-cole-on-like-that"
+   ],
+   "score": {
+    "truth": 8,
+    "recallSeen": 0.333,
+    "recallOpened": 0,
+    "recallCited": 0.263,
+    "weightedRecall": 0.198,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 25,
+    "leadScore": 0.139,
+    "sourceScore": 42,
+    "newValid": [
+     "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html",
+     "https://miixtapechiick.com/kendrick-lamar-disses-drake-j-cole-on-like-that"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.0024755999999999997,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://x.com/kendricklamar",
+    "https://vulture.com/tags/kendrick-lamar",
+    "https://au.rollingstone.com/t/kendrick-lamar",
+    "https://content.bbgi.com/tag/kendrick-lamar",
+    "https://billboard.com/artist/kendrick-lamar",
+    "https://complex.com/music/kendrick-lamars-best-albums",
+    "https://thefader.com/artist/kendrick-lamar/paged/2",
+    "https://businessinsider.com/drake-kendrick-lamar-j-cole-beef-explained-2024-4",
+    "https://worldstarhiphop.com/watch/kendrick-lamar-videos",
+    "https://complex.com/music/a/j-rose/kendrick-lamars-best-albums",
+    "https://rollingstone.com/t/kendrick-lamar",
+    "https://allmusic.com/artist/kendrick-lamar-mn0002709646",
+    "http://rapgenius.com/artists/Kendrick-lamar",
+    "https://nme.com/artists/Kendrick-Lamar/page/11",
+    "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html",
+    "https://en.wikipedia.org/wiki/Kendrick_Lamar",
+    "https://rollingstone.com/t/kendrick-lamar/page/2",
+    "http://esquire.com/entertainment/music/a24260/kendrick-lamar-diss",
+    "https://pitchfork.com/news/tags/beef",
+    "https://billboard.com/artist/kendrick-lamar/chart-history",
+    "https://theroot.com/the-most-memorable-rap-beefs-in-hip-hop-history-1850590939",
+    "https://miixtapechiick.com/kendrick-lamar-disses-drake-j-cole-on-like-that",
+    "https://reddit.com/r/nextfuckinglevel/comments/n1s9ub/dodging_a_cashintransit_robbery_the_man_has_balls",
+    "https://thekoolkidstable.wordpress.com/2011/12/10/the-experienced-listener-presents-h-n-i-c-by-mr-al-pete",
+    "https://blackenterprise.com/tag/yg",
+    "https://blackenterprise.com/tag/universal-music-group",
+    "https://billboard.com/artist/taraji-p-henson",
+    "https://blackenterprise.com/tag/dr-dre/page/2",
+    "https://blackenterprise.com/tag/kendrick-lamar",
+    "https://planet-hiphop.com/young-thugs-trial-derailed-after-jurors-get-exposed",
+    "https://theshadowleague.com/tsl-s-10-best-albums-of-2012"
+   ],
+   "opened": [
+    "https://news.yahoo.com/kendrick-lamar-drake-beef-explained-152336634.html"
+   ],
+   "truthUrls": [
+    "https://complex.com/music/a/tracewilliamcowen/kendrick-lamar-drake-j-cole-big-3-memes",
+    "https://revolt.tv/article/kendrick-lamars-verse-on-future-and-metro-boomins-we-dont-trust-you-has-twitter-in-shambles",
+    "https://hotnewhiphop.com/779025-kendrick-lamar-praised-drake-hip-hop-news",
+    "https://hotnewhiphop.com/779365-drake-heckling-fans-kendrick-lamar-feud-hip-hop-news",
+    "https://dexerto.com/music/drake-fans-convinced-rapper-fired-back-after-kendrick-lamar-like-that-diss-2610273",
+    "https://businessinsider.com/drake-kendrick-lamar-j-cole-beef-explained-2024-4",
+    "https://businessinsider.com/category/rap",
+    "https://content.bbgi.com/tag/kendrick-lamar"
+   ]
+  }
+ ],
+ "summary": {
+  "questions": 12,
+  "sourceScore": 58.4,
+  "weightedRecall": 0.17,
+  "precision": 0.922,
+  "leadDaysMedian": 347,
+  "invented": 0,
+  "costUsd": 0.224,
+  "llmCalls": 72,
+  "errors": 0
+ },
+ "partial": {
+  "done": 12,
+  "planned": 263
+ }
+}

@@ -299,8 +299,10 @@ function scaleBlock() {
   const meta = new Map(trends.map((t) => [t.id, t]));
   const core = coreIds();
   const r2 = (x: number) => Math.round(x * 100) / 100;
+  // every statistic on the trends answered by ALL versions (runs may be partial: checkpointed, stopped at the hard end)
+  const common = [...latest.values()].map((r) => new Set(r.questions.map((q) => q.trendId))).reduce((a, b) => new Set([...a].filter((x) => b.has(x))));
   const versions = [...latest.values()].sort((x, y) => x.version - y.version).map((r) => {
-    const qs = r.questions;
+    const qs = r.questions.filter((q) => common.has(q.trendId));
     const c = ciLarge(qs.map((q) => q.score.sourceScore));
     const leads = qs.map((q) => q.score.leadDays).filter((x): x is number => x != null).sort((x, y) => x - y);
     return {
@@ -320,8 +322,8 @@ function scaleBlock() {
       questionsWithAValidEarlySource: qs.filter((q) => q.score.leadDays != null).length,
       invented: qs.reduce((t, q) => t + q.score.invented, 0),
       failedQuestions: qs.filter((q) => q.error).length,
-      costUsd: r.summary.costUsd,
-      llmCalls: r.summary.llmCalls,
+      costUsd: Math.round(qs.reduce((t, q) => t + q.llmUsd + q.keenableUsd, 0) * 1000) / 1000,
+      llmCalls: qs.reduce((t, q) => t + q.llmCalls, 0),
       wallMin: r2(r.wallMs / 60000),
       ...(r.partial ? { partial: `stopped at the hard end after ${r.partial.done} of ${r.partial.planned} trends (fixed shuffled order: an unbiased sample)` } : {}),
     };
