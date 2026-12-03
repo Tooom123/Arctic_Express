@@ -158,7 +158,7 @@ export function buildMcpServer(origin: string, apiKey: string | null, keenableKe
         itemId: z.string(),
         side: z.enum(["long", "short", "flat"]),
         confidence: z.number().min(0).max(1),
-        proofs: z.array(z.string()).default([]),
+        proofs: z.array(z.union([z.object({url:z.string().url(),quote:z.string().min(1)}),z.string()])).default([]),
         rationale: z.string().default(""),
       },
     },
