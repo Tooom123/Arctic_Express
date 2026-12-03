@@ -1,15 +1,16 @@
 "use client";
-/** Top navigation: four destinations (owner: SHOW). */
+/** Top navigation (owner: SHOW): the four demo destinations; Arena, Wallet and the theme sit on the right. */
 import { usePathname } from "next/navigation";
 import { Button } from "@astryxdesign/core/Button";
+import { HStack } from "@astryxdesign/core/HStack";
 import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
 import { useMode } from "../providers";
 
 const LINKS = [
-  { href: "/runs/demo", label: "Run", match: (p: string) => p.startsWith("/runs") },
-  { href: "/autopilot/demo", label: "Autopilot", match: (p: string) => p.startsWith("/autopilot") },
-  { href: "/arena", label: "Arena", match: (p: string) => p.startsWith("/arena") },
-  { href: "/wallet", label: "Wallet", match: (p: string) => p.startsWith("/wallet") },
+  { href: "/sources/demo", label: "Run", match: (p: string) => p.startsWith("/sources") || p.startsWith("/runs") },
+  { href: "/improvement", label: "Improvement", match: (p: string) => p.startsWith("/improvement") || p.startsWith("/autopilot") },
+  { href: "/guardrail", label: "Guardrail", match: (p: string) => p.startsWith("/guardrail") },
+  { href: "/pricing", label: "Pricing", match: (p: string) => p.startsWith("/pricing") || p.startsWith("/wallet") },
 ];
 
 export function Nav() {
@@ -21,7 +22,13 @@ export function Nav() {
       startContent={LINKS.map((l) => (
         <TopNavItem key={l.href} label={l.label} href={l.href} isSelected={l.match(path)} />
       ))}
-      endContent={<Button variant="ghost" size="sm" label={mode === "dark" ? "Light" : "Dark"} onClick={toggle} />}
+      endContent={
+        <HStack gap={1}>
+          <Button variant="ghost" size="sm" label="Arena" href="/arena" />
+          <Button variant="ghost" size="sm" label="Wallet" href="/wallet" />
+          <Button variant="ghost" size="sm" label={mode === "dark" ? "Light" : "Dark"} onClick={toggle} />
+        </HStack>
+      }
     />
   );
 }

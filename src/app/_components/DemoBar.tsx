@@ -1,6 +1,7 @@
 "use client";
 /**
- * The demo path (owner: SHOW): Home → Run → Report → Autopilot → Wallet. One quiet "next" link, bottom right.
+ * The demo path (owner: SHOW, IDEA §9): Home (a trend and its early places) → Run (places light up) → Improvement →
+ * Guardrail → Pricing → Wallet. One quiet "next" link, bottom right.
  * Keyboard: "]" next, "[" previous (ignored while typing).
  */
 import { Button } from "@astryxdesign/core/Button";
@@ -8,13 +9,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
 
 function steps(path: string) {
-  const m = path.match(/^\/runs\/([^/]+)/);
-  const run = m ? `/runs/${m[1]}` : "/runs/demo";
+  const m = path.match(/^\/sources\/([^/]+)/);
+  const run = m ? `/sources/${m[1]}` : "/sources/demo";
   return [
     { href: "/", label: "Home", active: path === "/" },
-    { href: run, label: "Run", active: /^\/runs\/[^/]+\/?$/.test(path) },
-    { href: `${run}/report`, label: "Report", active: /^\/runs\/[^/]+\/report/.test(path) },
-    { href: "/autopilot/demo", label: "Autopilot", active: path.startsWith("/autopilot") },
+    { href: run, label: "Run", active: path.startsWith("/sources") },
+    { href: "/improvement", label: "Improvement", active: path.startsWith("/improvement") },
+    { href: "/guardrail", label: "Guardrail", active: path.startsWith("/guardrail") },
+    { href: "/pricing", label: "Pricing", active: path.startsWith("/pricing") },
     { href: "/wallet", label: "Wallet", active: path.startsWith("/wallet") },
   ];
 }
