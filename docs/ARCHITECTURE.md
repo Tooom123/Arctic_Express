@@ -334,7 +334,7 @@ Our own identity: no Keenable logo without written consent, a text mention in th
 | 13:30 → 14:30 | Proofs (§4.4); `first-seen` | Diagnosis (3 categories); recommendations | Autopilot; Autopilot screen; certificate |
 | **14:30** | **Milestone: autopilot on `markets`, holdout v1 vs final** (otherwise show the loop honestly) | | |
 | 14:30 → 15:00 | `record` runs | `trends` if everything is green | Report; catalog; wallet |
-| **15:00** | **Feature freeze** (M4 boat layer: keep only if stable, see §16.6) | | |
+| **15:00** | **Feature freeze** (M4 boat layer: keep only if stable, see §16.7) | | |
 | 15:00 → 18:00 | YouTube video, README + Credits, Verda Discord summary, rehearsals, **submit before 18:00** | | |
 
 ## 15. Getting started
@@ -371,14 +371,15 @@ interface Executor {
 ```
 
 - `local`: calls `bench/orchestrator.executeRun` in-process (default, always works).
-- `boat`: starts a VM from `BOAT_BASE_SNAPSHOT_ID`, passes `runId` and a short-lived run token, the VM's worker runs `npm run worker -- --run <id>` which drives the steps against **our API** (pull mode, §6.2). Results stream back through the API, so the UI does not change.
+- `boat`: REST API `https://boat.dev/api/v1`, bearer auth (`BOAT_API_KEY`), official TypeScript SDK and CLI. Starts a VM from `BOAT_BASE_SNAPSHOT_ID`, passes `runId` and a short-lived run token, the VM's worker runs `npm run worker -- --run <id>` which drives the steps against **our API** (pull mode, §6.2). Results stream back through the API, so the UI does not change.
 - At most `BOAT_MAX_PARALLEL_VMS` VMs at once. VMs are stopped at the end of a run (cost and the trial-tier limit).
 
 ### 16.3 VM image (`infra/boat/`)
 
 - Ubuntu + Node 22 + the repo at a pinned commit + `npm ci`.
-- Firewall (nftables) allowing outbound only to `APP_URL` and `VERDA_BASE_URL` hosts, plus DNS. Everything else dropped. **[TO VERIFY]** whether boat offers egress rules natively; if not, the image enforces them and the worker runs as a non-root user.
-- Snapshot saved as `BOAT_BASE_SNAPSHOT_ID`.
+- **Outbound lockdown with boat's native network policy** (verified in the docs): `allow` list containing only the `APP_URL` and `VERDA_BASE_URL` hosts (`boat new --network …` / `boat network set`, see https://docs.boat.dev/network-policy/outbound.md). It is **enforced on the host, outside the sandbox, even against root**: the agent cannot remove it. Inbound `boat-only`. Code inside cannot call the boat API to change it (`apiBound`, `403 sandbox_bound`).
+- Saved snapshot (`boat snapshot <id> <name>`) used as a template: `BOAT_BASE_SNAPSHOT_ID`. New runs start from it (`boat new --from <snapshot>`); branches use `boat fork <id>` (copies the latest snapshot).
+- Each sandbox has a public IPv4; `boat host` publishes a port (app hosting, CREEM webhooks).
 
 ### 16.4 Verda model arena
 
@@ -392,10 +393,14 @@ interface Executor {
 - Replayable: one command, prints a table. Required by the boat challenge (judged by Kirill before 18:15).
 - Verda: `docs/VERDA.md` (products used, why, process) + the arena table, posted on their Discord.
 
-### 16.6 Schedule (M4)
+### 16.6 Account status (tested)
+
+`GET /api/v1/limits`: tier **standard** (ARCTIC code redeemed): up to **300 active sandboxes**, 30 creations / minute, 210 / hour, 840 / day; about **2,777 VM hours** included. Parallel forks are not limited by the plan.
+
+### 16.7 Schedule (M4)
 
 | Slot | Task |
 | --- | --- |
-| 13:30 → 14:15 | boat API/SDK, base image + firewall, snapshot; isolation test |
+| 13:30 → 14:15 | Base image + saved snapshot, network policy `allow` list; isolation test |
 | 14:15 → 14:45 | `boat` executor (start, fork, stop) wired to the worker; arena endpoint |
 | 14:45 → 15:00 | `boat-bench.ts` numbers; switch the demo to `EXECUTOR=boat` only if it is stable |

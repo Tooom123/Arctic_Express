@@ -44,11 +44,11 @@
 - [ ] Real knowledge cutoffs of the Verda models (bonus: memory premium).
 - [ ] Demo hosting: boat VM with a public address (§16.1) — public URL for CREEM webhooks.
 - [ ] Who takes **M4** (boat + Verda arena), after the 13:30 milestone?
-- [ ] **Redeem the boat ARCTIC code** (Billing → Redeem): the trial tier caps us at 2 active VMs.
+- [x] **boat ARCTIC code redeemed**: standard tier, 300 active sandboxes, ~2,777 VM hours included.
 
 ## 5. Open — boat
 
-- [ ] Exact REST base URL, TypeScript SDK, auth header.
-- [ ] Can a VM's **outbound traffic be restricted** natively? Otherwise we enforce it with nftables in our image.
-- [ ] Fork and snapshot speed (seconds?), max parallel VMs after redeeming the code.
-- [ ] Public address for a VM (IPv6 only? HTTPS?) — needed for CREEM webhooks.
+- [x] REST base URL `https://boat.dev/api/v1`, bearer auth, TypeScript and Python SDKs, CLI (docs: https://docs.boat.dev/llms.txt).
+- [x] **Outbound restriction is native**: network policy `open` / `deny` / `allow` list of domains and IP ranges, enforced on the host, even against root.
+- [ ] Fork and snapshot speed in seconds (to measure in `boat-bench.ts`). Max parallel: 300 active, 30 creations / minute.
+- [ ] Each sandbox has a public IPv4 and `boat host` publishes a port: check HTTPS for the CREEM webhook URL.

@@ -178,7 +178,7 @@ Checkpoints are in [ARCHITECTURE.md §14](ARCHITECTURE.md).
 | Time Machine access lost | **Enabled and tested on our key.** Fallback kept in code: `search` with `acquired_before = D`, titles and snippets only. |
 | **Keenable terms of use** (internal use only, no redistribution of raw outputs) | External agents bring **their own Keenable key**; our key only powers our demo agent. Confirm with Keenable. |
 | Scope too big | §10: one full benchmark, the others in the catalog; boat layer behind a switch (`EXECUTOR=local` keeps working) |
-| boat limits (trial tier: 2 active VMs; outbound filtering unknown) | Redeem the ARCTIC code; enforce outbound filtering inside our VM image if boat cannot |
+| boat layer not ready by 15:00 | `EXECUTOR=local` keeps the demo working. boat is already set up: code redeemed (300 VMs at once) and outbound filtering is native, enforced on the host even against root |
 | The agent "improves" by fitting the past | Hidden period never visible, attempts counted and penalized |
 | Self-improvement gains nothing on the hidden period | Show it honestly: the guardrail worked |
 | The raw / proven gap does not capture all cheating | Presented as a bound, not an exact measure |

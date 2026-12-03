@@ -45,7 +45,7 @@ const schema = z.object({
 
   EXECUTOR: z.enum(["local", "boat"]).default("local"),
   BOAT_API_KEY: z.string().default(""),
-  BOAT_BASE_URL: z.string().default(""),
+  BOAT_BASE_URL: z.string().default("https://boat.dev/api/v1"),
   BOAT_BASE_SNAPSHOT_ID: z.string().default(""),
   BOAT_MAX_PARALLEL_VMS: int(4),
   WORKER_TOKEN_SECRET: z.string().default(""),
