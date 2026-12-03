@@ -67,12 +67,18 @@ export default function ImprovementPage() {
 
   // Huge relative figures, best vs base, each dropped when its data is missing.
   const figs: { key: string; big: string; unit?: string; label: string }[] = [];
-  if (hero && lead && lead.base > 0 && lead.best > lead.base) {
+  const pTxt = (p: number) => (p < 0.001 ? "p < 0.001" : p < 0.01 ? "p < 0.01" : `p = ${p.toFixed(2)}`);
+  const u = data.unseen;
+  if (u.lead && u.lead.best > u.lead.base) {
+    figs.push({ key: "lead", big: `${u.lead.ratio.toFixed(1)}×`, unit: "earlier", label: `${u.lead.delta} more days ahead of the mainstream on ${u.lead.trends} trends it had never seen (${u.lead.base} → ${u.lead.best} days, ${pTxt(u.lead.p)})` });
+  } else if (hero && lead && lead.base > 0 && lead.best > lead.base) {
     figs.push({ key: "lead", big: `${(lead.best / lead.base).toFixed(1)}×`, unit: "earlier", label: `first early source found ${about(lead.best)} vs ${about(lead.base)} days before mainstream, ${lead.where}` });
   }
   const rB = designBest?.dev.weightedRecall;
   const rA = designBase?.dev.weightedRecall;
-  if (hero && rB != null && rA != null && rA > 0 && rB > rA) {
+  if (u.recall && u.recall.pct > 0) {
+    figs.push({ key: "recall", big: `+${u.recall.pct}%`, label: `more of the right places found on ${u.recall.trends} trends it had never seen (${pTxt(u.recall.p)})` });
+  } else if (hero && rB != null && rA != null && rA > 0 && rB > rA) {
     figs.push({ key: "recall", big: `+${Math.round((rB / rA - 1) * 100)}%`, label: `more of the known early pages found (${rA.toFixed(2)} → ${rB.toFixed(2)} weighted recall)` });
   }
   const iB = designBest?.dev.invented;

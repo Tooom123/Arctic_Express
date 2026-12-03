@@ -161,6 +161,27 @@ function leadOf(runs: Run[]): number | null {
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
 }
 
+/** The report's `headline` block (written by HARNESS): paired gains on unseen trends, kept only when p < 0.05. */
+export interface UnseenGains {
+  lead: { trends: number; base: number; best: number; delta: number; ratio: number; p: number } | null;
+  recall: { trends: number; base: number; best: number; pct: number; p: number } | null;
+}
+function unseenOf(raw: Obj): UnseenGains {
+  const h = obj(raw.headline);
+  const l = obj(h.lead);
+  const r = obj(h.recallSeen);
+  const ok = (p: number | null) => p != null && p < 0.05;
+  const lead =
+    num(l.trends) && num(l.v1MeanDays) != null && num(l.v4MeanDays) != null && num(l.ratio) != null && ok(num(l.pSignFlip))
+      ? { trends: num(l.trends)!, base: num(l.v1MeanDays)!, best: num(l.v4MeanDays)!, delta: num(l.deltaDays) ?? num(l.v4MeanDays)! - num(l.v1MeanDays)!, ratio: num(l.ratio)!, p: num(l.pSignFlip)! }
+      : null;
+  const recall =
+    num(r.trends) && num(r.v1) != null && num(r.v4) != null && num(r.relativePct) != null && ok(num(r.pSignFlip))
+      ? { trends: num(r.trends)!, base: num(r.v1)!, best: num(r.v4)!, pct: num(r.relativePct)!, p: num(r.pSignFlip)! }
+      : null;
+  return { lead, recall };
+}
+
 function scaleOf(raw: Obj, prefer: number | null): ScaleHeadline | null {
   if (!raw.scale || typeof raw.scale !== "object") return null;
   const sc = obj(raw.scale);
@@ -206,6 +227,7 @@ export function loadImprovement(): {
   designTrends: number | null;
   beforeAfter: BeforeAfter | null;
   scale: ScaleHeadline | null;
+  unseen: UnseenGains;
 } | null {
   const file = join(process.cwd(), "data/demo/improvement.json");
   if (!existsSync(file)) return null;
@@ -338,5 +360,5 @@ export function loadImprovement(): {
       beforeAfter = null;
     }
   }
-  return { versions, headline, single, designTrends, beforeAfter, scale: scaleOf(raw, best?.v ?? null) };
+  return { versions, headline, single, designTrends, beforeAfter, scale: scaleOf(raw, best?.v ?? null), unseen: unseenOf(raw) };
 }
