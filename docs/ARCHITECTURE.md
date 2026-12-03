@@ -174,6 +174,7 @@ Keyword **baseline agent** (no LLM, `src/agents/demo/baseline.ts`) on the real s
 - A full markets run fits well under the 3-minute target on the sandbox side; LLM agents add the Verda latency (measured by `npm run llm:check` once the key is set).
 - **Day boundary finding**: with `as_of` = end of D, the same baseline on mini dev returned +8.66% instead of +3.87%: it read Oracle's FY26 Q1 story captured 2025-09-09 21:15 UTC for a decision executed at the 2025-09-09 close. The boundary is now **D 00:00 UTC** everywhere (same as track TIME's `boundary`).
 - The baseline is a good dev/holdout cautionary tale: +7.09% on the visible months, −8.17% on the hidden ones.
+- **Market reference** (equal-weight buy and hold of the universe over the same steps, from `prices.csv`; now in every report as `marketReturnPct` and `EquityPoint.marketUsd`): markets dev +25.45%, markets holdout −14.88%, mini dev +17.69%, mini holdout +3.08%. So the baseline lagged the market by 18.4 pts on dev but beat it by 6.7 pts on the holdout.
 
 ## 7. Score (M2)
 
@@ -413,6 +414,7 @@ interface Executor {
 - **Isolation proof**: from inside a VM, `curl https://www.google.com` fails, `curl $APP_URL/api/health` succeeds.
 - Replayable: one command, prints a table. Required by the boat challenge (judged by Kirill before 18:15).
 - Verda: `docs/VERDA.md` (products used, why, process) + the arena table, posted on their Discord.
+- **Measured** (2026-12-03, `scripts/boat-bench.ts --n 4`, benchmark `mini`, details in [infra/boat/README.md](../infra/boat/README.md)): VM start from the saved snapshot 4.5 s; fork 2.9-4.4 s; 4 branches sequential 77.7 s vs 4 parallel boat forks 26.8 s (2.90×; 4/4 runs `done`). Isolation from inside a VM: `www.google.com` does not resolve, `$APP_URL/api/health` answers `{"ok":true}`, policy `allow` [tunnel host, `inference.verda.com`] `enforced`. Workload without LLM (Verda key missing at the time): labeled flat decisions + one real search per item.
 
 ### 16.6 Account status (tested)
 
