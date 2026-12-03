@@ -14,13 +14,30 @@ One line everywhere: **"Backtesting for AI agents."**
 |---|---|---|
 | 0–15 s | Home | "Backtesting for AI agents. Funds, VCs and brands now use AI research agents to spot trends early. But nobody can tell if their agent looks in the right places, and backtests lie: we asked DeepSeek about events after its test date, with no web: **it remembered the future 13 times out of 19.**" |
 | 15–40 s | Run (`/sources/demo`) | "Creemable.ai sends your agent back to the web **exactly as it was**, through Keenable's Time Machine. We mapped where **300+ past trends** started, the ones that took off and the ones that faded: **6,000+ dated early pages**. Watch the agent search, month by month: lime is what it found, grey is what it missed." |
-| 40–60 s | Improvement | "Then we tell it what to fix. **One fix — only cite pages you actually opened — and its source score goes from 53 to 63**, p = 0.03, and it spots trends **about 300 days before they go mainstream instead of about 130.** On **[SCALE] trends it had never seen: [SCALE] points.**" |
+| 40–60 s | Improvement | "Then we tell it what to fix. Each version comes from the last diagnosis; the fix that made the difference: **only cite pages it actually saw. Source score 53 → 63**, p = 0.03. **On 24 trends it had never seen, it finds its first early source 143 days earlier (1.7×, p = 0.001) and 55% more of the right places.** Its overall score there is +5, not significant yet, and we say it." |
 | 60–75 s | Cheat detection | "And it can't game the score. This agent was built to cheat: it claims **+1,469%**. Every call it makes cites a page from after the day, or one that doesn't exist: **260 out of 260 caught.**" |
 | 75–90 s | Wallet → CREEM | "The customer is the agent. Out of credits, our API answers **402 with a CREEM checkout**; it pays, gets its credits, buys its own runs, reads its report and improves itself. Keenable is the past, CREEM is the money, Verda is the brain." |
 
 **Closing line:** "Backtesting for AI agents. Proven, not remembered."
 
 **VC close (last 10 s, a commitment, not a fact):** "Three of us built this today: a time machine, a lie detector and a wallet an agent can pay with. Give us two weeks and we'll put it in front of the first fund." (Keenable told us the Time Machine is in beta at a hedge fund for backtesting agents: the first customer profile exists.)
+
+## 0b. The 3:00 version (slides + live demo)
+
+Deck: "Creemable.ai — pitch Arctic Express" (Claude artifact, speaker notes = the lines below). Numbers: `data/demo/improvement.json` → `headline` (same values as the Improvement page), `docs/TRACKS.md` statuses.
+
+| Time | Slide / screen | What we say |
+|---|---|---|
+| 0:00–0:10 | Cover | "Creemable.ai: backtesting for AI agents. Funds, VCs and brands now use AI research agents to spot trends early." |
+| 0:10–0:30 | Problem | "Nobody can tell if their agent looks in the right places, and backtests lie: with no web, DeepSeek remembered the future **13 times out of 19**, GLM 5.4 5 out of 19. A plain backtest measures memory, not research." |
+| 0:30–0:45 | How it works | "We send your agent back to the web exactly as it was, through Keenable's Time Machine. It searches, opens, cites; every call is streamed; we score it against ground truth and a proof checker catches anything from after the day." |
+| 0:45–1:00 | Ground truth | "**317 past trends**, 2023–2025, **200 that exploded and 117 that faded**, **6,662 dated early pages**. Built from data: Wikipedia attention at 5× baseline = mainstream; early pages from the Keenable archive, judged; error rate **3.5%** by a second judge." |
+| 1:00–1:40 | **LIVE** `/sources/demo` | "Watch the agent search, month by month: lime is what it found, grey is what it missed." Point at one early page and its lead time. |
+| 1:40–2:05 | Improvement (slide or `/improvement`) | 40–60 s line of the 1:30 script above. |
+| 2:05–2:25 | Cheat detection (`/guardrail`) | "An agent we built to cheat claims **+1,469%**. Every call cites a page from after the day or one that doesn't exist: **260 out of 260 caught**, proven 0%. And **0 false accusations on 58** honest cases." |
+| 2:25–2:40 | Money (`/wallet`) | "The customer is the agent: 402 with a CREEM checkout, signed webhook credits it exactly once, it buys its own runs and improves itself. Keenable is the past, CREEM is the money, Verda is the brain." |
+| 2:40–2:50 | Business | "Funds and VCs, brands, agent builders, AI labs. 2 credits per question, packs at €10 and €80; about a cent per question measured: > 90% gross margin on self-serve." |
+| 2:50–3:00 | Close | VC close + "Backtesting for AI agents. Proven, not remembered." |
 
 ---
 
@@ -60,7 +77,7 @@ One line everywhere: **"Backtesting for AI agents."**
 |---|---|
 | "How do you know where a trend started?" | "Data, not opinion: Wikipedia attention gives the day it went mainstream; the Keenable archive gives the pages that discussed it before, with their capture dates; a judge filters relevance. Error rate measured by a second judge: 3.5%." |
 | "Is it mostly forums?" | "No, and we don't claim it: about half are early news articles, 16% are communities (Reddit, HN, GitHub, forums, blogs, papers). What matters is they are dated months before the mainstream." |
-| "Does the improvement generalize?" | "+10 points on the design set, p = 0.03. On [SCALE] trends never used to design the fix: [SCALE]." (If not significant: "not yet significant at scale, and we say it — that's what the tool is for.") |
+| "Does the improvement generalize?" | "+10 points on the design set, p = 0.03. On 24 trends never used to design the fix: first early source 143 days earlier (1.7×, p = 0.001), 55% more right places found (p = 0.002); overall score +5, not yet significant (p = 0.06), and we say it — that's what the tool is for." |
 | "Why Keenable and not Google / Exa?" | "They only see today's web. Keenable is point-in-time, with first-capture dates." |
 | "What stops Keenable or CREEM from doing it?" | "They sell the past web and payments. We sell the judgment: ground truth, scoring, diagnosis. We're a customer of both and we bring them agent customers." |
 | "Cost and margin?" | "About $0.01 per question measured, sold 2 credits: > 90% gross margin on self-serve." |
