@@ -12,15 +12,9 @@ export function database() {
   db.pragma("busy_timeout = 5000");
   for (const table of [
     "http_cache",
-    "accounts",
-    "agent_configs",
-    "runs",
     "tool_calls",
     "decisions",
     "proof_checks",
-    "reports",
-    "autopilot_sessions",
-    "webhook_events",
     "first_seen",
   ]) {
     db.exec(

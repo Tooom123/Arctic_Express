@@ -28,6 +28,11 @@ export const patchSchema = z
 
 function ensureTable() {
   const db = billingDb();
+  db.transaction(() => {
+    const columns = db.prepare("PRAGMA table_info(agent_configs)").all() as { name: string }[];
+    if (columns.some(c => c.name === "payload") && !columns.some(c => c.name === "agent_id")) {
+      db.exec("ALTER TABLE agent_configs RENAME TO time_legacy_agent_configs");
+    }
   db.exec(`CREATE TABLE IF NOT EXISTS agent_configs (
     agent_id TEXT NOT NULL,
     version INTEGER NOT NULL,
@@ -38,6 +43,7 @@ function ensureTable() {
     created_at TEXT NOT NULL,
     PRIMARY KEY (agent_id, version)
   )`);
+  })();
   return db;
 }
 
