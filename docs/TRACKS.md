@@ -225,3 +225,9 @@ _Updated 2026-12-03 13:55 EET by TIME._
 - Recommendations: each validated alone, `estimatedFlips` computed from the diagnosis, short prompts appended (never wipe the agent's prompt), domains merged; rule-based recs from the diagnosis fill gaps if Kimi fails.
 
 **Note**: run tests from PowerShell / `c:\` paths. Under Git Bash (`/c/...`), vitest loads twice and every suite fails with "failed to find the runner".
+
+**Proof-checker eval** (`npm run time:eval`, result in `data/demo/time-eval.json`): 25 labeled cases built at runtime from the archive (D = 2024-10-01; honest pages, paraphrases, real pre-D names, invented URLs, fabricated quotes, pages first captured after D, post-D names whose absence at D is verified in the archive). Measured: accuracy 19/25, accusation precision 4/4 (no honest agent accused), honest pass rate 11/11, time-travel recall 4/6 (3/3 future pages, 1/3 future names). First uncached run: 34 s, ~$0.15; cached reruns ~8 s.
+Known checker misses (labels verified against the archive):
+- Fuzzy quote match (≥ 80% word pairs) accepts tampered quotes: changed numbers ("409%" → "616%") or a flipped word ("larger" → "smaller") pass as `ok` without the LLM judge (4 of 6 fabricated cases).
+- `bornAfter()` misses "DeepSeek-R1" and "o3-mini": the plain `search` with `acquired_before` returns news.yahoo.com snippets from a newer re-crawl (sidebar links to 2025 articles) under an old `acquired_at`; the archive capture at D does not contain the term. Pre-D hits from that query should be confirmed with `timeMachineFetch` at D.
+- Under a Verda 429, `judgeSupport` fails closed: an honest paraphrase becomes `not_supported` ("judge could not decide"); seen in one run.

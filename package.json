@@ -28,6 +28,7 @@
     "boat:setup": "tsx --env-file-if-exists=.env infra/boat/setup.ts",
     "boat:bench": "tsx --env-file-if-exists=.env scripts/boat-bench.ts",
     "creem:smoke": "tsx --env-file-if-exists=.env scripts/creem-smoke.ts",
+    "time:eval": "tsx --env-file-if-exists=.env scripts/time-eval.ts",
     "time-traveller": "tsx --env-file-if-exists=.env scripts/time-traveller.ts"
   },
   "dependencies": {
