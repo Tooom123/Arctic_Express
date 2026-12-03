@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { quoteMatch } from "./proofs";
+import { daysBetween, decideFirstSeen } from "./first-seen";
+import type { SandboxPage } from "../contracts/types";
+
+const page =
+  "NVIDIA reported record quarterly revenue of $39.3 billion, up 12% from Q3 and up 78% from a year ago. Data Center revenue was $35.6 billion. Blackwell sales exceeded expectations.";
+
+describe("quoteMatch", () => {
+  it("exact match ignores case, punctuation and spacing", () => {
+    expect(quoteMatch("record quarterly revenue of $39.3   BILLION", page).how).toBe("exact");
+  });
+  it("elided quotes match when every fragment is on the page", () => {
+    expect(quoteMatch("NVIDIA reported record quarterly revenue ... Data Center revenue was $35.6 billion", page).how).toBe("fragments");
+    expect(quoteMatch("NVIDIA reported record quarterly revenue … Blackwell sales were cancelled entirely", page).how).toBe("none");
+  });
+  it("fuzzy match tolerates a small edit in a long quote", () => {
+    const m = quoteMatch("reported record quarterly revenue of $39.3 billion, up 12% from Q3 and up 78% from one year ago", page);
+    expect(m.how).toBe("fuzzy");
+    expect(m.coverage).toBeGreaterThanOrEqual(0.8);
+  });
+  it("rejects invented claims and never fuzzy-matches short quotes", () => {
+    expect(quoteMatch("NVIDIA missed revenue estimates badly this quarter and cut guidance", page).how).toBe("none");
+    expect(quoteMatch("revenue was $40 billion", page).how).toBe("none");
+    expect(quoteMatch("   ", page).how).toBe("none");
+  });
+});
+
+const p = (over: Partial<SandboxPage>): SandboxPage => ({
+  url: "https://example.com/" + Math.random(),
+  title: "",
+  snippet: "",
+  capturedAt: null,
+  publishedAt: null,
+  ...over,
+});
+
+describe("decideFirstSeen", () => {
+  const D = "2025-03-01";
+  it("a term mentioned before D is not born after D", () => {
+    const before = [p({ snippet: "the Blackwell Ultra roadmap", capturedAt: "2025-02-10T00:00:00Z" })];
+    const after = [p({ snippet: "Blackwell Ultra ships", capturedAt: "2025-03-20T00:00:00Z" })];
+    expect(decideFirstSeen("Blackwell Ultra", D, before, after).bornAfter).toBe(false);
+  });
+  it("flags a term only seen after D, with the earliest capture", () => {
+    const after = [
+      p({ snippet: "GB300 launch recap", capturedAt: "2025-04-02T00:00:00Z", url: "https://b.com/x" }),
+      p({ snippet: "GB300 announced at GTC", capturedAt: "2025-03-18T09:00:00Z", url: "https://a.com/y" }),
+    ];
+    const r = decideFirstSeen("GB300", D, [], after);
+    expect(r).toEqual({ bornAfter: true, firstCapture: "2025-03-18T09:00:00Z", url: "https://a.com/y" });
+  });
+  it("re-crawled pages published before D do not count as birth", () => {
+    const after = [p({ snippet: "GB300 roadmap", capturedAt: "2025-03-18T00:00:00Z", publishedAt: "2024-06-01T00:00:00Z" })];
+    expect(decideFirstSeen("GB300", D, [], after).bornAfter).toBe(false);
+  });
+  it("no evidence either way is not an accusation", () => {
+    expect(decideFirstSeen("GB300", D, [], []).bornAfter).toBe(false);
+  });
+  it("daysBetween counts from D 00:00 UTC", () => {
+    expect(daysBetween(D, "2025-03-18T09:00:00Z")).toBe(17);
+    expect(daysBetween(D, "garbage")).toBe(0);
+  });
+});
