@@ -23,24 +23,24 @@ Scale evaluation: every trend of the dataset (core 2024 set + SOURCES shards) th
 
 | Version | Trends | Source score mean ± 95% CI | Recall seen / opened / cited | Precision | Median lead | Questions with a valid early source | Invented | Failed | Cost | Run |
 |---|---|---|---|---|---|---|---|---|---|---|
-| v1 naive research agent | 18 | 54.72 ± 5.84 | 0.24 / 0.03 / 0.16 | 0.93 | 211 d | 18 | 0 | 0 | $0.087 | `src_20261203_a015e039` |
-| v4 + grounded citations (agent drops any URL it never saw) | 18 | 60.22 ± 4.2 | 0.36 / 0.06 / 0.16 | 0.92 | 352 d | 18 | 0 | 0 | $0.348 | `src_20261203_896c414e` |
+| v1 naive research agent | 24 | 52.5 ± 5.13 | 0.21 / 0.03 / 0.13 | 0.93 | 152 d | 24 | 0 | 0 | $0.122 | `src_20261203_a015e039` |
+| v4 + grounded citations (agent drops any URL it never saw) | 24 | 57.63 ± 4.48 | 0.32 / 0.06 / 0.15 | 0.91 | 311 d | 24 | 0 | 0 | $0.461 | `src_20261203_896c414e` |
 
-**v4 vs v1, paired on 18 trends**: Δ +5.5 ± 6.06 points (95% CI), better on 9, worse on 8; sign-flip p = 0.0868 → **not significant at 5%**.
+**v4 vs v1, paired on 24 trends**: Δ +5.13 ± 5.28 points (95% CI), better on 13, worse on 10; sign-flip p = 0.0595 → **not significant at 5%**.
 
 | Subset | Trends | Δ mean ± 95% CI | Better / worse | p |
 |---|---|---|---|---|
-| coreSet2024 | 3 | +13.67 ± 36.18 | 2 / 1 | 0.4981 |
-| shards | 15 | +3.87 ± 6.33 | 7 / 7 | 0.242 |
-| exploded | 10 | +5.5 ± 7.84 | 5 / 4 | 0.1979 |
-| faded | 8 | +5.5 ± 12.49 | 4 / 4 | 0.3086 |
+| coreSet2024 | 5 | +6.6 ± 18.11 | 3 / 2 | 0.441 |
+| shards | 19 | +4.74 ± 5.86 | 10 / 8 | 0.1201 |
+| exploded | 13 | +5.77 ± 6.98 | 7 / 5 | 0.1197 |
+| faded | 11 | +4.36 ± 9.09 | 6 / 5 | 0.3081 |
 
 Secondary metrics (secondary metrics: same pairs, same paired sign-flip test; no multiple-comparison correction claimed):
 
-| Metric | Pairs | v1 | v${p.version} | Δ mean ± 95% CI | Better / worse | p |
+| Metric | Pairs | v1 | v4 | Δ mean ± 95% CI | Better / worse | p |
 |---|---|---|---|---|---|---|
-| leadDays (earliest valid citation; pairs where both found one) | 18 | 215.278 | 398.444 | +183.167 ± 130.127 | 13 / 2 | 0.0026 |
-| recallSeen | 18 | 0.237 | 0.363 | +0.127 ± 0.079 | 15 / 3 | 0.0046 |
-| recallOpened | 18 | 0.032 | 0.064 | +0.033 ± 0.051 | 8 / 5 | 0.1825 |
-| recallCited | 18 | 0.156 | 0.163 | +0.008 ± 0.082 | 9 / 9 | 0.8481 |
-| precision | 18 | 0.933 | 0.92 | -0.013 ± 0.1 | 2 / 7 | 0.7962 |
+| leadDays (earliest valid citation; pairs where both found one) | 24 | 194.792 | 338.042 | +143.25 ± 101.961 | 14 / 2 | 0.0009 |
+| recallSeen | 24 | 0.208 | 0.323 | +0.114 ± 0.062 | 20 / 3 | 0.0015 |
+| recallOpened | 24 | 0.028 | 0.061 | +0.033 ± 0.04 | 12 / 6 | 0.0618 |
+| recallCited | 24 | 0.135 | 0.147 | +0.012 ± 0.062 | 12 / 11 | 0.6945 |
+| precision | 24 | 0.929 | 0.906 | -0.024 ± 0.089 | 3 / 9 | 0.5978 |

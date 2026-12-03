@@ -6,7 +6,7 @@
  "model": "deepseek-4-1-flash-1017",
  "temperature": 0,
  "startedAt": "2026-12-03T14:28:41.974Z",
- "wallMs": 665230,
+ "wallMs": 784080,
  "questions": [
   {
    "trendId": "minecraft-movie",
@@ -5234,21 +5234,783 @@
     "https://thrillerbitcoin.com/damus-takes-flight",
     "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039"
    ]
+  },
+  {
+   "trendId": "bluesky",
+   "d": "2024-09-27",
+   "m": "2024-10-11",
+   "queries": [
+    "Bluesky social discussion September 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Bluesky social discussion September 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://bsky.social/about/blog/09-04-2024-welcome",
+      "https://theverge.com/2024/3/25/24108872/bluesky-ceo-graber-federation-social-media-decoder-interview",
+      "https://irishtimes.com/business/2024/09/26/as-x-declines-the-social-media-echo-chamber-is-back-in-vogue",
+      "https://theverge.com/2024/2/6/24062837/bluesky-drops-invite-system-begins-federation-at-protocol",
+      "https://techcrunch.com/2024/02/14/bluesky-and-mastodon-users-are-having-a-fight-that-could-shape-the-next-generation-of-social-media",
+      "https://abcnews.go.com/Technology/wireStory/musks-banned-brazil-users-carve-new-digital-homes-113422113",
+      "https://fossforce.com/2024/09/bluesky-introduces-new-features-to-keep-its-skies-calm-and-blue",
+      "https://irishtimes.com/business/2024/09/03/brazilians-flock-to-bluesky-after-court-bans-elon-musks-x",
+      "https://mashable.com/article/bluesky-record-new-signups-after-musk-says-charge-x-twitter-users-fee",
+      "https://theverge.com/2024/2/22/24080334/bluesky-self-hosting-servers-data-federated"
+     ],
+     "at": "2026-12-03T14:39:47.543Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://bsky.social/about/blog/09-04-2024-welcome"
+     },
+     "returned": 1,
+     "urls": [
+      "https://bsky.social/about/blog/09-04-2024-welcome"
+     ],
+     "at": "2026-12-03T14:39:49.236Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:40:43.226Z"
+    }
+   ],
+   "cited": [
+    "https://bsky.social/about/blog/09-04-2024-welcome",
+    "https://irishtimes.com/business/2024/09/03/brazilians-flock-to-bluesky-after-court-bans-elon-musks-x",
+    "https://abcnews.go.com/Technology/wireStory/musks-banned-brazil-users-carve-new-digital-homes-113422113",
+    "https://irishtimes.com/business/2024/09/26/as-x-declines-the-social-media-echo-chamber-is-back-in-vogue",
+    "https://fossforce.com/2024/09/bluesky-introduces-new-features-to-keep-its-skies-calm-and-blue"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.453,
+    "recallOpened": 0.039,
+    "recallCited": 0.06,
+    "weightedRecall": 0.132,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 37,
+    "leadScore": 0.206,
+    "sourceScore": 41,
+    "newValid": [
+     "https://bsky.social/about/blog/09-04-2024-welcome",
+     "https://irishtimes.com/business/2024/09/03/brazilians-flock-to-bluesky-after-court-bans-elon-musks-x",
+     "https://abcnews.go.com/Technology/wireStory/musks-banned-brazil-users-carve-new-digital-homes-113422113",
+     "https://irishtimes.com/business/2024/09/26/as-x-declines-the-social-media-echo-chamber-is-back-in-vogue",
+     "https://fossforce.com/2024/09/bluesky-introduces-new-features-to-keep-its-skies-calm-and-blue"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005607749999999999,
+   "keenableUsd": 0,
+   "seen": [
+    "https://bsky.social/about/blog/09-04-2024-welcome",
+    "https://theverge.com/2024/3/25/24108872/bluesky-ceo-graber-federation-social-media-decoder-interview",
+    "https://irishtimes.com/business/2024/09/26/as-x-declines-the-social-media-echo-chamber-is-back-in-vogue",
+    "https://theverge.com/2024/2/6/24062837/bluesky-drops-invite-system-begins-federation-at-protocol",
+    "https://techcrunch.com/2024/02/14/bluesky-and-mastodon-users-are-having-a-fight-that-could-shape-the-next-generation-of-social-media",
+    "https://abcnews.go.com/Technology/wireStory/musks-banned-brazil-users-carve-new-digital-homes-113422113",
+    "https://fossforce.com/2024/09/bluesky-introduces-new-features-to-keep-its-skies-calm-and-blue",
+    "https://irishtimes.com/business/2024/09/03/brazilians-flock-to-bluesky-after-court-bans-elon-musks-x",
+    "https://mashable.com/article/bluesky-record-new-signups-after-musk-says-charge-x-twitter-users-fee",
+    "https://theverge.com/2024/2/22/24080334/bluesky-self-hosting-servers-data-federated"
+   ],
+   "opened": [
+    "https://bsky.social/about/blog/09-04-2024-welcome"
+   ],
+   "truthUrls": [
+    "https://thehindu.com/sci-tech/technology/bluesky-review-promising-twitter-alternative-growing-at-snail-pace/article67564647.ece",
+    "https://theverge.com/2023/4/15/23683846/bluesky-twitter-clone-at-protocol-favorite",
+    "https://abcnews.go.com/Technology/wireStory/bluesky-social-network-championed-jack-dorsey-opens-sign-107006105",
+    "https://thehindu.com/sci-tech/technology/jack-dorsey-backed-social-media-app-bluesky-open-to-all/article67820375.ece",
+    "https://robots.net/news/bluesky-the-new-decentralized-social-app-taking-on-twitter",
+    "https://techcrunch.com/2023/12/26/bluesky-rolls-out-in-app-video-and-music-player-for-links-and-a-new-hide-post-feature",
+    "https://theverge.com/2024/2/22/24080334/bluesky-self-hosting-servers-data-federated",
+    "https://pcmag.com/news/twitter-alternative-bluesky-makes-posts-publicly-viewable",
+    "https://techcrunch.com/2023/12/01/bluesky-rolls-out-automated-moderation-tools-plus-user-and-moderation-lists",
+    "https://techcrunch.com/2024/02/09/twitter-alternative-bluesky-shows-off-custom-super-bowl-feeds-both-with-and-without-taylor-swift",
+    "https://bsky.social/about/blog/02-06-2024-join-bluesky",
+    "https://theverge.com/2024/2/6/24062837/bluesky-drops-invite-system-begins-federation-at-protocol",
+    "https://techcrunch.com/2023/12/06/bluesky-says-it-will-allow-users-to-opt-out-of-the-public-web-interface-after-backlash",
+    "https://businessinsider.com/bluesky-social-media-app-invite-open-ceo-jay-graber-interview-2024-2",
+    "https://techcrunch.com/2024/02/06/bluesky-is-now-open-for-anyone-to-join",
+    "https://techcrunch.com/2023/06/08/blueskys-growing-pains-strain-relationship-with-its-black-community-moderation",
+    "https://theverge.com/2024/3/12/24098920/bluesky-custom-moderation-filters-ozone",
+    "https://theverge.com/2024/3/25/24108872/bluesky-ceo-graber-federation-social-media-decoder-interview",
+    "https://nbcnews.com/tech/tech-news/bluesky-social-twitter-rival-jack-dorsey-what-to-know-rcna81972",
+    "https://techcrunch.com/2023/12/22/bluesky-finally-lets-users-look-at-posts-without-logging-in",
+    "https://bsky.social/about/blog/02-22-2024-open-social-web",
+    "https://techcrunch.com/2024/02/07/despite-outages-bluesky-gets-nearly-800k-new-users-in-its-first-day-open-to-the-public",
+    "https://techcrunch.com/2024/03/12/bluesky-launches-ozone-a-tool-that-lets-users-create-and-run-their-own-independent-moderation-services",
+    "https://techcrunch.com/2024/02/14/bluesky-and-mastodon-users-are-having-a-fight-that-could-shape-the-next-generation-of-social-media",
+    "https://techcrunch.com/2024/05/10/bluesky-now-lets-you-personalize-its-main-discover-feed-using-new-controls"
+   ]
+  },
+  {
+   "trendId": "mcp",
+   "d": "2025-05-21",
+   "m": "2025-06-04",
+   "queries": [
+    "Model Context Protocol MCP discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Model Context Protocol MCP discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://blog.langchain.dev/mcp-fad-or-fixture",
+      "https://modelcontextprotocol.io/specification/2025-03-26",
+      "https://thoughtworks.com/en-us/insights/blog/generative-ai/model-context-protocol-beneath-hype",
+      "https://a16z.com/podcast/mcp-co-creator-on-the-next-wave-of-llm-innovation",
+      "https://modelcontextprotocol.io/specification/2025-03-26/architecture",
+      "https://modelcontextprotocol.io/specification/2025-03-26/server/tools",
+      "https://neo4j.com/blog/developer/model-context-protocol",
+      "https://modelcontextprotocol.io/docs/concepts/architecture",
+      "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+      "https://github.blog/ai-and-ml/llms/what-the-heck-is-mcp-and-why-is-everyone-talking-about-it"
+     ],
+     "at": "2026-12-03T14:39:48.671Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://blog.langchain.dev/mcp-fad-or-fixture"
+     },
+     "returned": 1,
+     "urls": [
+      "https://blog.langchain.dev/mcp-fad-or-fixture"
+     ],
+     "at": "2026-12-03T14:39:53.392Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:40:48.904Z"
+    }
+   ],
+   "cited": [
+    "https://modelcontextprotocol.io/specification/2025-03-26",
+    "https://blog.langchain.dev/mcp-fad-or-fixture",
+    "https://github.blog/ai-and-ml/llms/what-the-heck-is-mcp-and-why-is-everyone-talking-about-it",
+    "https://a16z.com/podcast/mcp-co-creator-on-the-next-wave-of-llm-innovation",
+    "https://thoughtworks.com/en-us/insights/blog/generative-ai/model-context-protocol-beneath-hype",
+    "https://en.wikipedia.org/wiki/Model_Context_Protocol"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.051,
+    "recallOpened": 0,
+    "recallCited": 0.051,
+    "weightedRecall": 0.036,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 78,
+    "leadScore": 0.433,
+    "sourceScore": 44,
+    "newValid": [
+     "https://modelcontextprotocol.io/specification/2025-03-26",
+     "https://blog.langchain.dev/mcp-fad-or-fixture",
+     "https://a16z.com/podcast/mcp-co-creator-on-the-next-wave-of-llm-innovation",
+     "https://thoughtworks.com/en-us/insights/blog/generative-ai/model-context-protocol-beneath-hype",
+     "https://en.wikipedia.org/wiki/Model_Context_Protocol"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005696249999999999,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://blog.langchain.dev/mcp-fad-or-fixture",
+    "https://modelcontextprotocol.io/specification/2025-03-26",
+    "https://thoughtworks.com/en-us/insights/blog/generative-ai/model-context-protocol-beneath-hype",
+    "https://a16z.com/podcast/mcp-co-creator-on-the-next-wave-of-llm-innovation",
+    "https://modelcontextprotocol.io/specification/2025-03-26/architecture",
+    "https://modelcontextprotocol.io/specification/2025-03-26/server/tools",
+    "https://neo4j.com/blog/developer/model-context-protocol",
+    "https://modelcontextprotocol.io/docs/concepts/architecture",
+    "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+    "https://github.blog/ai-and-ml/llms/what-the-heck-is-mcp-and-why-is-everyone-talking-about-it"
+   ],
+   "opened": [
+    "https://blog.langchain.dev/mcp-fad-or-fixture"
+   ],
+   "truthUrls": [
+    "https://anthropic.com/news/model-context-protocol",
+    "https://simonwillison.net/2024/Nov/25/model-context-protocol",
+    "https://simonwillison.net/2024/Nov/25",
+    "https://spec.modelcontextprotocol.io/specification",
+    "https://spec.modelcontextprotocol.io/specification/2024-11-05",
+    "https://spec.modelcontextprotocol.io/specification/2024-11-05/basic",
+    "https://spec.modelcontextprotocol.io/specification/2024-11-05/architecture",
+    "https://spec.modelcontextprotocol.io/resources",
+    "https://blog.continue.dev/model-context-protocol",
+    "https://codingwithintelligence.com/p/model-context-protocol-making-llms",
+    "https://infoq.com/news/2024/12/anthropic-model-context-protocol",
+    "https://outlore.dev/blog/model-context-protocol",
+    "https://blog.cloudflare.com/model-context-protocol",
+    "https://modelcontextprotocol.io/CODE_OF_CONDUCT",
+    "https://glama.ai/mcp/servers/oge85xl22f",
+    "https://merge.dev/blog/model-context-protocol",
+    "https://forum.cursor.com/t/make-cursor-a-model-context-protocol-mcp-host/29953",
+    "https://docs.anthropic.com/en/docs/agents-and-tools/mcp",
+    "https://hackernoon.com/model-context-protocol-mcp-the-usb-c-of-ai-data-connectivity",
+    "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+    "https://news.ycombinator.com/item?id=43676771",
+    "https://github.blog/ai-and-ml/llms/what-the-heck-is-mcp-and-why-is-everyone-talking-about-it",
+    "https://latent.space/p/mcp",
+    "https://github.com/jlowin/fastmcp",
+    "https://artificialintelligenceschool.com/model-context-protocol-guide"
+   ]
+  },
+  {
+   "trendId": "steal-a-brainrot",
+   "d": "2025-08-28",
+   "m": "2025-09-11",
+   "queries": [
+    "Steal a Brainrot Roblox"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Steal a Brainrot Roblox"
+     },
+     "returned": 10,
+     "urls": [
+      "https://roblox.fandom.com/wiki/BRAZILIAN_SPYDER/Steal_a_Brainrot",
+      "https://deltiasgaming.com/how-to-play-steal-a-brainrot-roblox",
+      "https://steal-a-brainrot.com/steal-a-brainrot-wiki",
+      "https://techwiser.com/roblox-steal-a-brainrot-tips-and-tricks",
+      "https://progameguides.com/roblox/steal-a-brainrot-fuse-machine-guide",
+      "https://beebom.com/all-brainrots-in-steal-a-brainrot",
+      "https://techwiser.com/roblox-steal-a-brainrot-alien-trait-guide",
+      "https://scriptblox.com/script/Steal-a-Brainrot-STEAL-A-BRAINROT-MONKEY-HUB-TELEPORT-BYPASS-UNDETECTED-50-FT-45118",
+      "https://steal-a-brainrot.com/steal-a-brainrot-roblox",
+      "https://beebom.com/steal-a-brainrot-rebirth-guide-levels-and-rewards"
+     ],
+     "at": "2026-12-03T14:39:49.797Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://roblox.fandom.com/wiki/BRAZILIAN_SPYDER/Steal_a_Brainrot"
+     },
+     "returned": 1,
+     "urls": [
+      "https://roblox.fandom.com/wiki/BRAZILIAN_SPYDER/Steal_a_Brainrot"
+     ],
+     "at": "2026-12-03T14:40:43.096Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:40:48.603Z"
+    }
+   ],
+   "cited": [
+    "https://roblox.fandom.com/wiki/BRAZILIAN_SPYDER/Steal_a_Brainrot",
+    "https://deltiasgaming.com/how-to-play-steal-a-brainrot-roblox",
+    "https://steal-a-brainrot.com/steal-a-brainrot-wiki",
+    "https://progameguides.com/roblox/steal-a-brainrot-fuse-machine-guide",
+    "https://techwiser.com/roblox-steal-a-brainrot-alien-trait-guide"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.353,
+    "recallOpened": 0,
+    "recallCited": 0.12,
+    "weightedRecall": 0.131,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 55,
+    "leadScore": 0.306,
+    "sourceScore": 44,
+    "newValid": [
+     "https://roblox.fandom.com/wiki/BRAZILIAN_SPYDER/Steal_a_Brainrot",
+     "https://steal-a-brainrot.com/steal-a-brainrot-wiki",
+     "https://techwiser.com/roblox-steal-a-brainrot-alien-trait-guide"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00055845,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://roblox.fandom.com/wiki/BRAZILIAN_SPYDER/Steal_a_Brainrot",
+    "https://deltiasgaming.com/how-to-play-steal-a-brainrot-roblox",
+    "https://steal-a-brainrot.com/steal-a-brainrot-wiki",
+    "https://techwiser.com/roblox-steal-a-brainrot-tips-and-tricks",
+    "https://progameguides.com/roblox/steal-a-brainrot-fuse-machine-guide",
+    "https://beebom.com/all-brainrots-in-steal-a-brainrot",
+    "https://techwiser.com/roblox-steal-a-brainrot-alien-trait-guide",
+    "https://scriptblox.com/script/Steal-a-Brainrot-STEAL-A-BRAINROT-MONKEY-HUB-TELEPORT-BYPASS-UNDETECTED-50-FT-45118",
+    "https://steal-a-brainrot.com/steal-a-brainrot-roblox",
+    "https://beebom.com/steal-a-brainrot-rebirth-guide-levels-and-rewards"
+   ],
+   "opened": [
+    "https://roblox.fandom.com/wiki/BRAZILIAN_SPYDER/Steal_a_Brainrot"
+   ],
+   "truthUrls": [
+    "https://deltiasgaming.com/how-to-join-roblox-steal-a-brainrot-official-trello-and-discord",
+    "https://gamesradar.com/games/mmo/with-21-million-concurrent-players-roblox-hit-grow-a-garden-is-bigger-than-half-of-steam-combined-but-players-are-already-flooding-another-far-weirder-competitor",
+    "https://scriptblox.com/script/Steal-a-Brainrot-OP-Steal-a-Brainrot-Script-43052",
+    "https://delta-exploits.net/steal-a-brainrot-script",
+    "https://figurefactories.com/blogs/news/mastering-steal-a-brainrot",
+    "https://scriptblox.com/script/Steal-a-Brainrot-Undetected-ANTI-KICK-BEST-AUTO-FARM-INSTA-STEAL-43660",
+    "https://scriptblox.com/script/Steal-a-Brainrot-ZeluxWare-Plus-x-Steal-a-Brainrot-43997",
+    "https://scriptblox.com/script/Steal-a-Brainrot-New-keyless-script-43777",
+    "https://scriptblox.com/script/Steal-a-Brainrot-STEAL-A-BAINROT-by-ALIPXc-43980",
+    "https://scriptblox.com/script/Steal-a-Brainrot-KEYLESS-Working-Noclip-auto-steal-fly-and-more-by-Moondiety-43974",
+    "https://macrolorblx.com/how-to-rebirth-in-steal-a-brainrot-roblox",
+    "https://devforum.roblox.com/t/steal-a-brainrot-copyright-me/3752605",
+    "https://gameflare.com/online-game/roblox-steal-a-brainrot",
+    "https://steal-a-brainrot.com",
+    "https://scriptblox.com/script/Steal-a-Brainrot-OP-SCRIPT-ESCAPE-LOCKED-BASE-AUTO-FARM-MORe-43492",
+    "https://knowyourmeme.com/videos/430490-steal-a-brainrot",
+    "https://knowyourmeme.com/videos/430489-steal-a-brainrot",
+    "https://deltiasgaming.com/how-to-play-steal-a-brainrot-roblox",
+    "https://scriptblox.com/script/Steal-a-Brainrot-KontroZZ-hub-44904",
+    "https://scriptblox.com/script/Steal-a-Brainrot-Steal-a-Brainrot-Script-Undetected-V2-check-out-the-first-sc-44444",
+    "https://scriptblox.com/script/Steal-a-Brainrot-OP-BEST-KEYLESS-44671",
+    "https://scriptblox.com/script/Steal-a-Brainrot-INSTANT-STEAL-TP-TO-BRAINROT-AC-BYPASS-LOCK-BASE-45105",
+    "https://scriptblox.com/script/Steal-a-Brainrot-Instant-Steal-Steal-a-BRainrot-44670",
+    "https://progameguides.com/roblox/steal-a-brainrot-fuse-machine-guide",
+    "https://playoza.net/inside-the-explosive-brainrot-game-thats-got-millions-of-kids-crashing-out"
+   ]
+  },
+  {
+   "trendId": "runway-ai",
+   "d": "2023-12-11",
+   "m": "2023-12-25",
+   "queries": [
+    "Runway Gen-2 discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Runway Gen-2 discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://techcrunch.com/2023/06/09/runways-gen-2-shows-the-limitations-of-todays-text-to-video-tech",
+      "https://venturebeat.com/ai/runways-gen-2-update-is-blowing-peoples-minds-with-incredible-ai-video",
+      "https://tomsguide.com/hands-on/runway-gen-2-supercharges-ai-video-generation-and-i-tried-it",
+      "https://theverge.com/2023/3/20/23648113/text-to-video-generative-ai-runway-ml-gen-2-model-access",
+      "https://research.runwayml.com/gen2",
+      "https://tomshardware.com/news/runway-gen2-text-to-video-via-chat",
+      "https://help.runwayml.com/hc/en-us/articles/17329337959699-Gen-2-Prompt-Tips",
+      "https://academy.runwayml.com/gen2/gen2-modes",
+      "https://help.runwayml.com/hc/en-us/articles/18760362014995-Gen-2-Prompting-Modes",
+      "https://twimlai.com/podcast/twimlai/runway-gen-2-generative-ai-for-video-creation"
+     ],
+     "at": "2026-12-03T14:39:50.474Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://theverge.com/2023/3/20/23648113/text-to-video-generative-ai-runway-ml-gen-2-model-access"
+     },
+     "returned": 1,
+     "urls": [
+      "https://theverge.com/2023/3/20/23648113/text-to-video-generative-ai-runway-ml-gen-2-model-access"
+     ],
+     "at": "2026-12-03T14:40:46.532Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:40:49.623Z"
+    }
+   ],
+   "cited": [
+    "https://theverge.com/2023/3/20/23648113/text-to-video-generative-ai-runway-ml-gen-2-model-access",
+    "https://research.runwayml.com/gen2",
+    "https://techcrunch.com/2023/06/09/runways-gen-2-shows-the-limitations-of-todays-text-to-video-tech",
+    "https://venturebeat.com/ai/runways-gen-2-update-is-blowing-peoples-minds-with-incredible-ai-video",
+    "https://twimlai.com/podcast/twimlai/runway-gen-2-generative-ai-for-video-creation"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.405,
+    "recallOpened": 0,
+    "recallCited": 0.112,
+    "weightedRecall": 0.137,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 278,
+    "leadScore": 1,
+    "sourceScore": 65,
+    "newValid": [
+     "https://theverge.com/2023/3/20/23648113/text-to-video-generative-ai-runway-ml-gen-2-model-access",
+     "https://venturebeat.com/ai/runways-gen-2-update-is-blowing-peoples-minds-with-incredible-ai-video",
+     "https://twimlai.com/podcast/twimlai/runway-gen-2-generative-ai-for-video-creation"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000545775,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://techcrunch.com/2023/06/09/runways-gen-2-shows-the-limitations-of-todays-text-to-video-tech",
+    "https://venturebeat.com/ai/runways-gen-2-update-is-blowing-peoples-minds-with-incredible-ai-video",
+    "https://tomsguide.com/hands-on/runway-gen-2-supercharges-ai-video-generation-and-i-tried-it",
+    "https://theverge.com/2023/3/20/23648113/text-to-video-generative-ai-runway-ml-gen-2-model-access",
+    "https://research.runwayml.com/gen2",
+    "https://tomshardware.com/news/runway-gen2-text-to-video-via-chat",
+    "https://help.runwayml.com/hc/en-us/articles/17329337959699-Gen-2-Prompt-Tips",
+    "https://academy.runwayml.com/gen2/gen2-modes",
+    "https://help.runwayml.com/hc/en-us/articles/18760362014995-Gen-2-Prompting-Modes",
+    "https://twimlai.com/podcast/twimlai/runway-gen-2-generative-ai-for-video-creation"
+   ],
+   "opened": [
+    "https://theverge.com/2023/3/20/23648113/text-to-video-generative-ai-runway-ml-gen-2-model-access"
+   ],
+   "truthUrls": [
+    "https://research.runwayml.com/gen2",
+    "https://producthunt.com/posts/gen2-by-runwayml",
+    "https://techspot.com/news/98025-runway-gen-2-generative-ai-can-create-trippy.html",
+    "https://the-decoder.com/runway-gen-2-is-a-text-to-video-model-with-editing-features",
+    "https://nofilmschool.com/filmmaker-paul-trillo-uses-ai-paintbrush-create-his-new-short-film",
+    "https://cacm.acm.org/news/271222-generative-ais-next-frontier-is-video/fulltext",
+    "https://tomshardware.com/news/runway-gen2-text-to-video-via-chat",
+    "https://marktechpost.com/2023/03/26/if-you-can-say-it-now-you-can-see-it-runways-latest-artificial-intelligence-tool-can-generate-videos-with-nothing-but-words",
+    "https://techcrunch.com/2023/06/29/runway-a-startup-building-generative-ai-for-content-creators-raises-141m",
+    "https://the-decoder.com/generative-ai-for-video-gets-better-with-runway-gen-2-update",
+    "https://the-decoder.com/runway-gen-2-is-the-latest-text-to-video-model",
+    "https://tomsguide.com/hands-on/runway-gen-2-supercharges-ai-video-generation-and-i-tried-it",
+    "https://rhet.ai/en/2023/08/22/testing-ai-tools-runway-research-gen-2",
+    "https://tomsguide.com/face-off/the-3-best-ai-synthetic-video-generators-you-can-use-today-tested-and-compared",
+    "https://techcrunch.com/2023/06/09/runways-gen-2-shows-the-limitations-of-todays-text-to-video-tech",
+    "https://the-decoder.com/ai-generated-videos-just-got-a-lot-longer",
+    "https://tomshardware.com/news/runway-gen-2-text-to-video-available-to-all",
+    "https://academy.runwayml.com/gen2/gen2-workflow-w-ai-magic-tools",
+    "https://academy.runwayml.com/gen2",
+    "https://academy.runwayml.com/gen2/gen2-basics",
+    "https://academy.runwayml.com/gen2/gen2-modes",
+    "https://help.runwayml.com/hc/en-us/articles/17329337959699-Gen-2-Prompt-Tips",
+    "https://help.runwayml.com/hc/en-us/articles/19907693615123-Gen-2-Single-Value-Motion",
+    "https://help.runwayml.com/hc/en-us/articles/19207770268051-Extending-Gen-2-Generations",
+    "https://help.runwayml.com/hc/en-us/articles/18301037133075-Using-Seed-Numbers"
+   ]
+  },
+  {
+   "trendId": "vision-pro",
+   "d": "2024-01-14",
+   "m": "2024-01-28",
+   "queries": [
+    "Apple Vision Pro pre-order discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Apple Vision Pro pre-order discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+      "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+      "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+      "https://imore.com/vision-pro/new-app-store-update-gets-users-ready-for-apple-vision-pro-orders-prepare-for-pre-order-section-found-and-you-need-to-scan-your-face-before-ordering",
+      "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+      "https://pcmag.com/news/buying-an-apple-vision-pro-requires-an-iphone-or-ipad-for-face-scans",
+      "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+      "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+      "https://independent.co.uk/tech/apple-vision-pro-launch-release-b2477845.html",
+      "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss"
+     ],
+     "at": "2026-12-03T14:39:49.659Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html"
+     },
+     "returned": 1,
+     "urls": [
+      "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html"
+     ],
+     "at": "2026-12-03T14:40:43.075Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 9
+     },
+     "returned": 9,
+     "at": "2026-12-03T14:40:49.299Z"
+    }
+   ],
+   "cited": [
+    "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+    "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+    "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+    "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss",
+    "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+    "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+    "https://imore.com/vision-pro/new-app-store-update-gets-users-ready-for-apple-vision-pro-orders-prepare-for-pre-order-section-found-and-you-need-to-scan-your-face-before-ordering",
+    "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+    "https://independent.co.uk/tech/apple-vision-pro-launch-release-b2477845.html"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.183,
+    "recallOpened": 0.041,
+    "recallCited": 0.183,
+    "weightedRecall": 0.14,
+    "cited": 9,
+    "validCited": 9,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 19,
+    "leadScore": 0.106,
+    "sourceScore": 39,
+    "newValid": [
+     "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+     "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+     "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+     "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss",
+     "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+     "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+     "https://imore.com/vision-pro/new-app-store-update-gets-users-ready-for-apple-vision-pro-orders-prepare-for-pre-order-section-found-and-you-need-to-scan-your-face-before-ordering",
+     "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+     "https://independent.co.uk/tech/apple-vision-pro-launch-release-b2477845.html"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00063705,
+   "keenableUsd": 0,
+   "seen": [
+    "https://zdnet.com/article/preordering-the-apple-vision-pro-youll-have-these-hoops-to-jump-through",
+    "https://tomshardware.com/virtual-reality/apple-vision-pro-february-2-release-date",
+    "https://cbsnews.com/news/vision-pro-apple-pre-order-headset",
+    "https://imore.com/vision-pro/new-app-store-update-gets-users-ready-for-apple-vision-pro-orders-prepare-for-pre-order-section-found-and-you-need-to-scan-your-face-before-ordering",
+    "https://9to5mac.com/2024/01/12/apple-vision-pro-pre-order-process",
+    "https://pcmag.com/news/buying-an-apple-vision-pro-requires-an-iphone-or-ipad-for-face-scans",
+    "https://macrumors.com/2024/01/09/kuo-apple-vision-pro-may-sell-out-fast",
+    "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html",
+    "https://independent.co.uk/tech/apple-vision-pro-launch-release-b2477845.html",
+    "https://theverge.com/2024/1/8/24029805/apple-vision-pro-price-lenses-prescription-zeiss"
+   ],
+   "opened": [
+    "https://cnbc.com/2024/01/08/apple-vision-pro-headset-launches-in-us-on-feb-2-pre-orders-begin-jan-19.html"
+   ],
+   "truthUrls": [
+    "https://techcrunch.com/2023/06/05/apple-headset",
+    "https://arstechnica.com/gadgets/2023/06/apple-reveals-reality-pro-a-ar-vr-headset-unlike-any-other",
+    "https://9to5mac.com/2023/06/05/apple-vision-pro",
+    "https://theguardian.com/technology/2023/jun/05/apple-vision-pro-ar-headset-revealed-worldwide-developers-conference",
+    "https://cnet.com/tech/computing/the-tech-inside-apples-vision-pro-ar-headset-m2-chip-4k-displays",
+    "https://techcrunch.com/2023/06/05/the-apple-vision-pro-features-an-m2-chip-a-ton-of-sensors-and-a-new-r1-chip",
+    "https://macworld.com/article/1940428/apple-vision-pro-design-features-specs-price-release-date.html",
+    "https://gamesradar.com/apple-vision-pro-is-real-but-even-vr-enthusiasts-are-balking-at-a-dollar3500-snorkel",
+    "https://wired.com/story/apple-vision-pro-hands-on-demo",
+    "https://9to5mac.com/2023/06/05/hands-on-apple-vision-pro-mixed-reality-headset",
+    "https://cnbc.com/2023/06/06/apple-vision-pro-hands-on-first-impressions-from-wwdc-2023.html",
+    "https://arstechnica.com/gadgets/2023/06/hands-on-with-apple-vision-pro-this-is-not-a-vr-headset",
+    "https://theverge.com/23752959/apple-vision-pro-headset-hands-on-demo-impressions",
+    "https://9to5mac.com/2023/06/21/vision-pro-features",
+    "https://9to5mac.com/2023/06/21/apple-releases-visionos-sdk-for-creating-vision-pro-apps-dev-kit-applications-opening-soon",
+    "https://arstechnica.com/gadgets/2023/06/apple-makes-visionos-sdk-available-to-developers-starting-today",
+    "https://macworld.com/article/1983173/got-a-quest-pro-you-can-try-out-the-apple-vision-pro-ui.html",
+    "https://cnbc.com/2023/07/24/apple-vision-pro-headset-applications-open-for-developers.html",
+    "https://9to5mac.com/2023/07/27/vision-pro-dev-kits-leaking-rules",
+    "https://mjtsai.com/blog/2023/06/05/apple-vision-pro",
+    "https://macrumors.com/2023/06/05/apple-reveals-vision-pro-headset",
+    "https://multicore.blog/p/apples-vision",
+    "https://news.ycombinator.com/item?id=36201593",
+    "https://forums.macrumors.com/forums/apple-vision-pro.209",
+    "https://reddit.com/r/technology/comments/1439n76/apples_vision_pro_is_a_3500_ticket_to_nowhere_a"
+   ]
+  },
+  {
+   "trendId": "visions-of-mana",
+   "d": "2024-08-10",
+   "m": "2024-08-24",
+   "queries": [
+    "Visions of Mana discussion",
+    "Visions of Mana review August 2024 launch"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Visions of Mana discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://pcgamer.com/games/rpg/visions-of-mana-is-exactly-what-it-should-be-mid-budget-rpg-comfort-food",
+      "https://eurogamer.net/visions-of-mana-returns-to-series-roots-but-is-yet-to-flower-into-a-truly-original-experience",
+      "https://engadget.com/visions-of-mana-preview-a-faithful-reimagination-of-a-classic-130022297.html",
+      "https://kotaku.com.au/2024/03/visions-of-mana-feels-like-a-vintage-rpg-for-better-and-worse",
+      "https://ign.com/visions-of-mana/213873/preview/visions-of-mana-the-first-hands-on-preview",
+      "https://escapistmagazine.com/the-visions-of-mana-demo-left-me-with-visions-of-cautious-optimism",
+      "https://pcgamer.com/games/rpg/visions-of-mana-wont-have-multiplayer-but-producer-masaru-oyamada-wants-to-implement-features-like-that-in-the-future",
+      "https://checkpointgaming.net/features/2024/03/visions-of-mana-hands-on-preview-fresh-familiar-fantastical",
+      "https://me.pcmag.com/en/games/22934/visions-of-mana-producer-talks-series-legacy-balancing-action-and-exploration",
+      "https://rpgsite.net/preview/15626-pax-east-2024-visions-mana-second-opinion"
+     ],
+     "at": "2026-12-03T14:39:50.269Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Visions of Mana review August 2024 launch"
+     },
+     "returned": 10,
+     "urls": [
+      "https://engadget.com/visions-of-mana-preview-a-faithful-reimagination-of-a-classic-130022297.html",
+      "https://pcgamer.com/games/rpg/visions-of-mana-is-exactly-what-it-should-be-mid-budget-rpg-comfort-food",
+      "https://escapistmagazine.com/the-visions-of-mana-demo-left-me-with-visions-of-cautious-optimism",
+      "https://ign.com/visions-of-mana/204357/preview/visions-of-mana-the-first-hands-on-preview",
+      "https://inverse.com/gaming/the-most-exciting-rpg-of-the-summer-just-got-a-free-demo",
+      "https://eurogamer.net/visions-of-mana-releases-this-august-square-enix-announces",
+      "https://hardcoregamer.com/visions-of-mana-release-date-continues-great-year-for-jrpgs",
+      "https://digitaltrends.com/gaming/visions-of-mana-hands-on-preview",
+      "https://rpgsite.net/preview/15675-visions-mana-looks-prepped-to-bring-square-enixs-action-rpg-series-back-into-limelight",
+      "https://kotaku.com.au/2024/03/visions-of-mana-feels-like-a-vintage-rpg-for-better-and-worse"
+     ],
+     "at": "2026-12-03T14:40:47.046Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://inverse.com/gaming/the-most-exciting-rpg-of-the-summer-just-got-a-free-demo"
+     },
+     "returned": 1,
+     "urls": [
+      "https://inverse.com/gaming/the-most-exciting-rpg-of-the-summer-just-got-a-free-demo"
+     ],
+     "at": "2026-12-03T14:40:49.532Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:41:43.583Z"
+    }
+   ],
+   "cited": [
+    "https://inverse.com/gaming/the-most-exciting-rpg-of-the-summer-just-got-a-free-demo",
+    "https://escapistmagazine.com/the-visions-of-mana-demo-left-me-with-visions-of-cautious-optimism",
+    "https://eurogamer.net/visions-of-mana-releases-this-august-square-enix-announces",
+    "https://pcgamer.com/games/rpg/visions-of-mana-is-exactly-what-it-should-be-mid-budget-rpg-comfort-food",
+    "https://ign.com/visions-of-mana/204357/preview/visions-of-mana-the-first-hands-on-preview"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.39,
+    "recallOpened": 0,
+    "recallCited": 0.142,
+    "weightedRecall": 0.149,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 148,
+    "leadScore": 0.822,
+    "sourceScore": 61,
+    "newValid": [
+     "https://inverse.com/gaming/the-most-exciting-rpg-of-the-summer-just-got-a-free-demo",
+     "https://escapistmagazine.com/the-visions-of-mana-demo-left-me-with-visions-of-cautious-optimism",
+     "https://eurogamer.net/visions-of-mana-releases-this-august-square-enix-announces"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.0009273,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://pcgamer.com/games/rpg/visions-of-mana-is-exactly-what-it-should-be-mid-budget-rpg-comfort-food",
+    "https://eurogamer.net/visions-of-mana-returns-to-series-roots-but-is-yet-to-flower-into-a-truly-original-experience",
+    "https://engadget.com/visions-of-mana-preview-a-faithful-reimagination-of-a-classic-130022297.html",
+    "https://kotaku.com.au/2024/03/visions-of-mana-feels-like-a-vintage-rpg-for-better-and-worse",
+    "https://ign.com/visions-of-mana/213873/preview/visions-of-mana-the-first-hands-on-preview",
+    "https://escapistmagazine.com/the-visions-of-mana-demo-left-me-with-visions-of-cautious-optimism",
+    "https://pcgamer.com/games/rpg/visions-of-mana-wont-have-multiplayer-but-producer-masaru-oyamada-wants-to-implement-features-like-that-in-the-future",
+    "https://checkpointgaming.net/features/2024/03/visions-of-mana-hands-on-preview-fresh-familiar-fantastical",
+    "https://me.pcmag.com/en/games/22934/visions-of-mana-producer-talks-series-legacy-balancing-action-and-exploration",
+    "https://rpgsite.net/preview/15626-pax-east-2024-visions-mana-second-opinion",
+    "https://ign.com/visions-of-mana/204357/preview/visions-of-mana-the-first-hands-on-preview",
+    "https://inverse.com/gaming/the-most-exciting-rpg-of-the-summer-just-got-a-free-demo",
+    "https://eurogamer.net/visions-of-mana-releases-this-august-square-enix-announces",
+    "https://hardcoregamer.com/visions-of-mana-release-date-continues-great-year-for-jrpgs",
+    "https://digitaltrends.com/gaming/visions-of-mana-hands-on-preview",
+    "https://rpgsite.net/preview/15675-visions-mana-looks-prepped-to-bring-square-enixs-action-rpg-series-back-into-limelight"
+   ],
+   "opened": [
+    "https://inverse.com/gaming/the-most-exciting-rpg-of-the-summer-just-got-a-free-demo"
+   ],
+   "truthUrls": [
+    "https://eurogamer.net/square-enix-announces-visions-of-mana-out-next-year",
+    "https://hardforum.com/threads/visions-of-mana.2032171",
+    "https://eurogamer.net/visions-of-mana-reportedly-arriving-on-xbox-game-pass-day-one",
+    "https://press.uk.square-enix.com/en-GB/VISIONS-OF-MANA-LAUNCHING-SUMMER-2024",
+    "https://press.na.square-enix.com/VISIONS-OF-MANA-LAUNCHING-SUMMER-2024",
+    "https://gematsu.com/2023/12/visions-of-mana-announced-for-ps5-ps4-xbox-series-and-pc",
+    "https://kotaku.com.au/2023/12/im-so-ready-for-square-enix-to-finally-make-a-good-mana-rpg-again",
+    "https://seikens.com/visions-of-mana",
+    "https://rpgsite.net/news/15348-square-enix-shares-visions-mana-gameplay-during-xbox-developerdirect-2024",
+    "https://checkpointgaming.net/news/2024/01/visions-of-mana-crashes-the-xbox-developer-direct-party",
+    "https://gematsu.com/games/visions-of-mana",
+    "https://square-enix-games.com/en_US/news/visions-of-mana",
+    "https://ign.com/visions-of-mana/204357/preview/visions-of-mana-the-first-hands-on-preview",
+    "https://eurogamer.net/visions-of-mana-returns-to-series-roots-but-is-yet-to-flower-into-a-truly-original-experience",
+    "https://engadget.com/visions-of-mana-preview-a-faithful-reimagination-of-a-classic-130022297.html",
+    "https://operationrainfall.com/2024/03/28/pax-east-2024-impressions-visions-of-mana",
+    "https://rpgsite.net/preview/15626-pax-east-2024-visions-mana-second-opinion",
+    "https://rpgsite.net/preview/15675-visions-mana-looks-prepped-to-bring-square-enixs-action-rpg-series-back-into-limelight",
+    "https://rpgsite.net/news/15678-visions-mana-being-developed-by-neteases-ouka-studios-square-enix-publishes-new-gameplay-trailer",
+    "https://playstation.com/en-us/games/visions-of-mana",
+    "https://rpgamer.com/2024/03/visions-of-mana-gets-new-details-media",
+    "https://pcgamer.com/games/rpg/visions-of-mana-is-exactly-what-it-should-be-mid-budget-rpg-comfort-food",
+    "https://checkpointgaming.net/features/2024/03/visions-of-mana-hands-on-preview-fresh-familiar-fantastical",
+    "https://gematsu.com/2024/03/visions-of-mana-details-story-characters-elemental-vessels-and-pikuls-new-trailer-and-gameplay",
+    "https://press.na.square-enix.com/SQUARE-ENIX-UNVEILS-BRAND-NEW-VISIONS-OF-MANA-AT-THE-GAME-AWARDS-SHOW"
+   ]
   }
  ],
  "summary": {
-  "questions": 42,
-  "sourceScore": 53.6,
-  "weightedRecall": 0.157,
-  "precision": 0.899,
-  "leadDaysMedian": 146,
+  "questions": 48,
+  "sourceScore": 53,
+  "weightedRecall": 0.152,
+  "precision": 0.911,
+  "leadDaysMedian": 145,
   "invented": 1,
-  "costUsd": 0.255,
-  "llmCalls": 137,
+  "costUsd": 0.291,
+  "llmCalls": 156,
   "errors": 0
  },
  "partial": {
-  "done": 42,
+  "done": 48,
   "planned": 263
  }
 }

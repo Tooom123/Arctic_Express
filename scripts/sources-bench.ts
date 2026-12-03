@@ -505,7 +505,7 @@ function report() {
     for (const p of sc.paired) {
       md.push("", `**v${p.version} vs v1, paired on ${p.trends} trends**: Δ ${p.deltaMean > 0 ? "+" : ""}${p.deltaMean} ± ${p.deltaCi95} points (95% CI), better on ${p.better}, worse on ${p.worse}; sign-flip p = ${p.pSignFlip} → **${p.significantAt05 ? "significant at 5%" : "not significant at 5%"}**.`, "", "| Subset | Trends | Δ mean ± 95% CI | Better / worse | p |", "|---|---|---|---|---|");
       for (const [k, x] of Object.entries(p.bySubset)) md.push(`| ${k} | ${x.trends} | ${x.deltaMean > 0 ? "+" : ""}${x.deltaMean} ± ${x.deltaCi95} | ${x.better} / ${x.worse} | ${x.pSignFlip} |`);
-      md.push("", `Secondary metrics (${p.secondaryNote}):`, "", "| Metric | Pairs | v1 | v${p.version} | Δ mean ± 95% CI | Better / worse | p |", "|---|---|---|---|---|---|---|");
+      md.push("", `Secondary metrics (${p.secondaryNote}):`, "", `| Metric | Pairs | v1 | v${p.version} | Δ mean ± 95% CI | Better / worse | p |`, "|---|---|---|---|---|---|---|");
       for (const x of p.secondary) md.push(`| ${x.metric} | ${x.trends} | ${x.v1Mean} | ${x.mean} | ${x.deltaMean > 0 ? "+" : ""}${x.deltaMean} ± ${x.deltaCi95} | ${x.better} / ${x.worse} | ${x.pSignFlip} |`);
     }
   }

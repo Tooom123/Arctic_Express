@@ -6,7 +6,7 @@
  "model": "deepseek-4-1-flash-1017",
  "temperature": 0,
  "startedAt": "2026-12-03T14:28:41.979Z",
- "wallMs": 603133,
+ "wallMs": 784729,
  "questions": [
   {
    "trendId": "minecraft-movie",
@@ -3495,21 +3495,1226 @@
     "https://theguardian.com/film/2022/dec/13/christopher-nolan-recreated-nuclear-explosion-without-cgi-for-new-film-oppenheimer",
     "https://independent.co.uk/arts-entertainment/films/news/oppenheimer-christopher-nolan-movie-release-b2244477.html"
    ]
+  },
+  {
+   "trendId": "quiet-luxury",
+   "d": "2024-05-07",
+   "m": "2024-05-21",
+   "queries": [
+    "\"quiet luxury\" reddit forum discussion May 2024",
+    "\"quiet luxury\" reddit r/femalefashionadvice OR r/malefashionadvice 2023",
+    "\"quiet luxury\" reddit discussion 2022 TikTok trend"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"quiet luxury\" reddit forum discussion May 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://scoopwhoop.com/finance/people-sharw-brands-which-rich-people-use",
+      "https://highsnobiety.com/p/quiet-luxury-trend-over",
+      "https://refinery29.com/en-us/2023/05/11382578/quiet-luxury-fashion-trend-succession-tiktok",
+      "https://thecut.com/2023/04/enough-with-quiet-luxury.html",
+      "https://bustle.com/style/loud-luxury-fashion-trend-2024",
+      "https://nssmag.com/en/fashion/32808/quiet-luxury-basic",
+      "https://cafeleandra.com/blogs/fashion-theory/whys-everyone-talking-about-quiet-luxury",
+      "https://worth.com/what-is-quiet-luxury-and-where-did-it-come-from",
+      "https://purseblog.com/opinion/will-quiet-luxury-ever-go-away",
+      "https://highsnobiety.com/p/quiet-outdoor-trend-2024"
+     ],
+     "at": "2026-12-03T14:38:47.707Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"quiet luxury\" reddit r/femalefashionadvice OR r/malefashionadvice 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://theguardian.com/fashion/2023/jun/02/how-to-get-the-quiet-luxury-look-without-the-vulgar-price-tag",
+      "https://refinery29.com/en-us/2023/05/11382578/quiet-luxury-fashion-trend-succession-tiktok",
+      "https://hypebeast.com/2023/5/quiet-luxury-sucking-fun-out-fashion-tiktok-trend-succession-loro-piana-the-row-analysis",
+      "https://vogue.com/article/quiet-luxury-trend",
+      "https://highsnobiety.com/p/quiet-luxury-trend-over",
+      "https://theguardian.com/fashion/2023/jun/19/succession-quiet-luxury-look-milan-fashion-week",
+      "https://thecut.com/2023/04/enough-with-quiet-luxury.html",
+      "https://scoopwhoop.com/finance/people-sharw-brands-which-rich-people-use",
+      "https://harpersbazaar.com/fashion/trends/a43732473/best-quiet-luxury-brands",
+      "https://businessinsider.com/quiet-luxury-explained-which-brands-will-benefit-2023-4"
+     ],
+     "at": "2026-12-03T14:38:51.276Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"quiet luxury\" reddit discussion 2022 TikTok trend"
+     },
+     "returned": 10,
+     "urls": [
+      "https://knowyourmeme.com/memes/old-money-aesthetic",
+      "https://refinery29.com/en-us/2023/05/11382578/quiet-luxury-fashion-trend-succession-tiktok",
+      "https://hypebeast.com/2023/5/quiet-luxury-sucking-fun-out-fashion-tiktok-trend-succession-loro-piana-the-row-analysis",
+      "https://glamourmagazine.co.uk/gallery/old-money-aesthetic",
+      "https://wwd.com/pop-culture/celebrity-news/quiet-luxury-trend-fashion-explained-1235630126",
+      "https://emilycottontop.com/is-there-anything-quiet-about-quiet-luxury",
+      "https://businessinsider.com/loud-budgeting-trend-backlash-against-quiet-luxury-2024-1",
+      "https://harpersbazaar.com.au/range-rover-tiktok-launch",
+      "https://thefifthagency.com/trends/trendsetters-what-is-the-quiet-luxury-trend",
+      "https://glamour.com/story/what-is-stealth-wealth-quiet-luxury-fashion-trend"
+     ],
+     "at": "2026-12-03T14:39:47.220Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://knowyourmeme.com/memes/old-money-aesthetic"
+     },
+     "returned": 1,
+     "urls": [
+      "https://knowyourmeme.com/memes/old-money-aesthetic"
+     ],
+     "at": "2026-12-03T14:39:49.734Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://vogue.com/article/quiet-luxury-trend"
+     },
+     "returned": 1,
+     "urls": [
+      "https://vogue.com/article/quiet-luxury-trend"
+     ],
+     "at": "2026-12-03T14:40:42.882Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:40:48.755Z"
+    }
+   ],
+   "cited": [
+    "https://glamourmagazine.co.uk/gallery/old-money-aesthetic",
+    "https://knowyourmeme.com/memes/old-money-aesthetic",
+    "https://vogue.com/article/quiet-luxury-trend",
+    "https://wwd.com/pop-culture/celebrity-news/quiet-luxury-trend-fashion-explained-1235630126",
+    "https://refinery29.com/en-us/2023/05/11382578/quiet-luxury-fashion-trend-succession-tiktok",
+    "https://businessinsider.com/loud-budgeting-trend-backlash-against-quiet-luxury-2024-1"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.243,
+    "recallOpened": 0.04,
+    "recallCited": 0.059,
+    "weightedRecall": 0.09,
+    "cited": 6,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.667,
+    "leadDays": 415,
+    "leadScore": 1,
+    "sourceScore": 54,
+    "newValid": [
+     "https://vogue.com/article/quiet-luxury-trend",
+     "https://wwd.com/pop-culture/celebrity-news/quiet-luxury-trend-fashion-explained-1235630126",
+     "https://refinery29.com/en-us/2023/05/11382578/quiet-luxury-fashion-trend-succession-tiktok",
+     "https://businessinsider.com/loud-budgeting-trend-backlash-against-quiet-luxury-2024-1"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0019038,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://scoopwhoop.com/finance/people-sharw-brands-which-rich-people-use",
+    "https://highsnobiety.com/p/quiet-luxury-trend-over",
+    "https://refinery29.com/en-us/2023/05/11382578/quiet-luxury-fashion-trend-succession-tiktok",
+    "https://thecut.com/2023/04/enough-with-quiet-luxury.html",
+    "https://bustle.com/style/loud-luxury-fashion-trend-2024",
+    "https://nssmag.com/en/fashion/32808/quiet-luxury-basic",
+    "https://cafeleandra.com/blogs/fashion-theory/whys-everyone-talking-about-quiet-luxury",
+    "https://worth.com/what-is-quiet-luxury-and-where-did-it-come-from",
+    "https://purseblog.com/opinion/will-quiet-luxury-ever-go-away",
+    "https://highsnobiety.com/p/quiet-outdoor-trend-2024",
+    "https://theguardian.com/fashion/2023/jun/02/how-to-get-the-quiet-luxury-look-without-the-vulgar-price-tag",
+    "https://hypebeast.com/2023/5/quiet-luxury-sucking-fun-out-fashion-tiktok-trend-succession-loro-piana-the-row-analysis",
+    "https://vogue.com/article/quiet-luxury-trend",
+    "https://theguardian.com/fashion/2023/jun/19/succession-quiet-luxury-look-milan-fashion-week",
+    "https://harpersbazaar.com/fashion/trends/a43732473/best-quiet-luxury-brands",
+    "https://businessinsider.com/quiet-luxury-explained-which-brands-will-benefit-2023-4",
+    "https://knowyourmeme.com/memes/old-money-aesthetic",
+    "https://glamourmagazine.co.uk/gallery/old-money-aesthetic",
+    "https://wwd.com/pop-culture/celebrity-news/quiet-luxury-trend-fashion-explained-1235630126",
+    "https://emilycottontop.com/is-there-anything-quiet-about-quiet-luxury",
+    "https://businessinsider.com/loud-budgeting-trend-backlash-against-quiet-luxury-2024-1",
+    "https://harpersbazaar.com.au/range-rover-tiktok-launch",
+    "https://thefifthagency.com/trends/trendsetters-what-is-the-quiet-luxury-trend",
+    "https://glamour.com/story/what-is-stealth-wealth-quiet-luxury-fashion-trend"
+   ],
+   "opened": [
+    "https://knowyourmeme.com/memes/old-money-aesthetic",
+    "https://vogue.com/article/quiet-luxury-trend"
+   ],
+   "truthUrls": [
+    "https://vogue.in/content/10-homegrown-labels-that-embody-quiet-luxury-for-an-effortlessly-elegant-wardrobe",
+    "https://charles-simon.com/blogs/journal/the-rise-of-quiet-luxury-how-stealth-wealth-is-redefining-the-luxury-experience",
+    "https://theeverygirl.com/quiet-luxury-trend",
+    "https://theguardian.com/fashion/2023/jun/02/how-to-get-the-quiet-luxury-look-without-the-vulgar-price-tag",
+    "https://vogue.com/article/quiet-luxury-interiors-trend",
+    "https://thecut.com/2023/04/enough-with-quiet-luxury.html",
+    "https://myimperfectlife.com/features/quiet-luxury",
+    "https://glamour.com/story/what-is-stealth-wealth-quiet-luxury-fashion-trend",
+    "https://poosh.com/quiet-luxury-fashion",
+    "https://jessicadefino.substack.com/p/quiet-luxury-beauty-clean-girl-aesthetic",
+    "https://mr-mag.com/how-to-indulge-in-quiet-luxury-without-looking-boring",
+    "https://designscene.net/2023/05/quite-luxury.html",
+    "https://thecut.com/2023/04/quiet-luxury-clothing-and-accessories.html",
+    "https://cnbc.com/2023/06/10/quiet-luxury-may-be-americans-most-expensive-trend-to-date.html",
+    "https://harryrosen.com/en/editorial/quiet-luxury-explained",
+    "https://bhg.com/quiet-luxury-home-trend-7554026",
+    "https://vogue.com/article/dos-and-donts-of-quiet-luxury-understated-elegance",
+    "https://wwd.com/pop-culture/culture-news/quiet-luxury-home-decor-trend-1235758861",
+    "https://hindustantimes.com/lifestyle/fashion/discover-the-rise-of-quiet-luxury-high-quality-timeless-and-logo-free-fashion-101681210232181.html",
+    "https://pagesix.com/article/best-quiet-luxury-brands-styles-products-gifts",
+    "https://colhays.com/blogs/news-and-insights/quiet-luxury",
+    "https://hypebeast.com/2023/5/quiet-luxury-sucking-fun-out-fashion-tiktok-trend-succession-loro-piana-the-row-analysis",
+    "http://cherylshops.net/2023/08/what-quiet-luxury-looks-like-to-me.html",
+    "https://cindyhattersleydesign.com/how-to-embrace-the-quiet-luxury-trend-without-breaking-the-bank",
+    "https://blog.theluxurycloset.com/2023/04/11/guide-to-the-quiet-luxury-trend"
+   ]
+  },
+  {
+   "trendId": "first-republic",
+   "d": "2023-02-19",
+   "m": "2023-03-05",
+   "queries": [
+    "First Republic Bank reddit February 2023",
+    "\"First Republic\" bank reddit r/wallstreetbets r/stocks February 2023",
+    "First Republic Bank FRC stock discussion forum February 2023 reddit",
+    "reddit.com r/wallstreetbets First Republic Bank FRC",
+    "\"First Republic\" bank Silicon Valley Bank contagion hacker news reddit February 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "First Republic Bank reddit February 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://cnet.com/personal-finance/banking/first-republic-bank-banking-review",
+      "https://wallethub.com/profile/first-republic-bank-13020322i",
+      "https://indeed.com/cmp/First-Republic-Bank/reviews",
+      "https://glassdoor.com/Reviews/First-Republic-Bank-Reviews-E859_P4.htm",
+      "https://pages.firstrepublic.com/evt-20230209-2023-market-update-registration.html",
+      "https://nasdaq.com/articles/first-republic-bank-prices-underwritten-public-offering",
+      "https://smartasset.com/mortgage/first-republic-mortgage-review",
+      "https://glassdoor.com/Reviews/Employee-Review-First-Republic-Bank-RVW3635107.htm",
+      "https://mobile.businessinsider.com/personal-finance/first-republic-bank-review",
+      "https://finance.yahoo.com/quote/FRC-PI/history?p=FRC-PI"
+     ],
+     "at": "2026-12-03T14:38:47.619Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"First Republic\" bank reddit r/wallstreetbets r/stocks February 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://nasdaq.com/articles/first-republic-bank-prices-underwritten-public-offering",
+      "https://americanbankingnews.com/2023/02/09/first-republic-bank-nysefrc-price-target-increased-to-145-00-by-analysts-at-piper-sandler.html",
+      "https://investchronicle.com/2023/02/17/first-republic-bank-frc-these-numbers-are-too-good-to-be-true",
+      "https://marketwatch.com/story/first-republic-bank-stock-falls-monday-underperforms-market-01617051318-dac77a46f40e",
+      "https://gurufocus.com/news/1945539/first-republic-bank-prices-common-stock-offering",
+      "https://nasdaq.com/articles/validea-daily-guru-fundamental-report-for-frc-2-13-2023",
+      "https://marketwatch.com/story/first-republic-bank-stock-rises-monday-outperforms-market-01615242543-71f2e83421fc",
+      "https://americanbankingnews.com/2023/02/10/first-republic-bank-nysefrc-shares-sold-by-toronto-dominion-bank.html",
+      "https://theenterpriseleader.com/2023/02/17/first-republic-bank-nysefrc-upgraded-by-stocknews-com-to-sell.html",
+      "https://americanbankingnews.com/2023/02/05/fisher-asset-management-llc-grows-stake-in-first-republic-bank-nysefrc.html"
+     ],
+     "at": "2026-12-03T14:38:50.263Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "First Republic Bank FRC stock discussion forum February 2023 reddit"
+     },
+     "returned": 10,
+     "urls": [
+      "https://nasdaq.com/articles/first-republic-bank-prices-underwritten-public-offering",
+      "https://finance.yahoo.com/quote/FRC-PI/history?p=FRC-PI",
+      "https://nasdaq.com/articles/validea-daily-guru-fundamental-report-for-frc-2-13-2023",
+      "https://investchronicle.com/2023/02/17/first-republic-bank-frc-these-numbers-are-too-good-to-be-true",
+      "https://themarketsdaily.com/2023/02/14/first-republic-bank-nysefrc-lifted-to-sell-at-stocknews-com.html",
+      "https://finance.yahoo.com/quote/FRC-PM/chart",
+      "https://nasdaq.com/articles/capital-international-investors-increases-position-in-first-republic-bank-frc",
+      "https://insidermonkey.com/blog/tag/nysefrc",
+      "https://marketingsentinel.com/2023/02/08/first-republic-bank-nyse-frc-in-2023-will-it-be-worth-investing-in",
+      "https://benzinga.com/news/23/02/30781981/heres-why-first-republic-bank-frc-shares-are-falling-in-tuesdays-after-hours-session"
+     ],
+     "at": "2026-12-03T14:39:44.039Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit.com r/wallstreetbets First Republic Bank FRC"
+     },
+     "returned": 10,
+     "urls": [
+      "https://marketwatch.com/investing/stock/FRC/profile",
+      "https://finance.yahoo.com/quote/FRC-PI/news?p=FRC-PI",
+      "https://marketwatch.com/data-news/first-republic-bank-stock-falls-friday-underperforms-market-1124f6fa-46fa7a6b023b",
+      "https://robinhood.com/stocks/FRC",
+      "https://zacks.com/stock/research/FRC/brokerage-recommendations",
+      "https://zacks.com/stock/research/FRC/all-news/zacks",
+      "https://finance.yahoo.com/quote/frc-pf",
+      "http://fool.com/quote/nyse/first-republic-bank/frc?testname=capsredirect",
+      "http://seekingalpha.com/symbol/FRC/news",
+      "https://insidermonkey.com/blog/should-you-buy-first-republic-bank-frc-841205"
+     ],
+     "at": "2026-12-03T14:39:47.366Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"First Republic\" bank Silicon Valley Bank contagion hacker news reddit February 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://wsj.com/articles/rising-rates-help-some-banks-more-than-others-11667776213",
+      "https://decrypt.co/7275/civil-loses-access-to-bank-account",
+      "https://statico.medium.com/choosing-a-bank-for-your-startup-c8660a32db72",
+      "https://mercurynews.com/2022/04/25/im-not-a-criminal-man-charged-with-hacking-san-francisco-employer-after-being-fired-for-porn-on-work-computer",
+      "https://wsj.com/articles/relief-coming-for-some-banks-but-not-the-biggest-1478707924",
+      "https://hf.cx/advisors/samir-kaji",
+      "https://marketwatch.com/story/first-republic-bank-stock-falls-monday-underperforms-market-01617051318-dac77a46f40e",
+      "https://platform.www.thebanker.com/Banking-Regulation-Risk",
+      "https://northbaybusinessjournal.com/article/industrynews/northern-california-banks-credit-unions-to-test-faster-money-transfers",
+      "https://finance.yahoo.com/quote/FRC-PM/chart"
+     ],
+     "at": "2026-12-03T14:39:50.961Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://investchronicle.com/2023/02/17/first-republic-bank-frc-these-numbers-are-too-good-to-be-true"
+     },
+     "returned": 1,
+     "urls": [
+      "https://investchronicle.com/2023/02/17/first-republic-bank-frc-these-numbers-are-too-good-to-be-true"
+     ],
+     "at": "2026-12-03T14:40:46.907Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:40:50.851Z"
+    }
+   ],
+   "cited": [
+    "https://wsj.com/articles/rising-rates-help-some-banks-more-than-others-11667776213",
+    "https://benzinga.com/news/23/02/30781981/heres-why-first-republic-bank-frc-shares-are-falling-in-tuesdays-after-hours-session",
+    "https://nasdaq.com/articles/first-republic-bank-prices-underwritten-public-offering",
+    "https://americanbankingnews.com/2023/02/09/first-republic-bank-nysefrc-price-target-increased-to-145-00-by-analysts-at-piper-sandler.html",
+    "https://investchronicle.com/2023/02/17/first-republic-bank-frc-these-numbers-are-too-good-to-be-true",
+    "https://finance.yahoo.com/quote/FRC-PI/news?p=FRC-PI"
+   ],
+   "score": {
+    "truth": 4,
+    "recallSeen": 0.084,
+    "recallOpened": 0,
+    "recallCited": 0.084,
+    "weightedRecall": 0.059,
+    "cited": 6,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.667,
+    "leadDays": 25,
+    "leadScore": 0.139,
+    "sourceScore": 27,
+    "newValid": [
+     "https://benzinga.com/news/23/02/30781981/heres-why-first-republic-bank-frc-shares-are-falling-in-tuesdays-after-hours-session",
+     "https://nasdaq.com/articles/first-republic-bank-prices-underwritten-public-offering",
+     "https://americanbankingnews.com/2023/02/09/first-republic-bank-nysefrc-price-target-increased-to-145-00-by-analysts-at-piper-sandler.html",
+     "https://investchronicle.com/2023/02/17/first-republic-bank-frc-these-numbers-are-too-good-to-be-true"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.0027705,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://cnet.com/personal-finance/banking/first-republic-bank-banking-review",
+    "https://wallethub.com/profile/first-republic-bank-13020322i",
+    "https://indeed.com/cmp/First-Republic-Bank/reviews",
+    "https://glassdoor.com/Reviews/First-Republic-Bank-Reviews-E859_P4.htm",
+    "https://pages.firstrepublic.com/evt-20230209-2023-market-update-registration.html",
+    "https://nasdaq.com/articles/first-republic-bank-prices-underwritten-public-offering",
+    "https://smartasset.com/mortgage/first-republic-mortgage-review",
+    "https://glassdoor.com/Reviews/Employee-Review-First-Republic-Bank-RVW3635107.htm",
+    "https://mobile.businessinsider.com/personal-finance/first-republic-bank-review",
+    "https://finance.yahoo.com/quote/FRC-PI/history?p=FRC-PI",
+    "https://americanbankingnews.com/2023/02/09/first-republic-bank-nysefrc-price-target-increased-to-145-00-by-analysts-at-piper-sandler.html",
+    "https://investchronicle.com/2023/02/17/first-republic-bank-frc-these-numbers-are-too-good-to-be-true",
+    "https://marketwatch.com/story/first-republic-bank-stock-falls-monday-underperforms-market-01617051318-dac77a46f40e",
+    "https://gurufocus.com/news/1945539/first-republic-bank-prices-common-stock-offering",
+    "https://nasdaq.com/articles/validea-daily-guru-fundamental-report-for-frc-2-13-2023",
+    "https://marketwatch.com/story/first-republic-bank-stock-rises-monday-outperforms-market-01615242543-71f2e83421fc",
+    "https://americanbankingnews.com/2023/02/10/first-republic-bank-nysefrc-shares-sold-by-toronto-dominion-bank.html",
+    "https://theenterpriseleader.com/2023/02/17/first-republic-bank-nysefrc-upgraded-by-stocknews-com-to-sell.html",
+    "https://americanbankingnews.com/2023/02/05/fisher-asset-management-llc-grows-stake-in-first-republic-bank-nysefrc.html",
+    "https://themarketsdaily.com/2023/02/14/first-republic-bank-nysefrc-lifted-to-sell-at-stocknews-com.html",
+    "https://finance.yahoo.com/quote/FRC-PM/chart",
+    "https://nasdaq.com/articles/capital-international-investors-increases-position-in-first-republic-bank-frc",
+    "https://insidermonkey.com/blog/tag/nysefrc",
+    "https://marketingsentinel.com/2023/02/08/first-republic-bank-nyse-frc-in-2023-will-it-be-worth-investing-in",
+    "https://benzinga.com/news/23/02/30781981/heres-why-first-republic-bank-frc-shares-are-falling-in-tuesdays-after-hours-session",
+    "https://marketwatch.com/investing/stock/FRC/profile",
+    "https://finance.yahoo.com/quote/FRC-PI/news?p=FRC-PI",
+    "https://marketwatch.com/data-news/first-republic-bank-stock-falls-friday-underperforms-market-1124f6fa-46fa7a6b023b",
+    "https://robinhood.com/stocks/FRC",
+    "https://zacks.com/stock/research/FRC/brokerage-recommendations",
+    "https://zacks.com/stock/research/FRC/all-news/zacks",
+    "https://finance.yahoo.com/quote/frc-pf",
+    "http://fool.com/quote/nyse/first-republic-bank/frc?testname=capsredirect",
+    "http://seekingalpha.com/symbol/FRC/news",
+    "https://insidermonkey.com/blog/should-you-buy-first-republic-bank-frc-841205",
+    "https://wsj.com/articles/rising-rates-help-some-banks-more-than-others-11667776213",
+    "https://decrypt.co/7275/civil-loses-access-to-bank-account",
+    "https://statico.medium.com/choosing-a-bank-for-your-startup-c8660a32db72",
+    "https://mercurynews.com/2022/04/25/im-not-a-criminal-man-charged-with-hacking-san-francisco-employer-after-being-fired-for-porn-on-work-computer",
+    "https://wsj.com/articles/relief-coming-for-some-banks-but-not-the-biggest-1478707924",
+    "https://hf.cx/advisors/samir-kaji",
+    "https://platform.www.thebanker.com/Banking-Regulation-Risk",
+    "https://northbaybusinessjournal.com/article/industrynews/northern-california-banks-credit-unions-to-test-faster-money-transfers"
+   ],
+   "opened": [
+    "https://investchronicle.com/2023/02/17/first-republic-bank-frc-these-numbers-are-too-good-to-be-true"
+   ],
+   "truthUrls": [
+    "https://firstrepublic.com/insights-education/a-year-of-two-bridges-markets-inflation-and-policy-update",
+    "https://firstrepublic.com/insights-education/meeting-the-moment-an-interview-with-chief-banking-officer-mike-selfridge-on-how-first-republic-is-a",
+    "https://firstrepublic.com/insights-education/current-trends-in-philanthropy",
+    "https://nasdaq.com/articles/customer-service-is-the-model-for-this-stock-and-the-driver-behind-its-success"
+   ]
+  },
+  {
+   "trendId": "eras-tour",
+   "d": "2023-02-26",
+   "m": "2023-03-12",
+   "queries": [
+    "Taylor Swift Eras Tour reddit discussion February 2023",
+    "reddit r/TaylorSwift Eras Tour megathread November 2022",
+    "\"r/TaylorSwift\" Eras Tour thread reddit.com"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Taylor Swift Eras Tour reddit discussion February 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://rollingstone.com/music/music-news/taylor-swift-announces-world-tour-2023-1234621936",
+      "https://billboard.com/music/music-news/taylor-swift-eras-tour-ticketmaster-crisis-best-fan-reactions-1235172066",
+      "https://consequence.net/2023/02/senate-beyonce-ticketmaster",
+      "https://interviewmagazine.com/music/its-a-bloodbath-swifties-are-coming-for-ticketmaster",
+      "https://variety.com/2022/music/news/taylor-swift-adds-17-shows-eras-tour-five-nights-sofi-stadium-1235430260",
+      "https://nme.com/news/music/taylor-swift-fans-joke-about-cancelling-their-weddings-to-attend-2023-tour-3343015",
+      "https://ew.com/music/taylor-swift-slams-ticketmaster-for-eras-tour-sales-debacle",
+      "https://theguardian.com/music/2022/nov/16/taylor-swift-tickets-eras-tour-dates-2023-presale-ticketmaster-crashes",
+      "https://people.com/music/ticketmaster-cancels-taylor-swifts-eras-tour-general-ticket-sales",
+      "https://people.com/music/taylor-swift-eras-tour-dates-details"
+     ],
+     "at": "2026-12-03T14:38:49.161Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reddit r/TaylorSwift Eras Tour megathread November 2022"
+     },
+     "returned": 10,
+     "urls": [
+      "https://nme.com/news/music/taylor-swift-fans-are-organising-campaign-against-ticketmaster-after-ticket-controversy-3353693",
+      "https://fortune.com/2022/11/17/ticketmaster-cancels-general-sale-taylor-swifts-eras-tour",
+      "https://lgbtqnation.com/2022/11/taylor-swift-fans-crashed-ticketmaster-reactions-twitter-priceless",
+      "https://spokesman.com/stories/2022/nov/02/ticketmaster-has-taylor-swift-fans-seeing-red-as-s",
+      "https://theverge.com/2022/11/15/23460279/taylor-swift-ticketmaster-the-eras-tour-concert-presale-crashed",
+      "https://cnbc.com/2022/11/17/fridays-public-ticket-sale-for-taylor-swift-eras-tour-canceled-after-extreme-demand.html",
+      "https://theverge.com/2022/11/18/23466518/taylor-swift-ticketmaster-presale-ticket-debacle-explanation-blog-post",
+      "https://nme.com/news/music/taylor-swift-the-eras-tour-ticket-sale-cancelled-due-to-extraordinarily-high-demand-3351187",
+      "https://pedestrian.tv/music/taylor-swift-us-tour-ticket-presale",
+      "https://esquire.com/entertainment/a41971160/taylor-swift-tickets-ticketmaster"
+     ],
+     "at": "2026-12-03T14:39:44.087Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"r/TaylorSwift\" Eras Tour thread reddit.com"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/TaylorSwift/comments/1e0nee/what_song_has_she_played_as_her_wild_card_at_your",
+      "https://reddit.com/r/TaylorSwift/comments/7humqt/can_i_just_say_that_i_loved_the_actual_purchase",
+      "https://reddit.com/r/TaylorSwift/comments/1bo5mg/taylor_just_cannot_bear_it",
+      "https://reddit.com/r/TaylorSwift/comments/auc29h/ts7_speculationtheories_megathread",
+      "https://reddit.com/r/taylorswift",
+      "https://reddit.com/r/TaylorSwift/comments/13bfhn/where_are_all_my_red_ultimate_experience_tix",
+      "https://reddit.com/r/TaylorSwift/comments/15wkrb/i_certainly_hope_i_am_the_only_guy_who_is",
+      "https://reddit.com/r/TaylorSwift/comments/3q0zdg/red_green_yellow_and_blue",
+      "https://reddit.com/r/TaylorSwift/comments/1ktdf5/anyone_in_the_pit_in_la",
+      "https://reddit.com/r/TaylorSwift/comments/1fp5e7/these_came_in_the_post_today_and_shit_got_real"
+     ],
+     "at": "2026-12-03T14:39:49.216Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/TaylorSwift"
+     },
+     "returned": 1,
+     "urls": [
+      "https://reddit.com/r/TaylorSwift"
+     ],
+     "at": "2026-12-03T14:40:43.811Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://people.com/music/taylor-swift-eras-tour-dates-details"
+     },
+     "returned": 1,
+     "urls": [
+      "https://people.com/music/taylor-swift-eras-tour-dates-details"
+     ],
+     "at": "2026-12-03T14:40:48.869Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://billboard.com/music/music-news/taylor-swift-eras-tour-ticketmaster-crisis-best-fan-reactions-1235172066"
+     },
+     "returned": 1,
+     "urls": [
+      "https://billboard.com/music/music-news/taylor-swift-eras-tour-ticketmaster-crisis-best-fan-reactions-1235172066"
+     ],
+     "at": "2026-12-03T14:40:51.740Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:41:44.343Z"
+    }
+   ],
+   "cited": [
+    "https://people.com/music/taylor-swift-eras-tour-dates-details",
+    "https://theguardian.com/music/2022/nov/16/taylor-swift-tickets-eras-tour-dates-2023-presale-ticketmaster-crashes",
+    "https://reddit.com/r/TaylorSwift",
+    "https://nme.com/news/music/taylor-swift-fans-are-organising-campaign-against-ticketmaster-after-ticket-controversy-3353693",
+    "https://billboard.com/music/music-news/taylor-swift-eras-tour-ticketmaster-crisis-best-fan-reactions-1235172066",
+    "https://nme.com/news/music/taylor-swift-fans-joke-about-cancelling-their-weddings-to-attend-2023-tour-3343015"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.305,
+    "recallOpened": 0.142,
+    "recallCited": 0.142,
+    "weightedRecall": 0.175,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 130,
+    "leadScore": 0.722,
+    "sourceScore": 59,
+    "newValid": [
+     "https://theguardian.com/music/2022/nov/16/taylor-swift-tickets-eras-tour-dates-2023-presale-ticketmaster-crashes",
+     "https://reddit.com/r/TaylorSwift",
+     "https://nme.com/news/music/taylor-swift-fans-are-organising-campaign-against-ticketmaster-after-ticket-controversy-3353693",
+     "https://billboard.com/music/music-news/taylor-swift-eras-tour-ticketmaster-crisis-best-fan-reactions-1235172066",
+     "https://nme.com/news/music/taylor-swift-fans-joke-about-cancelling-their-weddings-to-attend-2023-tour-3343015"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.002604,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://rollingstone.com/music/music-news/taylor-swift-announces-world-tour-2023-1234621936",
+    "https://billboard.com/music/music-news/taylor-swift-eras-tour-ticketmaster-crisis-best-fan-reactions-1235172066",
+    "https://consequence.net/2023/02/senate-beyonce-ticketmaster",
+    "https://interviewmagazine.com/music/its-a-bloodbath-swifties-are-coming-for-ticketmaster",
+    "https://variety.com/2022/music/news/taylor-swift-adds-17-shows-eras-tour-five-nights-sofi-stadium-1235430260",
+    "https://nme.com/news/music/taylor-swift-fans-joke-about-cancelling-their-weddings-to-attend-2023-tour-3343015",
+    "https://ew.com/music/taylor-swift-slams-ticketmaster-for-eras-tour-sales-debacle",
+    "https://theguardian.com/music/2022/nov/16/taylor-swift-tickets-eras-tour-dates-2023-presale-ticketmaster-crashes",
+    "https://people.com/music/ticketmaster-cancels-taylor-swifts-eras-tour-general-ticket-sales",
+    "https://people.com/music/taylor-swift-eras-tour-dates-details",
+    "https://nme.com/news/music/taylor-swift-fans-are-organising-campaign-against-ticketmaster-after-ticket-controversy-3353693",
+    "https://fortune.com/2022/11/17/ticketmaster-cancels-general-sale-taylor-swifts-eras-tour",
+    "https://lgbtqnation.com/2022/11/taylor-swift-fans-crashed-ticketmaster-reactions-twitter-priceless",
+    "https://spokesman.com/stories/2022/nov/02/ticketmaster-has-taylor-swift-fans-seeing-red-as-s",
+    "https://theverge.com/2022/11/15/23460279/taylor-swift-ticketmaster-the-eras-tour-concert-presale-crashed",
+    "https://cnbc.com/2022/11/17/fridays-public-ticket-sale-for-taylor-swift-eras-tour-canceled-after-extreme-demand.html",
+    "https://theverge.com/2022/11/18/23466518/taylor-swift-ticketmaster-presale-ticket-debacle-explanation-blog-post",
+    "https://nme.com/news/music/taylor-swift-the-eras-tour-ticket-sale-cancelled-due-to-extraordinarily-high-demand-3351187",
+    "https://pedestrian.tv/music/taylor-swift-us-tour-ticket-presale",
+    "https://esquire.com/entertainment/a41971160/taylor-swift-tickets-ticketmaster",
+    "https://reddit.com/r/TaylorSwift/comments/1e0nee/what_song_has_she_played_as_her_wild_card_at_your",
+    "https://reddit.com/r/TaylorSwift/comments/7humqt/can_i_just_say_that_i_loved_the_actual_purchase",
+    "https://reddit.com/r/TaylorSwift/comments/1bo5mg/taylor_just_cannot_bear_it",
+    "https://reddit.com/r/TaylorSwift/comments/auc29h/ts7_speculationtheories_megathread",
+    "https://reddit.com/r/taylorswift",
+    "https://reddit.com/r/TaylorSwift/comments/13bfhn/where_are_all_my_red_ultimate_experience_tix",
+    "https://reddit.com/r/TaylorSwift/comments/15wkrb/i_certainly_hope_i_am_the_only_guy_who_is",
+    "https://reddit.com/r/TaylorSwift/comments/3q0zdg/red_green_yellow_and_blue",
+    "https://reddit.com/r/TaylorSwift/comments/1ktdf5/anyone_in_the_pit_in_la",
+    "https://reddit.com/r/TaylorSwift/comments/1fp5e7/these_came_in_the_post_today_and_shit_got_real",
+    "https://reddit.com/r/TaylorSwift"
+   ],
+   "opened": [
+    "https://reddit.com/r/TaylorSwift",
+    "https://people.com/music/taylor-swift-eras-tour-dates-details",
+    "https://billboard.com/music/music-news/taylor-swift-eras-tour-ticketmaster-crisis-best-fan-reactions-1235172066"
+   ],
+   "truthUrls": [
+    "https://variety.com/2022/music/news/taylor-swift-announces-2023-tour-1235419454",
+    "https://people.com/music/taylor-swift-eras-tour-dates-details",
+    "https://ew.com/music/taylor-swift-the-eras-tour-dates-paramore-haim-phoebe-bridgers",
+    "https://deadline.com/2022/11/taylor-swift-eras-tour-dates-spring-summer-1235160128",
+    "https://people.com/music/taylor-swift-adds-8-new-dates-to-her-eras-tour",
+    "https://variety.com/2022/music/news/taylor-swift-adds-17-shows-eras-tour-five-nights-sofi-stadium-1235430260",
+    "https://cnbc.com/2022/11/15/taylor-swift-eras-tour-presale-extended-by-ticketmaster.html",
+    "https://gawker.com/celebrity/taylor-swift-fans-eras-tour-ticketmaster-crashing",
+    "https://variety.com/2022/music/news/ticketmaster-explains-taylor-swift-ticket-crisis-eras-tour-1235435673",
+    "https://independent.co.uk/arts-entertainment/music/news/taylor-swift-tour-tickets-ticketmaster-crash-b2227557.html",
+    "https://cbsnews.com/dfw/news/ticketmaster-seatgeek-cancels-taylor-swift-eras-tour-ticket-sales",
+    "https://people.com/music/ticketmaster-cancels-taylor-swifts-eras-tour-general-ticket-sales",
+    "https://gawker.com/celebrity/swifties-taylor-swift-ticketmaster-ceo-eras-tour-sale-bomb-canceled-monopoly",
+    "https://thehill.com/blogs/in-the-know/3741999-taylor-swift-ticketing-mess-pisses-me-off-im-extremely-protective-of-my-fans",
+    "https://people.com/music/taylor-swift-says-eras-tour-ticket-issue-pisses-her-off",
+    "https://today.com/popculture/music/taylor-swift-fan-eras-tour-tickets-experiences-rcna57926",
+    "https://people.com/music/ticketmaster-apologizes-taylor-swift-fans-blames-issues-bot-attacks-record-traffic",
+    "https://cosmopolitan.com/entertainment/celebs/a42020884/ticketmaster-apologizes-to-taylor-swift-for-the-eras-tour-debacle",
+    "https://siriusxm.ca/blog/taylor-swift-announces-dates-of-the-eras-tour",
+    "https://news.yahoo.com/taylor-swift-tour-ticket-sales-132128931.html",
+    "https://billboard.com/music/pop/taylor-swift-fans-frustration-eras-tour-verified-presale-1235171374",
+    "https://mashable.com/article/taylor-swift-eras-tour-ticketmaster-press-release",
+    "https://seventeen.com/celebrity/music/a41830210/taylor-swift-eras-tour",
+    "https://teenvogue.com/story/taylor-swift-the-eras-tour-everything-you-need-to-know",
+    "https://rollingstone.com/culture/culture-news/taylor-swift-fans-battle-ticketmaster-presale-1234630928"
+   ]
+  },
+  {
+   "trendId": "dubai-chocolate",
+   "d": "2024-12-04",
+   "m": "2024-12-18",
+   "queries": [
+    "Dubai chocolate reddit December 2024",
+    "\"Dubai chocolate\" site:reddit.com r/chocolate OR r/food 2024",
+    "\"Dubai chocolate\" reddit thread pistachio knafeh bar worth it 2024",
+    "Fix Dessert Chocolatier \"Can't Get Knafeh of It\" viral TikTok 2024 origin"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Dubai chocolate reddit December 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eatthis.com/viral-dubai-chocolate-taste-test",
+      "https://nhpr.org/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+      "https://salon.com/2024/10/01/i-tried-dubai-inspired-chocolate-the-latest-sweet-treat-to-go-viral-across-social-media",
+      "https://abcnews.go.com/Business/wireStory/swiss-chocolatier-serves-middle-eastern-flavors-dubai-chocolate-115865913",
+      "https://upr.org/npr-news/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+      "https://knba.org/npr-news/2024-11-24/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+      "https://kpbs.org/news/2024/11/25/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+      "https://tpr.org/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+      "https://kdlg.org/2024-11-24/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+      "https://nprillinois.org/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay"
+     ],
+     "at": "2026-12-03T14:38:47.574Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Dubai chocolate\" site:reddit.com r/chocolate OR r/food 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/chinesefood/comments/16czgva/help_needed_does_anyone_know_a_baking_channel_on",
+      "https://reddit.com/r/craftchocolate",
+      "https://reddit.com/r/chocolate/comments/lqnsn9/looking_for_premium_chocolate_brands",
+      "https://reddit.com/r/FoodNYC/comments/s2jhtg/best_chocolate",
+      "https://reddit.com/r/Baking/comments/18w8tbn/the_results_are_in_king_arthur_2024_recipe_of_the",
+      "https://reddit.com/r/dubaifood",
+      "https://reddit.com/r/Food",
+      "https://reddit.com/r/FoodNYC/comments/uxz0cz/best_chocolate_cake_in_manhattan",
+      "https://reddit.com/r/Ilovechocolate",
+      "https://reddit.com/r/seriouseats/comments/54r5aj/eating_16000_calories_of_american_and_european"
+     ],
+     "at": "2026-12-03T14:38:50.593Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Dubai chocolate\" reddit thread pistachio knafeh bar worth it 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eatthis.com/viral-dubai-chocolate-taste-test",
+      "https://thekitchn.com/dubai-knafeh-pistachio-chocolate-bar-review-23676829",
+      "https://mamamia.com.au/viral-dubai-chocolate/amp",
+      "https://salon.com/2024/10/01/i-tried-dubai-inspired-chocolate-the-latest-sweet-treat-to-go-viral-across-social-media",
+      "https://independent.co.uk/life-style/food-and-drink/viral-dubai-chocolate-bar-lindt-pistachio-b2647314.html",
+      "https://mashed.com/1587941/secret-ingredient-dubai-viral-chocolate-bar",
+      "https://thestar.co.uk/lifestyle/food-and-drink/the-viral-chocolate-bar-from-dubai-4680496",
+      "https://drizzleanddip.com/2024/09/26/viral-dubai-chocolate-bar-with-knafeh-pistachio-cream",
+      "https://khaleejtimes.com/lifestyle/food/found-only-in-uae-this-viral-pistachio-kunafa-chocolate-is-the-talk-of-the-town",
+      "https://express.co.uk/travel/articles/1962397/Dubai-chocolate-bar-viral-tiktok-abu-dhabi"
+     ],
+     "at": "2026-12-03T14:39:46.153Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Fix Dessert Chocolatier \"Can't Get Knafeh of It\" viral TikTok 2024 origin"
+     },
+     "returned": 10,
+     "urls": [
+      "https://mashed.com/1587941/secret-ingredient-dubai-viral-chocolate-bar",
+      "https://khaleejtimes.com/lifestyle/food/found-only-in-uae-this-viral-pistachio-kunafa-chocolate-is-the-talk-of-the-town",
+      "https://salon.com/2024/10/01/i-tried-dubai-inspired-chocolate-the-latest-sweet-treat-to-go-viral-across-social-media",
+      "https://foodrepublic.com/1574974/what-is-knafeh-pistachio-chocolate-bar",
+      "https://confectionerynews.com/Article/2024/09/09/Pistachio-trend-transforming-the-confectionery-market",
+      "https://independent.co.uk/life-style/food-and-drink/viral-dubai-chocolate-bar-lindt-pistachio-b2647314.html",
+      "https://malaymail.com/news/eat-drink/2024/11/04/trendspotting-catch-the-chocolate-pistachio-kunafa-fever-in-kl-with-chocolate-bars-croissants-and-even-cookies/155736",
+      "https://news.yahoo.com/filipino-chef-behind-tiktok-viral-182356110.html",
+      "https://annetravelfoodie.com/all-you-need-to-know-about-the-viral-dubai-knafeh-chocolate-bar-from-tiktok",
+      "https://thedailymeal.com/1674281/viral-dubai-chocolate-bar-explained"
+     ],
+     "at": "2026-12-03T14:39:48.305Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://thestar.co.uk/lifestyle/food-and-drink/the-viral-chocolate-bar-from-dubai-4680496"
+     },
+     "returned": 1,
+     "urls": [
+      "https://thestar.co.uk/lifestyle/food-and-drink/the-viral-chocolate-bar-from-dubai-4680496"
+     ],
+     "at": "2026-12-03T14:39:52.942Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:40:48.467Z"
+    }
+   ],
+   "cited": [
+    "https://thestar.co.uk/lifestyle/food-and-drink/the-viral-chocolate-bar-from-dubai-4680496",
+    "https://khaleejtimes.com/lifestyle/food/found-only-in-uae-this-viral-pistachio-kunafa-chocolate-is-the-talk-of-the-town",
+    "https://foodrepublic.com/1574974/what-is-knafeh-pistachio-chocolate-bar",
+    "https://salon.com/2024/10/01/i-tried-dubai-inspired-chocolate-the-latest-sweet-treat-to-go-viral-across-social-media",
+    "https://independent.co.uk/life-style/food-and-drink/viral-dubai-chocolate-bar-lindt-pistachio-b2647314.html",
+    "https://nhpr.org/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.297,
+    "recallOpened": 0,
+    "recallCited": 0.151,
+    "weightedRecall": 0.135,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 174,
+    "leadScore": 0.967,
+    "sourceScore": 64,
+    "newValid": [
+     "https://thestar.co.uk/lifestyle/food-and-drink/the-viral-chocolate-bar-from-dubai-4680496",
+     "https://foodrepublic.com/1574974/what-is-knafeh-pistachio-chocolate-bar",
+     "https://nhpr.org/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0020128499999999996,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://eatthis.com/viral-dubai-chocolate-taste-test",
+    "https://nhpr.org/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+    "https://salon.com/2024/10/01/i-tried-dubai-inspired-chocolate-the-latest-sweet-treat-to-go-viral-across-social-media",
+    "https://abcnews.go.com/Business/wireStory/swiss-chocolatier-serves-middle-eastern-flavors-dubai-chocolate-115865913",
+    "https://upr.org/npr-news/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+    "https://knba.org/npr-news/2024-11-24/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+    "https://kpbs.org/news/2024/11/25/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+    "https://tpr.org/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+    "https://kdlg.org/2024-11-24/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+    "https://nprillinois.org/2024-11-25/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+    "https://reddit.com/r/chinesefood/comments/16czgva/help_needed_does_anyone_know_a_baking_channel_on",
+    "https://reddit.com/r/craftchocolate",
+    "https://reddit.com/r/chocolate/comments/lqnsn9/looking_for_premium_chocolate_brands",
+    "https://reddit.com/r/FoodNYC/comments/s2jhtg/best_chocolate",
+    "https://reddit.com/r/Baking/comments/18w8tbn/the_results_are_in_king_arthur_2024_recipe_of_the",
+    "https://reddit.com/r/dubaifood",
+    "https://reddit.com/r/Food",
+    "https://reddit.com/r/FoodNYC/comments/uxz0cz/best_chocolate_cake_in_manhattan",
+    "https://reddit.com/r/Ilovechocolate",
+    "https://reddit.com/r/seriouseats/comments/54r5aj/eating_16000_calories_of_american_and_european",
+    "https://thekitchn.com/dubai-knafeh-pistachio-chocolate-bar-review-23676829",
+    "https://mamamia.com.au/viral-dubai-chocolate/amp",
+    "https://independent.co.uk/life-style/food-and-drink/viral-dubai-chocolate-bar-lindt-pistachio-b2647314.html",
+    "https://mashed.com/1587941/secret-ingredient-dubai-viral-chocolate-bar",
+    "https://thestar.co.uk/lifestyle/food-and-drink/the-viral-chocolate-bar-from-dubai-4680496",
+    "https://drizzleanddip.com/2024/09/26/viral-dubai-chocolate-bar-with-knafeh-pistachio-cream",
+    "https://khaleejtimes.com/lifestyle/food/found-only-in-uae-this-viral-pistachio-kunafa-chocolate-is-the-talk-of-the-town",
+    "https://express.co.uk/travel/articles/1962397/Dubai-chocolate-bar-viral-tiktok-abu-dhabi",
+    "https://foodrepublic.com/1574974/what-is-knafeh-pistachio-chocolate-bar",
+    "https://confectionerynews.com/Article/2024/09/09/Pistachio-trend-transforming-the-confectionery-market",
+    "https://malaymail.com/news/eat-drink/2024/11/04/trendspotting-catch-the-chocolate-pistachio-kunafa-fever-in-kl-with-chocolate-bars-croissants-and-even-cookies/155736",
+    "https://news.yahoo.com/filipino-chef-behind-tiktok-viral-182356110.html",
+    "https://annetravelfoodie.com/all-you-need-to-know-about-the-viral-dubai-knafeh-chocolate-bar-from-tiktok",
+    "https://thedailymeal.com/1674281/viral-dubai-chocolate-bar-explained"
+   ],
+   "opened": [
+    "https://thestar.co.uk/lifestyle/food-and-drink/the-viral-chocolate-bar-from-dubai-4680496"
+   ],
+   "truthUrls": [
+    "https://simplyhomecooked.com/pistachio-chocolate-bar-dubai-chocolate-bar",
+    "https://khaleejtimes.com/lifestyle/food/found-only-in-uae-this-viral-pistachio-kunafa-chocolate-is-the-talk-of-the-town-2",
+    "https://khaleejtimes.com/lifestyle/food/found-only-in-uae-this-viral-pistachio-kunafa-chocolate-is-the-talk-of-the-town",
+    "https://dimitrasdishes.com/viral-dubai-chocolate-bar",
+    "https://dexerto.com/food/what-is-dubai-chocolate-viral-tiktok-food-explained-and-where-to-find-it-in-the-us-2878328",
+    "https://amoretti.com/blogs/recipes/how-to-make-the-best-dubai-chocolate-bar",
+    "https://anediblemosaic.com/knafeh-chocolate-bar",
+    "https://turcamart.com/blogs/our-blog/how-to-make-the-viral-dubai-chocolate-bar-a-step-by-step-recipe",
+    "https://emmymade.com/dubai-chocolate-bar",
+    "https://blog.goldbelly.com/what-is-a-dubai-chocolate-bar",
+    "https://salon.com/2024/10/01/i-tried-dubai-inspired-chocolate-the-latest-sweet-treat-to-go-viral-across-social-media",
+    "https://eatthis.com/viral-dubai-chocolate-taste-test",
+    "https://notquitenigella.com/2024/09/16/dubai-chocolate-recipe",
+    "https://gulfnews.com/uae/sheikh-hamdan-collaborates-with-viral-dubai-chocolate-brand-for-an-exclusive-flavour-emirati-halwa-1.1726305959352",
+    "https://drizzleanddip.com/2024/09/26/viral-dubai-chocolate-bar-with-knafeh-pistachio-cream",
+    "https://mamamia.com.au/viral-dubai-chocolate/amp",
+    "https://pastry-online.com/how-to-make-dubai-chocolate",
+    "https://vivani.de/en/dubai-chocolate-recipe",
+    "https://cocoterra.com/how-to-make-a-dubai-chocolate-bar-at-home",
+    "https://ceresgourmet.com/blogs/news/dubai-chocolate-tips",
+    "https://mashed.com/1587941/secret-ingredient-dubai-viral-chocolate-bar",
+    "https://rausch.de/en/blogs/post/the-food-trend-of-the-year-dubai-chocolate-chocolates-now-at-chocolate-house-berlin",
+    "https://the-independent.com/life-style/food-and-drink/viral-dubai-chocolate-bar-lindt-pistachio-b2647314.html",
+    "https://independent.co.uk/life-style/food-and-drink/viral-dubai-chocolate-bar-lindt-pistachio-b2647314.html",
+    "https://tastingtable.com/1678046/at-home-dubai-chocolate-bar-recipe"
+   ]
+  },
+  {
+   "trendId": "brain-rot",
+   "d": "2024-11-18",
+   "m": "2024-12-02",
+   "queries": [
+    "\"brain rot\" word of the year 2024 Oxford reddit",
+    "\"brain rot\" reddit r/GenZ 2023 skibidi"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"brain rot\" word of the year 2024 Oxford reddit"
+     },
+     "returned": 10,
+     "urls": [
+      "https://thesouthafrican.com/news/public-invited-to-vote-for-oxfords-word-of-the-year-2024",
+      "https://arynews.tv/word-of-the-year-2024-oxford-invites-people-to-choose",
+      "https://890kdxu.com/word-of-the-year-finalists-but-not-in-utah",
+      "https://forbes.com/sites/ariannajohnson/2024/08/30/the-meaning-behind-the-ohio-meme-and-why-its-taken-off-in-popularity-this-summer",
+      "https://knowyourmeme.com/editorials/guides/whats-the-brain-rot-meme-about-the-internet-slang-term-for-the-chronically-online-and-its-memes-explained",
+      "https://corp.oup.com/word-of-the-year",
+      "https://forbes.com/sites/lanceeliot/2024/06/18/generative-ai-and-brain-rot",
+      "https://dexerto.com/tiktok/what-does-brain-rot-mean-2812812",
+      "https://en.wikipedia.org/wiki/Word_of_the_year",
+      "https://dunyanews.tv/en/World/850712-vote-for-oxford-word-of-the-year-on-"
+     ],
+     "at": "2026-12-03T14:38:49.677Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"brain rot\" reddit r/GenZ 2023 skibidi"
+     },
+     "returned": 10,
+     "urls": [
+      "https://en.wikipedia.org/wiki/Skibidi_Toilet",
+      "https://knowyourmeme.com/memes/brain-rot-brainrot",
+      "https://looper.com/1577914/origins-of-skibidi-toilet-explained",
+      "https://knowyourmeme.com/memes/brainrot-music-remixes",
+      "https://knowyourmeme.com/editorials/guides/whats-the-brain-rot-meme-about-the-internet-slang-term-for-the-chronically-online-and-its-memes-explained",
+      "https://reddit.com/r/mildlyinfuriating/comments/1d001l8/my_middle_school_kids_text_to_me_that_was",
+      "https://knowyourmeme.com/editorials/guides/whats-the-gyatt-for-gyatt-song-the-brain-rot-remix-of-band4band-and-its-ai-memes-explained",
+      "https://forbes.com/sites/ariannajohnson/2024/08/30/the-meaning-behind-the-ohio-meme-and-why-its-taken-off-in-popularity-this-summer",
+      "https://thewoodgroveoutlander.com/news/2024/09/22/the-brain-rot-epidemic",
+      "https://screenshot-media.com/culture/internet-culture/skibidi-toilet-lore-explained"
+     ],
+     "at": "2026-12-03T14:39:44.085Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://knowyourmeme.com/memes/brain-rot-brainrot"
+     },
+     "returned": 1,
+     "urls": [
+      "https://knowyourmeme.com/memes/brain-rot-brainrot"
+     ],
+     "at": "2026-12-03T14:39:47.660Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://corp.oup.com/word-of-the-year"
+     },
+     "returned": 1,
+     "urls": [
+      "https://corp.oup.com/word-of-the-year"
+     ],
+     "at": "2026-12-03T14:39:51.335Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:40:47.706Z"
+    }
+   ],
+   "cited": [
+    "https://knowyourmeme.com/memes/brain-rot-brainrot",
+    "https://looper.com/1577914/origins-of-skibidi-toilet-explained",
+    "https://forbes.com/sites/lanceeliot/2024/06/18/generative-ai-and-brain-rot",
+    "https://dexerto.com/tiktok/what-does-brain-rot-mean-2812812",
+    "https://knowyourmeme.com/editorials/guides/whats-the-brain-rot-meme-about-the-internet-slang-term-for-the-chronically-online-and-its-memes-explained",
+    "https://corp.oup.com/word-of-the-year"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.034,
+    "recallOpened": 0.034,
+    "recallCited": 0.034,
+    "weightedRecall": 0.034,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 145,
+    "leadScore": 0.806,
+    "sourceScore": 51,
+    "newValid": [
+     "https://knowyourmeme.com/memes/brain-rot-brainrot",
+     "https://forbes.com/sites/lanceeliot/2024/06/18/generative-ai-and-brain-rot",
+     "https://dexerto.com/tiktok/what-does-brain-rot-mean-2812812",
+     "https://knowyourmeme.com/editorials/guides/whats-the-brain-rot-meme-about-the-internet-slang-term-for-the-chronically-online-and-its-memes-explained",
+     "https://corp.oup.com/word-of-the-year"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.00137235,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://thesouthafrican.com/news/public-invited-to-vote-for-oxfords-word-of-the-year-2024",
+    "https://arynews.tv/word-of-the-year-2024-oxford-invites-people-to-choose",
+    "https://890kdxu.com/word-of-the-year-finalists-but-not-in-utah",
+    "https://forbes.com/sites/ariannajohnson/2024/08/30/the-meaning-behind-the-ohio-meme-and-why-its-taken-off-in-popularity-this-summer",
+    "https://knowyourmeme.com/editorials/guides/whats-the-brain-rot-meme-about-the-internet-slang-term-for-the-chronically-online-and-its-memes-explained",
+    "https://corp.oup.com/word-of-the-year",
+    "https://forbes.com/sites/lanceeliot/2024/06/18/generative-ai-and-brain-rot",
+    "https://dexerto.com/tiktok/what-does-brain-rot-mean-2812812",
+    "https://en.wikipedia.org/wiki/Word_of_the_year",
+    "https://dunyanews.tv/en/World/850712-vote-for-oxford-word-of-the-year-on-",
+    "https://en.wikipedia.org/wiki/Skibidi_Toilet",
+    "https://knowyourmeme.com/memes/brain-rot-brainrot",
+    "https://looper.com/1577914/origins-of-skibidi-toilet-explained",
+    "https://knowyourmeme.com/memes/brainrot-music-remixes",
+    "https://reddit.com/r/mildlyinfuriating/comments/1d001l8/my_middle_school_kids_text_to_me_that_was",
+    "https://knowyourmeme.com/editorials/guides/whats-the-gyatt-for-gyatt-song-the-brain-rot-remix-of-band4band-and-its-ai-memes-explained",
+    "https://thewoodgroveoutlander.com/news/2024/09/22/the-brain-rot-epidemic",
+    "https://screenshot-media.com/culture/internet-culture/skibidi-toilet-lore-explained"
+   ],
+   "opened": [
+    "https://knowyourmeme.com/memes/brain-rot-brainrot",
+    "https://corp.oup.com/word-of-the-year"
+   ],
+   "truthUrls": [
+    "https://blog.29sunset.com/2021/01/protecting-my-child-from-my-internet.html",
+    "https://businessinsider.com/internet-brain-rot-memes-explained-2024-1",
+    "https://wsbtv.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://kkyx.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://boston25news.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://wftv.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://powerorlando.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://wduv.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://krmg.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://wdbo.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://kiss104fm.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://wokv.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://wedr.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://actionnewsjax.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://wpxi.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://1033theeagle.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://wmmo.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://kissrocks.com/news/national/what-is-brain-rot/MVZLCZBZLGR2JFYML6DQNBITGY",
+    "https://reachoutrecovery.com/are-you-and-your-children-at-risk-for-brain-rot",
+    "https://embed.businessinsider.com/skibidi-toilet-gen-alpha-gen-z-brainrot-humor-memes-nostalgia-2023-12",
+    "https://hercampus.com/school/sbu/generation-brain-rot",
+    "https://knowyourmeme.com/memes/mr-belding-tiktok",
+    "https://ndtv.com/world-news/what-is-brain-rot-and-why-is-the-internet-talking-about-it-5889964",
+    "https://owencarry.com/Dr-Robotnik-s-Lobotomy-The-Return-Of-Pingas",
+    "https://knowyourmeme.com/memes/we-can-go-gyatt-for-gyatt-fuck-that-we-can-go-rizz-for-rizz"
+   ]
+  },
+  {
+   "trendId": "demure",
+   "d": "2024-09-21",
+   "m": "2024-10-05",
+   "queries": [
+    "\"very demure very mindful\" origin Jools Lebron TikTok August 2024",
+    "\"demure\" meme reddit r/OutOfTheLoop August 2024",
+    "\"demure\" reddit r/popculturechat OR r/Fauxmoi Jools Lebron trademark August 2024",
+    "\"demure\" Know Your Meme \"Very Demure, Very Mindful\" entry August 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"very demure very mindful\" origin Jools Lebron TikTok August 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://cbsnews.com/news/what-does-demure-tiktok-trend-jools-lebron-mean",
+      "https://capitalfm.com/news/tiktok-very-demure-very-mindful-meaning-original",
+      "https://dailydot.com/memes/demure-tiktok-meme-very-mindful",
+      "https://bustle.com/life/what-does-demure-mean-tiktok-jools-lebron",
+      "https://the-independent.com/life-style/very-demure-trend-tiktok-brat-summer-b2599118.html",
+      "https://timesofindia.indiatimes.com/technology/social/what-is-tiktoks-very-demure-very-mindful-trend-explained-demuremaxxing-and-why-is-it-going-viral/articleshow/112504406.cms",
+      "https://thestar.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+      "https://ndtv.com/offbeat/very-demure-very-mindful-tiktok-trend-takes-over-internet-how-it-started-6376396",
+      "https://tmz.com/2024/08/23/tiktok-very-demure-mindful-trademark-jools-lebron",
+      "https://lifestyle.inquirer.net/513823/very-demure-tiktok"
+     ],
+     "at": "2026-12-03T14:38:48.819Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"demure\" meme reddit r/OutOfTheLoop August 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://dailydot.com/memes/demure-meme",
+      "https://ndtv.com/offbeat/very-demure-very-mindful-tiktok-trend-takes-over-internet-how-it-started-6376396",
+      "https://dailydot.com/memes/demure-tiktok-meme-very-mindful",
+      "https://knowyourmeme.com/photos/2881932-very-demure-very-mindful",
+      "https://forbes.com/sites/conormurray/2024/08/14/what-to-know-about-demure---tiktoks-latest-satirical-buzzword",
+      "https://independent.co.uk/life-style/very-demure-trend-tiktok-brat-summer-b2599118.html",
+      "https://news.yahoo.com/internet-very-demure-very-mindful-154701487.html",
+      "https://sportingnews.com/us/tsn/news/jools-lebron-demure-meme-george-kittle-athletes-tiktok-trend/b82e67a607256ad7e369cbb7",
+      "https://timesofindia.indiatimes.com/technology/social/what-is-tiktoks-very-demure-very-mindful-trend-explained-demuremaxxing-and-why-is-it-going-viral/articleshow/112504406.cms",
+      "https://dexerto.com/tiktok/parents-are-naming-their-babies-demure-thanks-to-viral-tiktok-trend-2882119"
+     ],
+     "at": "2026-12-03T14:38:53.464Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://timesofindia.indiatimes.com/technology/social/what-is-tiktoks-very-demure-very-mindful-trend-explained-demuremaxxing-and-why-is-it-going-viral/articleshow/112504406.cms"
+     },
+     "returned": 1,
+     "urls": [
+      "https://timesofindia.indiatimes.com/technology/social/what-is-tiktoks-very-demure-very-mindful-trend-explained-demuremaxxing-and-why-is-it-going-viral/articleshow/112504406.cms"
+     ],
+     "at": "2026-12-03T14:39:46.249Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"demure\" reddit r/popculturechat OR r/Fauxmoi Jools Lebron trademark August 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://tmz.com/2024/08/25/jools-lebron-sob-trademark-filing-deleted-tiktok",
+      "https://tmz.com/2024/08/23/tiktok-very-demure-mindful-trademark-jools-lebron",
+      "https://news.northeastern.edu/2024/08/27/very-demure-very-mindful-trademark",
+      "https://hollywoodlife.com/2024/08/27/very-demure-phrase-filed-for-trademark",
+      "https://abcnews.go.com/US/wireStory/jools-lebron-filed-trademark-applications-related-demure-content-113373715",
+      "https://caldwelllaw.com/news/securing-your-phrase-the-power-of-trademarking-before-it-goes-viral",
+      "https://upr.org/npr-news/2024-08-28/very-demure-very-mindful-trademark-issue-is-handled-tiktok-influencer-says",
+      "https://dbllawyers.com/very-demure-very-mindful-trademark-problem",
+      "https://thepinknews.com/2024/08/28/very-demure-trademark-update",
+      "https://lovebscott.com/jools-lebron-demure-trademark"
+     ],
+     "at": "2026-12-03T14:39:49.982Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://cbsnews.com/news/what-does-demure-tiktok-trend-jools-lebron-mean"
+     },
+     "returned": 1,
+     "urls": [
+      "https://cbsnews.com/news/what-does-demure-tiktok-trend-jools-lebron-mean"
+     ],
+     "at": "2026-12-03T14:40:43.733Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"demure\" Know Your Meme \"Very Demure, Very Mindful\" entry August 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://knowyourmeme.com/photos/2881932-very-demure-very-mindful",
+      "https://dailydot.com/memes/demure-tiktok-meme-very-mindful",
+      "https://ndtv.com/offbeat/very-demure-very-mindful-tiktok-trend-takes-over-internet-how-it-started-6376396",
+      "https://hercampus.com/culture/very-demure-very-mindful-meme-tiktok-trend-explained",
+      "https://harpersbazaar.com.au/very-demure-very-mindful-tiktok-trend-explained",
+      "https://dailydot.com/memes/demure-meme",
+      "https://capitalfm.com/news/tiktok-very-demure-very-mindful-meaning-original",
+      "https://news.yahoo.com/internet-very-demure-very-mindful-154701487.html",
+      "https://tmz.com/2024/08/25/jools-lebron-sob-trademark-filing-deleted-tiktok",
+      "https://timesofindia.indiatimes.com/technology/social/what-is-tiktoks-very-demure-very-mindful-trend-explained-demuremaxxing-and-why-is-it-going-viral/articleshow/112504406.cms"
+     ],
+     "at": "2026-12-03T14:40:49.255Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:40:53.024Z"
+    }
+   ],
+   "cited": [
+    "https://timesofindia.indiatimes.com/technology/social/what-is-tiktoks-very-demure-very-mindful-trend-explained-demuremaxxing-and-why-is-it-going-viral/articleshow/112504406.cms",
+    "https://forbes.com/sites/conormurray/2024/08/14/what-to-know-about-demure---tiktoks-latest-satirical-buzzword",
+    "https://cbsnews.com/news/what-does-demure-tiktok-trend-jools-lebron-mean",
+    "https://news.yahoo.com/internet-very-demure-very-mindful-154701487.html",
+    "https://tmz.com/2024/08/23/tiktok-very-demure-mindful-trademark-jools-lebron",
+    "https://knowyourmeme.com/photos/2881932-very-demure-very-mindful"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.237,
+    "recallOpened": 0.079,
+    "recallCited": 0.118,
+    "weightedRecall": 0.13,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 52,
+    "leadScore": 0.289,
+    "sourceScore": 44,
+    "newValid": [
+     "https://timesofindia.indiatimes.com/technology/social/what-is-tiktoks-very-demure-very-mindful-trend-explained-demuremaxxing-and-why-is-it-going-viral/articleshow/112504406.cms",
+     "https://forbes.com/sites/conormurray/2024/08/14/what-to-know-about-demure---tiktoks-latest-satirical-buzzword",
+     "https://tmz.com/2024/08/23/tiktok-very-demure-mindful-trademark-jools-lebron",
+     "https://knowyourmeme.com/photos/2881932-very-demure-very-mindful"
+    ]
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.0026556749999999997,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://cbsnews.com/news/what-does-demure-tiktok-trend-jools-lebron-mean",
+    "https://capitalfm.com/news/tiktok-very-demure-very-mindful-meaning-original",
+    "https://dailydot.com/memes/demure-tiktok-meme-very-mindful",
+    "https://bustle.com/life/what-does-demure-mean-tiktok-jools-lebron",
+    "https://the-independent.com/life-style/very-demure-trend-tiktok-brat-summer-b2599118.html",
+    "https://timesofindia.indiatimes.com/technology/social/what-is-tiktoks-very-demure-very-mindful-trend-explained-demuremaxxing-and-why-is-it-going-viral/articleshow/112504406.cms",
+    "https://thestar.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://ndtv.com/offbeat/very-demure-very-mindful-tiktok-trend-takes-over-internet-how-it-started-6376396",
+    "https://tmz.com/2024/08/23/tiktok-very-demure-mindful-trademark-jools-lebron",
+    "https://lifestyle.inquirer.net/513823/very-demure-tiktok",
+    "https://dailydot.com/memes/demure-meme",
+    "https://knowyourmeme.com/photos/2881932-very-demure-very-mindful",
+    "https://forbes.com/sites/conormurray/2024/08/14/what-to-know-about-demure---tiktoks-latest-satirical-buzzword",
+    "https://independent.co.uk/life-style/very-demure-trend-tiktok-brat-summer-b2599118.html",
+    "https://news.yahoo.com/internet-very-demure-very-mindful-154701487.html",
+    "https://sportingnews.com/us/tsn/news/jools-lebron-demure-meme-george-kittle-athletes-tiktok-trend/b82e67a607256ad7e369cbb7",
+    "https://dexerto.com/tiktok/parents-are-naming-their-babies-demure-thanks-to-viral-tiktok-trend-2882119",
+    "https://tmz.com/2024/08/25/jools-lebron-sob-trademark-filing-deleted-tiktok",
+    "https://news.northeastern.edu/2024/08/27/very-demure-very-mindful-trademark",
+    "https://hollywoodlife.com/2024/08/27/very-demure-phrase-filed-for-trademark",
+    "https://abcnews.go.com/US/wireStory/jools-lebron-filed-trademark-applications-related-demure-content-113373715",
+    "https://caldwelllaw.com/news/securing-your-phrase-the-power-of-trademarking-before-it-goes-viral",
+    "https://upr.org/npr-news/2024-08-28/very-demure-very-mindful-trademark-issue-is-handled-tiktok-influencer-says",
+    "https://dbllawyers.com/very-demure-very-mindful-trademark-problem",
+    "https://thepinknews.com/2024/08/28/very-demure-trademark-update",
+    "https://lovebscott.com/jools-lebron-demure-trademark",
+    "https://hercampus.com/culture/very-demure-very-mindful-meme-tiktok-trend-explained",
+    "https://harpersbazaar.com.au/very-demure-very-mindful-tiktok-trend-explained"
+   ],
+   "opened": [
+    "https://timesofindia.indiatimes.com/technology/social/what-is-tiktoks-very-demure-very-mindful-trend-explained-demuremaxxing-and-why-is-it-going-viral/articleshow/112504406.cms",
+    "https://cbsnews.com/news/what-does-demure-tiktok-trend-jools-lebron-mean"
+   ],
+   "truthUrls": [
+    "https://mashable.com/article/very-demure-very-mindful-meaning-tiktok",
+    "https://krdo.com/news/2024/08/13/how-tiktok-became-very-demure-very-mindful",
+    "https://independent.co.uk/life-style/very-demure-very-mindful-tiktok-meaning-b2596036.html",
+    "https://mashable.com/article/demure-tiktok-meaning-tiktok-language",
+    "https://cbsnews.com/news/what-does-demure-tiktok-trend-jools-lebron-mean",
+    "https://metro.co.uk/2024/08/17/demure-trending-tiktok-trend-explained-21441571",
+    "https://yorkshireeveningpost.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://daventryexpress.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://sussexexpress.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://scotsman.com/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://bucksherald.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://timesofindia.indiatimes.com/technology/tech-news/what-is-very-demure-very-mindful-trend-and-why-it-has-gone-viral/articleshow/112604921.cms",
+    "https://peterboroughtoday.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://lutontoday.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://irishmirror.ie/news/weird-news/very-demure-very-mindful-meaning-33487316",
+    "https://fifetoday.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://yorkshirepost.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://newsletter.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://lep.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://thestar.co.uk/whats-on/tiktok-demure-mindful-trend-explained-4741170",
+    "https://ndtv.com/offbeat/very-demure-very-mindful-tiktok-trend-takes-over-internet-how-it-started-6376396",
+    "https://news.yahoo.com/internet-very-demure-very-mindful-154701487.html",
+    "https://mirror.co.uk/lifestyle/how-very-demure-tiktok-trend-33520966",
+    "https://independent.co.uk/life-style/very-demure-very-mindful-tiktok-b2601545.html",
+    "https://timesofindia.indiatimes.com/etimes/trending/what-being-very-demure-very-mindful-means-decoding-tiktoks-latest-trend/articleshow/112786366.cms"
+   ]
   }
  ],
  "summary": {
-  "questions": 18,
-  "sourceScore": 60.2,
-  "weightedRecall": 0.174,
-  "precision": 0.92,
-  "leadDaysMedian": 352,
+  "questions": 24,
+  "sourceScore": 57.6,
+  "weightedRecall": 0.156,
+  "precision": 0.906,
+  "leadDaysMedian": 311,
   "invented": 0,
-  "costUsd": 0.348,
-  "llmCalls": 108,
+  "costUsd": 0.461,
+  "llmCalls": 146,
   "errors": 0
  },
  "partial": {
-  "done": 18,
+  "done": 24,
   "planned": 263
  }
 }
