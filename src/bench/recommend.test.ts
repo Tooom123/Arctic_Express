@@ -50,3 +50,12 @@ describe("rules and flips", () => {
     expect(recs.find((r) => r.patch.model)?.patch.model).toBe("kimi-k3-1-pro");
   });
 });
+
+import { benchmarkContext } from "./recommend";
+it("the recommender is told what the benchmark predicts (trends ≠ markets)", () => {
+  const t = benchmarkContext("trends");
+  expect(t).toMatchObject({ kind: "trends", stepDays: 14 });
+  expect(t.predicts).toMatch(/attention/);
+  expect(benchmarkContext("mini").predicts).toMatch(/price/);
+  expect(benchmarkContext("nope")).toEqual({ id: "nope" });
+});

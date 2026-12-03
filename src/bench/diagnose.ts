@@ -154,7 +154,7 @@ async function hindsight(b: Benchmark, loss: Loss, calls: ToolCall[]): Promise<D
     queries.slice(0, 2).map((q) => timeMachineSearch(q, asOf, { maxResults: 5 }).then((r) => r.results).catch(() => [] as SandboxPage[])),
   );
   const pages: SandboxPage[] = [];
-  const staleBefore = Date.parse(asOf) - 45 * 86_400_000;
+  const staleBefore = Date.parse(asOf) - 35 * 86_400_000;
   const fresh = (p: SandboxPage) => !p.publishedAt || !Number.isFinite(Date.parse(p.publishedAt)) || Date.parse(p.publishedAt) >= staleBefore;
   for (const p of found.flat())
     if (available(p, d.simDate) && fresh(p) && !pages.some((x) => sameUrl(x.url, p.url))) pages.push(p);
