@@ -1,0 +1,127 @@
+[
+ {
+  "id": "pope-leo",
+  "label": "Pope Leo XIV",
+  "article": "Pope_Leo_XIV",
+  "domain": "culture"
+ },
+ {
+  "id": "mamdani",
+  "label": "Zohran Mamdani",
+  "article": "Zohran_Mamdani",
+  "domain": "culture"
+ },
+ {
+  "id": "steal-a-brainrot",
+  "label": "Steal a Brainrot Roblox",
+  "article": "Steal_a_Brainrot",
+  "domain": "games"
+ },
+ {
+  "id": "ghost-of-yotei",
+  "label": "Ghost of Yotei",
+  "article": "Ghost_of_Y\u014dtei",
+  "domain": "games"
+ },
+ {
+  "id": "mario-kart-world",
+  "label": "Mario Kart World",
+  "article": "Mario_Kart_World",
+  "domain": "games"
+ },
+ {
+  "id": "dk-bananza",
+  "label": "Donkey Kong Bananza",
+  "article": "Donkey_Kong_Bananza",
+  "domain": "games"
+ },
+ {
+  "id": "dune-awakening",
+  "label": "Dune Awakening",
+  "article": "Dune:_Awakening",
+  "domain": "games"
+ },
+ {
+  "id": "killing-floor-3",
+  "label": "Killing Floor 3",
+  "article": "Killing_Floor_3",
+  "domain": "games"
+ },
+ {
+  "id": "fbc-firebreak",
+  "label": "FBC Firebreak",
+  "article": "FBC:_Firebreak",
+  "domain": "games"
+ },
+ {
+  "id": "hades-2",
+  "label": "Hades II",
+  "article": "Hades_II",
+  "domain": "games"
+ },
+ {
+  "id": "battlefield-6",
+  "label": "Battlefield 6",
+  "article": "Battlefield_6",
+  "domain": "games"
+ },
+ {
+  "id": "death-stranding-2",
+  "label": "Death Stranding 2",
+  "article": "Death_Stranding_2:_On_the_Beach",
+  "domain": "games"
+ },
+ {
+  "id": "iphone-air",
+  "label": "iPhone Air",
+  "article": "IPhone_Air",
+  "domain": "consumer",
+  "tech": true
+ },
+ {
+  "id": "orforglipron",
+  "label": "orforglipron",
+  "article": "Orforglipron",
+  "domain": "health"
+ },
+ {
+  "id": "cagrisema",
+  "label": "CagriSema",
+  "article": "Cagrilintide/semaglutide",
+  "domain": "health"
+ },
+ {
+  "id": "k2-18b",
+  "label": "K2-18b biosignature",
+  "article": "K2-18b",
+  "domain": "science"
+ },
+ {
+  "id": "moonshot-kimi",
+  "label": "Kimi K2 Moonshot",
+  "article": "Moonshot_AI",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "qwen",
+  "label": "Qwen Alibaba",
+  "article": "Qwen",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "lovable",
+  "label": "Lovable AI app builder",
+  "article": "Lovable_(company)",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "tesla-optimus",
+  "label": "Tesla Optimus",
+  "article": "Optimus_(robot)",
+  "domain": "hardware",
+  "tech": true
+ }
+]

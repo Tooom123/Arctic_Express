@@ -159,6 +159,48 @@ B = {
   ("dispatch-game","Dispatch_(video_game)","Dispatch game","games",0),("splitgate-2","Splitgate_2","Splitgate 2","games",0),
  ],
 }
+# second wave: more flops and uncovered domains
+B["time-2023-more"] = [
+  ("day-before","The_Day_Before","The Day Before game","games",0),("atomic-heart","Atomic_Heart","Atomic Heart","games",0),
+  ("dead-island-2","Dead_Island_2","Dead Island 2","games",0),("exoprimal","Exoprimal","Exoprimal","games",0),
+  ("wo-long","Wo_Long:_Fallen_Dynasty","Wo Long Fallen Dynasty","games",0),("jusant","Jusant","Jusant game","games",0),
+  ("party-animals","Party_Animals_(video_game)","Party Animals game","games",0),("palia","Palia_(video_game)","Palia","games",0),
+  ("artifact-app","Artifact_(app)","Artifact news app","software",1),("post-news","Post_News","Post News social","social",1),
+  ("spoutible","Spoutible","Spoutible","social",1),("inflection-ai","Inflection_AI","Inflection AI Pi","ai",1),
+  ("runway-ai","Runway_(company)","Runway Gen-2","ai",1),("zig-lang","Zig_(programming_language)","Zig language","dev",1),
+  ("euclid","Euclid_(spacecraft)","Euclid telescope","science",0),("luna-25","Luna_25","Luna 25","science",0),
+  ("starship-ift1","Starship_flight_test_1","Starship first flight test","science",1),("psyche","Psyche_(spacecraft)","Psyche mission","science",0),
+  ("arbitrum","Arbitrum","Arbitrum","crypto",1),("sui","Sui_(blockchain)","Sui blockchain","crypto",1),
+  ("lensa","Lensa_(app)","Lensa AI avatars","ai",1),("bereal","BeReal","BeReal","social",1),
+]
+B["time-2024-more"] = [
+  ("pop-mart","Pop_Mart","Pop Mart blind box","consumer",0),("lunchly","Lunchly","Lunchly","consumer",0),
+  ("owala","Owala","Owala water bottle","consumer",0),("celsius-drink","Celsius_Holdings","Celsius energy drink","consumer",0),
+  ("liquid-death","Liquid_Death","Liquid Death","consumer",0),("feastables","Feastables","Feastables MrBeast","consumer",0),
+  ("huberman","Andrew_Huberman","Andrew Huberman","health",0),("marburg-rwanda","2024_Marburg_virus_disease_outbreak_in_Rwanda","Marburg virus Rwanda","health",0),
+  ("bitcoin-etf","Spot_bitcoin_exchange-traded_fund","spot bitcoin ETF","crypto",1),
+  ("eigenlayer","EigenLayer","EigenLayer restaking","crypto",1),("ethena","Ethena","Ethena USDe","crypto",1),
+  ("alaska-1282","Alaska_Airlines_Flight_1282","Alaska Airlines door plug","finance",0),
+  ("tiktok-ban","Protecting_Americans_from_Foreign_Adversary_Controlled_Applications_Act","TikTok ban law","social",1),
+  ("im-1","IM-1","Odysseus lunar lander","science",0),("slim","Smart_Lander_for_Investigating_Moon","SLIM moon lander","science",0),
+  ("polaris-dawn","Polaris_Dawn","Polaris Dawn spacewalk","science",0),("starship-ift5","Starship_flight_test_5","Starship booster catch","science",1),
+  ("europa-clipper","Europa_Clipper","Europa Clipper","science",0),("friend-wearable","Friend_(product)","Friend AI pendant","hardware",1),
+  ("windows-recall","Windows_Recall","Windows Recall","software",1),("ai-overviews","AI_Overviews","Google AI Overviews","ai",1),
+  ("astera-labs","Astera_Labs","Astera Labs","finance",1),
+]
+B["time-2025-more"] = [
+  ("pope-leo","Pope_Leo_XIV","Pope Leo XIV","culture",0),("mamdani","Zohran_Mamdani","Zohran Mamdani","culture",0),
+  ("steal-a-brainrot","Steal_a_Brainrot","Steal a Brainrot Roblox","games",0),("ghost-of-yotei","Ghost_of_Yōtei","Ghost of Yotei","games",0),
+  ("mario-kart-world","Mario_Kart_World","Mario Kart World","games",0),("dk-bananza","Donkey_Kong_Bananza","Donkey Kong Bananza","games",0),
+  ("dune-awakening","Dune:_Awakening","Dune Awakening","games",0),("killing-floor-3","Killing_Floor_3","Killing Floor 3","games",0),
+  ("fbc-firebreak","FBC:_Firebreak","FBC Firebreak","games",0),("hades-2","Hades_II","Hades II","games",0),
+  ("battlefield-6","Battlefield_6","Battlefield 6","games",0),("death-stranding-2","Death_Stranding_2:_On_the_Beach","Death Stranding 2","games",0),
+  ("pi-network","Pi_Network","Pi Network mainnet","crypto",1),("iphone-air","IPhone_Air","iPhone Air","consumer",1),
+  ("orforglipron","Orforglipron","orforglipron","health",0),("cagrisema","CagriSema","CagriSema","health",0),
+  ("k2-18b","K2-18b","K2-18b biosignature","science",0),("moonshot-kimi","Moonshot_AI","Kimi K2 Moonshot","ai",1),
+  ("qwen","Qwen","Qwen Alibaba","ai",1),("lovable","Lovable_(company)","Lovable AI app builder","ai",1),
+  ("tesla-optimus","Optimus_(robot)","Tesla Optimus","hardware",1),
+]
 
 def existing_ids():
     ids = set(re.findall(r'\{ id: "([^"]+)"', open("scripts/build-trend-sources.ts").read()))
@@ -183,7 +225,10 @@ def resolve(titles):
     return out
 
 taken = existing_ids()
+import os
 for batch, rows in B.items():
+    if os.path.exists(f"data/benchmarks/trend-sources/candidates/{batch}.json"):
+        continue  # a written candidates file is fixed (lanes may be reading it)
     seen = set(); res = resolve([r[1] for r in rows]); outl = []
     for (i, art, label, dom, tech) in rows:
         assert i not in seen, i; seen.add(i)

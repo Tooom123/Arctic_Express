@@ -1,0 +1,116 @@
+[
+ {
+  "id": "pop-mart",
+  "label": "Pop Mart blind box",
+  "article": "Pop_Mart",
+  "domain": "consumer"
+ },
+ {
+  "id": "lunchly",
+  "label": "Lunchly",
+  "article": "Lunchly",
+  "domain": "consumer"
+ },
+ {
+  "id": "owala",
+  "label": "Owala water bottle",
+  "article": "Owala",
+  "domain": "consumer"
+ },
+ {
+  "id": "celsius-drink",
+  "label": "Celsius energy drink",
+  "article": "Celsius_Holdings",
+  "domain": "consumer"
+ },
+ {
+  "id": "liquid-death",
+  "label": "Liquid Death",
+  "article": "Liquid_Death",
+  "domain": "consumer"
+ },
+ {
+  "id": "feastables",
+  "label": "Feastables MrBeast",
+  "article": "Feastables",
+  "domain": "consumer"
+ },
+ {
+  "id": "huberman",
+  "label": "Andrew Huberman",
+  "article": "Andrew_Huberman",
+  "domain": "health"
+ },
+ {
+  "id": "alaska-1282",
+  "label": "Alaska Airlines door plug",
+  "article": "Alaska_Airlines_Flight_1282",
+  "domain": "finance"
+ },
+ {
+  "id": "tiktok-ban",
+  "label": "TikTok ban law",
+  "article": "Protecting_Americans_from_Foreign_Adversary_Controlled_Applications_Act",
+  "domain": "social",
+  "tech": true
+ },
+ {
+  "id": "im-1",
+  "label": "Odysseus lunar lander",
+  "article": "IM-1",
+  "domain": "science"
+ },
+ {
+  "id": "slim",
+  "label": "SLIM moon lander",
+  "article": "Smart_Lander_for_Investigating_Moon",
+  "domain": "science"
+ },
+ {
+  "id": "polaris-dawn",
+  "label": "Polaris Dawn spacewalk",
+  "article": "Polaris_Dawn",
+  "domain": "science"
+ },
+ {
+  "id": "starship-ift5",
+  "label": "Starship booster catch",
+  "article": "Starship_flight_test_5",
+  "domain": "science",
+  "tech": true
+ },
+ {
+  "id": "europa-clipper",
+  "label": "Europa Clipper",
+  "article": "Europa_Clipper",
+  "domain": "science"
+ },
+ {
+  "id": "friend-wearable",
+  "label": "Friend AI pendant",
+  "article": "Friend_(product)",
+  "domain": "hardware",
+  "tech": true
+ },
+ {
+  "id": "windows-recall",
+  "label": "Windows Recall",
+  "article": "Windows_Recall",
+  "domain": "software",
+  "tech": true
+ },
+ {
+  "id": "ai-overviews",
+  "label": "Google AI Overviews",
+  "article": "AI_Overviews",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "astera-labs",
+  "label": "Astera Labs",
+  "article": "Astera_Labs",
+  "domain": "finance",
+  "tech": true
+ }
+]

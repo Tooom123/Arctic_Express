@@ -1,0 +1,117 @@
+[
+ {
+  "id": "day-before",
+  "label": "The Day Before game",
+  "article": "The_Day_Before",
+  "domain": "games"
+ },
+ {
+  "id": "atomic-heart",
+  "label": "Atomic Heart",
+  "article": "Atomic_Heart",
+  "domain": "games"
+ },
+ {
+  "id": "dead-island-2",
+  "label": "Dead Island 2",
+  "article": "Dead_Island_2",
+  "domain": "games"
+ },
+ {
+  "id": "exoprimal",
+  "label": "Exoprimal",
+  "article": "Exoprimal",
+  "domain": "games"
+ },
+ {
+  "id": "wo-long",
+  "label": "Wo Long Fallen Dynasty",
+  "article": "Wo_Long:_Fallen_Dynasty",
+  "domain": "games"
+ },
+ {
+  "id": "jusant",
+  "label": "Jusant game",
+  "article": "Jusant",
+  "domain": "games"
+ },
+ {
+  "id": "party-animals",
+  "label": "Party Animals game",
+  "article": "Party_Animals_(video_game)",
+  "domain": "games"
+ },
+ {
+  "id": "palia",
+  "label": "Palia",
+  "article": "Palia",
+  "domain": "games"
+ },
+ {
+  "id": "artifact-app",
+  "label": "Artifact news app",
+  "article": "Artifact_(app)",
+  "domain": "software",
+  "tech": true
+ },
+ {
+  "id": "spoutible",
+  "label": "Spoutible",
+  "article": "Spoutible",
+  "domain": "social",
+  "tech": true
+ },
+ {
+  "id": "inflection-ai",
+  "label": "Inflection AI Pi",
+  "article": "Inflection_AI",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "runway-ai",
+  "label": "Runway Gen-2",
+  "article": "Runway_(company)",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "zig-lang",
+  "label": "Zig language",
+  "article": "Zig_(programming_language)",
+  "domain": "dev",
+  "tech": true
+ },
+ {
+  "id": "euclid",
+  "label": "Euclid telescope",
+  "article": "Euclid_(space_telescope)",
+  "domain": "science"
+ },
+ {
+  "id": "luna-25",
+  "label": "Luna 25",
+  "article": "Luna_25",
+  "domain": "science"
+ },
+ {
+  "id": "starship-ift1",
+  "label": "Starship first flight test",
+  "article": "Starship_flight_test_1",
+  "domain": "science",
+  "tech": true
+ },
+ {
+  "id": "psyche",
+  "label": "Psyche mission",
+  "article": "Psyche_(spacecraft)",
+  "domain": "science"
+ },
+ {
+  "id": "bereal",
+  "label": "BeReal",
+  "article": "BeReal",
+  "domain": "social",
+  "tech": true
+ }
+]
