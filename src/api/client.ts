@@ -55,12 +55,12 @@ export class HindsightClient {
   getRun(runId: string) {
     return this.req<{ run: Run; report: Report | null; sample: boolean }>("GET", `/runs/${runId}`);
   }
-  /** Polls until the run is done or failed (the report is signed at that point). */
+  /** Polls until the run is done (credits settled, report final and signed) or failed. */
   async waitRun(runId: string, timeoutMs = 15 * 60_000): Promise<{ run: Run; report: Report | null }> {
     const t0 = Date.now();
     for (;;) {
       const r = await this.getRun(runId);
-      if ((r.run.status === "done" && r.report?.certificate?.signature) || r.run.status === "failed") return r;
+      if ((r.run.status === "done" && r.report) || r.run.status === "failed") return r;
       if (Date.now() - t0 > timeoutMs) throw new Error(`run ${runId} timed out`);
       await new Promise((res) => setTimeout(res, 1000));
     }

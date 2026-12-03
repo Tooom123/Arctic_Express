@@ -43,12 +43,25 @@ function channel<E>(key: string): Channel<E> {
   return c;
 }
 
+/** A finished stream's history stays in memory for 30 min (late viewers), then the routes replay from SQLite. */
+const KEEP_FINISHED_MS = 30 * 60_000;
+function forgetLater(key: string) {
+  const t = setTimeout(() => {
+    const c = bus.channels.get(key);
+    if (c?.done) bus.channels.delete(key);
+  }, KEEP_FINISHED_MS);
+  (t as { unref?: () => void }).unref?.();
+}
+
 function publish<E>(key: string, e: E, final = false) {
   const c = channel<E>(key);
   c.history.push(e);
   if (final) c.done = true;
   bus.emitter.emit(key, e);
-  if (final) bus.emitter.emit(`${key}:end`);
+  if (final) {
+    bus.emitter.emit(`${key}:end`);
+    forgetLater(key);
+  }
 }
 
 /** Replays the history then streams live events. Returns an unsubscribe function. */
@@ -81,6 +94,7 @@ export function endRunStream(runId: string) {
   if (!c.done) {
     c.done = true;
     bus.emitter.emit(`run:${runId}:end`);
+    forgetLater(`run:${runId}`);
   }
 }
 

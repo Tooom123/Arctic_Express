@@ -22,7 +22,13 @@ export async function delegate(account: Account, runId: string, name: "nextStep"
   const f = fn(name);
   if (!f) return err(501, "not_ready", `orchestrator.${name} is not implemented yet`);
   try {
-    return json(await f(runId, ...args));
+    const out = (await f(runId, ...args)) as Record<string, unknown> | undefined;
+    // Run over: hand back the signed report (billing settled) instead of the orchestrator's unsigned one, if ready.
+    if (out && out.done === true) {
+      const signed = getRunRecord(runId)?.report;
+      if (signed) return json({ ...out, report: signed });
+    }
+    return json(out);
   } catch (e) {
     const m = (e as Error).message ?? String(e);
     if (/^TODO/.test(m)) return err(501, "not_ready", m);

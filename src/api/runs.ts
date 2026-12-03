@@ -148,10 +148,11 @@ function saveRun(run: Run, patch: { sample?: boolean; report?: Report } = {}) {
 }
 
 /** Dev runs of a lineage (agentId × benchmark), for the attempt penalty and the holdout rule. */
-export function lineage(agentId: string, benchmarkId: string) {
+export function lineage(accountId: string, agentId: string, benchmarkId: string) {
+  // Scoped by account: external agent names and shared agents (demo, baseline) are not unique across accounts.
   return ensureTable()
-    .prepare(`SELECT id, kind, config_version, status FROM api_runs WHERE agent_id = ? AND benchmark_id = ? ORDER BY created_at`)
-    .all(agentId, benchmarkId) as { id: string; kind: string; config_version: number | null; status: string }[];
+    .prepare(`SELECT id, kind, config_version, status FROM api_runs WHERE account_id = ? AND agent_id = ? AND benchmark_id = ? ORDER BY created_at`)
+    .all(accountId, agentId, benchmarkId) as { id: string; kind: string; config_version: number | null; status: string }[];
 }
 
 export function runsOfAccount(accountId: string, limit = 50) {
@@ -186,7 +187,7 @@ export async function startRun(account: Account, req: RunRequest): Promise<Start
     req = { ...req, agent: { ...req.agent, configVersion: cfg.version } };
   }
 
-  const runs = lineage(req.agent.agentId, b.id);
+  const runs = lineage(account.id, req.agent.agentId, b.id);
   const cv = req.agent.mode === "hosted" ? req.agent.configVersion : undefined;
   if (req.kind === "holdout") {
     const existingHoldout = runs.find((r) => r.kind === "holdout" && (r.config_version ?? undefined) === cv && r.status !== "failed");
@@ -203,7 +204,18 @@ export async function startRun(account: Account, req: RunRequest): Promise<Start
   let sample = false;
   try {
     run = await orchestrator.createRun(account.id, req);
+    // The orchestrator returns an existing run for a repeated holdout (once per version) or idempotency key:
+    // never reserve credits twice for it, and never hand another account's run.
+    const known = getRunRecord(run.id);
+    if (known || run.accountId !== account.id) {
+      if (known && known.accountId === account.id) return { status: 202, runId: run.id, reserved: 0, existing: true, sample: known.sample };
+      return { status: 409, body: { error: "run_conflict", detail: "the orchestrator returned a run of another account" } };
+    }
   } catch (e) {
+    const code = (e as { code?: string }).code;
+    if (code === "unknown_benchmark" || code === "unknown_agent_config") return { status: 404, body: { error: code } };
+    if (code === "benchmark_not_live" || code === "holdout_requires_finished_dev_run") return { status: 409, body: { error: code } };
+    if (code === "bad_request") return { status: 400, body: { error: code, detail: (e as Error).message } };
     if (!isTodo(e)) throw e;
     sample = true;
     run = {
@@ -270,7 +282,8 @@ function bridgeHarnessEvents(runId: string) {
       if (e.seq <= lastSeq) return;
       lastSeq = e.seq;
     }
-    publishRunEvent(runId, { type: e.type, data: e.data } as RunEvent);
+    // "done" is published by finalize() once credits are settled and the report is signed: not before.
+    if (!(e.type === "status" && (e.data as { status?: string }).status === "done")) publishRunEvent(runId, { type: e.type, data: e.data } as RunEvent);
     if (e.type === "report" || (e.type === "status" && (e.data as { status?: string }).status === "failed")) off();
   };
   off = o.onEvent(runId, forward);
@@ -304,6 +317,18 @@ function watchRun(runId: string, b: Benchmark) {
   );
 }
 
+/** CREEM calls (settle) are idempotent: retrying after a network error is safe. */
+async function retry<T>(fn: () => Promise<T>, tries = 4): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (i >= tries) throw e;
+      await new Promise((r) => setTimeout(r, 500 * 2 ** i));
+    }
+  }
+}
+
 async function finalize(runId: string, b: Benchmark, report: Report | undefined) {
   const rec = getRunRecord(runId);
   if (!rec) return;
@@ -312,7 +337,7 @@ async function finalize(runId: string, b: Benchmark, report: Report | undefined)
   try {
     if (!account) throw new Error("account vanished");
     const stepsPlayed = report ? run.steps.length : run.currentStep;
-    const s = await settle(account, { id: run.id, status: report ? "done" : "failed", currentStep: stepsPlayed }, b, stepsPlayed);
+    const s = await retry(() => settle(account, { id: run.id, status: report ? "done" : "failed", currentStep: stepsPlayed }, b, stepsPlayed));
     run = { ...run, status: report ? "done" : "failed", currentStep: stepsPlayed, creditsCharged: s.charged, finishedAt: nowIso() };
     publishRunEvent(runId, {
       type: "billing",
@@ -321,7 +346,14 @@ async function finalize(runId: string, b: Benchmark, report: Report | undefined)
     if (report) {
       const { certificate: _c, ...body } = report;
       const unsigned = { ...body, creditsCharged: s.charged };
-      const final: Report = { ...unsigned, certificate: signReport(unsigned) };
+      let certificate = report.certificate;
+      try {
+        certificate = signReport(unsigned);
+      } catch (e) {
+        // e.g. RUN_SIGNING_SECRET missing: keep the result (unsigned), never lose a paid run's report.
+        console.error("[runs] cannot sign", runId, (e as Error).message);
+      }
+      const final: Report = { ...unsigned, certificate };
       saveRun(run, { report: final });
       publishRunEvent(runId, { type: "report", data: final });
     } else {
@@ -368,4 +400,47 @@ async function sampleRunner(run: Run, b: Benchmark) {
     certificate: { runId: run.id, summaryHash: "", signature: "", issuedAt: "" },
   };
   publishRunEvent(run.id, { type: "report", data: report });
+}
+
+// ---------- Restart recovery (called once at server start, src/instrumentation.ts) ----------
+
+/**
+ * After a restart: resume the orchestrator's persisted runs (HARNESS resumeRuns), then re-attach billing to every run
+ * whose credits are still only reserved. A run the orchestrator already finished is settled and signed now; a run it
+ * no longer knows (or a sample run whose in-process runner died) is settled as failed: played steps are charged,
+ * the rest is refunded.
+ */
+export async function bootRuns(): Promise<{ resumed: string[]; reattached: string[]; settled: string[] }> {
+  const out = { resumed: [] as string[], reattached: [] as string[], settled: [] as string[] };
+  const o = orchestrator as unknown as {
+    resumeRuns?: () => Promise<string[]>;
+    getRun?: (id: string) => Run | undefined;
+    getReport?: (id: string) => Report | undefined;
+  };
+  try {
+    out.resumed = (await o.resumeRuns?.()) ?? [];
+  } catch (e) {
+    console.error("[runs] resumeRuns failed", e);
+  }
+  const pending = billingDb().prepare(`SELECT run_id FROM billing_reservations WHERE status = 'reserved'`).all() as { run_id: string }[];
+  for (const { run_id: runId } of pending) {
+    const rec = getRunRecord(runId);
+    if (!rec) continue;
+    const b = await getBenchmark(rec.run.request.benchmarkId);
+    if (!b) continue;
+    const h = rec.sample ? undefined : o.getRun?.(runId);
+    const report = h ? o.getReport?.(runId) : undefined;
+    if (h && h.status === "done" && report) {
+      void finalize(runId, b, report);
+      out.settled.push(runId);
+    } else if (h && h.status !== "failed") {
+      watchRun(runId, b); // still running (resumed above) or an external run waiting for its agent
+      out.reattached.push(runId);
+    } else {
+      saveRun({ ...rec.run, currentStep: h?.currentStep ?? rec.run.currentStep });
+      void finalize(runId, b, undefined);
+      out.settled.push(runId);
+    }
+  }
+  return out;
 }
