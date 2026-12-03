@@ -1,0 +1,14 @@
+{
+  "id": "prediction-markets",
+  "name": "Prediction markets",
+  "kind": "prediction",
+  "status": "catalog",
+  "tier": "medium",
+  "description": "Resolved yes / no questions (elections, launches, rates, sports). The agent answers with a probability and dated proofs, the day the question was open.",
+  "universe": [],
+  "dev": { "from": "2025-01-01", "to": "2025-06-30" },
+  "holdout": { "from": "2025-07-01", "to": "2025-09-30" },
+  "stepDays": 7,
+  "creditsPerStepItem": 2,
+  "startingCapitalUsd": 0
+}

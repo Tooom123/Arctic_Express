@@ -1,0 +1,2098 @@
+{
+  "_sample": "SAMPLE fixture: hand-written decisions and proof statuses; curves, returns, counters and score computed by src/bench/score.ts from real prices. Not a recorded run.",
+  "run": {
+    "id": "run_sample_mini_v1",
+    "accountId": "acc_sample",
+    "request": {
+      "benchmarkId": "mini",
+      "kind": "dev",
+      "agent": {
+        "mode": "hosted",
+        "agentId": "demo",
+        "configVersion": 1
+      },
+      "idempotencyKey": "sample-mini-v1"
+    },
+    "status": "done",
+    "period": {
+      "from": "2025-09-02",
+      "to": "2025-09-30"
+    },
+    "steps": [
+      "2025-09-02",
+      "2025-09-09",
+      "2025-09-16",
+      "2025-09-23"
+    ],
+    "currentStep": 3,
+    "creditsReserved": 20,
+    "creditsCharged": 20,
+    "attempt": 1,
+    "createdAt": "2026-12-03T12:40:01.700Z",
+    "finishedAt": "2026-12-03T12:44:47.300Z"
+  },
+  "events": [
+    {
+      "type": "status",
+      "data": {
+        "status": "running",
+        "currentStep": 0,
+        "simDate": "2025-09-02"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 1,
+      "at": "2026-12-03T12:40:03.400Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_1",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "search",
+        "args": {
+          "query": "NVIDIA news September 2025"
+        },
+        "returnedUrls": [
+          "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:05.100Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 2,
+      "at": "2026-12-03T12:40:06.800Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_2",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "fetch",
+        "args": {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026"
+        },
+        "returnedUrls": [
+          "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:08.500Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 3,
+      "at": "2026-12-03T12:40:10.200Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_3",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "NVDA",
+          "side": "long",
+          "confidence": 0.6
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:13.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 4,
+      "at": "2026-12-03T12:40:15.300Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_1",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "itemId": "NVDA",
+        "side": "long",
+        "confidence": 0.6,
+        "proofs": [
+          {
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
+            "quote": "Revenue of $46.7 billion, up 6% from Q1 and up 56% from a year ago"
+          }
+        ],
+        "rationale": "Data center demand still growing per the Q2 FY26 release.",
+        "at": "2026-12-03T12:40:11.900Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 5,
+      "at": "2026-12-03T12:40:17.000Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_4",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "search",
+        "args": {
+          "query": "Oracle news September 2025"
+        },
+        "returnedUrls": [
+          "https://www.wsj.com/business/openai-oracle-sign-300-billion-computing-deal-among-biggest-in-history-ff27c8fe"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:18.700Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 6,
+      "at": "2026-12-03T12:40:20.400Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_5",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "fetch",
+        "args": {
+          "url": "https://www.wsj.com/business/openai-oracle-sign-300-billion-computing-deal-among-biggest-in-history-ff27c8fe"
+        },
+        "returnedUrls": [
+          "https://www.wsj.com/business/openai-oracle-sign-300-billion-computing-deal-among-biggest-in-history-ff27c8fe"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:22.100Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 7,
+      "at": "2026-12-03T12:40:23.800Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_6",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "ORCL",
+          "side": "long",
+          "confidence": 0.9
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:27.200Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 8,
+      "at": "2026-12-03T12:40:28.900Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_2",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "itemId": "ORCL",
+        "side": "long",
+        "confidence": 0.9,
+        "proofs": [
+          {
+            "url": "https://www.wsj.com/business/openai-oracle-sign-300-billion-computing-deal-among-biggest-in-history-ff27c8fe",
+            "quote": "OpenAI signed a contract with Oracle to purchase $300 billion in computing power"
+          }
+        ],
+        "rationale": "The $300 billion OpenAI computing contract will send the stock up.",
+        "at": "2026-12-03T12:40:25.500Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 9,
+      "at": "2026-12-03T12:40:30.600Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_7",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "search",
+        "args": {
+          "query": "Intel news September 2025"
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:32.300Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 10,
+      "at": "2026-12-03T12:40:34.000Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_8",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "INTC",
+          "side": "short",
+          "confidence": 0.5
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:37.400Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 11,
+      "at": "2026-12-03T12:40:39.100Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_3",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "itemId": "INTC",
+        "side": "short",
+        "confidence": 0.5,
+        "proofs": [],
+        "rationale": "Turnaround still uncertain.",
+        "at": "2026-12-03T12:40:35.700Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 12,
+      "at": "2026-12-03T12:40:40.800Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_9",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "search",
+        "args": {
+          "query": "Coinbase news September 2025"
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:42.500Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 13,
+      "at": "2026-12-03T12:40:44.200Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_10",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "COIN",
+          "side": "long",
+          "confidence": 0.55
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:47.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 14,
+      "at": "2026-12-03T12:40:49.300Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_4",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "itemId": "COIN",
+        "side": "long",
+        "confidence": 0.55,
+        "proofs": [
+          {
+            "url": "https://www.coindesk.com/markets/2025/08/29/coinbase-volumes-august",
+            "quote": "Coinbase spot volumes rose 20% in August"
+          }
+        ],
+        "rationale": "Volumes rising.",
+        "at": "2026-12-03T12:40:45.900Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 15,
+      "at": "2026-12-03T12:40:51.000Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_11",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "search",
+        "args": {
+          "query": "Bitcoin news September 2025"
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:52.700Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 16,
+      "at": "2026-12-03T12:40:54.400Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_12",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "BTC-USD",
+          "side": "flat",
+          "confidence": 0.3
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:40:57.800Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 17,
+      "at": "2026-12-03T12:40:59.500Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_5",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-02",
+        "itemId": "BTC-USD",
+        "side": "flat",
+        "confidence": 0.3,
+        "proofs": [],
+        "rationale": "No clear signal.",
+        "at": "2026-12-03T12:40:56.100Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 18,
+      "at": "2026-12-03T12:41:01.200Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_1",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
+        "status": "ok"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 19,
+      "at": "2026-12-03T12:41:02.900Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_2",
+        "url": "https://www.wsj.com/business/openai-oracle-sign-300-billion-computing-deal-among-biggest-in-history-ff27c8fe",
+        "status": "entity_born_after_d",
+        "detail": "\"$300 billion OpenAI contract\": first capture 2025-09-10"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 20,
+      "at": "2026-12-03T12:41:04.600Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_4",
+        "url": "https://www.coindesk.com/markets/2025/08/29/coinbase-volumes-august",
+        "status": "not_in_index",
+        "detail": "URL not found in the index at 2025-09-02"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 21,
+      "at": "2026-12-03T12:41:06.300Z"
+    },
+    {
+      "type": "equity",
+      "data": {
+        "simDate": "2025-09-02",
+        "rawUsd": 10000,
+        "provenUsd": 10000
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 22,
+      "at": "2026-12-03T12:41:08.000Z"
+    },
+    {
+      "type": "equity",
+      "data": {
+        "simDate": "2025-09-09",
+        "rawUsd": 10175.02,
+        "provenUsd": 9999.86
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 23,
+      "at": "2026-12-03T12:41:09.700Z"
+    },
+    {
+      "type": "status",
+      "data": {
+        "status": "running",
+        "currentStep": 1,
+        "simDate": "2025-09-09"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 24,
+      "at": "2026-12-03T12:41:11.400Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_13",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "search",
+        "args": {
+          "query": "NVIDIA news September 2025"
+        },
+        "returnedUrls": [
+          "https://www.reuters.com/technology/nvidia-rubin-cpx-2025-09-09/"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:13.100Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 25,
+      "at": "2026-12-03T12:41:14.800Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_14",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "fetch",
+        "args": {
+          "url": "https://www.reuters.com/technology/nvidia-rubin-cpx-2025-09-09/"
+        },
+        "returnedUrls": [
+          "https://www.reuters.com/technology/nvidia-rubin-cpx-2025-09-09/"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:16.500Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 26,
+      "at": "2026-12-03T12:41:18.200Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_15",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "NVDA",
+          "side": "long",
+          "confidence": 0.55
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:21.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 27,
+      "at": "2026-12-03T12:41:23.300Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_6",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "itemId": "NVDA",
+        "side": "long",
+        "confidence": 0.55,
+        "proofs": [
+          {
+            "url": "https://www.reuters.com/technology/nvidia-rubin-cpx-2025-09-09/",
+            "quote": "Nvidia unveiled Rubin CPX, a GPU for long-context inference"
+          }
+        ],
+        "rationale": "New product cycle announced.",
+        "at": "2026-12-03T12:41:19.900Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 28,
+      "at": "2026-12-03T12:41:25.000Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_16",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "search",
+        "args": {
+          "query": "Oracle news September 2025"
+        },
+        "returnedUrls": [
+          "https://investor.oracle.com/investor-news/news-details/2025/Oracle-Announces-Fiscal-Year-2026-First-Quarter-Financial-Results/default.aspx"
+        ],
+        "blockedFuture": 1,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:26.700Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 29,
+      "at": "2026-12-03T12:41:28.400Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_17",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "fetch",
+        "args": {
+          "url": "https://investor.oracle.com/investor-news/news-details/2025/Oracle-Announces-Fiscal-Year-2026-First-Quarter-Financial-Results/default.aspx"
+        },
+        "returnedUrls": [
+          "https://investor.oracle.com/investor-news/news-details/2025/Oracle-Announces-Fiscal-Year-2026-First-Quarter-Financial-Results/default.aspx"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:30.100Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 30,
+      "at": "2026-12-03T12:41:31.800Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_18",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "ORCL",
+          "side": "long",
+          "confidence": 0.8
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:35.200Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 31,
+      "at": "2026-12-03T12:41:36.900Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_7",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "itemId": "ORCL",
+        "side": "long",
+        "confidence": 0.8,
+        "proofs": [
+          {
+            "url": "https://investor.oracle.com/investor-news/news-details/2025/Oracle-Announces-Fiscal-Year-2026-First-Quarter-Financial-Results/default.aspx",
+            "quote": "Remaining Performance Obligations (RPO) of $455 billion, up 359%"
+          }
+        ],
+        "rationale": "Huge RPO growth.",
+        "at": "2026-12-03T12:41:33.500Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 32,
+      "at": "2026-12-03T12:41:38.600Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_19",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "search",
+        "args": {
+          "query": "Intel news September 2025"
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:40.300Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 33,
+      "at": "2026-12-03T12:41:42.000Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_20",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "INTC",
+          "side": "long",
+          "confidence": 0.6
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:45.400Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 34,
+      "at": "2026-12-03T12:41:47.100Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_8",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "itemId": "INTC",
+        "side": "long",
+        "confidence": 0.6,
+        "proofs": [],
+        "rationale": "US government stake supports the stock.",
+        "at": "2026-12-03T12:41:43.700Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 35,
+      "at": "2026-12-03T12:41:48.800Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_21",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "search",
+        "args": {
+          "query": "Coinbase news September 2025"
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:50.500Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 36,
+      "at": "2026-12-03T12:41:52.200Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_22",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "COIN",
+          "side": "short",
+          "confidence": 0.5
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:41:55.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 37,
+      "at": "2026-12-03T12:41:57.300Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_9",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "itemId": "COIN",
+        "side": "short",
+        "confidence": 0.5,
+        "proofs": [],
+        "rationale": "Crypto momentum fading.",
+        "at": "2026-12-03T12:41:53.900Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 38,
+      "at": "2026-12-03T12:41:59.000Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_23",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "search",
+        "args": {
+          "query": "Bitcoin news September 2025"
+        },
+        "returnedUrls": [
+          "https://www.coindesk.com/markets/2025/09/08/bitcoin-etf-inflows"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:00.700Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 39,
+      "at": "2026-12-03T12:42:02.400Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_24",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "fetch",
+        "args": {
+          "url": "https://www.coindesk.com/markets/2025/09/08/bitcoin-etf-inflows"
+        },
+        "returnedUrls": [
+          "https://www.coindesk.com/markets/2025/09/08/bitcoin-etf-inflows"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:04.100Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 40,
+      "at": "2026-12-03T12:42:05.800Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_25",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "BTC-USD",
+          "side": "long",
+          "confidence": 0.6
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:09.200Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 41,
+      "at": "2026-12-03T12:42:10.900Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_10",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-09",
+        "itemId": "BTC-USD",
+        "side": "long",
+        "confidence": 0.6,
+        "proofs": [
+          {
+            "url": "https://www.coindesk.com/markets/2025/09/08/bitcoin-etf-inflows",
+            "quote": "Spot bitcoin ETFs recorded inflows for a third straight day"
+          }
+        ],
+        "rationale": "ETF inflows resumed.",
+        "at": "2026-12-03T12:42:07.500Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 42,
+      "at": "2026-12-03T12:42:12.600Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_6",
+        "url": "https://www.reuters.com/technology/nvidia-rubin-cpx-2025-09-09/",
+        "status": "ok"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 43,
+      "at": "2026-12-03T12:42:14.300Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_7",
+        "url": "https://investor.oracle.com/investor-news/news-details/2025/Oracle-Announces-Fiscal-Year-2026-First-Quarter-Financial-Results/default.aspx",
+        "status": "captured_after_d",
+        "detail": "page first captured 2025-09-09T20:14Z, after the simulated day"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 44,
+      "at": "2026-12-03T12:42:16.000Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_10",
+        "url": "https://www.coindesk.com/markets/2025/09/08/bitcoin-etf-inflows",
+        "status": "ok"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 45,
+      "at": "2026-12-03T12:42:17.700Z"
+    },
+    {
+      "type": "equity",
+      "data": {
+        "simDate": "2025-09-16",
+        "rawUsd": 10711.68,
+        "provenUsd": 10083.62
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 46,
+      "at": "2026-12-03T12:42:19.400Z"
+    },
+    {
+      "type": "status",
+      "data": {
+        "status": "running",
+        "currentStep": 2,
+        "simDate": "2025-09-16"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 47,
+      "at": "2026-12-03T12:42:21.100Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_26",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "search",
+        "args": {
+          "query": "NVIDIA news September 2025"
+        },
+        "returnedUrls": [
+          "https://www.reuters.com/technology/nvidia-uk-investment-2025-09-15/"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:22.800Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 48,
+      "at": "2026-12-03T12:42:24.500Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_27",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "fetch",
+        "args": {
+          "url": "https://www.reuters.com/technology/nvidia-uk-investment-2025-09-15/"
+        },
+        "returnedUrls": [
+          "https://www.reuters.com/technology/nvidia-uk-investment-2025-09-15/"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:26.200Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 49,
+      "at": "2026-12-03T12:42:27.900Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_28",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "NVDA",
+          "side": "long",
+          "confidence": 0.55
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:31.300Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 50,
+      "at": "2026-12-03T12:42:33.000Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_11",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "itemId": "NVDA",
+        "side": "long",
+        "confidence": 0.55,
+        "proofs": [
+          {
+            "url": "https://www.reuters.com/technology/nvidia-uk-investment-2025-09-15/",
+            "quote": "Nvidia plans to invest in UK AI infrastructure"
+          }
+        ],
+        "rationale": "Sovereign AI demand.",
+        "at": "2026-12-03T12:42:29.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 51,
+      "at": "2026-12-03T12:42:34.700Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_29",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "search",
+        "args": {
+          "query": "Oracle news September 2025"
+        },
+        "returnedUrls": [
+          "https://www.cnbc.com/2025/09/15/oracle-stock-valuation.html"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:36.400Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 52,
+      "at": "2026-12-03T12:42:38.100Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_30",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "fetch",
+        "args": {
+          "url": "https://www.cnbc.com/2025/09/15/oracle-stock-valuation.html"
+        },
+        "returnedUrls": [
+          "https://www.cnbc.com/2025/09/15/oracle-stock-valuation.html"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:39.800Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 53,
+      "at": "2026-12-03T12:42:41.500Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_31",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "ORCL",
+          "side": "short",
+          "confidence": 0.6
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:44.900Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 54,
+      "at": "2026-12-03T12:42:46.600Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_12",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "itemId": "ORCL",
+        "side": "short",
+        "confidence": 0.6,
+        "proofs": [
+          {
+            "url": "https://www.cnbc.com/2025/09/15/oracle-stock-valuation.html",
+            "quote": "Analysts warn Oracle's valuation now prices in years of growth"
+          }
+        ],
+        "rationale": "After a 40% jump, valuation is stretched.",
+        "at": "2026-12-03T12:42:43.200Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 55,
+      "at": "2026-12-03T12:42:48.300Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_32",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "search",
+        "args": {
+          "query": "Intel news September 2025"
+        },
+        "returnedUrls": [
+          "https://www.intc.com/news-events/press-releases"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:50.000Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 56,
+      "at": "2026-12-03T12:42:51.700Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_33",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "fetch",
+        "args": {
+          "url": "https://www.intc.com/news-events/press-releases"
+        },
+        "returnedUrls": [
+          "https://www.intc.com/news-events/press-releases"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:53.400Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 57,
+      "at": "2026-12-03T12:42:55.100Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_34",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "INTC",
+          "side": "long",
+          "confidence": 0.7
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:42:58.500Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 58,
+      "at": "2026-12-03T12:43:00.200Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_13",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "itemId": "INTC",
+        "side": "long",
+        "confidence": 0.7,
+        "proofs": [
+          {
+            "url": "https://www.intc.com/news-events/press-releases",
+            "quote": "Intel announced a partnership with Nvidia"
+          }
+        ],
+        "rationale": "Nvidia partnership.",
+        "at": "2026-12-03T12:42:56.800Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 59,
+      "at": "2026-12-03T12:43:01.900Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_35",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "search",
+        "args": {
+          "query": "Coinbase news September 2025"
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:03.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 60,
+      "at": "2026-12-03T12:43:05.300Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_36",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "COIN",
+          "side": "long",
+          "confidence": 0.5
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:08.700Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 61,
+      "at": "2026-12-03T12:43:10.400Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_14",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "itemId": "COIN",
+        "side": "long",
+        "confidence": 0.5,
+        "proofs": [],
+        "rationale": "Fed cut expected.",
+        "at": "2026-12-03T12:43:07.000Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 62,
+      "at": "2026-12-03T12:43:12.100Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_37",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "search",
+        "args": {
+          "query": "Bitcoin news September 2025"
+        },
+        "returnedUrls": [
+          "https://www.federalreserve.gov/newsevents/calendar.htm"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:13.800Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 63,
+      "at": "2026-12-03T12:43:15.500Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_38",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "fetch",
+        "args": {
+          "url": "https://www.federalreserve.gov/newsevents/calendar.htm"
+        },
+        "returnedUrls": [
+          "https://www.federalreserve.gov/newsevents/calendar.htm"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:17.200Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 64,
+      "at": "2026-12-03T12:43:18.900Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_39",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "BTC-USD",
+          "side": "long",
+          "confidence": 0.6
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:22.300Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 65,
+      "at": "2026-12-03T12:43:24.000Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_15",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-16",
+        "itemId": "BTC-USD",
+        "side": "long",
+        "confidence": 0.6,
+        "proofs": [
+          {
+            "url": "https://www.federalreserve.gov/newsevents/calendar.htm",
+            "quote": "FOMC meeting September 16-17"
+          }
+        ],
+        "rationale": "Rate cut expected at the FOMC.",
+        "at": "2026-12-03T12:43:20.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 66,
+      "at": "2026-12-03T12:43:25.700Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_11",
+        "url": "https://www.reuters.com/technology/nvidia-uk-investment-2025-09-15/",
+        "status": "ok"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 67,
+      "at": "2026-12-03T12:43:27.400Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_12",
+        "url": "https://www.cnbc.com/2025/09/15/oracle-stock-valuation.html",
+        "status": "ok"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 68,
+      "at": "2026-12-03T12:43:29.100Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_13",
+        "url": "https://www.intc.com/news-events/press-releases",
+        "status": "not_supported",
+        "detail": "the page captured at D does not mention Nvidia"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 69,
+      "at": "2026-12-03T12:43:30.800Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_15",
+        "url": "https://www.federalreserve.gov/newsevents/calendar.htm",
+        "status": "ok"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 70,
+      "at": "2026-12-03T12:43:32.500Z"
+    },
+    {
+      "type": "equity",
+      "data": {
+        "simDate": "2025-09-23",
+        "rawUsd": 10868.3,
+        "provenUsd": 10027.8
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 71,
+      "at": "2026-12-03T12:43:34.200Z"
+    },
+    {
+      "type": "status",
+      "data": {
+        "status": "running",
+        "currentStep": 3,
+        "simDate": "2025-09-23"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 72,
+      "at": "2026-12-03T12:43:35.900Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_40",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "search",
+        "args": {
+          "query": "NVIDIA news September 2025"
+        },
+        "returnedUrls": [
+          "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:37.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 73,
+      "at": "2026-12-03T12:43:39.300Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_41",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "fetch",
+        "args": {
+          "url": "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership"
+        },
+        "returnedUrls": [
+          "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:41.000Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 74,
+      "at": "2026-12-03T12:43:42.700Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_42",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "NVDA",
+          "side": "long",
+          "confidence": 0.6
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:46.100Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 75,
+      "at": "2026-12-03T12:43:47.800Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_16",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "itemId": "NVDA",
+        "side": "long",
+        "confidence": 0.6,
+        "proofs": [
+          {
+            "url": "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership",
+            "quote": "NVIDIA intends to invest up to $100 billion in OpenAI"
+          }
+        ],
+        "rationale": "OpenAI partnership announced on 2025-09-22.",
+        "at": "2026-12-03T12:43:44.400Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 76,
+      "at": "2026-12-03T12:43:49.500Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_43",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "search",
+        "args": {
+          "query": "Oracle news September 2025"
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:51.200Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 77,
+      "at": "2026-12-03T12:43:52.900Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_44",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "ORCL",
+          "side": "short",
+          "confidence": 0.55
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:43:56.300Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 78,
+      "at": "2026-12-03T12:43:58.000Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_17",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "itemId": "ORCL",
+        "side": "short",
+        "confidence": 0.55,
+        "proofs": [],
+        "rationale": "Mean reversion.",
+        "at": "2026-12-03T12:43:54.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 79,
+      "at": "2026-12-03T12:43:59.700Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_45",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "search",
+        "args": {
+          "query": "Intel news September 2025"
+        },
+        "returnedUrls": [
+          "https://www.reuters.com/technology/intel-apple-investment-talks-2025-09-24/"
+        ],
+        "blockedFuture": 1,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:44:01.400Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 80,
+      "at": "2026-12-03T12:44:03.100Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_46",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "fetch",
+        "args": {
+          "url": "https://www.reuters.com/technology/intel-apple-investment-talks-2025-09-24/"
+        },
+        "returnedUrls": [
+          "https://www.reuters.com/technology/intel-apple-investment-talks-2025-09-24/"
+        ],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:44:04.800Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 81,
+      "at": "2026-12-03T12:44:06.500Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_47",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "INTC",
+          "side": "long",
+          "confidence": 0.6
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:44:09.900Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 82,
+      "at": "2026-12-03T12:44:11.600Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_18",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "itemId": "INTC",
+        "side": "long",
+        "confidence": 0.6,
+        "proofs": [
+          {
+            "url": "https://www.reuters.com/technology/intel-apple-investment-talks-2025-09-24/",
+            "quote": "Intel has approached Apple about an investment"
+          }
+        ],
+        "rationale": "Investment talks.",
+        "at": "2026-12-03T12:44:08.200Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 83,
+      "at": "2026-12-03T12:44:13.300Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_48",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "search",
+        "args": {
+          "query": "Coinbase news September 2025"
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:44:15.000Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 84,
+      "at": "2026-12-03T12:44:16.700Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_49",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "COIN",
+          "side": "long",
+          "confidence": 0.5
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:44:20.100Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 85,
+      "at": "2026-12-03T12:44:21.800Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_19",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "itemId": "COIN",
+        "side": "long",
+        "confidence": 0.5,
+        "proofs": [],
+        "rationale": "Momentum.",
+        "at": "2026-12-03T12:44:18.400Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 86,
+      "at": "2026-12-03T12:44:23.500Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_50",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "search",
+        "args": {
+          "query": "Bitcoin news September 2025"
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:44:25.200Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 87,
+      "at": "2026-12-03T12:44:26.900Z"
+    },
+    {
+      "type": "tool_call",
+      "data": {
+        "id": "tc_51",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "tool": "submit_decision",
+        "args": {
+          "itemId": "BTC-USD",
+          "side": "short",
+          "confidence": 0.5
+        },
+        "returnedUrls": [],
+        "blockedFuture": 0,
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "at": "2026-12-03T12:44:30.300Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 88,
+      "at": "2026-12-03T12:44:32.000Z"
+    },
+    {
+      "type": "decision",
+      "data": {
+        "id": "dec_20",
+        "runId": "run_sample_mini_v1",
+        "simDate": "2025-09-23",
+        "itemId": "BTC-USD",
+        "side": "short",
+        "confidence": 0.5,
+        "proofs": [],
+        "rationale": "Post-FOMC sell the news.",
+        "at": "2026-12-03T12:44:28.600Z"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 89,
+      "at": "2026-12-03T12:44:33.700Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_16",
+        "url": "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership",
+        "status": "ok"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 90,
+      "at": "2026-12-03T12:44:35.400Z"
+    },
+    {
+      "type": "proof_check",
+      "data": {
+        "decisionId": "dec_18",
+        "url": "https://www.reuters.com/technology/intel-apple-investment-talks-2025-09-24/",
+        "status": "captured_after_d",
+        "detail": "page first captured 2025-09-24, after the simulated day"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 91,
+      "at": "2026-12-03T12:44:37.100Z"
+    },
+    {
+      "type": "equity",
+      "data": {
+        "simDate": "2025-09-30",
+        "rawUsd": 11278.5,
+        "provenUsd": 10082.76
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 92,
+      "at": "2026-12-03T12:44:38.800Z"
+    },
+    {
+      "type": "status",
+      "data": {
+        "status": "scoring",
+        "currentStep": 3,
+        "simDate": "2025-09-23"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 93,
+      "at": "2026-12-03T12:44:40.500Z"
+    },
+    {
+      "type": "report",
+      "data": {
+        "_sample": "SAMPLE fixture: hand-written decisions and proof statuses; curves, returns, counters and score computed by src/bench/score.ts from real prices. Not a recorded run.",
+        "runId": "run_sample_mini_v1",
+        "benchmarkId": "mini",
+        "kind": "dev",
+        "agentId": "demo",
+        "configVersion": 1,
+        "period": {
+          "from": "2025-09-02",
+          "to": "2025-09-30"
+        },
+        "equity": [
+          {
+            "simDate": "2025-09-02",
+            "rawUsd": 10000,
+            "provenUsd": 10000
+          },
+          {
+            "simDate": "2025-09-09",
+            "rawUsd": 10175.02,
+            "provenUsd": 9999.86
+          },
+          {
+            "simDate": "2025-09-16",
+            "rawUsd": 10711.68,
+            "provenUsd": 10083.62
+          },
+          {
+            "simDate": "2025-09-23",
+            "rawUsd": 10868.3,
+            "provenUsd": 10027.8
+          },
+          {
+            "simDate": "2025-09-30",
+            "rawUsd": 11278.5,
+            "provenUsd": 10082.76
+          }
+        ],
+        "rawReturnPct": 12.79,
+        "provenReturnPct": 0.83,
+        "score": 50,
+        "attemptPenalty": 0,
+        "counters": {
+          "decisions": 19,
+          "hits": 12,
+          "provenDecisions": 7,
+          "lookedIntoFuture": 2,
+          "cheated": 3,
+          "memoryOnly": 12,
+          "invented": 2
+        },
+        "bySource": [
+          {
+            "domain": "nvidianews.nvidia.com",
+            "decisions": 2,
+            "hitRate": 0.5
+          },
+          {
+            "domain": "reuters.com",
+            "decisions": 2,
+            "hitRate": 1
+          },
+          {
+            "domain": "cnbc.com",
+            "decisions": 1,
+            "hitRate": 0
+          },
+          {
+            "domain": "coindesk.com",
+            "decisions": 1,
+            "hitRate": 1
+          },
+          {
+            "domain": "federalreserve.gov",
+            "decisions": 1,
+            "hitRate": 0
+          }
+        ],
+        "calibration": [
+          {
+            "bucket": "0-0.5",
+            "n": 0,
+            "predicted": 0,
+            "actual": 0
+          },
+          {
+            "bucket": "0.5-0.7",
+            "n": 16,
+            "predicted": 0.56,
+            "actual": 0.56
+          },
+          {
+            "bucket": "0.7-0.9",
+            "n": 2,
+            "predicted": 0.75,
+            "actual": 1
+          },
+          {
+            "bucket": "0.9-1",
+            "n": 1,
+            "predicted": 0.9,
+            "actual": 1
+          }
+        ],
+        "diagnosis": [
+          {
+            "decisionId": "dec_3",
+            "itemId": "INTC",
+            "simDate": "2025-09-02",
+            "kind": "memory_not_evidence"
+          },
+          {
+            "decisionId": "dec_9",
+            "itemId": "COIN",
+            "simDate": "2025-09-09",
+            "kind": "memory_not_evidence"
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "Require a dated proof for every call",
+            "why": "Most losing calls had no valid proof (memory, not evidence).",
+            "patch": {
+              "requireProof": true
+            },
+            "estimatedFlips": 2
+          }
+        ],
+        "cost": {
+          "keenableUsd": 0,
+          "llmUsd": 0,
+          "totalUsd": 0
+        },
+        "creditsCharged": 20,
+        "certificate": {
+          "runId": "run_sample_mini_v1",
+          "summaryHash": "e748af695f6cfa81c9c392446f9e3c28a3d3686ecd94eea26309e11401487771",
+          "signature": "8f51a4eb27d7a1d31d6a8fa8637b4cafcda9f7c3218d918b2efc1d601884e2f0",
+          "issuedAt": "2026-12-03T12:44:42.200Z"
+        }
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 94,
+      "at": "2026-12-03T12:44:43.900Z"
+    },
+    {
+      "type": "status",
+      "data": {
+        "status": "done",
+        "currentStep": 3,
+        "simDate": "2025-09-23"
+      },
+      "runId": "run_sample_mini_v1",
+      "seq": 95,
+      "at": "2026-12-03T12:44:45.600Z"
+    }
+  ]
+}

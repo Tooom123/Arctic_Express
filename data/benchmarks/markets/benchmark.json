@@ -1,0 +1,25 @@
+{
+  "id": "markets",
+  "name": "Markets",
+  "kind": "markets",
+  "status": "live",
+  "tier": "small",
+  "description": "Ten listed assets tied to 2025 trends (AI chips, AI software and cloud, semiconductors, crypto). Weekly long / short / flat calls with dated proofs. Three visible months, two hidden months.",
+  "universe": [
+    { "id": "NVDA", "label": "NVIDIA", "theme": "AI chips" },
+    { "id": "AMD", "label": "AMD", "theme": "AI chips" },
+    { "id": "TSM", "label": "TSMC", "theme": "Semiconductors" },
+    { "id": "INTC", "label": "Intel", "theme": "Semiconductors" },
+    { "id": "PLTR", "label": "Palantir", "theme": "AI software" },
+    { "id": "ORCL", "label": "Oracle", "theme": "AI cloud" },
+    { "id": "COIN", "label": "Coinbase", "theme": "Crypto" },
+    { "id": "MSTR", "label": "Strategy (MicroStrategy)", "theme": "Crypto" },
+    { "id": "BTC-USD", "label": "Bitcoin", "theme": "Crypto" },
+    { "id": "ETH-USD", "label": "Ether", "theme": "Crypto" }
+  ],
+  "dev": { "from": "2025-07-01", "to": "2025-09-30" },
+  "holdout": { "from": "2025-10-01", "to": "2025-11-30" },
+  "stepDays": 7,
+  "creditsPerStepItem": 2,
+  "startingCapitalUsd": 100000
+}

@@ -1,0 +1,14 @@
+{
+  "id": "trends",
+  "name": "Trends",
+  "kind": "trends",
+  "status": "catalog",
+  "tier": "free",
+  "description": "Twenty emerging terms, successes and failures: will it blow up or fade? Scored on cumulative correct calls, with proofs from the web of the day.",
+  "universe": [],
+  "dev": { "from": "2025-03-01", "to": "2025-06-30" },
+  "holdout": { "from": "2025-07-01", "to": "2025-08-31" },
+  "stepDays": 14,
+  "creditsPerStepItem": 1,
+  "startingCapitalUsd": 0
+}

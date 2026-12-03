@@ -5,6 +5,8 @@
  */
 import type { Run, RunRequest } from "@/contracts/types";
 
+export { onEvent, history, emit, type EmittedEvent, type RunEventListener } from "./events";
+
 export async function createRun(_accountId: string, _req: RunRequest): Promise<Run> {
   throw new Error("TODO(HARNESS)");
 }

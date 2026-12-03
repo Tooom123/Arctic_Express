@@ -266,3 +266,23 @@ export interface PaymentRequired {
   balance: number;
   checkout_url: string;
 }
+
+// ---------- Run event stream (HARNESS emits, MONEY serves as SSE, SHOW renders) ----------
+
+/**
+ * One event of a run, in emission order (same `{ type, data }` shape as SHOW's src/app/_fixtures/run.ts).
+ * Envelope: `runId`, `seq` (strictly increasing per run, use as SSE `id:`), `at` (real time).
+ * Emitted by bench/orchestrator (`onEvent(runId, listener)`); sample: data/demo/fixtures/run-events.sample.json.
+ * `step_error`: a step (or one item of it) failed and was closed as flat — never silently dropped.
+ */
+export type RunEvent = { runId?: string; seq?: number; at?: string } & (
+  | { type: "status"; data: { status: RunStatus; currentStep: number; simDate: string; error?: string } }
+  | { type: "tool_call"; data: ToolCall }
+  | { type: "decision"; data: Decision }
+  | { type: "proof_check"; data: ProofCheck }
+  | { type: "equity"; data: EquityPoint }
+  | { type: "step_error"; data: { simDate: string; itemId?: string; error: string } }
+  | { type: "report"; data: Report }
+);
+
+export type RunEventType = RunEvent["type"];

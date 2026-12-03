@@ -1,0 +1,20 @@
+{
+  "id": "mini",
+  "name": "Mini",
+  "kind": "markets",
+  "status": "live",
+  "tier": "free",
+  "description": "Five news-driven assets (AI chips, AI cloud, a chip turnaround, crypto) over four weekly steps. The quickest way to see your agent's raw vs proven curves. Fits in the welcome credits.",
+  "universe": [
+    { "id": "NVDA", "label": "NVIDIA", "theme": "AI chips" },
+    { "id": "ORCL", "label": "Oracle", "theme": "AI cloud" },
+    { "id": "INTC", "label": "Intel", "theme": "Semiconductors" },
+    { "id": "COIN", "label": "Coinbase", "theme": "Crypto" },
+    { "id": "BTC-USD", "label": "Bitcoin", "theme": "Crypto" }
+  ],
+  "dev": { "from": "2025-09-02", "to": "2025-09-30" },
+  "holdout": { "from": "2025-10-01", "to": "2025-10-29" },
+  "stepDays": 7,
+  "creditsPerStepItem": 1,
+  "startingCapitalUsd": 10000
+}

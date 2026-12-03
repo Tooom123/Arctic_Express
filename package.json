@@ -19,6 +19,7 @@
     "autopilot": "tsx --env-file-if-exists=.env scripts/autopilot-cli.ts",
     "worker": "tsx scripts/worker.ts",
     "boat:bench": "tsx scripts/boat-bench.ts",
+    "fetch-prices": "tsx scripts/fetch-prices.ts",
     "creem:smoke": "tsx --env-file-if-exists=.env scripts/creem-smoke.ts"
   },
   "dependencies": {

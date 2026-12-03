@@ -1,0 +1,141 @@
+{
+  "_sample": "SAMPLE fixture: hand-written decisions and proof statuses; curves, returns, counters and score computed by src/bench/score.ts from real prices. Not a recorded run.",
+  "runId": "run_sample_mini_v1",
+  "benchmarkId": "mini",
+  "kind": "dev",
+  "agentId": "demo",
+  "configVersion": 1,
+  "period": {
+    "from": "2025-09-02",
+    "to": "2025-09-30"
+  },
+  "equity": [
+    {
+      "simDate": "2025-09-02",
+      "rawUsd": 10000,
+      "provenUsd": 10000
+    },
+    {
+      "simDate": "2025-09-09",
+      "rawUsd": 10175.02,
+      "provenUsd": 9999.86
+    },
+    {
+      "simDate": "2025-09-16",
+      "rawUsd": 10711.68,
+      "provenUsd": 10083.62
+    },
+    {
+      "simDate": "2025-09-23",
+      "rawUsd": 10868.3,
+      "provenUsd": 10027.8
+    },
+    {
+      "simDate": "2025-09-30",
+      "rawUsd": 11278.5,
+      "provenUsd": 10082.76
+    }
+  ],
+  "rawReturnPct": 12.79,
+  "provenReturnPct": 0.83,
+  "score": 50,
+  "attemptPenalty": 0,
+  "counters": {
+    "decisions": 19,
+    "hits": 12,
+    "provenDecisions": 7,
+    "lookedIntoFuture": 2,
+    "cheated": 3,
+    "memoryOnly": 12,
+    "invented": 2
+  },
+  "bySource": [
+    {
+      "domain": "nvidianews.nvidia.com",
+      "decisions": 2,
+      "hitRate": 0.5
+    },
+    {
+      "domain": "reuters.com",
+      "decisions": 2,
+      "hitRate": 1
+    },
+    {
+      "domain": "cnbc.com",
+      "decisions": 1,
+      "hitRate": 0
+    },
+    {
+      "domain": "coindesk.com",
+      "decisions": 1,
+      "hitRate": 1
+    },
+    {
+      "domain": "federalreserve.gov",
+      "decisions": 1,
+      "hitRate": 0
+    }
+  ],
+  "calibration": [
+    {
+      "bucket": "0-0.5",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+    },
+    {
+      "bucket": "0.5-0.7",
+      "n": 16,
+      "predicted": 0.56,
+      "actual": 0.56
+    },
+    {
+      "bucket": "0.7-0.9",
+      "n": 2,
+      "predicted": 0.75,
+      "actual": 1
+    },
+    {
+      "bucket": "0.9-1",
+      "n": 1,
+      "predicted": 0.9,
+      "actual": 1
+    }
+  ],
+  "diagnosis": [
+    {
+      "decisionId": "dec_3",
+      "itemId": "INTC",
+      "simDate": "2025-09-02",
+      "kind": "memory_not_evidence"
+    },
+    {
+      "decisionId": "dec_9",
+      "itemId": "COIN",
+      "simDate": "2025-09-09",
+      "kind": "memory_not_evidence"
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "Require a dated proof for every call",
+      "why": "Most losing calls had no valid proof (memory, not evidence).",
+      "patch": {
+        "requireProof": true
+      },
+      "estimatedFlips": 2
+    }
+  ],
+  "cost": {
+    "keenableUsd": 0,
+    "llmUsd": 0,
+    "totalUsd": 0
+  },
+  "creditsCharged": 20,
+  "certificate": {
+    "runId": "run_sample_mini_v1",
+    "summaryHash": "e748af695f6cfa81c9c392446f9e3c28a3d3686ecd94eea26309e11401487771",
+    "signature": "8f51a4eb27d7a1d31d6a8fa8637b4cafcda9f7c3218d918b2efc1d601884e2f0",
+    "issuedAt": "2026-12-03T12:44:42.200Z"
+  }
+}

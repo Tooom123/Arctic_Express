@@ -1,0 +1,14 @@
+{
+  "id": "startups",
+  "name": "Startups",
+  "kind": "startups",
+  "status": "catalog",
+  "tier": "pro",
+  "description": "Pick the startups that will raise or break out within twelve months, using only the web of the day. For VC scouting agents.",
+  "universe": [],
+  "dev": { "from": "2024-01-01", "to": "2024-06-30" },
+  "holdout": { "from": "2024-07-01", "to": "2024-12-31" },
+  "stepDays": 30,
+  "creditsPerStepItem": 3,
+  "startingCapitalUsd": 0
+}

@@ -1,0 +1,14 @@
+{
+  "id": "markets-pro",
+  "name": "Markets Pro",
+  "kind": "markets",
+  "status": "catalog",
+  "tier": "pro",
+  "description": "Fifty listed assets over twelve months, weekly steps. For funds that want a full-year backtest of a research agent on the web as it was. Included in the Fund plan.",
+  "universe": [],
+  "dev": { "from": "2024-10-01", "to": "2025-06-30" },
+  "holdout": { "from": "2025-07-01", "to": "2025-09-30" },
+  "stepDays": 7,
+  "creditsPerStepItem": 3,
+  "startingCapitalUsd": 1000000
+}
