@@ -1,0 +1,136 @@
+/* Wallet (owner: SHOW). Pack tiles mirror src/app/pricing/pricing.module.css. */
+.balance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.figure {
+  font-family: var(--font-family-heading);
+  font-size: clamp(64px, 9vw, 120px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font-size: 20px;
+  color: var(--color-text-secondary);
+}
+
+.cap {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 760px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  height: 100%;
+}
+
+.featured {
+  padding: 10px;
+  border-radius: 28px;
+}
+
+.featured > .plan {
+  border: none;
+}
+
+.plain {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  isolation: isolate;
+}
+
+.plain > .plan {
+  position: relative;
+  z-index: 1;
+  padding: 38px;
+  border-radius: 28px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.center {
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.narrow {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.date {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .date {
+    grid-column: 1 / -1;
+  }
+}

@@ -15,7 +15,6 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
-import { Table, pixel, proportional } from "@astryxdesign/core/Table";
 import { Text } from "@astryxdesign/core/Text";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { VStack } from "@astryxdesign/core/VStack";
@@ -34,10 +33,12 @@ import {
 import { FinePrint, PageHeader } from "../_components/PageHeader";
 import { dateTime, int } from "../_lib/format";
 import { appendTx } from "../_lib/txlog";
+import { ShaderBackground } from "../_components/ShaderBackground";
 import { PACKS, type Pack } from "./packs";
+import s from "./wallet.module.css";
 
-/** Type alias (not interface) so it satisfies Table's Record constraint. */
-type PackRow = { [K in keyof Pack]: Pack[K] };
+/** The one-time packs shown as tiles (the monthly Fund lives on Pricing). */
+const ONE_TIME = PACKS.filter((p) => p.cadence === "one-time");
 
 type Status = "checking" | "connect" | "connected" | "offline";
 
@@ -47,6 +48,7 @@ interface Ledger {
   created_at: string;
   transaction_id?: string;
   description?: string;
+  reference?: string;
 }
 
 type BalanceLive = Balance & { accountId?: string; unit?: string };
@@ -193,8 +195,7 @@ export function WalletView() {
       <PageHeader
         page="Wallet"
         title="Your credits"
-        subtitle={`Balance, credit packs and every credit movement${balance?.accountId ? ` for ${balance.accountId}` : ""}.`}
-        actions={<Button variant="ghost" label="Disconnect" onClick={disconnect} />}
+        subtitle="What you have, how to add more, and where it went."
       />
       <VStack gap={10}>
 
@@ -230,70 +231,43 @@ export function WalletView() {
           />
         )}
 
-        <section className="aura run-aura">
-          <div className="glass run-glass">
-            <VStack gap={1}>
-              <HStack gap={3} vAlign="end">
-                {live ? (
-                  <Text type="display-1" hasTabularNumbers>
-                    {int(live.balance)}
-                  </Text>
-                ) : (
-                  <Skeleton width={220} height={64} />
-                )}
-                <Text type="large" color="secondary">
-                  credits
-                </Text>
-              </HStack>
-              <Text color="secondary" hasTabularNumbers>
-                {live ? `Spent today ${int(live.dailySpent)} / ${int(live.dailyCap)}` : " "}
-              </Text>
-            </VStack>
-          </div>
+        <section className={s.balance} aria-label="Balance">
+          {live ? (
+            <span className={s.figure}>{int(live.balance)}</span>
+          ) : (
+            <Skeleton width={220} height={96} />
+          )}
+          <span className={s.unit}>credits</span>
+          <span className={s.cap}>{live ? `Spent today ${int(live.dailySpent)} of ${int(live.dailyCap)} (daily limit)` : "\u00a0"}</span>
         </section>
 
-        <VStack gap={3}>
-          <Heading level={2}>Add credits</Heading>
-          <Table<PackRow>
-            data={PACKS}
-            idKey="id"
-            columns={[
-              { key: "name", header: "Pack", width: proportional(1), renderCell: (p) => <Text weight="semibold">{p.name}</Text> },
-              {
-                key: "price",
-                header: "Price",
-                width: pixel(180),
-                renderCell: (p) => (
-                  <Text hasTabularNumbers>
-                    {p.price} <Text color="secondary">{p.cadence}</Text>
-                  </Text>
-                ),
-              },
-              {
-                key: "id",
-                header: "",
-                width: pixel(160),
-                align: "end",
-                renderCell: (p) => <BuyButton pack={p} onBuy={buy} disabled={status !== "connected"} />,
-              },
-            ]}
-          />
-          <Text type="supporting" color="secondary">
-            Test card <span className="num">4111 1111 1111 1111</span>
-          </Text>
-          {checkoutError && (
-            <Text type="supporting" role="alert">
-              {checkoutError}
+        <VStack gap={4}>
+          <div className={s.center}>
+            <Heading level={2}>Add credits</Heading>
+          </div>
+          <PackTiles onBuy={buy} disabled={status !== "connected"} />
+          <div className={s.center}>
+            <Text type="supporting" color="secondary">
+              CREEM test mode, no real charge. Test card <span className="num">4111 1111 1111 1111</span>, any future date, any CVC.
             </Text>
+          </div>
+          {checkoutError && (
+            <div className={s.center}>
+              <Text type="supporting" role="alert">
+                {checkoutError}
+              </Text>
+            </div>
           )}
         </VStack>
 
-        <VStack gap={3}>
-          <Heading level={2}>Transactions</Heading>
+        <VStack gap={3} className={s.narrow}>
+          <Heading level={2}>Recent activity</Heading>
           <Transactions entries={status === "connected" ? entries : null} loading={status !== "connected"} />
         </VStack>
 
-        <Advanced />
+        <div className={s.narrow}>
+          <Developer onDisconnect={disconnect} />
+        </div>
       </VStack>
 
       <FinePrint title="How credits work">
@@ -411,7 +385,6 @@ function BuyFirst({
 }) {
   const [busy, setBusy] = useState<PackId | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const packs = PACKS.filter((p) => p.cadence === "one-time");
 
   const buy = async (pack: PackId) => {
     setBusy(pack);
@@ -455,35 +428,31 @@ function BuyFirst({
         subtitle="Pick a pack: we open a test account in this browser and take you to the CREEM checkout."
       />
       <VStack gap={6}>
-        <div className="buy-packs">
-          {packs.map((p) => (
-            <div key={p.id} className={p.featured ? "buy-pack buy-pack-featured" : "buy-pack"}>
-              <VStack gap={2}>
-                <Text weight="semibold">{p.name}</Text>
-                <Text type="display-2" hasTabularNumbers>
-                  {p.price}
-                </Text>
-                <Text color="secondary">{p.note}</Text>
-              </VStack>
-              <Button
-                variant={p.featured ? "primary" : "secondary"}
-                label="Buy credits"
-                isLoading={busy === p.id}
-                isDisabled={busy !== null && busy !== p.id}
-                onClick={() => void buy(p.id)}
-              />
-            </div>
+        <div className={s.plans}>
+          {ONE_TIME.map((p, i) => (
+            <PackTile
+              key={p.id}
+              pack={p}
+              seed={i + 1}
+              busy={busy === p.id}
+              disabled={busy !== null && busy !== p.id}
+              onClick={() => void buy(p.id)}
+            />
           ))}
         </div>
-        <Text type="supporting" color="secondary">
-          CREEM test mode, no real charge. Test card <span className="num">4111 1111 1111 1111</span>, any future date, any CVC.
-        </Text>
-        {error && (
-          <Text type="supporting" role="alert">
-            {error}
+        <div className={s.center}>
+          <Text type="supporting" color="secondary">
+            CREEM test mode, no real charge. Test card <span className="num">4111 1111 1111 1111</span>, any future date, any CVC.
           </Text>
+        </div>
+        {error && (
+          <div className={s.center}>
+            <Text type="supporting" role="alert">
+              {error}
+            </Text>
+          </div>
         )}
-        <div>
+        <div className={s.center}>
           <Button variant="ghost" label="I already have a key" onClick={onHaveKey} />
         </div>
       </VStack>
@@ -517,25 +486,110 @@ function KeyOnce({ apiKey, onDone }: { apiKey: string; onDone: () => void }) {
   );
 }
 
-function BuyButton({ pack, onBuy, disabled }: { pack: Pack; onBuy: (id: PackId) => Promise<boolean>; disabled: boolean }) {
-  const [busy, setBusy] = useState(false);
-  return (
-    <Button
-      size="sm"
-      variant={pack.featured ? "primary" : "secondary"}
-      label={pack.id === "fund_monthly" ? "Subscribe" : "Buy"}
-      isDisabled={disabled}
-      isLoading={busy}
-      onClick={async () => {
-        setBusy(true);
-        const navigating = await onBuy(pack.id);
-        if (!navigating) setBusy(false);
-      }}
-    />
+/** One pack as a tile, the same look as Pricing: the featured pack in an aura + glass card, the other on a wave field. */
+function PackTile({
+  pack,
+  seed,
+  busy,
+  disabled,
+  onClick,
+}: {
+  pack: Pack;
+  seed: number;
+  busy: boolean;
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  const card = (
+    <div className={pack.featured ? `glass ${s.plan}` : s.plan}>
+      <VStack gap={1}>
+        <Text weight="semibold">{pack.name}</Text>
+        <Text type="supporting" color="secondary">
+          One-time pack
+        </Text>
+      </VStack>
+      <HStack gap={2} vAlign="end">
+        <Text type="display-2" hasTabularNumbers>
+          {pack.price}
+        </Text>
+        <Text color="secondary">once</Text>
+      </HStack>
+      <Text color="secondary" className={s.grow}>
+        {pack.note}
+      </Text>
+      <Button
+        variant={pack.featured ? "primary" : "secondary"}
+        label="Buy credits"
+        isLoading={busy}
+        isDisabled={disabled}
+        onClick={onClick}
+      />
+    </div>
+  );
+  return pack.featured ? (
+    <div className={`aura ${s.featured}`}>{card}</div>
+  ) : (
+    <div className={s.plain}>
+      <ShaderBackground variant="tile" seed={seed} />
+      {card}
+    </div>
   );
 }
 
-type LedgerRow = { id: string; date: string; entry: string; amount: string };
+function PackTiles({ onBuy, disabled }: { onBuy: (id: PackId) => Promise<boolean>; disabled: boolean }) {
+  const [busy, setBusy] = useState<PackId | null>(null);
+  return (
+    <div className={s.plans}>
+      {ONE_TIME.map((p, i) => (
+        <PackTile
+          key={p.id}
+          pack={p}
+          seed={i + 1}
+          busy={busy === p.id}
+          disabled={disabled || (busy !== null && busy !== p.id)}
+          onClick={async () => {
+            setBusy(p.id);
+            const navigating = await onBuy(p.id);
+            if (!navigating) setBusy(null);
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+const PACK_SIZES = new Set(PACKS.map((p) => p.credits));
+
+/** Turns "run_abc_trend-sources-quick" or "trend_sources_quick" into "Trend Sources Quick" (ids dropped). */
+function plainName(raw: string): string {
+  const words = raw
+    .split(/[^A-Za-z0-9]+/)
+    .filter((w) => w && !/\d/.test(w) && !/^(run|reserve|refund|cca|cct|cce|acc|tx)$/i.test(w));
+  return words.map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(" ");
+}
+
+/**
+ * A plain label for one ledger entry. The CREEM ledger may carry a description/reference
+ * (welcome:<id>, run:<id>:reserve, run:<id>:refund); when it does not, the label is inferred
+ * from the side and amount. Never shows an id.
+ */
+function labelFor(e: Ledger, isOldestCredit: boolean): string {
+  const raw = (e.description ?? e.reference ?? "").trim();
+  const amount = Math.abs(Number(e.amount) || 0);
+  const credit = e.side === "credit";
+  const low = raw.toLowerCase();
+  if (low.startsWith("welcome")) return "Welcome credits";
+  if (/refund|revers/.test(low)) return "Refund: unplayed steps";
+  if (/reserve|^run/.test(low)) {
+    const name = plainName(raw.replace(/:(reserve|refund)$/i, ""));
+    return name ? `Run: ${name}` : "Run";
+  }
+  if (/checkout|pack|credits_|fund/.test(low)) return `Bought ${int(amount)} credits`;
+  if (!credit) return "Run";
+  if (isOldestCredit && !PACK_SIZES.has(amount)) return "Welcome credits";
+  if (PACK_SIZES.has(amount)) return `Bought ${int(amount)} credits`;
+  return "Refund: unplayed steps";
+}
 
 function Transactions({ entries, loading }: { entries: Ledger[] | null; loading: boolean }) {
   if (loading) {
@@ -547,52 +601,58 @@ function Transactions({ entries, loading }: { entries: Ledger[] | null; loading:
       </VStack>
     );
   }
-  if (!entries) return <EmptyState isCompact title="Ledger unavailable" />;
-  const rows: LedgerRow[] = [...entries]
-    .sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0))
-    .slice(0, 50)
-    .map((e, i) => {
-      const credit = e.side === "credit";
-      return {
-        id: e.transaction_id ?? `${e.created_at}-${i}`,
-        date: dateTime(e.created_at),
-        entry: e.description ?? (credit ? "Credits added" : "Credits spent"),
-        amount: `${credit ? "+" : "−"}${int(Math.abs(Number(e.amount) || 0))}`,
-      };
-    });
+  if (!entries) return <EmptyState isCompact title="Activity unavailable right now" />;
+  if (entries.length === 0) return <EmptyState isCompact title="Nothing yet" />;
+  const sorted = [...entries].sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0));
+  const oldestCredit = [...sorted].reverse().find((e) => e.side === "credit");
   return (
-    <Table<LedgerRow>
-      data={rows}
-      idKey="id"
-      columns={[
-        { key: "date", header: "Date", width: pixel(180), renderCell: (r) => <Text color="secondary" hasTabularNumbers>{r.date}</Text> },
-        { key: "entry", header: "Entry", width: proportional(1) },
-        {
-          key: "amount",
-          header: "Credits",
-          width: pixel(120),
-          align: "end",
-          renderCell: (r) => (
-            <Text weight="semibold" hasTabularNumbers>
-              {r.amount}
-            </Text>
-          ),
-        },
-      ]}
-      emptyState={<EmptyState isCompact title="No transactions yet" />}
-    />
+    <ul className={s.list}>
+      {sorted.slice(0, 50).map((e, i) => {
+        const credit = e.side === "credit";
+        return (
+          <li key={`${e.created_at}-${i}`} className={s.row}>
+            <span className={s.date}>{dateTime(e.created_at)}</span>
+            <Text>{labelFor(e, e === oldestCredit)}</Text>
+            <span className={s.amount}>
+              {credit ? "+" : "\u2212"}
+              {int(Math.abs(Number(e.amount) || 0))}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
-function Advanced() {
+/** Developer details, collapsed: the API key (masked, reveal/copy), the hosted agent id, Disconnect. */
+function Developer({ onDisconnect }: { onDisconnect: () => void }) {
   const [agent, setAgent] = useState("");
+  const [key, setKey] = useState("");
+  const [shown, setShown] = useState(false);
+  const [copied, setCopied] = useState(false);
   useEffect(() => {
     const a = getAgentId();
     setAgent(a === "demo" ? "" : a);
+    setKey(getApiKey() ?? "");
   }, []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(key);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* ignore */
+    }
+  };
+  const masked = key ? `${key.slice(0, 3)}${"\u2022".repeat(16)}${key.slice(-4)}` : "";
   return (
-    <Collapsible trigger={<Text color="secondary">Advanced</Text>} defaultIsOpen={false}>
-      <VStack maxWidth={420} paddingBlock={3}>
+    <Collapsible trigger={<Text color="secondary">Developer</Text>} defaultIsOpen={false}>
+      <VStack gap={4} maxWidth={520} paddingBlock={3}>
+        <HStack gap={2} vAlign="end" wrap="wrap">
+          <TextInput label="API key" value={shown ? key : masked} isReadOnly width={340} containerClassName="mono" />
+          <Button size="sm" variant="ghost" label={shown ? "Hide" : "Reveal"} onClick={() => setShown((v) => !v)} />
+          <Button size="sm" label={copied ? "Copied" : "Copy"} onClick={copy} />
+        </HStack>
         <TextInput
           label="Hosted agent id"
           placeholder="demo"
@@ -603,6 +663,9 @@ function Advanced() {
           }}
           hasSpellCheck={false}
         />
+        <div>
+          <Button variant="ghost" label="Disconnect this browser" onClick={onDisconnect} />
+        </div>
       </VStack>
     </Collapsible>
   );
