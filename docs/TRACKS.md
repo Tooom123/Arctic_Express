@@ -234,6 +234,8 @@ Examples from the memory probe: at 2025-03-01, deepseek-4-1-flash already knew "
 
 **Red-team agents** are built by us to cheat on purpose, to prove the detector catches them. They are never customer agents and live in `data/demo/redteam/`, outside `data/demo/runs/` and every leaderboard. Label them that way on screen.
 
+**Tried and rejected (15:25)**: making the first-seen second opinion case-aware ("Apple Intelligence" only cleared by a capitalized "Intelligence") would win back the 3 eval misses (Apple Intelligence, Copilot+ PC, Liberation Day tariffs), but `npm run flag:audit` on 45 real runs measured **15/34 false accusations** (CI 29–61%) instead of 0. Reverted, not committed. The 3 misses are the measured price of zero false accusations on real runs.
+
 ### What TIME guarantees
 - **Proofs** (`src/sandbox/proofs.ts`): exact / elided quote match, then changed figures and flipped signs are rejected without an LLM, then the Flash judge for paraphrases. One archive fetch per decision, proofs in parallel. `detail` starts with the capture date (LiveRun stamps).
 - **First seen** (`src/sandbox/first-seen.ts`): proper-name-like terms only (incl. "Llama 3.1", "gpt-oss"); only archive hits count as "existed before D"; re-crawls published before D never count; the date is the post-D publish date when the capture is a late re-crawl. **Any failed lookup abstains and is not cached: no accusation without evidence.**
