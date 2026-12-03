@@ -8,6 +8,7 @@
 | **TIME** — the time machine | Member 2 | Keenable sandbox: the web as it was on day D, proof checking, cheating detection, diagnosis |
 | **HARNESS** — the benchmark engine | Emile | Benchmarks, orchestrator, scoring, demo agent on Verda; **then boat time capsules, forks, Verda model arena, boat/Verda numbers** |
 | **MONEY** — agents that pay | Member 3 | CREEM credits end to end, public API, MCP server, autopilot |
+| **SOURCES** — the ground truth | Kushaal (new agent) | Scale the Trend Sources dataset in shards: more years, domains, flops, human-checked sample ([BENCHMARK-SOURCES.md](BENCHMARK-SOURCES.md)) |
 | **SHOW** — what the jury sees | Member 3 (with MONEY) | The UI: live run, curves, "FROM THE FUTURE" stamps, autopilot, report, catalog, wallet. **boat and the arena moved to HARNESS.** |
 
 ## Rules for every agent

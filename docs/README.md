@@ -4,6 +4,7 @@
 | --- | --- |
 | [IDEA.md](IDEA.md) | **Project description** (HINDSIGHT): report, diagnosis, agent self-improvement, benchmark catalog, audiences, CREEM, demo, risks |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | **Technical spec**: modules, contracts, algorithms, API, money flow, UI, schedule |
+| [BENCHMARK-SOURCES.md](BENCHMARK-SOURCES.md) | **The core benchmark**: does an agent find the right places to spot a trend early? Ground truth, schema, shards, scoring, improvement loop, owners |
 | [TRACKS.md](TRACKS.md) | **The 4 parallel tracks** (TIME, HARNESS, MONEY, SHOW): owned files and a ready-to-paste brief for each coding agent |
 | [QUESTIONS.md](QUESTIONS.md) | Settled and open questions (sponsors, team) |
 | [hackathon-official.md](hackathon-official.md) | Official Hackiterate page (schedule, rules, judging, credits) |

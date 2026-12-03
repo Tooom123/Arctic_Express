@@ -3,6 +3,8 @@
 > **Team decision (all 3 of us)**: we build HINDSIGHT. ZERO × PROSPECTOR is dropped (old version in git history, commit `2aebf6d`).
 > This file **describes the project**. The technical spec is in [ARCHITECTURE.md](ARCHITECTURE.md). Open questions: [QUESTIONS.md](QUESTIONS.md).
 
+> **Update — the core benchmark changed.** HINDSIGHT's headline benchmark now measures whether a research agent **finds the right places to spot a trend early** (ground truth: ~1,000 dated early-signal places of past trends, successes and flops). Cheating detection becomes the guardrail that makes the score trustworthy. Details: [BENCHMARK-SOURCES.md](BENCHMARK-SOURCES.md).
+
 ## 1. In one sentence
 
 **HINDSIGHT is a training ground for prediction agents: the agent goes back in time with only the web of each day, gets back its money curve, its cheating and what to change, then it can relaunch and improve itself on its own, paying for its own benchmark runs.**
