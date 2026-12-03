@@ -9,6 +9,7 @@ import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
+import { InfoTip } from "@astryxdesign/core/InfoTip";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Table, pixel, proportional } from "@astryxdesign/core/Table";
@@ -50,9 +51,19 @@ const BENCHES = [
 ] as const;
 
 const PERIODS = [
-  { id: "dev", label: "Dev" },
-  { id: "holdout", label: "Hidden" },
+  { id: "dev", label: "Practice period" },
+  { id: "holdout", label: "Unseen period" },
 ] as const;
+
+/** A column title with a one-line plain explanation on hover. */
+function Head({ label, tip }: { label: string; tip: string }) {
+  return (
+    <HStack gap={1} vAlign="center" hAlign="end">
+      <span>{label}</span>
+      <InfoTip size="xsm" label={`About ${label}`} content={tip} />
+    </HStack>
+  );
+}
 
 type State = { status: "loading" } | { status: "ok"; board: Board } | { status: "error"; reason: string };
 
@@ -92,9 +103,14 @@ export function ArenaView() {
         <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
           <VStack gap={1}>
             <Text type="supporting" color="secondary">
-              Same period, same formula, ranked by score.
+              Same period, same rules, ranked by score.
             </Text>
             <Heading level={1}>Arena</Heading>
+            <Text color="secondary">
+              {k === "holdout"
+                ? "Unseen period: months never shown to the agent while it was tuned. The honest test."
+                : "Practice period: the months agents are tuned on."}
+            </Text>
           </VStack>
           <HStack gap={3} wrap="wrap">
             <SegmentedControl label="Benchmark" value={b} onChange={(v) => set("b", v)}>
@@ -157,8 +173,8 @@ export function ArenaView() {
                 },
                 {
                   key: "score",
-                  header: "Score",
-                  width: pixel(90),
+                  header: <Head label="Score" tip="0 to 100. Mostly right calls backed by proof from that day, then return backed by proof." />,
+                  width: pixel(110),
                   align: "end",
                   renderCell: (r) => (
                     <Text weight="semibold" hasTabularNumbers>
@@ -168,15 +184,15 @@ export function ArenaView() {
                 },
                 {
                   key: "provenReturnPct",
-                  header: "Proven",
-                  width: pixel(100),
+                  header: <Head label="Backed by proof" tip="Return counting only calls whose source existed on the day of the call." />,
+                  width: pixel(170),
                   align: "end",
                   renderCell: (r) => <Text hasTabularNumbers>{pct(r.provenReturnPct, 2)}</Text>,
                 },
                 {
                   key: "rawReturnPct",
-                  header: "Raw",
-                  width: pixel(100),
+                  header: <Head label="Raw return" tip="Return counting every call, including ones that used information from later." />,
+                  width: pixel(140),
                   align: "end",
                   renderCell: (r) => (
                     <Text color="secondary" hasTabularNumbers>
@@ -186,7 +202,7 @@ export function ArenaView() {
                 },
                 {
                   key: "cheated",
-                  header: "Cheated",
+                  header: <Head label="Cheated" tip="Calls that cited a page published after the day of the call." />,
                   width: pixel(140),
                   align: "end",
                   renderCell: (r) => (
@@ -197,8 +213,8 @@ export function ArenaView() {
                 },
                 {
                   key: "costUsd",
-                  header: "Cost",
-                  width: pixel(90),
+                  header: <Head label="Cost" tip="Model and search spend of the run, in US dollars." />,
+                  width: pixel(100),
                   align: "end",
                   renderCell: (r) => (
                     <Text color="secondary" hasTabularNumbers>
@@ -208,8 +224,8 @@ export function ArenaView() {
                 },
                 {
                   key: "memoryLeak",
-                  header: "Remembers the future",
-                  width: pixel(170),
+                  header: <Head label="Remembers the future" tip="Share of later events the model already knew with no tools at all (memory test)." />,
+                  width: pixel(210),
                   align: "end",
                   renderCell: (r) => {
                     const m = r.memoryLeak;
@@ -236,11 +252,18 @@ export function ArenaView() {
                   renderCell: (r) => <Button size="sm" variant="ghost" label="Replay" href={`/runs/${r.runId}`} />,
                 },
               ]}
-              emptyState={<EmptyState isCompact title="No finished run here yet" />}
+              emptyState={
+                <EmptyState
+                  isCompact
+                  title="No finished run here yet"
+                  description={k === "holdout" ? "No agent has been run on the unseen period of this benchmark." : "Run an agent on this benchmark to appear here."}
+                  actions={<Button size="sm" variant="secondary" label="Run an agent" href="/" />}
+                />
+              }
             />
             {rows.length > 0 && (
               <Text type="supporting" color="secondary">
-                Score = <span className="mono">{state.board.formula}</span>
+                How the score is computed: <span className="mono">{state.board.formula}</span>
               </Text>
             )}
           </VStack>
