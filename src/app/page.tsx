@@ -29,7 +29,10 @@ function heroTrend(): { trend: TimelineTrend; places: TimelinePlace[] } | null {
     const { trends, places } = loadTrendSources();
     const exploded = trends.filter((t) => t.outcome === "exploded" && t.mainstreamDate);
     const count = (id: string) => places.filter((p) => p.trendId === id).length;
-    const t = exploded.find((x) => x.id === "palworld" && count(x.id) > 0) ?? [...exploded].sort((a, b) => count(b.id) - count(a.id))[0];
+    // the hero trend: the exploded one whose early places span the most kinds of sources (forum, Reddit, blog…), then the earliest first signal
+    const kinds = (id: string) => new Set(places.filter((p) => p.trendId === id).map((p) => p.type)).size;
+    const lead = (id: string) => Math.max(0, ...places.filter((p) => p.trendId === id).map((p) => p.leadDays));
+    const t = [...exploded].filter((x) => count(x.id) > 0).sort((a, b) => kinds(b.id) - kinds(a.id) || lead(b.id) - lead(a.id))[0];
     if (!t?.mainstreamDate) return null;
     const num = (v: unknown) => (typeof v === "number" ? v : undefined);
     return {
