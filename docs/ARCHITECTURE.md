@@ -41,7 +41,8 @@
 | `src/lib/llm/` | Verda Inference client (OpenAI-compatible), tools, cost | M1 (shared) |
 | `src/sandbox/` | `tools.ts` (tools of the agent under test), `proofs.ts` (verification), `first-seen.ts` (birth date of an entity) | M1 |
 | `src/agents/demo/` | Our agent: tool loop on Verda, configs `v1.json`… | M1 |
-| `src/bench/` | `catalog.ts`, `orchestrator.ts`, `score.ts`, `diagnose.ts`, `recommend.ts` | M2 |
+| `src/bench/` | **Harness**: `catalog.ts`, `orchestrator.ts`, `score.ts` | M2 |
+| `src/bench/` | `diagnose.ts`, `recommend.ts` (LLM + Keenable, next to proof checking) | M1 |
 | `data/benchmarks/` | Versioned definitions and data (`<id>/benchmark.json`, `prices.csv`, `trends.json`) | M2 |
 | `src/billing/` | `accounts.ts`, `credits.ts`, `certificate.ts` | M3 |
 | `src/lib/creem/` | CREEM client, webhooks | M3 |
@@ -186,7 +187,7 @@ For trends, the return term is replaced by `30 × provenHitRate`. The formula is
 
 Defined in `Counters` (types). A "memory only" decision is not "proven cheating": the two are shown separately.
 
-## 8. Diagnosis and recommendations (M2)
+## 8. Diagnosis and recommendations (M1)
 
 ### 8.1 Diagnosis, for each losing decision of a `dev` run
 
@@ -326,14 +327,16 @@ Our own identity: no Keenable logo without written consent, a text mention in th
 
 ## 14. Schedule (EET)
 
-| Slot | M1 — Sandbox, demo agent | M2 — Benchmarks, score, diagnosis | M3 — Money, API, UI, autopilot |
+**Team of 3**: Emile = **M2 (harness) + M4 (boat, Verda arena)**. The two other members take M1 and M3.
+
+| Slot | M1 — Sandbox, demo agent, diagnosis | M2 — Harness: benchmarks, orchestrator, score (Emile) | M3 — Money, API, UI, autopilot |
 | --- | --- | --- | --- |
 | Now → 12:30 | `go-no-go.sh`; **get Time Machine enabled**; `lib/keenable` (2 modes); `lib/llm` on Verda | Pick periods after test 1; `mini` and `markets` (universe, prices) | `creem:bootstrap`; accounts; reserve / settle; webhook |
 | 12:30 → 13:30 | Tools + log; demo agent v1 | Orchestrator; curves; counters | `POST /runs`, 402, SSE; Live run screen skeleton |
 | **13:30** | **Milestone: one `mini` run end to end with v1, curves on screen** | | |
-| 13:30 → 14:30 | Proofs (§4.4); `first-seen` | Diagnosis (3 categories); recommendations | Autopilot; Autopilot screen; certificate |
+| 13:30 → 14:30 | Proofs (§4.4); `first-seen`; diagnosis (3 categories); recommendations | M4: boat image + network policy, `boat` executor, forks (§16) | Autopilot; Autopilot screen; certificate |
 | **14:30** | **Milestone: autopilot on `markets`, holdout v1 vs final** (otherwise show the loop honestly) | | |
-| 14:30 → 15:00 | `record` runs | `trends` if everything is green | Report; catalog; wallet |
+| 14:30 → 15:00 | `record` runs | M4: arena, `boat-bench.ts` numbers; `trends` only if everything is green | Report; catalog; wallet |
 | **15:00** | **Feature freeze** (M4 boat layer: keep only if stable, see §16.7) | | |
 | 15:00 → 18:00 | YouTube video, README + Credits, Verda Discord summary, rehearsals, **submit before 18:00** | | |
 
@@ -349,7 +352,7 @@ npm run bench -- --benchmark mini --config v1     # one run from the command lin
 npm run autopilot -- --benchmark markets          # the self-improvement loop
 ```
 
-## 16. Ambitious layer: boat time capsules, parallel forks, Verda model arena (M4)
+## 16. Ambitious layer: boat time capsules, parallel forks, Verda model arena (M4, Emile with M2)
 
 > Built **after the 13:30 milestone**, behind `EXECUTOR=local|boat`. If anything breaks, `local` keeps the demo alive. Cut at 15:00.
 

@@ -37,13 +37,13 @@
 ## 4. Open — team
 
 - [x] **Project choice**: HINDSIGHT, a training ground for prediction agents (decision of all 3, see [IDEA.md](IDEA.md)). ZERO × PROSPECTOR dropped.
-- [ ] Who takes M1 / M2 / M3 (see [ARCHITECTURE.md §2](ARCHITECTURE.md))?
+- [ ] Who takes M1 and M3 (Emile takes M2 harness + M4 boat; see [ARCHITECTURE.md §2](ARCHITECTURE.md))?
 - [ ] **Price data source** for the asset universe (free, credited).
 - [x] Benchmark periods: default dev 2025-07-01 → 2025-09-30, holdout 2025-10-01 → 2025-11-30 (M2 may adjust).
 - [ ] **14:30 milestone**: does the autopilot's final version beat v1 on the hidden period?
 - [ ] Real knowledge cutoffs of the Verda models (bonus: memory premium).
 - [ ] Demo hosting: boat VM with a public address (§16.1) — public URL for CREEM webhooks.
-- [ ] Who takes **M4** (boat + Verda arena), after the 13:30 milestone?
+- [x] **M4** (boat + Verda arena): Emile, with M2, after the 13:30 milestone.
 - [x] **boat ARCTIC code redeemed**: standard tier, 300 active sandboxes, ~2,777 VM hours included.
 
 ## 5. Open — boat
