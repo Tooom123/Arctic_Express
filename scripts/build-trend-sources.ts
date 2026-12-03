@@ -8,7 +8,8 @@
  * 1. Labels from data, not opinion: for each candidate topic (an English Wikipedia article), daily pageviews from Jul 1 of
  *    the previous year to Dec 31 of --year. Mainstream date M = the first day of the year whose 7-day mean views reach max(5 × baseline, 3,000/day),
  *    baseline = median daily views over [M−90, M−30] (0 when the article did not exist). exploded = such a day exists;
- *    faded = never (its reference date is then its peak of the year, the moment of most buzz).
+ *    faded = never (its reference date is then its peak of the year, the moment of most buzz). Topics that already qualify
+ *    on the first scannable day of the year were mainstream before it and are skipped.
  * 2. Right places: Keenable Time Machine search AS OF M (the web before the mainstream moment) with the topic alone and
  *    with community hints (reddit, hacker news, forum, github, blog). Kept: pages captured before M and within the
  *    365 days before it, deduplicated, typed by domain.
@@ -114,7 +115,11 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 async function pageviews(article: string, year = YEAR): Promise<Map<string, number>> {
   const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(article)}/daily/${year - 1}0701/${year}1231`;
   for (let attempt = 0; attempt < 6; attempt++) {
-    const res = await fetch(url, { headers: { "User-Agent": UA } });
+    const res = await fetch(url, { headers: { "User-Agent": UA } }).catch(() => null); // network error → retry
+    if (!res) {
+      await sleep(2000 * 2 ** attempt);
+      continue;
+    }
     if (res.status === 404) return new Map(); // article did not exist in the window
     if (res.status === 429 || res.status >= 500) {
       await sleep(2000 * 2 ** attempt);
@@ -132,14 +137,18 @@ const median = (xs: number[]) => {
   return s.length ? s[Math.floor(s.length / 2)]! : 0;
 };
 
-export function mainstream(views: Map<string, number>, year = YEAR): { label: "exploded" | "faded"; refDate: string; baseline: number; peak7: number; ratio: number } {
+export function mainstream(views: Map<string, number>, year = YEAR): { label: "exploded" | "faded" | "already_mainstream"; refDate: string; baseline: number; peak7: number; ratio: number } {
   const v = (d: string) => views.get(d) ?? 0;
   const mean7 = (d: string) => [0, 1, 2, 3, 4, 5, 6].reduce((s, i) => s + v(addDays(d, -i)), 0) / 7;
   let peak = { d: `${year}-01-07`, m: 0 };
   for (let d = `${year}-01-07`; d <= `${year}-12-31`; d = addDays(d, 1)) {
     const m = mean7(d);
     const base = median(Array.from({ length: 61 }, (_, i) => v(addDays(d, -90 + i))));
-    if (m >= Math.max(5 * base, 3000)) return { label: "exploded", refDate: addDays(d, -6), baseline: base, peak7: Math.round(m), ratio: base ? Math.round((m / base) * 10) / 10 : Infinity };
+    if (m >= Math.max(5 * base, 3000)) {
+      // already mainstream when the year began (qualifies on its first scannable day): not an emerging trend of the year
+      if (d === `${year}-01-07`) return { label: "already_mainstream", refDate: addDays(d, -6), baseline: base, peak7: Math.round(m), ratio: base ? Math.round((m / base) * 10) / 10 : Infinity };
+      return { label: "exploded", refDate: addDays(d, -6), baseline: base, peak7: Math.round(m), ratio: base ? Math.round((m / base) * 10) / 10 : Infinity };
+    }
     if (m > peak.m) peak = { d, m };
   }
   const base = median(Array.from({ length: 61 }, (_, i) => v(addDays(peak.d, -90 + i))));
@@ -177,14 +186,32 @@ async function main() {
   const places: Record<string, unknown>[] = [];
   let judgeCalls = 0;
   let mined = 0;
+  const write = () => {
+    const exploded = trends.filter((t) => t.outcome === "exploded").length;
+    const meta = { builtAt: new Date().toISOString(), year: YEAR, rule: "exploded = first day of the year whose 7-day mean pageviews ≥ max(5 × median of [d−90, d−30], 3000); faded = never; topics already mainstream on the first scannable day are skipped; right places = Keenable Time Machine results as of the reference date, captured in the 365 days before it, naming the topic, judged relevant by Verda Flash in batches of 20, earliest 25 kept", judgeModel: config.LLM_MODEL_FAST, judgeCalls, candidatesMined: mined, exploded, faded: trends.length - exploded };
+    writeFileSync(join(DIR, "trends.json"), JSON.stringify({ ...meta, trends }, null, 1) + "\n");
+    writeFileSync(join(DIR, "places.json"), JSON.stringify(places, null, 1) + "\n");
+  };
   for (const c of cands) {
+    try {
+      await buildOne(c);
+      write();
+    } catch (e) {
+      console.log(`  FAILED ${c.id}: ${(e as Error).message.slice(0, 160)}`);
+    }
+  }
+  async function buildOne(c: (typeof CANDIDATES)[number]) {
     const views = await pageviews(c.article);
     await sleep(400);
     if (!views.size) {
       console.log(`  skip ${c.id}: no pageviews for ${c.article}`);
-      continue;
+      return;
     }
     const m = mainstream(views);
+    if (m.label === "already_mainstream") {
+      console.log(`  skip ${c.id}: already mainstream on ${m.refDate} (not an emerging trend of ${YEAR})`);
+      return;
+    }
     const asOf = `${m.refDate}T00:00:00Z`;
     const earliest = addDays(m.refDate, -365);
     const hints = ["", " reddit", " hacker news", " forum", c.tech ? " github" : " fans", " blog"];
@@ -239,10 +266,8 @@ async function main() {
     trends.push({ id: c.id, label: c.label, article: c.article, domain: c.domain, outcome: m.label, mainstreamDate: m.label === "exploded" ? m.refDate : null, referenceDate: m.refDate, baselineViews: m.baseline, peak7DayMeanViews: m.peak7, ratio: m.ratio, candidates: seen.size, named: named.length, places: ranked.length });
     console.log(`  ${c.id.padEnd(22)} ${m.label.padEnd(8)} ref ${m.refDate} (×${m.ratio}, peak ${m.peak7}/day) candidates ${seen.size} named ${named.length} places ${ranked.length}`);
   }
+  write();
   const exploded = trends.filter((t) => t.outcome === "exploded").length;
-  const meta = { builtAt: new Date().toISOString(), year: YEAR, rule: "exploded = first day of the year whose 7-day mean pageviews ≥ max(5 × median of [d−90, d−30], 3000); faded = never; right places = Keenable Time Machine results as of the reference date, captured in the 365 days before it, naming the topic, judged relevant by Verda Flash in batches of 20, earliest 25 kept", judgeModel: config.LLM_MODEL_FAST, judgeCalls, candidatesMined: mined };
-  writeFileSync(join(DIR, "trends.json"), JSON.stringify({ ...meta, trends }, null, 1) + "\n");
-  writeFileSync(join(DIR, "places.json"), JSON.stringify(places, null, 1) + "\n");
   // deterministic 30-place sample for the manual relevance check (every 1/30th place)
   const step = Math.max(1, Math.floor(places.length / 30));
   const sample = places.filter((_, i) => i % step === 0).slice(0, 30).map((p) => ({ ...p, check: null as null | "relevant" | "not_relevant" }));
