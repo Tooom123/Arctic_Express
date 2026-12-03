@@ -171,7 +171,7 @@ Checkpoints are in [ARCHITECTURE.md §14](ARCHITECTURE.md).
 
 | Risk | Mitigation |
 | --- | --- |
-| Time Machine not enabled | Fallback: `search` with `acquired_before = D`, the agent only sees titles and snippets. Priority: get it enabled. |
+| Time Machine access lost | **Enabled and tested on our key.** Fallback kept in code: `search` with `acquired_before = D`, titles and snippets only. |
 | **Keenable terms of use** (internal use only, no redistribution of raw outputs) | External agents bring **their own Keenable key**; our key only powers our demo agent. Confirm with Keenable. |
 | Scope too big | §10: one full benchmark, the others in the catalog |
 | The agent "improves" by fitting the past | Hidden period never visible, attempts counted and penalized |
@@ -181,4 +181,4 @@ Checkpoints are in [ARCHITECTURE.md §14](ARCHITECTURE.md).
 
 ## 12. Estimated score (official rubric)
 
-Honest range **72-84** if self-improvement runs in the demo. Lower if Time Machine stays blocked. Strongest: integration (Keenable at the core, CREEM agent-to-agent with an agent that pays for itself) and the creativity of self-improvement. Weakest: execution in the time available.
+Honest range **72-84** if self-improvement runs in the demo. Time Machine is enabled, which removes the biggest risk. Strongest: integration (Keenable at the core, CREEM agent-to-agent with an agent that pays for itself) and the creativity of self-improvement. Weakest: execution in the time available.

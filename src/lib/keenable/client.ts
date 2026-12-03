@@ -37,7 +37,7 @@ export async function fetchLive(
   throw new Error("TODO(M1): POST /v1/fetch");
 }
 
-/** Time Machine search at date asOf. [TO VERIFY] exact parameter names in the Time Machine docs. */
+/** Time Machine search: POST /v1/time-machine/search { query, as_of, max_results } (tested). */
 export async function timeMachineSearch(
   _query: string,
   _asOf: string,
@@ -46,7 +46,7 @@ export async function timeMachineSearch(
   throw new Error("TODO(M1): POST /v1/time-machine/search");
 }
 
-/** Time Machine fetch: the page as it was at asOf. status "not_captured" = no capture before asOf. */
+/** Time Machine fetch: POST /v1/time-machine/fetch { urls, as_of } (tested). status "not_captured" = no capture before asOf. */
 export async function timeMachineFetch(
   _urls: string[],
   _asOf: string,

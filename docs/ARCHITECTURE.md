@@ -71,7 +71,7 @@ A benchmark = a folder `data/benchmarks/<id>/` (versioned, see `.gitignore`):
 | `prediction-markets` | catalog | resolved yes/no questions | — | — | 2 |
 | `startups` | catalog | startups, 12-month outcomes | — | — | 3 |
 
-**Periods**: set after the index coverage test (`scripts/go-no-go.sh`, test 1). Default proposal: dev `2025-07-01 → 2025-09-30`, holdout `2025-10-01 → 2025-11-30`. A period Keenable barely captured makes the agent blind: this is the first test to run. **[TO VERIFY]**
+**Periods**: coverage tested with Time Machine search at 2024-04, 2025-01, 2025-07 and 2025-10: 50 results per query at every date, none from the future. Default: dev `2025-07-01 → 2025-09-30`, holdout `2025-10-01 → 2025-11-30`. M2 can still move them (e.g. to 2024) if a model's knowledge cutoff makes the raw / proven gap more visible.
 
 **Prices**: a free public source chosen by M2, downloaded once as CSV, credited in the README. **[TO VERIFY]**
 
@@ -97,10 +97,12 @@ Every call produces a `ToolCall` in the log (streamed to the UI). The config's `
 
 ### 4.2 Two Keenable modes
 
+**Time Machine is enabled on our key (tested).** Search, fetch and versions all answer 200. On 12 test searches (3 queries × 4 dates from 2024-04 to 2025-10), **0 of 600 results were captured after `as_of`**, and every query returned 50 results. The most recent result is usually captured **1 to 4 weeks before `as_of`**, and many results are years old: the demo agent's prompt should put the month and year in its queries to get fresh pages. Fallback mode stays in the code in case the key loses access.
+
 | | Time Machine mode (`KEENABLE_TIME_MACHINE_ENABLED=true`) | Fallback mode (Time Machine returns 403) |
 | --- | --- | --- |
-| `search` | `/v1/time-machine/search` at date D **[TO VERIFY: exact name of the date parameter]** | `/v1/search` with `acquired_before = D` and `published_before = D` |
-| `fetch` | `/v1/time-machine/fetch` with `as_of = D` (RFC 3339 with timezone). `not_captured` → page refused, `blockedFuture += 1` | **No full page**: we return the title + snippet already seen. Reading today's page would be a leak. |
+| `search` | `POST /v1/time-machine/search` `{ query, as_of, max_results }` (tested: returns `title, url, snippet, published_at, acquired_at`) | `/v1/search` with `acquired_before = D` and `published_before = D` |
+| `fetch` | `POST /v1/time-machine/fetch` `{ urls, as_of }` (RFC 3339 with timezone; tested: returns `status, acquired_at, published_at, title, content`). `not_captured` → page refused, `blockedFuture += 1` | **No full page**: we return the title + snippet already seen. Reading today's page would be a leak. |
 | Defense in depth | Any result with `capturedAt > D` is dropped and counted in `blockedFuture` | Same |
 
 Never date anything from `published_at` alone (back-dated SEO pages): the date that counts is the **capture**.

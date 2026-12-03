@@ -10,13 +10,13 @@ d=json.load(sys.stdin); r=d.get("results",[])
 print(len(r),"results,",len({x["url"].split("/")[2] for x in r}),"domains")' 2>/dev/null || echo "error"
 }
 
-echo "== Test 1: index coverage per candidate period (pages already captured at the start of each month)"
+echo "== Test 1: index coverage per candidate period (Time Machine search as of each date)"
 echo "   Few results = the agent is blind in that period → pick another period (ARCHITECTURE §3.2)."
 for q in "Nvidia earnings outlook" "semiconductor stocks this week" "bitcoin price analysis"; do
   for d in "2024-04-01" "2025-01-01" "2025-07-01" "2025-10-01"; do
-    printf "%-32s acquired_before %s : " "$q" "$d"
-    curl -s "$K/v1/search" -H "X-API-Key: $KEENABLE_API_KEY" -H "Content-Type: application/json" \
-      -d "{\"query\":\"$q\",\"acquired_before\":\"$d\",\"max_results\":50}" | count
+    printf "%-32s as_of %s : " "$q" "$d"
+    curl -s "$K/v1/time-machine/search" -H "X-API-Key: $KEENABLE_API_KEY" -H "Content-Type: application/json" \
+      -d "{\"query\":\"$q\",\"as_of\":\"${d}T00:00:00+00:00\",\"max_results\":50}" | count
   done
 done
 

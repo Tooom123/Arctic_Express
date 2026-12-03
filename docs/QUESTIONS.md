@@ -28,8 +28,8 @@
 
 ## 3. Open — Keenable
 
-- [ ] **Time Machine** enabled on our key (the `request_id` of the 403 is in `doc-contexct-arctic`). Exact parameters of `/v1/time-machine/search`?
-- [ ] **Index coverage** of 2024-2025 for financial news (`scripts/go-no-go.sh`, test 1): decides the benchmark periods.
+- [x] **Time Machine** enabled on our key: search, fetch and versions answer 200. Parameters: `{ query, as_of, max_results }` and `{ urls, as_of }`. 0 of 600 test results captured after `as_of`.
+- [x] **Index coverage** of 2024-2025 for financial news: 50 results per query at 2024-04, 2025-01, 2025-07 and 2025-10 (Time Machine search). Most recent capture 1-4 weeks before `as_of`.
 - [ ] **Terms of use**: the terms limit the API to personal / internal use and forbid repackaging outputs as an API for third parties. Can an external agent bring **its own Keenable key** (BYOK) to our sandbox? Otherwise, is an agreement possible (we bring them fund customers)? Can we show the Keenable logo? (see [ui/keenable-ui.md](ui/keenable-ui.md))
 - [ ] Are **tweets / X posts** in the index? Reddit, HN, Substack?
 - [ ] **Rate limits** of our keys during the hack (10 req/s per org?) and credits offered?
@@ -39,7 +39,7 @@
 - [x] **Project choice**: HINDSIGHT, a training ground for prediction agents (decision of all 3, see [IDEA.md](IDEA.md)). ZERO × PROSPECTOR dropped.
 - [ ] Who takes M1 / M2 / M3 (see [ARCHITECTURE.md §2](ARCHITECTURE.md))?
 - [ ] **Price data source** for the asset universe (free, credited).
-- [ ] Benchmark periods (after test 1).
+- [x] Benchmark periods: default dev 2025-07-01 → 2025-09-30, holdout 2025-10-01 → 2025-11-30 (M2 may adjust).
 - [ ] **14:30 milestone**: does the autopilot's final version beat v1 on the hidden period?
 - [ ] Real knowledge cutoffs of the Verda models (bonus: memory premium).
 - [ ] Demo hosting (Vercel? boat VM?) and public URL for CREEM webhooks.
