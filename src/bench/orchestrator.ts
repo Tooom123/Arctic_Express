@@ -73,7 +73,7 @@ export interface RunState {
   external?: { openStep: number | null; remaining: Record<string, number>; openedAt?: number };
 }
 
-const RUNS_DIR = () => join(process.cwd(), "data/runs");
+const RUNS_DIR = () => config.HARNESS_RUNS_DIR;
 const DEMO_RUNS_DIR = () => join(process.cwd(), "data/demo/runs");
 
 const g = globalThis as unknown as { __hindsightRuns?: { runs: Map<string, RunState>; idem: Map<string, string>; loaded: boolean } };
@@ -384,6 +384,7 @@ async function runHostedStep(s: RunState, b: Benchmark, cfg: AgentConfig, sandbo
       runItem(cfg, item, ctx, sandbox, {
         seen,
         onToolCall: (tc, emitted) => recordToolCall(s, tc, emitted),
+        onToolError: (msg) => stepError(s, simDate, msg),
         onDecision: (d, meta) => {
           recordDecision(s, simDate, d, meta);
         },

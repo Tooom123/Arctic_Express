@@ -32,6 +32,8 @@ export interface ItemRunHooks {
   onDecision(d: SubmittedDecision, meta: { id?: string; alreadyEmitted: boolean }): void;
   /** Pages returned to the agent (url → page) — used by the proof check. */
   seen: Map<string, SandboxPage>;
+  /** A tool failed (Keenable 429 after retries, network…): reported as a step_error, the agent continues. */
+  onToolError?: (message: string) => void;
 }
 
 export interface ItemRunResult {
@@ -133,6 +135,10 @@ export function parseArgs(raw: string | undefined): Record<string, unknown> | nu
     raw.replace(/,\s*([}\]])/g, "$1"),
     raw.replace(/'/g, '"').replace(/,\s*([}\]])/g, "$1"),
     raw.replace(/([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:/g, '$1"$2":').replace(/,\s*([}\]])/g, "$1"),
+    raw
+      .replace(/'/g, '"')
+      .replace(/([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:/g, '$1"$2":')
+      .replace(/,\s*([}\]])/g, "$1"),
   ];
   for (const a of attempts) {
     try {
@@ -168,6 +174,11 @@ export function inlineToolCalls(content: string): NonNullable<ChatMessage["tool_
 }
 
 const SIDES = new Set(["long", "short", "flat"]);
+
+function errMsg(e: unknown): string {
+  const x = e as { message?: string; status?: number };
+  return `${x?.status ? `HTTP ${x.status} ` : ""}${x?.message ?? String(e)}`.slice(0, 300);
+}
 
 export function normalizeDecision(
   cfg: AgentConfig,
@@ -320,7 +331,17 @@ export async function runItem(
               break;
             }
             const max = Math.min(10, Math.max(1, Number(args.maxResults) || 8));
-            const out = await sandbox.search(ctx, q, max);
+            let out: Awaited<ReturnType<Sandbox["search"]>>;
+            try {
+              out = await sandbox.search(ctx, q, max);
+            } catch (e) {
+              if (ctx.signal?.aborted) throw e;
+              const msg = `search failed: ${errMsg(e)}`;
+              hooks.onToolError?.(msg);
+              log("search", { query: q, error: msg.slice(0, 160) }, [], 0, mkCost(0));
+              reply({ error: `${msg}. Try another query or decide with what you have.` });
+              break;
+            }
             const pages = out.pages.filter((p) => !cfg.avoidDomains.some((d) => p.url.includes(d)));
             for (const p of pages) if (!hooks.seen.has(p.url)) hooks.seen.set(p.url, p);
             r.keenableUsd += out.cost.keenableUsd;
@@ -331,7 +352,17 @@ export async function runItem(
           case "fetch": {
             budget--;
             const url = String(args.url ?? "").trim();
-            const out = url ? await sandbox.fetch(ctx, url) : { page: null, blockedFuture: 0, cost: mkCost(0) };
+            let out: Awaited<ReturnType<Sandbox["fetch"]>>;
+            try {
+              out = url ? await sandbox.fetch(ctx, url) : { page: null, blockedFuture: 0, cost: mkCost(0) };
+            } catch (e) {
+              if (ctx.signal?.aborted) throw e;
+              const msg = `fetch failed: ${errMsg(e)}`;
+              hooks.onToolError?.(msg);
+              log("fetch", { url, error: msg.slice(0, 160) }, [], 0, mkCost(0));
+              reply({ error: `${msg}. Try another page or decide with what you have.` });
+              break;
+            }
             r.keenableUsd += out.cost.keenableUsd;
             if (out.page) hooks.seen.set(url, out.page);
             if (!logged("toolCall" in out ? out.toolCall : undefined)) log("fetch", { url }, out.page ? [url] : [], out.blockedFuture, out.cost);
