@@ -272,3 +272,14 @@ _Updated 2026-12-03 15:20 EET by SHOW. Screenshots (1440 px, light and dark): `d
 - **No sample data on the demo path**: unknown runs show an empty state.
 
 **Not verified on screen**: a live autopilot session (none in the local DB; `/api/v1/autopilot/demo` currently answers 500 here because the local `autopilot_sessions` table has an older schema), a real CREEM checkout round trip.
+
+## SOURCES status
+
+_Updated 15:39 EET by `scripts/sources-status.py` from the shard files._
+
+- **20 trends** (12 exploded, 8 faded) and **463 dated places** in 3 shards (`data/benchmarks/trend-sources/shards/time-*`); by year: 2023 5, 2024 7, 2025 8.
+- Place types: web 175, news 164, blog 84, forum 19, reddit 5, hn 5, social 4, github 4, paper 3; early-community types (hn, reddit, github, forum, blog, paper): 120 (26%).
+- Error rate, **agent-checked** (Verda Flash, stricter independent re-judge of every place): 19/463 rejected → **4.1%**.
+- Error rate, **human-checked**: pending (sample of 50 places ready for Kushaal: `data/benchmarks/trend-sources/human-check-sources.json`).
+- Cost (measured, build + check): **$0.02**; a first batch attempt that crashed on Wikimedia rate limits was not metered.
+- Method and per-shard counts: each shard's README.md. Pipeline: `scripts/sources-candidates.py` → `scripts/sources-lane.sh` (HARNESS's builder, one run per trend, via `scripts/sources-build.ts` cost meter) → `scripts/sources-merge.py` → `scripts/sources-finish.ts` (typing v2, agent check, README) → `scripts/sources-human-check.py`.

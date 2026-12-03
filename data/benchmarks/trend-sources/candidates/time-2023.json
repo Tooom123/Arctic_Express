@@ -1,0 +1,395 @@
+[
+ {
+  "id": "chatgpt",
+  "label": "ChatGPT",
+  "article": "ChatGPT",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "gpt-4",
+  "label": "GPT-4",
+  "article": "GPT-4",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "auto-gpt",
+  "label": "Auto-GPT",
+  "article": "AutoGPT",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "midjourney",
+  "label": "Midjourney",
+  "article": "Midjourney",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "langchain",
+  "label": "LangChain",
+  "article": "LangChain",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "altman-ouster",
+  "label": "Sam Altman fired OpenAI board",
+  "article": "Removal_of_Sam_Altman_from_OpenAI",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "pause-letter",
+  "label": "AI pause open letter",
+  "article": "Pause_Giant_AI_Experiments:_An_Open_Letter",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "grok",
+  "label": "Grok xAI",
+  "article": "Grok_(chatbot)",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "character-ai",
+  "label": "Character.AI",
+  "article": "Character.ai",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "bun",
+  "label": "Bun JavaScript runtime",
+  "article": "Bun_(software)",
+  "domain": "dev",
+  "tech": true
+ },
+ {
+  "id": "reddit-api",
+  "label": "Reddit API protest blackout",
+  "article": "Reddit_API_controversy",
+  "domain": "social",
+  "tech": true
+ },
+ {
+  "id": "lemmy",
+  "label": "Lemmy",
+  "article": "Lemmy_(social_network)",
+  "domain": "social",
+  "tech": true
+ },
+ {
+  "id": "unity-fee",
+  "label": "Unity runtime fee",
+  "article": "Unity_Technologies",
+  "domain": "dev",
+  "tech": true
+ },
+ {
+  "id": "lk-99",
+  "label": "LK-99 superconductor",
+  "article": "LK-99",
+  "domain": "science",
+  "tech": true
+ },
+ {
+  "id": "titan-sub",
+  "label": "OceanGate Titan submersible",
+  "article": "Titan_submersible_implosion",
+  "domain": "science"
+ },
+ {
+  "id": "chandrayaan-3",
+  "label": "Chandrayaan-3",
+  "article": "Chandrayaan-3",
+  "domain": "science"
+ },
+ {
+  "id": "cybertruck",
+  "label": "Tesla Cybertruck",
+  "article": "Tesla_Cybertruck",
+  "domain": "consumer",
+  "tech": true
+ },
+ {
+  "id": "barbie",
+  "label": "Barbie movie",
+  "article": "Barbie_(film)",
+  "domain": "film"
+ },
+ {
+  "id": "oppenheimer",
+  "label": "Oppenheimer film",
+  "article": "Oppenheimer_(film)",
+  "domain": "film"
+ },
+ {
+  "id": "eras-tour",
+  "label": "Taylor Swift Eras Tour",
+  "article": "The_Eras_Tour",
+  "domain": "culture"
+ },
+ {
+  "id": "rich-men-north",
+  "label": "Rich Men North of Richmond",
+  "article": "Rich_Men_North_of_Richmond",
+  "domain": "culture"
+ },
+ {
+  "id": "try-small-town",
+  "label": "Try That in a Small Town",
+  "article": "Try_That_in_a_Small_Town",
+  "domain": "culture"
+ },
+ {
+  "id": "ice-spice",
+  "label": "Ice Spice",
+  "article": "Ice_Spice",
+  "domain": "culture"
+ },
+ {
+  "id": "peso-pluma",
+  "label": "Peso Pluma",
+  "article": "Peso_Pluma",
+  "domain": "culture"
+ },
+ {
+  "id": "rizz",
+  "label": "rizz",
+  "article": "Rizz",
+  "domain": "culture"
+ },
+ {
+  "id": "bed-rotting",
+  "label": "bed rotting",
+  "article": "Bed_rotting",
+  "domain": "culture"
+ },
+ {
+  "id": "bud-light",
+  "label": "Bud Light boycott",
+  "article": "Bud_Light_boycott",
+  "domain": "consumer"
+ },
+ {
+  "id": "svb",
+  "label": "Silicon Valley Bank collapse",
+  "article": "Collapse_of_Silicon_Valley_Bank",
+  "domain": "finance"
+ },
+ {
+  "id": "first-republic",
+  "label": "First Republic Bank",
+  "article": "First_Republic_Bank",
+  "domain": "finance"
+ },
+ {
+  "id": "credit-suisse",
+  "label": "Credit Suisse UBS",
+  "article": "Acquisition_of_Credit_Suisse_by_UBS",
+  "domain": "finance"
+ },
+ {
+  "id": "xylazine",
+  "label": "xylazine tranq",
+  "article": "Xylazine",
+  "domain": "health"
+ },
+ {
+  "id": "lecanemab",
+  "label": "Leqembi lecanemab",
+  "article": "Lecanemab",
+  "domain": "health"
+ },
+ {
+  "id": "berberine",
+  "label": "berberine nature's Ozempic",
+  "article": "Berberine",
+  "domain": "health"
+ },
+ {
+  "id": "baldurs-gate-3",
+  "label": "Baldur's Gate 3",
+  "article": "Baldur's_Gate_3",
+  "domain": "games"
+ },
+ {
+  "id": "totk",
+  "label": "Tears of the Kingdom",
+  "article": "The_Legend_of_Zelda:_Tears_of_the_Kingdom",
+  "domain": "games"
+ },
+ {
+  "id": "hogwarts-legacy",
+  "label": "Hogwarts Legacy",
+  "article": "Hogwarts_Legacy",
+  "domain": "games"
+ },
+ {
+  "id": "starfield",
+  "label": "Starfield",
+  "article": "Starfield_(video_game)",
+  "domain": "games"
+ },
+ {
+  "id": "pizza-tower",
+  "label": "Pizza Tower",
+  "article": "Pizza_Tower",
+  "domain": "games"
+ },
+ {
+  "id": "dave-the-diver",
+  "label": "Dave the Diver",
+  "article": "Dave_the_Diver",
+  "domain": "games"
+ },
+ {
+  "id": "redfall",
+  "label": "Redfall",
+  "article": "Redfall",
+  "domain": "games"
+ },
+ {
+  "id": "gollum-game",
+  "label": "Gollum game",
+  "article": "The_Lord_of_the_Rings:_Gollum",
+  "domain": "games"
+ },
+ {
+  "id": "forspoken",
+  "label": "Forspoken",
+  "article": "Forspoken",
+  "domain": "games"
+ },
+ {
+  "id": "immortals-aveum",
+  "label": "Immortals of Aveum",
+  "article": "Immortals_of_Aveum",
+  "domain": "games"
+ },
+ {
+  "id": "hi-fi-rush",
+  "label": "Hi-Fi Rush",
+  "article": "Hi-Fi_Rush",
+  "domain": "games"
+ },
+ {
+  "id": "sea-of-stars",
+  "label": "Sea of Stars",
+  "article": "Sea_of_Stars",
+  "domain": "games"
+ },
+ {
+  "id": "cities-skylines-2",
+  "label": "Cities Skylines II",
+  "article": "Cities:_Skylines_II",
+  "domain": "games"
+ },
+ {
+  "id": "payday-3",
+  "label": "Payday 3",
+  "article": "Payday_3",
+  "domain": "games"
+ },
+ {
+  "id": "armored-core-6",
+  "label": "Armored Core VI",
+  "article": "Armored_Core_VI:_Fires_of_Rubicon",
+  "domain": "games"
+ },
+ {
+  "id": "lies-of-p",
+  "label": "Lies of P",
+  "article": "Lies_of_P",
+  "domain": "games"
+ },
+ {
+  "id": "last-of-us-tv",
+  "label": "The Last of Us HBO",
+  "article": "The_Last_of_Us_(TV_series)",
+  "domain": "tv"
+ },
+ {
+  "id": "beef-tv",
+  "label": "Beef Netflix",
+  "article": "Beef_(TV_series)",
+  "domain": "tv"
+ },
+ {
+  "id": "saltburn",
+  "label": "Saltburn",
+  "article": "Saltburn_(film)",
+  "domain": "film"
+ },
+ {
+  "id": "fnaf-film",
+  "label": "Five Nights at Freddy's movie",
+  "article": "Five_Nights_at_Freddy's_(film)",
+  "domain": "film"
+ },
+ {
+  "id": "the-flash-film",
+  "label": "The Flash movie",
+  "article": "The_Flash_(film)",
+  "domain": "film"
+ },
+ {
+  "id": "the-marvels",
+  "label": "The Marvels",
+  "article": "The_Marvels",
+  "domain": "film"
+ },
+ {
+  "id": "sound-of-freedom",
+  "label": "Sound of Freedom",
+  "article": "Sound_of_Freedom",
+  "domain": "film"
+ },
+ {
+  "id": "m3gan",
+  "label": "M3GAN",
+  "article": "M3GAN",
+  "domain": "film"
+ },
+ {
+  "id": "cocaine-bear",
+  "label": "Cocaine Bear",
+  "article": "Cocaine_Bear",
+  "domain": "film"
+ },
+ {
+  "id": "talk-to-me",
+  "label": "Talk to Me A24",
+  "article": "Talk_to_Me_(2022_film)",
+  "domain": "film"
+ },
+ {
+  "id": "damar-hamlin",
+  "label": "Damar Hamlin",
+  "article": "Damar_Hamlin",
+  "domain": "sports"
+ },
+ {
+  "id": "wembanyama",
+  "label": "Victor Wembanyama",
+  "article": "Victor_Wembanyama",
+  "domain": "sports"
+ },
+ {
+  "id": "angel-reese",
+  "label": "Angel Reese",
+  "article": "Angel_Reese",
+  "domain": "sports"
+ },
+ {
+  "id": "rubiales",
+  "label": "Luis Rubiales",
+  "article": "Luis_Rubiales",
+  "domain": "sports"
+ }
+]

@@ -1,0 +1,92 @@
+{
+ "builtAt": "2026-12-03T13:37:16+00:00",
+ "year": 2023,
+ "rule": "exploded = first day of the year whose 7-day mean pageviews ≥ max(5 × median of [d−90, d−30], 3000); faded = never; right places = Keenable Time Machine results as of the reference date, captured in the 365 days before it, naming the topic, judged relevant by Verda Flash in batches of 20, earliest 25 kept",
+ "judgeModel": "deepseek-4-1-flash-1017",
+ "judgeCalls": 18,
+ "candidatesMined": 388,
+ "builtBy": "track SOURCES: scripts/sources-lane.sh (one build-trend-sources.ts run per trend) + scripts/sources-merge.py",
+ "trends": [
+  {
+   "id": "auto-gpt",
+   "label": "Auto-GPT",
+   "article": "AutoGPT",
+   "domain": "ai",
+   "outcome": "faded",
+   "mainstreamDate": null,
+   "referenceDate": "2023-04-18",
+   "baselineViews": 0,
+   "peak7DayMeanViews": 13,
+   "ratio": null,
+   "candidates": 43,
+   "named": 30,
+   "places": 25,
+   "sourcesFlags": [
+    "low-pageviews"
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "label": "ChatGPT",
+   "article": "ChatGPT",
+   "domain": "ai",
+   "outcome": "exploded",
+   "mainstreamDate": "2023-01-01",
+   "referenceDate": "2023-01-01",
+   "baselineViews": 0,
+   "peak7DayMeanViews": 92156,
+   "ratio": null,
+   "candidates": 94,
+   "named": 53,
+   "places": 25,
+   "sourcesFlags": [
+    "year-start-boundary"
+   ]
+  },
+  {
+   "id": "gpt-4",
+   "label": "GPT-4",
+   "article": "GPT-4",
+   "domain": "ai",
+   "outcome": "exploded",
+   "mainstreamDate": "2023-03-06",
+   "referenceDate": "2023-03-06",
+   "baselineViews": 0,
+   "peak7DayMeanViews": 3928,
+   "ratio": null,
+   "candidates": 76,
+   "named": 43,
+   "places": 25
+  },
+  {
+   "id": "langchain",
+   "label": "LangChain",
+   "article": "LangChain",
+   "domain": "ai",
+   "outcome": "faded",
+   "mainstreamDate": null,
+   "referenceDate": "2023-06-15",
+   "baselineViews": 106,
+   "peak7DayMeanViews": 817,
+   "ratio": 7.7,
+   "candidates": 67,
+   "named": 66,
+   "places": 25
+  },
+  {
+   "id": "midjourney",
+   "label": "Midjourney",
+   "article": "Midjourney",
+   "domain": "ai",
+   "outcome": "faded",
+   "mainstreamDate": null,
+   "referenceDate": "2023-03-26",
+   "baselineViews": 6323,
+   "peak7DayMeanViews": 11033,
+   "ratio": 1.7,
+   "candidates": 108,
+   "named": 106,
+   "places": 25
+  }
+ ]
+}

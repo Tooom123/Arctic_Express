@@ -1,0 +1,382 @@
+[
+ {
+  "id": "deepseek",
+  "label": "DeepSeek",
+  "article": "DeepSeek",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "manus-agent",
+  "label": "Manus AI agent",
+  "article": "Manus_(AI_agent)",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "mcp",
+  "label": "Model Context Protocol",
+  "article": "Model_Context_Protocol",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "vibe-coding",
+  "label": "vibe coding",
+  "article": "Vibe_coding",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "gpt-5",
+  "label": "GPT-5",
+  "article": "GPT-5",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "veo",
+  "label": "Google Veo 3",
+  "article": "Veo_(text-to-video_model)",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "figure-ai",
+  "label": "Figure AI humanoid",
+  "article": "Figure_AI",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "ai-2027",
+  "label": "AI 2027 scenario",
+  "article": "AI_Futures_Project",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "italian-brainrot",
+  "label": "Italian brainrot",
+  "article": "Italian_brainrot",
+  "domain": "culture"
+ },
+ {
+  "id": "six-seven",
+  "label": "6-7 meme",
+  "article": "6-7",
+  "domain": "culture"
+ },
+ {
+  "id": "clanker",
+  "label": "clanker",
+  "article": "Clanker",
+  "domain": "culture"
+ },
+ {
+  "id": "kpop-demon-hunters",
+  "label": "KPop Demon Hunters",
+  "article": "KPop_Demon_Hunters",
+  "domain": "film"
+ },
+ {
+  "id": "golden-huntrix",
+  "label": "Golden Huntrix",
+  "article": "Golden_(Huntrix_song)",
+  "domain": "culture"
+ },
+ {
+  "id": "adolescence-tv",
+  "label": "Adolescence Netflix",
+  "article": "Adolescence_(TV_series)",
+  "domain": "tv"
+ },
+ {
+  "id": "the-pitt",
+  "label": "The Pitt",
+  "article": "The_Pitt",
+  "domain": "tv"
+ },
+ {
+  "id": "minecraft-movie",
+  "label": "Minecraft Movie chicken jockey",
+  "article": "A_Minecraft_Movie",
+  "domain": "film"
+ },
+ {
+  "id": "sinners",
+  "label": "Sinners Coogler",
+  "article": "Sinners_(2025_film)",
+  "domain": "film"
+ },
+ {
+  "id": "weapons-film",
+  "label": "Weapons movie",
+  "article": "Weapons_(2025_film)",
+  "domain": "film"
+ },
+ {
+  "id": "snow-white-2025",
+  "label": "Snow White remake",
+  "article": "Snow_White_(2025_film)",
+  "domain": "film"
+ },
+ {
+  "id": "mickey-17",
+  "label": "Mickey 17",
+  "article": "Mickey_17",
+  "domain": "film"
+ },
+ {
+  "id": "elio",
+  "label": "Elio Pixar",
+  "article": "Elio_(film)",
+  "domain": "film"
+ },
+ {
+  "id": "showgirl",
+  "label": "Life of a Showgirl",
+  "article": "The_Life_of_a_Showgirl",
+  "domain": "culture"
+ },
+ {
+  "id": "alex-warren",
+  "label": "Alex Warren Ordinary",
+  "article": "Alex_Warren",
+  "domain": "culture"
+ },
+ {
+  "id": "dtmf",
+  "label": "Debi Tirar Mas Fotos",
+  "article": "Deb\u00ed_Tirar_M\u00e1s_Fotos",
+  "domain": "culture"
+ },
+ {
+  "id": "mayhem-gaga",
+  "label": "Lady Gaga Mayhem",
+  "article": "Mayhem_(Lady_Gaga_album)",
+  "domain": "culture"
+ },
+ {
+  "id": "sombr",
+  "label": "sombr",
+  "article": "Sombr",
+  "domain": "culture"
+ },
+ {
+  "id": "addison-rae-album",
+  "label": "Addison Rae album",
+  "article": "Addison_(album)",
+  "domain": "culture"
+ },
+ {
+  "id": "switch-2",
+  "label": "Nintendo Switch 2",
+  "article": "Nintendo_Switch_2",
+  "domain": "consumer",
+  "tech": true
+ },
+ {
+  "id": "liberation-day",
+  "label": "Liberation Day tariffs",
+  "article": "Liberation_Day_tariffs",
+  "domain": "finance"
+ },
+ {
+  "id": "doge",
+  "label": "DOGE government efficiency",
+  "article": "Department_of_Government_Efficiency",
+  "domain": "finance"
+ },
+ {
+  "id": "trump-coin",
+  "label": "$TRUMP memecoin",
+  "article": "$Trump",
+  "domain": "crypto",
+  "tech": true
+ },
+ {
+  "id": "libra-scandal",
+  "label": "LIBRA Milei",
+  "article": "$Libra_cryptocurrency_scandal",
+  "domain": "crypto",
+  "tech": true
+ },
+ {
+  "id": "circle-ipo",
+  "label": "Circle USDC IPO",
+  "article": "Circle_Internet_Group",
+  "domain": "finance"
+ },
+ {
+  "id": "genius-act",
+  "label": "GENIUS Act stablecoin",
+  "article": "GENIUS_Act",
+  "domain": "crypto"
+ },
+ {
+  "id": "bitcoin-reserve",
+  "label": "Strategic Bitcoin Reserve",
+  "article": "U.S._Strategic_Bitcoin_Reserve",
+  "domain": "crypto"
+ },
+ {
+  "id": "coreweave",
+  "label": "CoreWeave",
+  "article": "CoreWeave",
+  "domain": "finance",
+  "tech": true
+ },
+ {
+  "id": "figma-ipo",
+  "label": "Figma IPO",
+  "article": "Figma",
+  "domain": "finance",
+  "tech": true
+ },
+ {
+  "id": "measles-2025",
+  "label": "Texas measles outbreak",
+  "article": "2025_Southwest_United_States_measles_outbreak",
+  "domain": "health"
+ },
+ {
+  "id": "maha",
+  "label": "Make America Healthy Again",
+  "article": "Make_America_Healthy_Again",
+  "domain": "health"
+ },
+ {
+  "id": "2024-yr4",
+  "label": "asteroid 2024 YR4",
+  "article": "2024_YR4",
+  "domain": "science"
+ },
+ {
+  "id": "3i-atlas",
+  "label": "3I/ATLAS interstellar comet",
+  "article": "3I/ATLAS",
+  "domain": "science"
+ },
+ {
+  "id": "majorana-1",
+  "label": "Microsoft Majorana 1",
+  "article": "Majorana_1",
+  "domain": "science",
+  "tech": true
+ },
+ {
+  "id": "colossal",
+  "label": "Colossal dire wolf",
+  "article": "Colossal_Biosciences",
+  "domain": "science"
+ },
+ {
+  "id": "rubin-obs",
+  "label": "Rubin Observatory first images",
+  "article": "Vera_C._Rubin_Observatory",
+  "domain": "science"
+ },
+ {
+  "id": "ns-31",
+  "label": "Blue Origin all-female flight Katy Perry",
+  "article": "Blue_Origin_NS-31",
+  "domain": "science"
+ },
+ {
+  "id": "split-fiction",
+  "label": "Split Fiction",
+  "article": "Split_Fiction",
+  "domain": "games"
+ },
+ {
+  "id": "clair-obscur",
+  "label": "Clair Obscur Expedition 33",
+  "article": "Clair_Obscur:_Expedition_33",
+  "domain": "games"
+ },
+ {
+  "id": "schedule-1",
+  "label": "Schedule I game",
+  "article": "Schedule_I_(video_game)",
+  "domain": "games"
+ },
+ {
+  "id": "repo-game",
+  "label": "R.E.P.O. game",
+  "article": "R.E.P.O.",
+  "domain": "games"
+ },
+ {
+  "id": "peak-game",
+  "label": "Peak game Aggro Crab",
+  "article": "Peak_(video_game)",
+  "domain": "games"
+ },
+ {
+  "id": "kcd2",
+  "label": "Kingdom Come Deliverance 2",
+  "article": "Kingdom_Come:_Deliverance_II",
+  "domain": "games"
+ },
+ {
+  "id": "mh-wilds",
+  "label": "Monster Hunter Wilds",
+  "article": "Monster_Hunter_Wilds",
+  "domain": "games"
+ },
+ {
+  "id": "ac-shadows",
+  "label": "Assassin's Creed Shadows",
+  "article": "Assassin's_Creed_Shadows",
+  "domain": "games"
+ },
+ {
+  "id": "silksong",
+  "label": "Silksong",
+  "article": "Hollow_Knight:_Silksong",
+  "domain": "games"
+ },
+ {
+  "id": "mindseye",
+  "label": "MindsEye game",
+  "article": "MindsEye",
+  "domain": "games"
+ },
+ {
+  "id": "arc-raiders",
+  "label": "Arc Raiders",
+  "article": "ARC_Raiders",
+  "domain": "games"
+ },
+ {
+  "id": "blue-prince",
+  "label": "Blue Prince",
+  "article": "Blue_Prince",
+  "domain": "games"
+ },
+ {
+  "id": "grow-a-garden",
+  "label": "Grow a Garden Roblox",
+  "article": "Grow_a_Garden",
+  "domain": "games"
+ },
+ {
+  "id": "nightreign",
+  "label": "Elden Ring Nightreign",
+  "article": "Elden_Ring_Nightreign",
+  "domain": "games"
+ },
+ {
+  "id": "dispatch-game",
+  "label": "Dispatch game",
+  "article": "Dispatch_(video_game)",
+  "domain": "games"
+ },
+ {
+  "id": "splitgate-2",
+  "label": "Splitgate 2",
+  "article": "Splitgate_2",
+  "domain": "games"
+ }
+]

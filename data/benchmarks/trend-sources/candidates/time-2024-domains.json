@@ -1,0 +1,361 @@
+[
+ {
+  "id": "dubai-chocolate",
+  "label": "Dubai chocolate",
+  "article": "Dubai_chocolate",
+  "domain": "consumer"
+ },
+ {
+  "id": "ray-ban-meta",
+  "label": "Ray-Ban Meta smart glasses",
+  "article": "Meta_smart_glasses",
+  "domain": "hardware",
+  "tech": true
+ },
+ {
+  "id": "mpox-2024",
+  "label": "mpox clade Ib",
+  "article": "2023\u20132026_mpox_epidemic",
+  "domain": "health"
+ },
+ {
+  "id": "oropouche",
+  "label": "Oropouche virus",
+  "article": "Oropouche_fever",
+  "domain": "health"
+ },
+ {
+  "id": "bryan-johnson",
+  "label": "Bryan Johnson longevity Blueprint",
+  "article": "Bryan_Johnson",
+  "domain": "health"
+ },
+ {
+  "id": "retatrutide",
+  "label": "retatrutide",
+  "article": "Retatrutide",
+  "domain": "health"
+ },
+ {
+  "id": "super-micro",
+  "label": "Supermicro stock",
+  "article": "Supermicro",
+  "domain": "finance"
+ },
+ {
+  "id": "trump-media",
+  "label": "Trump Media DJT stock",
+  "article": "Trump_Media_&_Technology_Group",
+  "domain": "finance"
+ },
+ {
+  "id": "roaring-kitty",
+  "label": "Roaring Kitty",
+  "article": "Keith_Gill",
+  "domain": "finance"
+ },
+ {
+  "id": "crowdstrike-outage",
+  "label": "CrowdStrike outage",
+  "article": "2024_CrowdStrike-related_IT_outages",
+  "domain": "finance",
+  "tech": true
+ },
+ {
+  "id": "synapse-fintech",
+  "label": "Synapse fintech collapse",
+  "article": "Synapse_Financial_Technologies",
+  "domain": "finance"
+ },
+ {
+  "id": "pump-fun",
+  "label": "pump.fun memecoins",
+  "article": "Pump.fun",
+  "domain": "crypto",
+  "tech": true
+ },
+ {
+  "id": "polymarket",
+  "label": "Polymarket",
+  "article": "Polymarket",
+  "domain": "crypto",
+  "tech": true
+ },
+ {
+  "id": "world-liberty",
+  "label": "World Liberty Financial",
+  "article": "World_Liberty_Financial",
+  "domain": "crypto"
+ },
+ {
+  "id": "eclipse-2024",
+  "label": "April 2024 solar eclipse",
+  "article": "Solar_eclipse_of_April_8,_2024",
+  "domain": "science"
+ },
+ {
+  "id": "may-2024-storm",
+  "label": "May 2024 aurora solar storm",
+  "article": "May_2024_solar_storms",
+  "domain": "science"
+ },
+ {
+  "id": "willow-chip",
+  "label": "Google Willow quantum chip",
+  "article": "Willow_processor",
+  "domain": "science",
+  "tech": true
+ },
+ {
+  "id": "neuralink",
+  "label": "Neuralink implant",
+  "article": "Neuralink",
+  "domain": "science",
+  "tech": true
+ },
+ {
+  "id": "starliner-cft",
+  "label": "Boeing Starliner astronauts",
+  "article": "Boeing_Crew_Flight_Test",
+  "domain": "science"
+ },
+ {
+  "id": "tsuchinshan-atlas",
+  "label": "comet Tsuchinshan-ATLAS",
+  "article": "Comet_Tsuchinshan\u2013ATLAS",
+  "domain": "science"
+ },
+ {
+  "id": "caitlin-clark",
+  "label": "Caitlin Clark",
+  "article": "Caitlin_Clark",
+  "domain": "sports"
+ },
+ {
+  "id": "stephen-nedoroscik",
+  "label": "Stephen Nedoroscik pommel horse",
+  "article": "Stephen_Nedoroscik",
+  "domain": "sports"
+ },
+ {
+  "id": "yusuf-dikec",
+  "label": "Yusuf Dikec shooter",
+  "article": "Yusuf_Dike\u00e7",
+  "domain": "sports"
+ },
+ {
+  "id": "lamine-yamal",
+  "label": "Lamine Yamal",
+  "article": "Lamine_Yamal",
+  "domain": "sports"
+ },
+ {
+  "id": "paul-skenes",
+  "label": "Paul Skenes",
+  "article": "Paul_Skenes",
+  "domain": "sports"
+ },
+ {
+  "id": "paul-tyson",
+  "label": "Jake Paul Mike Tyson fight",
+  "article": "Jake_Paul_vs._Mike_Tyson",
+  "domain": "sports"
+ },
+ {
+  "id": "ilona-maher",
+  "label": "Ilona Maher",
+  "article": "Ilona_Maher",
+  "domain": "sports"
+ },
+ {
+  "id": "willys-chocolate",
+  "label": "Willy's Chocolate Experience Glasgow",
+  "article": "Willy's_Chocolate_Experience",
+  "domain": "culture"
+ },
+ {
+  "id": "luigi-mangione",
+  "label": "Luigi Mangione",
+  "article": "Luigi_Mangione",
+  "domain": "culture"
+ },
+ {
+  "id": "brain-rot",
+  "label": "brain rot",
+  "article": "Brain_rot",
+  "domain": "culture"
+ },
+ {
+  "id": "chill-guy",
+  "label": "Chill Guy meme",
+  "article": "Chill_Guy",
+  "domain": "culture"
+ },
+ {
+  "id": "cowboy-carter",
+  "label": "Beyonce Cowboy Carter",
+  "article": "Cowboy_Carter",
+  "domain": "culture"
+ },
+ {
+  "id": "ttpd",
+  "label": "Tortured Poets Department",
+  "article": "The_Tortured_Poets_Department",
+  "domain": "culture"
+ },
+ {
+  "id": "a-bar-song",
+  "label": "Shaboozey A Bar Song",
+  "article": "A_Bar_Song_(Tipsy)",
+  "domain": "culture"
+ },
+ {
+  "id": "million-dollar-baby-song",
+  "label": "Tommy Richman Million Dollar Baby",
+  "article": "Million_Dollar_Baby_(Tommy_Richman_song)",
+  "domain": "culture"
+ },
+ {
+  "id": "benson-boone",
+  "label": "Benson Boone Beautiful Things",
+  "article": "Benson_Boone",
+  "domain": "culture"
+ },
+ {
+  "id": "wicked-film",
+  "label": "Wicked movie",
+  "article": "Wicked_(2024_film)",
+  "domain": "film"
+ },
+ {
+  "id": "deadpool-wolverine",
+  "label": "Deadpool & Wolverine",
+  "article": "Deadpool_&_Wolverine",
+  "domain": "film"
+ },
+ {
+  "id": "megalopolis",
+  "label": "Megalopolis Coppola",
+  "article": "Megalopolis_(film)",
+  "domain": "film"
+ },
+ {
+  "id": "joker-2",
+  "label": "Joker Folie a Deux",
+  "article": "Joker:_Folie_\u00e0_Deux",
+  "domain": "film"
+ },
+ {
+  "id": "madame-web",
+  "label": "Madame Web",
+  "article": "Madame_Web_(film)",
+  "domain": "film"
+ },
+ {
+  "id": "argylle",
+  "label": "Argylle movie",
+  "article": "Argylle",
+  "domain": "film"
+ },
+ {
+  "id": "stellar-blade",
+  "label": "Stellar Blade",
+  "article": "Stellar_Blade",
+  "domain": "games"
+ },
+ {
+  "id": "dragons-dogma-2",
+  "label": "Dragon's Dogma 2",
+  "article": "Dragon's_Dogma_2",
+  "domain": "games"
+ },
+ {
+  "id": "marvel-rivals",
+  "label": "Marvel Rivals",
+  "article": "Marvel_Rivals",
+  "domain": "games"
+ },
+ {
+  "id": "animal-well",
+  "label": "Animal Well",
+  "article": "Animal_Well",
+  "domain": "games"
+ },
+ {
+  "id": "ufo-50",
+  "label": "UFO 50",
+  "article": "UFO_50",
+  "domain": "games"
+ },
+ {
+  "id": "wuthering-waves",
+  "label": "Wuthering Waves",
+  "article": "Wuthering_Waves",
+  "domain": "games"
+ },
+ {
+  "id": "zenless-zone-zero",
+  "label": "Zenless Zone Zero",
+  "article": "Zenless_Zone_Zero",
+  "domain": "games"
+ },
+ {
+  "id": "foamstars",
+  "label": "Foamstars",
+  "article": "Foamstars",
+  "domain": "games"
+ },
+ {
+  "id": "star-wars-outlaws",
+  "label": "Star Wars Outlaws",
+  "article": "Star_Wars_Outlaws",
+  "domain": "games"
+ },
+ {
+  "id": "dragon-age-veilguard",
+  "label": "Dragon Age Veilguard",
+  "article": "Dragon_Age:_The_Veilguard",
+  "domain": "games"
+ },
+ {
+  "id": "abiotic-factor",
+  "label": "Abiotic Factor",
+  "article": "Abiotic_Factor",
+  "domain": "games"
+ },
+ {
+  "id": "gemini-chatbot",
+  "label": "Google Gemini chatbot",
+  "article": "Google_Gemini",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "openai-o1",
+  "label": "OpenAI o1 Strawberry",
+  "article": "OpenAI_o1",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "apple-intelligence",
+  "label": "Apple Intelligence",
+  "article": "Apple_Intelligence",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "sb-1047",
+  "label": "SB 1047 AI bill",
+  "article": "Safe_and_Secure_Innovation_for_Frontier_Artificial_Intelligence_Models_Act",
+  "domain": "ai",
+  "tech": true
+ },
+ {
+  "id": "kling",
+  "label": "Kling AI video",
+  "article": "Kling_AI",
+  "domain": "ai",
+  "tech": true
+ }
+]
