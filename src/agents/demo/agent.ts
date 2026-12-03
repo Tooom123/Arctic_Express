@@ -14,7 +14,7 @@
 import type { AgentConfig, Cost, Item, Proof, SandboxPage, Side, ToolCall, ToolName } from "@/contracts/types";
 import { chat, type ChatMessage, type ToolSpec } from "@/lib/llm/client";
 import type { Sandbox, SandboxCtx } from "./sandbox";
-import { cost as mkCost } from "./sandbox";
+import { cost as mkCost, cleanProofs } from "./sandbox";
 import { randomUUID } from "node:crypto";
 
 export interface SubmittedDecision {
@@ -26,10 +26,10 @@ export interface SubmittedDecision {
 }
 
 export interface ItemRunHooks {
-  /** Called for every tool call (the orchestrator stores it and streams it). */
-  onToolCall(tc: ToolCall): void;
-  /** Called once with the final decision of the item (also when it falls back to flat). */
-  onDecision(d: SubmittedDecision): void;
+  /** Called for every tool call (the orchestrator stores it; it streams it unless the sandbox already did). */
+  onToolCall(tc: ToolCall, alreadyEmitted: boolean): void;
+  /** Called once with the final decision of the item (also when it falls back to flat, then id is undefined). */
+  onDecision(d: SubmittedDecision, meta: { id?: string; alreadyEmitted: boolean }): void;
   /** Pages returned to the agent (url → page) — used by the proof check. */
   seen: Map<string, SandboxPage>;
 }
@@ -188,15 +188,16 @@ export function normalizeDecision(
     .filter((p): p is Record<string, unknown> => !!p && typeof p.url === "string")
     .slice(0, 3)
     .map((p) => ({ url: String(p.url).trim(), quote: String(p.quote ?? "").slice(0, 600) }));
+  const valid = cleanProofs(proofs);
   let s = side as Side;
-  if (cfg.requireProof && s !== "flat" && proofs.length === 0)
+  if (cfg.requireProof && s !== "flat" && valid.length === 0)
     return { ok: false, error: "proof_required: add at least one proof (url you saw + exact quote), or choose flat" };
   let rationale = String(a.rationale ?? "").slice(0, 1200);
   if (s !== "flat" && confidence < cfg.minConfidence) {
     rationale = `[flat: confidence ${confidence} < minConfidence ${cfg.minConfidence}] ${rationale}`;
     s = "flat";
   }
-  return { ok: true, d: { itemId, side: s, confidence, proofs, rationale } };
+  return { ok: true, d: { itemId, side: s, confidence, proofs: valid, rationale } };
 }
 
 function pageForModel(p: SandboxPage, withContent: boolean) {
@@ -234,6 +235,13 @@ export async function runItem(
   let forceSubmit = false;
   const maxTurns = cfg.maxToolCallsPerStep + 4;
 
+  let decisionMeta: { id?: string; alreadyEmitted: boolean } = { alreadyEmitted: false };
+  const logged = (tc: ToolCall | undefined) => {
+    if (!tc) return false;
+    r.toolCalls++;
+    hooks.onToolCall(tc, true);
+    return true;
+  };
   const log = (tool: ToolName, args: Record<string, unknown>, returnedUrls: string[], blockedFuture: number, c: Cost) => {
     r.toolCalls++;
     hooks.onToolCall({
@@ -246,7 +254,7 @@ export async function runItem(
       blockedFuture,
       cost: c,
       at: new Date().toISOString(),
-    });
+    }, false);
   };
 
   try {
@@ -262,7 +270,7 @@ export async function runItem(
       });
       r.llmCalls++;
       r.llmUsd += res.usd;
-      r.llmLatencyMs.push(res.latencyMs);
+      if (res.latencyMs != null) r.llmLatencyMs.push(res.latencyMs);
       let calls = res.message.tool_calls ?? [];
       if (!calls.length && res.message.content) calls = inlineToolCalls(res.message.content);
       messages.push({ role: "assistant", content: res.message.content ?? "", ...(calls.length ? { tool_calls: calls } : {}) });
@@ -316,7 +324,7 @@ export async function runItem(
             const pages = out.pages.filter((p) => !cfg.avoidDomains.some((d) => p.url.includes(d)));
             for (const p of pages) if (!hooks.seen.has(p.url)) hooks.seen.set(p.url, p);
             r.keenableUsd += out.cost.keenableUsd;
-            log("search", { query: q, maxResults: max }, pages.map((p) => p.url), out.blockedFuture, out.cost);
+            if (!logged(out.toolCall)) log("search", { query: q, maxResults: max }, pages.map((p) => p.url), out.blockedFuture, out.cost);
             reply({ results: pages.map((p) => pageForModel(p, false)), ...(out.blockedFuture ? { hiddenFutureResults: out.blockedFuture } : {}) });
             break;
           }
@@ -326,16 +334,24 @@ export async function runItem(
             const out = url ? await sandbox.fetch(ctx, url) : { page: null, blockedFuture: 0, cost: mkCost(0) };
             r.keenableUsd += out.cost.keenableUsd;
             if (out.page) hooks.seen.set(url, out.page);
-            log("fetch", { url }, out.page ? [url] : [], out.blockedFuture, out.cost);
+            if (!logged("toolCall" in out ? out.toolCall : undefined)) log("fetch", { url }, out.page ? [url] : [], out.blockedFuture, out.cost);
             reply(out.page ? pageForModel(out.page, true) : { error: `not_captured: no capture of this URL on or before ${ctx.simDate}` });
             break;
           }
           case "submit_decision": {
             const n = normalizeDecision(cfg, item.id, args);
-            log("submit_decision", { side: args.side, confidence: args.confidence, proofs: Array.isArray(args.proofs) ? args.proofs.length : 0 }, [], 0, mkCost(0));
             if (!n.ok) {
+              log("submit_decision", { side: args.side, confidence: args.confidence, rejected: n.error.slice(0, 120) }, [], 0, mkCost(0));
               reply({ error: n.error });
-              if (nudged && turn >= maxTurns - 2) break;
+              continue;
+            }
+            try {
+              const sub = await sandbox.submit(ctx, n.d);
+              if (!logged(sub.toolCall)) log("submit_decision", { side: n.d.side, confidence: n.d.confidence, proofs: n.d.proofs.length }, [], 0, mkCost(0));
+              decisionMeta = { id: sub.id, alreadyEmitted: sandbox.emitsEvents };
+            } catch (e) {
+              log("submit_decision", { side: n.d.side, rejected: String((e as Error).message).slice(0, 160) }, [], 0, mkCost(0));
+              reply({ error: `rejected: ${String((e as Error).message).slice(0, 300)}` });
               continue;
             }
             r.decision = n.d;
@@ -357,6 +373,6 @@ export async function runItem(
     r.error = (e as Error).message ?? String(e);
     if (!r.submitted) r.decision = { itemId: item.id, side: "flat", confidence: 0, proofs: [], rationale: `[flat: ${r.error}]` };
   }
-  hooks.onDecision(r.decision);
+  hooks.onDecision(r.decision, r.submitted ? decisionMeta : { alreadyEmitted: false });
   return r;
 }

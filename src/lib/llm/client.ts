@@ -37,10 +37,11 @@ export interface Usage {
 export interface ChatResult {
   message: ChatMessage;
   usd: number;
-  usage: Usage;
-  latencyMs: number; // wall time of the successful attempt
-  attempts: number;
-  model: string; // the model that actually answered (local model name when LLM_PROVIDER=local)
+  // optional so callers (and their test doubles) can rely on { message, usd } only
+  usage?: Usage;
+  latencyMs?: number; // wall time of the successful attempt
+  attempts?: number;
+  model?: string; // the model that actually answered (local model name when LLM_PROVIDER=local)
   finishReason?: string;
 }
 

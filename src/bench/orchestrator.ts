@@ -136,24 +136,9 @@ const cfgVersion = (r: Run) => (r.request.agent.mode === "hosted" ? r.request.ag
 
 // ---------- events (local bus + API bus bridge) ----------
 
-type ApiPublish = (runId: string, e: { type: string; data: unknown }) => void;
-let apiPublish: Promise<ApiPublish | null> | null = null;
-function bridge(): Promise<ApiPublish | null> {
-  return (apiPublish ??= import("@/api/events")
-    .then((m) => (m as unknown as { publishRunEvent?: ApiPublish }).publishRunEvent ?? null)
-    .catch(() => null));
-}
-
+// MONEY bridges this bus to the API bus (SSE, billing): emit once, here only (docs/MONEY-API.md).
 function emit(runId: string, ev: RunEventInput): EmittedEvent {
-  const full = emitLocal(runId, ev);
-  void bridge().then((pub) => {
-    try {
-      pub?.(runId, { type: full.type, data: full.data });
-    } catch (e) {
-      console.error("[orchestrator] API bus publish failed", e);
-    }
-  });
-  return full;
+  return emitLocal(runId, ev);
 }
 
 function setStatus(s: RunState, status: Run["status"], error?: string) {
@@ -311,16 +296,21 @@ function addCost(s: RunState, c: Cost) {
   s.stats.llmUsd += c.llmUsd;
 }
 
-function recordToolCall(s: RunState, tc: ToolCall) {
+function recordToolCall(s: RunState, tc: ToolCall, alreadyEmitted = false) {
   s.toolCalls.push(tc);
   s.stats.toolCalls++;
-  emit(s.run.id, { type: "tool_call", data: tc });
+  if (!alreadyEmitted) emit(s.run.id, { type: "tool_call", data: tc });
 }
 
-function recordDecision(s: RunState, simDate: string, d: { itemId: string; side: Decision["side"]; confidence: number; proofs: Decision["proofs"]; rationale: string }): Decision {
-  const dec: Decision = { id: `dec_${randomBytes(6).toString("hex")}`, runId: s.run.id, simDate, ...d, at: new Date().toISOString() };
+function recordDecision(
+  s: RunState,
+  simDate: string,
+  d: { itemId: string; side: Decision["side"]; confidence: number; proofs: Decision["proofs"]; rationale: string },
+  meta: { id?: string; alreadyEmitted: boolean } = { alreadyEmitted: false },
+): Decision {
+  const dec: Decision = { id: meta.id ?? `dec_${randomBytes(6).toString("hex")}`, runId: s.run.id, simDate, ...d, at: new Date().toISOString() };
   s.decisions.push(dec);
-  emit(s.run.id, { type: "decision", data: dec });
+  if (!meta.alreadyEmitted) emit(s.run.id, { type: "decision", data: dec });
   return dec;
 }
 
@@ -339,7 +329,7 @@ async function checkStepProofs(s: RunState, sandbox: Sandbox, simDate: string) {
       addCost(s, cost);
       for (const c of checks) {
         s.checks.push(c);
-        emit(s.run.id, { type: "proof_check", data: c });
+        if (!sandbox.emitsEvents) emit(s.run.id, { type: "proof_check", data: c });
       }
     } catch (e) {
       stepError(s, simDate, `proof check failed: ${(e as Error).message}`, d.itemId);
@@ -393,9 +383,9 @@ async function runHostedStep(s: RunState, b: Benchmark, cfg: AgentConfig, sandbo
     const results = await mapLimit(items, opts.itemConcurrency ?? config.ITEM_CONCURRENCY, (item) =>
       runItem(cfg, item, ctx, sandbox, {
         seen,
-        onToolCall: (tc) => recordToolCall(s, tc),
-        onDecision: (d) => {
-          recordDecision(s, simDate, d);
+        onToolCall: (tc, emitted) => recordToolCall(s, tc, emitted),
+        onDecision: (d, meta) => {
+          recordDecision(s, simDate, d, meta);
         },
       }),
     );
@@ -713,7 +703,8 @@ export async function callTool(runId: string, tool: string, args: Record<string,
       const out = await sandbox.search(ctx, q, Math.min(10, Math.max(1, Number(args.maxResults) || 10)));
       for (const p of out.pages) if (!s.seen[p.url]) s.seen[p.url] = p;
       addCost(s, out.cost);
-      log("search", { query: q }, out.pages.map((p) => p.url), out.blockedFuture, out.cost);
+      if (out.toolCall) recordToolCall(s, out.toolCall, true);
+      else log("search", { query: q }, out.pages.map((p) => p.url), out.blockedFuture, out.cost);
       return { results: out.pages, remainingToolCalls: total() };
     }
     case "fetch": {
@@ -722,7 +713,8 @@ export async function callTool(runId: string, tool: string, args: Record<string,
       const out = await sandbox.fetch(ctx, url);
       addCost(s, out.cost);
       if (out.page) s.seen[url] = out.page;
-      log("fetch", { url }, out.page ? [url] : [], out.blockedFuture, out.cost);
+      if (out.toolCall) recordToolCall(s, out.toolCall, true);
+      else log("fetch", { url }, out.page ? [url] : [], out.blockedFuture, out.cost);
       if (!out.page) return { error: "not_captured", url, simDate };
       return { ...out.page, remainingToolCalls: total() };
     }
@@ -735,8 +727,11 @@ export async function callTool(runId: string, tool: string, args: Record<string,
         args,
       );
       if (!n.ok) throw new Error(n.error);
-      log("submit_decision", { itemId, side: n.d.side, confidence: n.d.confidence }, [], 0, mkCost(0));
-      const d = recordDecision(s, simDate, n.d);
+      if (s.decisions.some((x) => x.simDate === simDate && x.itemId === itemId)) throw new Error("decision_already_submitted for this item and step");
+      const sub = await sandbox.submit(ctx, n.d);
+      if (sub.toolCall) recordToolCall(s, sub.toolCall, true);
+      else log("submit_decision", { itemId, side: n.d.side, confidence: n.d.confidence }, [], 0, mkCost(0));
+      const d = recordDecision(s, simDate, n.d, { id: sub.id, alreadyEmitted: sandbox.emitsEvents });
       persist(s);
       return { decisionId: d.id };
     }

@@ -1,14 +1,16 @@
 /**
  * The sandbox as seen by the harness (owner: track HARNESS). One interface, three backends:
- *  - "time":     track TIME's src/sandbox/tools.ts + proofs.ts (the real thing, once it lands);
- *  - "keenable": a thin harness-side layer over src/lib/keenable Time Machine (search / fetch at as_of = D),
- *                with the defense-in-depth drop of anything captured after D and a minimal proof check;
+ *  - "time":     track TIME's src/sandbox/tools.ts + proofs.ts (the real thing: Time Machine, evidence store,
+ *                LLM judge, first-seen). It emits its own tool_call / decision / proof_check events and stores
+ *                them in SQLite (used by diagnose), so the harness records them WITHOUT emitting them again.
+ *  - "keenable": a thin harness-side layer over src/lib/keenable Time Machine with a minimal proof check
+ *                (no judge, no first-seen). The harness emits the events.
  *  - "fake":     canned pages for offline tests (URLs under https://fake.hindsight.test, labeled).
- * `resolveSandbox()` probes in that order and returns the first backend that is implemented.
- * The orchestrator logs a ToolCall for every call made through this interface.
+ * The research budget is enforced by the harness (agents/demo), not here.
  */
-import type { Cost, Decision, ProofCheck, SandboxPage } from "@/contracts/types";
+import type { Cost, Decision, ProofCheck, SandboxPage, Side, ToolCall } from "@/contracts/types";
 import { config } from "@/lib/config";
+import { randomUUID } from "node:crypto";
 
 export interface SandboxCtx {
   runId: string;
@@ -18,22 +20,37 @@ export interface SandboxCtx {
   signal?: AbortSignal;
 }
 
+/** `toolCall` set = the sandbox already logged AND emitted this call (time backend). */
 export interface SearchOut {
   pages: SandboxPage[];
   blockedFuture: number;
   cost: Cost;
+  toolCall?: ToolCall;
 }
 
 export interface FetchOut {
   page: SandboxPage | null; // null = not captured at D (refused)
   blockedFuture: number;
   cost: Cost;
+  toolCall?: ToolCall;
+}
+
+export interface SubmitIn {
+  itemId: string;
+  side: Side;
+  confidence: number;
+  proofs: { url: string; quote: string }[];
+  rationale: string;
 }
 
 export interface Sandbox {
   name: "time" | "keenable" | "fake";
+  /** true = tool_call / decision / proof_check events are emitted by the sandbox itself. */
+  emitsEvents: boolean;
   search(ctx: SandboxCtx, query: string, maxResults: number): Promise<SearchOut>;
   fetch(ctx: SandboxCtx, url: string): Promise<FetchOut>;
+  /** Stores the decision; returns its id. */
+  submit(ctx: SandboxCtx, d: SubmitIn): Promise<{ id: string; toolCall?: ToolCall }>;
   /** ARCHITECTURE §4.4. `seen` = pages returned to the agent in this run up to D (url → page). */
   checkProofs(d: Decision, seen: Map<string, SandboxPage>): Promise<{ checks: ProofCheck[]; cost: Cost }>;
 }
@@ -73,29 +90,32 @@ export function capturedAfter(page: { capturedAt: string | null }, simDate: stri
   return !!page.capturedAt && page.capturedAt.slice(0, 10) > simDate;
 }
 
-// ---------- backend: harness layer over lib/keenable ----------
-
-async function keenable() {
-  return import("@/lib/keenable/client");
+/** Proofs a strict sandbox accepts: http(s) URL + non-empty quote. */
+export function cleanProofs(ps: { url: string; quote: string }[]): { url: string; quote: string }[] {
+  return ps.filter((p) => /^https?:\/\/[^\s]+$/.test(p.url) && p.quote.trim().length > 0).map((p) => ({ url: p.url, quote: p.quote.trim() }));
 }
+
+// ---------- backend: harness layer over lib/keenable ----------
 
 export const keenableSandbox: Sandbox = {
   name: "keenable",
+  emitsEvents: false,
   async search(ctx, query, maxResults) {
-    const k = await keenable();
+    const k = await import("@/lib/keenable/client");
     const r = await k.timeMachineSearch(query, endOfDay(ctx.simDate), { maxResults, apiKey: ctx.keenableKey });
-    const pages = r.results.filter((p) => !capturedAfter(p, ctx.simDate));
+    const pages = r.results.filter((p) => !capturedAfter(p, ctx.simDate)).map(({ content: _c, ...p }) => p);
     return { pages, blockedFuture: r.results.length - pages.length, cost: cost(r.usage.usd) };
   },
   async fetch(ctx, url) {
-    const k = await keenable();
+    const k = await import("@/lib/keenable/client");
     const r = await k.timeMachineFetch([url], endOfDay(ctx.simDate), { apiKey: ctx.keenableKey });
     const x = r.results[0];
-    if (!x || x.status !== "ok" || !x.page || capturedAfter(x.page, ctx.simDate)) {
-      return { page: null, blockedFuture: 1, cost: cost(r.usage.usd) };
-    }
-    const content = (x.page.content ?? "").slice(0, 8000);
-    return { page: { ...x.page, content }, blockedFuture: 0, cost: cost(r.usage.usd) };
+    const page = x && x.status === "ok" ? x.page : undefined;
+    if (!page || capturedAfter(page, ctx.simDate)) return { page: null, blockedFuture: 1, cost: cost(r.usage.usd) };
+    return { page: { ...page, content: (page.content ?? "").slice(0, 8000) }, blockedFuture: 0, cost: cost(r.usage.usd) };
+  },
+  async submit() {
+    return { id: `dec_${randomUUID().slice(0, 12)}` };
   },
   async checkProofs(d, seen) {
     return minimalProofCheck(this, d, seen);
@@ -144,23 +164,54 @@ export async function minimalProofCheck(
 
 // ---------- backend: track TIME ----------
 
+type TimeTools = typeof import("@/sandbox/tools");
+
+function timeCtx(ctx: SandboxCtx, sink: { tc?: ToolCall }): Parameters<TimeTools["search"]>[0] {
+  return {
+    runId: ctx.runId,
+    simDate: ctx.simDate,
+    universe: ctx.universe,
+    remainingToolCalls: 1_000, // the harness enforces the per-item budget
+    ...(ctx.keenableKey ? { keenableKey: ctx.keenableKey } : {}),
+    onToolCall: (e: ToolCall) => {
+      sink.tc = e;
+    },
+  };
+}
+
 export const timeSandbox: Sandbox = {
   name: "time",
+  emitsEvents: true,
   async search(ctx, query, maxResults) {
     const t = await import("@/sandbox/tools");
-    const before = (t as unknown as { lastBlockedFuture?: (runId: string) => number }).lastBlockedFuture;
-    const pages = await t.search({ ...ctx, remainingToolCalls: 99 }, query, maxResults);
-    return { pages, blockedFuture: before ? before(ctx.runId) : 0, cost: ZERO_COST };
+    const sink: { tc?: ToolCall } = {};
+    const pages = await t.search(timeCtx(ctx, sink), query, Math.min(10, Math.max(1, maxResults)));
+    return { pages, blockedFuture: sink.tc?.blockedFuture ?? 0, cost: sink.tc?.cost ?? ZERO_COST, toolCall: sink.tc };
   },
   async fetch(ctx, url) {
     const t = await import("@/sandbox/tools");
+    const sink: { tc?: ToolCall } = {};
     try {
-      const page = await t.fetch({ ...ctx, remainingToolCalls: 99 }, url);
-      return { page, blockedFuture: 0, cost: ZERO_COST };
+      const page = await t.fetch(timeCtx(ctx, sink), url);
+      return { page, blockedFuture: sink.tc?.blockedFuture ?? 0, cost: sink.tc?.cost ?? ZERO_COST, toolCall: sink.tc };
     } catch (e) {
       if (isTodo(e)) throw e;
-      return { page: null, blockedFuture: 1, cost: ZERO_COST };
+      const status = (e as { status?: number }).status;
+      if (status !== 404 && !(e instanceof Error && /invalid|url/i.test(e.message))) throw e;
+      return { page: null, blockedFuture: sink.tc?.blockedFuture ?? 1, cost: sink.tc?.cost ?? ZERO_COST, toolCall: sink.tc };
     }
+  },
+  async submit(ctx, d) {
+    const t = await import("@/sandbox/tools");
+    const sink: { tc?: ToolCall } = {};
+    const r = await t.submitDecision(timeCtx(ctx, sink), {
+      itemId: d.itemId,
+      side: d.side,
+      confidence: Math.min(1, Math.max(0, d.confidence)),
+      proofs: cleanProofs(d.proofs).slice(0, 10),
+      rationale: d.rationale.slice(0, 12000),
+    });
+    return { id: r.id, toolCall: sink.tc };
   },
   async checkProofs(d, seen) {
     const p = await import("@/sandbox/proofs");
@@ -177,6 +228,7 @@ export const timeSandbox: Sandbox = {
 
 export const fakeSandbox: Sandbox = {
   name: "fake",
+  emitsEvents: false,
   async search(ctx, query) {
     const slug = query.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40);
     const captured = new Date(Date.parse(ctx.simDate) - 2 * 86400000).toISOString();
@@ -204,6 +256,9 @@ export const fakeSandbox: Sandbox = {
       cost: ZERO_COST,
     };
   },
+  async submit() {
+    return { id: `dec_${randomUUID().slice(0, 12)}` };
+  },
   async checkProofs(d, seen) {
     return minimalProofCheck(this, d, seen);
   },
@@ -211,28 +266,23 @@ export const fakeSandbox: Sandbox = {
 
 let resolved: Promise<Sandbox> | null = null;
 
-/** First implemented backend among time → keenable → fake (or SANDBOX=… to force one). Resolved once per process. */
+/** SANDBOX=auto → track TIME's sandbox if implemented (it is), else lib/keenable, else fake. Resolved once. */
 export function resolveSandbox(force?: Sandbox["name"]): Promise<Sandbox> {
-  if (force) return resolveSandboxUncached(force);
-  return (resolved ??= resolveSandboxUncached());
+  if (force) return Promise.resolve(byName(force));
+  return (resolved ??= (async () => {
+    if (config.SANDBOX !== "auto") return byName(config.SANDBOX);
+    try {
+      const t = (await import("@/sandbox/tools")) as unknown as Record<string, unknown>;
+      if (typeof t.search === "function" && !String(t.search).includes("TODO(TIME)")) return timeSandbox;
+    } catch {
+      /* not loadable */
+    }
+    if (config.KEENABLE_API_KEY) return keenableSandbox;
+    console.warn("[sandbox] no Keenable backend available: using the FAKE sandbox");
+    return fakeSandbox;
+  })());
 }
 
-async function resolveSandboxUncached(force?: Sandbox["name"]): Promise<Sandbox> {
-  const want = force ?? (config.SANDBOX as Sandbox["name"] | "auto");
-  if (want === "fake") return fakeSandbox;
-  const probe = async (sb: Sandbox) => {
-    try {
-      await sb.search({ runId: "probe", simDate: "2025-07-01", universe: [] }, "probe", 1);
-      return true;
-    } catch (e) {
-      if (isTodo(e)) return false;
-      throw e;
-    }
-  };
-  if (want === "time") return timeSandbox;
-  if (want === "keenable") return keenableSandbox;
-  if (await probe(timeSandbox)) return timeSandbox;
-  if (await probe(keenableSandbox)) return keenableSandbox;
-  if (!config.KEENABLE_API_KEY) console.warn("[sandbox] no Keenable backend available: using the FAKE sandbox");
-  return fakeSandbox;
+function byName(n: Sandbox["name"]): Sandbox {
+  return n === "time" ? timeSandbox : n === "keenable" ? keenableSandbox : fakeSandbox;
 }
