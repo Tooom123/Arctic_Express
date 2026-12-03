@@ -1,0 +1,50 @@
+{
+ "generatedAt": "2026-12-03T12:57:16.841Z",
+ "command": "npx tsx --env-file-if-exists=.env scripts/rec-holdout.ts --benchmark mini --config v1",
+ "caveat": "n = 1 pair; LLM runs are stochastic (dev-period rerun noise ~1.7 pts, data/demo/rec-replay.json). Indicative only.",
+ "recommendation": {
+  "title": "Prioritize evidence search and raise its budget",
+  "why": "never_searched affected 2 of 14 decisions. The COIN and NVDA cases had evidence on fxstreet.com and nasdaq.com, while preferDomains was empty and the step budget was only 4 calls; prefer those evidence domains and leave room to search and retrieve.",
+  "patch": {
+   "preferDomains": [
+    "fxstreet.com",
+    "nasdaq.com"
+   ],
+   "maxToolCallsPerStep": 6
+  },
+  "estimatedFlips": 2
+ },
+ "base": {
+  "dev": {
+   "runId": "run_20261203_deb6d2c2",
+   "provenReturnPct": 5.06,
+   "rawReturnPct": 5.06,
+   "score": 70,
+   "costUsd": 0.334805
+  },
+  "holdout": {
+   "runId": "run_20261203_701aecb0",
+   "provenReturnPct": -0.52,
+   "rawReturnPct": -0.51,
+   "score": 44,
+   "costUsd": 0.428884
+  }
+ },
+ "patched": {
+  "dev": {
+   "runId": "run_20261203_dde23a2d",
+   "provenReturnPct": 2.54,
+   "rawReturnPct": 2.54,
+   "score": 68,
+   "costUsd": 0.392275
+  },
+  "holdout": {
+   "runId": "run_20261203_3ea15586",
+   "provenReturnPct": -3.17,
+   "rawReturnPct": -2.73,
+   "score": 37,
+   "costUsd": 0.487537
+  }
+ },
+ "holdoutDeltaProven": -2.65
+}

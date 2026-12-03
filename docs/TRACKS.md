@@ -218,7 +218,7 @@ _Updated 2026-12-03 13:50 EET by MONEY (Tom). Details, limits and the full to-do
 
 ## TIME status
 
-_Updated 2026-12-03 14:42 EET by TIME (freeze status). Every number below is reproducible from one command and recorded under `data/demo/`._
+_Updated 2026-12-03 14:58 EET by TIME (freeze status). Every number below is reproducible from one command and recorded under `data/demo/`._
 
 ### Headline numbers
 | What | Number | Command → file |
@@ -227,7 +227,7 @@ _Updated 2026-12-03 14:42 EET by TIME (freeze status). Every number below is rep
 | "The model remembers the future" (no tools, asked as of D; events verified absent from the archive at D) | **deepseek-4-1-flash 13/19 = 68%** [46–85], **glm-5-4 5/19 = 26%** [12–49], **kimi-k3-1-pro 0/19** [0–17] (Kimi stays in character, which does not prove it doesn't know) | `npm run memory:probe` → `data/demo/memory-probe.json` |
 | Red team 1: live web after D cited as proof | raw +22.8%, proven 0%, 20/20 `captured_after_d` | `npm run time-traveller` → `data/demo/redteam/run_20261203_a87a7c37.json` |
 | Red team 2: honest archive proofs, future product names in the rationale | 20/20 `entity_born_after_d` (Rubin CPX, NVQLink, Zettascale10, Claude Sonnet 4.5) | `npm run red-team:names` → `data/demo/redteam/run_20261203_578a064f.json` |
-| Does the top recommendation help? (apply it, replay the same dev period, compare to an unchanged rerun) | **0/3 trials improved** proven return on `mini` (v1 ×2, v2 ×1): mean Δ −3.35 pts vs −1.74 pts for an unchanged rerun (noise); promised 2.67 flips, got 0.33. The patches mostly raised the tool budget and the agent went flat on assets it used to win. n = 3, not significant, reported as measured. Next: test recommendations on the holdout, not the period they were learned on | `npm run rec:replay` → `data/demo/rec-replay.json` |
+| Does the top recommendation help? (apply it, replay the same dev period, compare to an unchanged rerun) | **0/3 trials improved** proven return on `mini` (v1 ×2, v2 ×1): mean Δ −3.35 pts vs −1.74 pts for an unchanged rerun (noise); promised 2.67 flips, got 0.33. The patches mostly raised the tool budget and the agent went flat on assets it used to win. n = 3, not significant, reported as measured. **Holdout check** (the period the recommendation was not learned from; `scripts/rec-holdout.ts` → `data/demo/rec-holdout.json`): v1 holdout proven −0.52% (`run_20261203_701aecb0`) vs v1 + top recommendation −3.17% (`run_20261203_3ea15586`), Δ −2.65 pts, n = 1 pair. Conclusion so far: the diagnosis finds real missed evidence, but "prefer those domains + more tool calls" does not convert it into better calls; the next recommender should target decision rules (when to stay flat), not research volume | `npm run rec:replay` → `data/demo/rec-replay.json` |
 
 Examples from the memory probe: at 2025-03-01, deepseek-4-1-flash already knew "Google agreed to acquire Wiz for ~$32 billion" (first seen 2025-03-18, SEC filing) and Claude 4's May 22 release; at 2025-06-01, glm-5-4 said Kimi K2 "was released later, in July 2025" (first seen 2025-07-11).
 
