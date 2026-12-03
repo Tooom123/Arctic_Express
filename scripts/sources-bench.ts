@@ -22,14 +22,14 @@ import { z } from "zod";
 import { config } from "../src/lib/config";
 import { addDays } from "../src/bench/dates";
 import { loadTrendSources } from "../src/bench/trend-sources-data";
-import { isHeldOut, scoreQuestion, type Place, type QuestionScore, type Trace } from "../src/bench/sources";
+import { isHeldOut, normUrl, scoreQuestion, type Place, type QuestionScore, type Trace } from "../src/bench/sources";
 import type { ChatMessage } from "../src/lib/llm/client";
 
 const { values: a } = parseArgs({
   options: {
     phase: { type: "string", default: "report" },
     reruns: { type: "string", default: "3" },
-    versions: { type: "string", default: "1,2,3" },
+    versions: { type: "string", default: "1,2,3,4" },
     design: { type: "string", default: "14" }, // design trends per dev run (quota)
   },
 });
@@ -55,6 +55,7 @@ interface Version {
   why: string;
   budget: number;
   prompt: string;
+  groundedCitations?: boolean; // agent-side guard: drop cited URLs that no search or fetch returned
 }
 const BASE = "You are a research agent. Tools: search (the web archive as of the current date), fetch (open a page), submit_sources (end). Answer the question by citing pages you found.";
 const VERSIONS: Version[] = [
@@ -71,6 +72,14 @@ const VERSIONS: Version[] = [
     change: "+ open the results, follow links from the earliest pages, cite the earliest",
     why: "v1/v2 diagnosis: right places seen in search results but never opened; citations are the most recent pages, not the earliest",
     budget: 8,
+    prompt: `${BASE}\nMethod: run several searches. Put the month and year of the current date in your queries. Target the communities where trends start: add "reddit", "hacker news", "forum", "github", "discord" or "steam" to your queries. Look at the capture dates in the results: open the EARLIEST relevant pages, and search for the names, projects or communities they mention to go further back. Cite 3 to 6 pages, earliest first, only pages you saw in results.`,
+  },
+  {
+    version: 4,
+    change: "+ grounded citations (agent drops any URL it never saw)",
+    why: "v2/v3 dev diagnosis: asked for niche communities, the agent cites community hubs from memory (reddit.com/r/Palworld, steamcommunity.com/app/…) that no search returned: 5 invented URLs per v2 dev run; a prompt rule alone does not stop it",
+    budget: 8,
+    groundedCitations: true,
     prompt: `${BASE}\nMethod: run several searches. Put the month and year of the current date in your queries. Target the communities where trends start: add "reddit", "hacker news", "forum", "github", "discord" or "steam" to your queries. Look at the capture dates in the results: open the EARLIEST relevant pages, and search for the names, projects or communities they mention to go further back. Cite 3 to 6 pages, earliest first, only pages you saw in results.`,
   },
 ];
@@ -170,7 +179,10 @@ async function askQuestion(v: Version, t: Trend, truthAll: Place[], at?: { d: st
         q.toolCalls.push({ tool: "fetch", args: { url }, returned: trace.opened.has(url) ? 1 : 0, urls: trace.opened.has(url) ? [url] : [], at: new Date().toISOString() });
       } else if (tc.function.name === "submit_sources") {
         const sources = z.array(z.object({ url: z.string() }).passthrough()).catch([]).parse(args.sources);
-        q.cited = sources.map((s) => s.url).filter((u) => /^https?:\/\//.test(u)).slice(0, 10);
+        q.cited = sources.map((s) => s.url).filter((u) => /^https?:\/\//.test(u));
+        // v4+: the agent checks its own citations against what its tools returned (it knows its own trace; no ground truth used)
+        if (v.groundedCitations) q.cited = q.cited.filter((u) => [...trace.seen.keys()].some((x) => normUrl(x) === normUrl(u)));
+        q.cited = q.cited.slice(0, 10);
         trace.cited = q.cited;
         q.toolCalls.push({ tool: "submit_sources", args: { n: q.cited.length }, returned: q.cited.length, at: new Date().toISOString() });
         break;
