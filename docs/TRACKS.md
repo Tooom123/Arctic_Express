@@ -6,9 +6,9 @@
 | Track | Who | One line |
 | --- | --- | --- |
 | **TIME** — the time machine | Member 2 | Keenable sandbox: the web as it was on day D, proof checking, cheating detection, diagnosis |
-| **HARNESS** — the benchmark engine | Emile | Benchmarks, orchestrator, scoring, demo agent on Verda |
+| **HARNESS** — the benchmark engine | Emile | Benchmarks, orchestrator, scoring, demo agent on Verda; **then boat time capsules, forks, Verda model arena, boat/Verda numbers** |
 | **MONEY** — agents that pay | Member 3 | CREEM credits end to end, public API, MCP server, autopilot |
-| **SHOW** — what the jury sees + boat | Emile (2nd agent) | The UI (live run, curves, autopilot, report) and boat time capsules, forks, Verda model arena |
+| **SHOW** — what the jury sees | Member 3 (with MONEY) | The UI: live run, curves, "FROM THE FUTURE" stamps, autopilot, report, catalog, wallet. **boat and the arena moved to HARNESS.** |
 
 ## Rules for every agent
 
@@ -98,7 +98,9 @@ Ambition after that: auto-refill if CREEM supports it, idempotency tests, a clea
 so any agent can discover the API.
 ```
 
-## Track SHOW — what the jury sees + boat (Emile, 2nd agent)
+## Track SHOW — what the jury sees (Member 3)
+
+> **Update**: SHOW is the UI only (Part 1 below). Part 2 (boat, executors, worker, arena, boat-bench, docs/VERDA.md) now belongs to **HARNESS** (Emile), after its phases 1–2. SHOW does not touch `src/exec/*`, `scripts/worker.ts`, `scripts/boat-bench.ts`, `infra/boat/*`, `api/v1/arena`, `docs/VERDA.md`.
 
 **Files**: `src/app/` pages and components (not `src/app/api/**` except `api/v1/arena` and `api/health`), `src/exec/*`, `scripts/worker.ts`, `scripts/boat-bench.ts`, `infra/boat/*`, `docs/VERDA.md`.
 **Spec**: ARCHITECTURE §12 (UI), §16 (boat, arena), IDEA §9 (demo script).
