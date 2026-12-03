@@ -65,3 +65,10 @@ export function stepsInPeriod(from: string, to: string, stepDays: number): numbe
   if (!Number.isFinite(a) || !Number.isFinite(b) || stepDays <= 0) return 0;
   return Math.floor((b - a) / (stepDays * 86400000)) + 1;
 }
+
+export function addDays(d: string, n: number): string {
+  const t = new Date(`${d.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(t.getTime())) return d;
+  t.setUTCDate(t.getUTCDate() + n);
+  return t.toISOString().slice(0, 10);
+}

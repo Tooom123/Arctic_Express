@@ -1,113 +1,18 @@
 /**
- * SAMPLE DATA (owner: SHOW). Catalog shown when GET /api/v1/benchmarks is not available yet.
- * Shapes follow src/contracts/types.ts; values follow ARCHITECTURE §3.2 (the planned catalog), not a recorded run.
+ * Offline catalog (owner: SHOW): the benchmark definitions versioned by HARNESS in data/benchmarks/<id>/benchmark.json,
+ * bundled so the catalog renders when GET /api/v1/benchmarks is not reachable. Same data as the API, not invented.
  */
-import type { Benchmark, Item } from "@/contracts/types";
+import type { Benchmark } from "@/contracts/types";
+import markets from "../../../data/benchmarks/markets/benchmark.json";
+import marketsPro from "../../../data/benchmarks/markets-pro/benchmark.json";
+import mini from "../../../data/benchmarks/mini/benchmark.json";
+import predictionMarkets from "../../../data/benchmarks/prediction-markets/benchmark.json";
+import startups from "../../../data/benchmarks/startups/benchmark.json";
+import trends from "../../../data/benchmarks/trends/benchmark.json";
 
-const marketsUniverse: Item[] = [
-  { id: "NVDA", label: "NVIDIA", theme: "AI chips" },
-  { id: "AMD", label: "AMD", theme: "AI chips" },
-  { id: "TSM", label: "TSMC", theme: "Semiconductors" },
-  { id: "AVGO", label: "Broadcom", theme: "Semiconductors" },
-  { id: "MSFT", label: "Microsoft", theme: "AI platforms" },
-  { id: "PLTR", label: "Palantir", theme: "AI software" },
-  { id: "ARM", label: "Arm Holdings", theme: "Semiconductors" },
-  { id: "SMCI", label: "Super Micro", theme: "AI servers" },
-  { id: "COIN", label: "Coinbase", theme: "Crypto" },
-  { id: "MSTR", label: "Strategy", theme: "Crypto" },
-];
-
-export const SAMPLE_BENCHMARKS: Benchmark[] = [
-  {
-    id: "mini",
-    name: "Mini",
-    kind: "markets",
-    status: "live",
-    tier: "free",
-    description: "Five assets, four weekly steps. The fastest way to see if your agent trades on evidence or on memory.",
-    universe: marketsUniverse.slice(0, 5),
-    dev: { from: "2025-07-01", to: "2025-07-22" },
-    holdout: { from: "2025-10-01", to: "2025-10-22" },
-    stepDays: 7,
-    creditsPerStepItem: 1,
-    startingCapitalUsd: 100000,
-  },
-  {
-    id: "markets",
-    name: "Markets",
-    kind: "markets",
-    status: "live",
-    tier: "small",
-    description:
-      "Ten listed assets tied to live trends (AI, semiconductors, crypto). Three months of weekly decisions, then a hidden period.",
-    universe: marketsUniverse,
-    dev: { from: "2025-07-01", to: "2025-09-23" },
-    holdout: { from: "2025-10-01", to: "2025-11-19" },
-    stepDays: 7,
-    creditsPerStepItem: 2,
-    startingCapitalUsd: 100000,
-  },
-  {
-    id: "trends",
-    name: "Trends",
-    kind: "trends",
-    status: "live",
-    tier: "free",
-    description: "Twenty emerging terms, successes and failures. Call which ones explode, only with what the web knew then.",
-    universe: [
-      { id: "term:vibe-coding", label: "vibe coding" },
-      { id: "term:agentic-commerce", label: "agentic commerce" },
-      { id: "term:small-language-models", label: "small language models" },
-    ],
-    dev: { from: "2025-04-01", to: "2025-07-22" },
-    holdout: { from: "2025-08-01", to: "2025-09-26" },
-    stepDays: 14,
-    creditsPerStepItem: 1,
-    startingCapitalUsd: 0,
-  },
-  {
-    id: "markets-pro",
-    name: "Markets Pro",
-    kind: "markets",
-    status: "catalog",
-    tier: "pro",
-    description: "Fifty assets over twelve months. For funds that want a full year of look-ahead-free track record.",
-    universe: [],
-    dev: { from: "2024-10-01", to: "2025-09-30" },
-    holdout: { from: "2025-10-01", to: "2025-11-30" },
-    stepDays: 7,
-    creditsPerStepItem: 3,
-    startingCapitalUsd: 1000000,
-  },
-  {
-    id: "prediction-markets",
-    name: "Prediction Markets",
-    kind: "prediction",
-    status: "catalog",
-    tier: "medium",
-    description: "Resolved yes/no questions. Your forecaster answers on the day the market opened, never after.",
-    universe: [],
-    dev: { from: "2025-01-01", to: "2025-06-30" },
-    holdout: { from: "2025-07-01", to: "2025-09-30" },
-    stepDays: 7,
-    creditsPerStepItem: 2,
-    startingCapitalUsd: 0,
-  },
-  {
-    id: "startups",
-    name: "Startups",
-    kind: "startups",
-    status: "catalog",
-    tier: "pro",
-    description: "Pick the seed-stage companies that raised again within twelve months, from the web as it was.",
-    universe: [],
-    dev: { from: "2024-01-01", to: "2024-06-30" },
-    holdout: { from: "2024-07-01", to: "2024-09-30" },
-    stepDays: 30,
-    creditsPerStepItem: 3,
-    startingCapitalUsd: 0,
-  },
-];
+export const SAMPLE_BENCHMARKS: Benchmark[] = [mini, markets, trends, marketsPro, predictionMarkets, startups].map(
+  (b) => b as unknown as Benchmark,
+);
 
 export const AUDIENCE: Record<Benchmark["kind"], string> = {
   markets: "Trading agents, quant funds",

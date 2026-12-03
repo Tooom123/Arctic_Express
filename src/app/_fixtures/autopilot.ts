@@ -6,10 +6,10 @@ import type { AutopilotIteration, AutopilotSession } from "@/contracts/types";
 import { sampleRun } from "./run";
 
 const ITERATIONS: { runId: string; reco?: string }[] = [
-  { runId: "demo", reco: "Make proof mandatory" },
-  { runId: "demo-v2", reco: "Add official filings to sources" },
-  { runId: "demo-v3", reco: "Open the top results before deciding" },
-  { runId: "demo-v4" },
+  { runId: "sample-markets-v1", reco: "Make proof mandatory" },
+  { runId: "sample-markets-v2", reco: "Add official filings to sources" },
+  { runId: "sample-markets-v3", reco: "Open the top results before deciding" },
+  { runId: "sample-markets-v4" },
 ];
 
 export function sampleAutopilot(id = "demo"): AutopilotSession {
@@ -33,8 +33,8 @@ export function sampleAutopilot(id = "demo"): AutopilotSession {
     maxCredits: 1500,
     parallelBranches: 1,
     iterations,
-    baselineHoldout: sampleRun("demo-holdout-v1").report,
-    finalHoldout: sampleRun("demo-holdout-best").report,
+    baselineHoldout: sampleRun("sample-markets-holdout-v1").report,
+    finalHoldout: sampleRun("sample-markets-holdout-best").report,
   };
 }
 

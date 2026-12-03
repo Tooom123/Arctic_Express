@@ -92,7 +92,13 @@ export function Catalog() {
       <div className="row" style={{ marginBottom: 16 }}>
         <h2 style={{ margin: 0, fontSize: 28 }}>Benchmarks</h2>
         <span className="spacer" />
-        <SourceBadge source={source} what="this catalog" />
+        {source === "sample" ? (
+          <span className="pill" title="API unreachable: showing the catalog bundled from data/benchmarks">
+            Offline catalog
+          </span>
+        ) : (
+          <SourceBadge source={source} what="this catalog" />
+        )}
       </div>
       <div className="bench-grid">
         {sorted.map((b) => (

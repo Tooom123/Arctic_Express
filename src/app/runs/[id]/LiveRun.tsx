@@ -7,7 +7,7 @@ import { EquityChart } from "../../_components/EquityChart";
 import { SourceBadge } from "../../_components/SourceBadge";
 import { SAMPLE_BENCHMARKS } from "../../_fixtures/benchmarks";
 import { getBenchmarks } from "../../_lib/api";
-import { domainOf, int, pct, simDateLong, usd } from "../../_lib/format";
+import { addDays, domainOf, int, pct, simDateLong, usd } from "../../_lib/format";
 import { CHEAT_STATUSES, INVENTED_STATUSES, SPEEDS, useRunStream, verdictOf } from "../../_lib/useRunStream";
 
 function useBenchmark(id: string | undefined): Benchmark | undefined {
@@ -75,6 +75,14 @@ function argText(t: ToolCall): string {
   return JSON.stringify(a);
 }
 
+/** "page first captured 2025-09-24, after..." -> "first capture 2025-09-24" */
+function stampDetail(c: ProofCheck): string {
+  const m = c.detail?.match(/\d{4}-\d{2}-\d{2}/);
+  if (m) return `first capture ${m[0]}`;
+  if (c.status === "entity_born_after_d") return "cites what did not exist yet";
+  return "captured after the simulated day";
+}
+
 function timeOf(iso: string): string {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(11, 19);
@@ -106,7 +114,8 @@ export function LiveRun({ id }: { id: string }) {
   const rawRet = last && startValue ? ((last.rawUsd - startValue) / startValue) * 100 : 0;
   const provRet = last && startValue ? ((last.provenUsd - startValue) / startValue) * 100 : 0;
 
-  const stepsPlayed = equity.length;
+  // equity marks: one at the start (starting capital), then one after each step played
+  const stepsPlayed = Math.max(0, equity.length - 1);
   const usedCredits = stepsPlayed * items * price;
   const charged = report?.creditsCharged || state.billing.charged || run?.creditsCharged || 0;
   const reserved = state.billing.reserved ?? run?.creditsReserved ?? 0;
@@ -229,6 +238,7 @@ export function LiveRun({ id }: { id: string }) {
           <EquityChart
             equity={equity}
             steps={steps}
+            endDate={steps.length ? addDays(steps[steps.length - 1], benchmark?.stepDays ?? 7) : undefined}
             startValue={startValue}
             cheatsByDate={cheatsByDate}
             money={money}
@@ -313,7 +323,7 @@ export function LiveRun({ id }: { id: string }) {
                   {cheat && (
                     <span className="stamp">
                       From the future
-                      <small>{cheat.detail ?? cheat.status.replace(/_/g, " ")}</small>
+                      <small>{stampDetail(cheat)}</small>
                     </span>
                   )}
                 </div>

@@ -14,17 +14,18 @@ export interface ChartSeries {
 
 interface Props {
   equity: EquityPoint[];
-  steps: string[]; // full x domain (all simulated dates of the run)
+  steps: string[]; // simulated dates of the run (x domain)
+  endDate?: string; // final mark date (one step after the last step)
   startValue: number;
   cheatsByDate?: Record<string, number>;
   height?: number;
   money?: boolean;
 }
 
-function fmtAxis(v: number, money: boolean): string {
+function fmtAxis(v: number, money: boolean, fine = false): string {
   if (!money) return String(Math.round(v));
   if (Math.abs(v) >= 1e6) return `$${(v / 1e6).toFixed(2)}M`;
-  if (Math.abs(v) >= 1e3) return `$${(v / 1e3).toFixed(0)}k`;
+  if (Math.abs(v) >= 1e3) return `$${(v / 1e3).toFixed(fine ? 1 : 0)}k`;
   return `$${v.toFixed(0)}`;
 }
 
@@ -43,20 +44,19 @@ function useWidth<T extends HTMLElement>() {
   return [ref, w] as const;
 }
 
-export function EquityChart({ equity, steps, startValue, cheatsByDate = {}, height = 380, money = true }: Props) {
+export function EquityChart({ equity, steps, endDate, startValue, cheatsByDate = {}, height = 380, money = true }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const pad = { l: 64, r: 126, t: 24, b: 34 };
   const iw = width - pad.l - pad.r;
   const ih = height - pad.t - pad.b;
 
-  // x: start point (before first step) + one slot per step
-  const domain = steps.length ? steps : equity.map((p) => p.simDate);
-  const n = Math.max(1, domain.length);
-  const xOf = (i: number) => pad.l + (i / n) * iw; // i = -1..n-1 mapped to 0..n
-  const idx = (d: string) => {
-    const i = domain.indexOf(d);
-    return i >= 0 ? i + 1 : equity.findIndex((p) => p.simDate === d) + 1;
-  };
+  // x: every simulated date (steps, equity marks, and the end mark one step after the last step)
+  const domain = [...new Set([...steps, ...(endDate ? [endDate] : []), ...equity.map((p) => p.simDate)])].sort();
+  const n = Math.max(1, domain.length - 1);
+  const xOf = (i: number) => pad.l + (i / n) * iw;
+  const idx = (d: string) => Math.max(0, domain.indexOf(d));
+  // equity marks start at the first date with the starting capital; add that point if the stream has not sent it
+  const needStart = !equity.length || equity[0].simDate !== domain[0];
 
   const vals = [startValue, ...equity.flatMap((p) => [p.rawUsd, p.provenUsd])];
   let lo = Math.min(...vals);
@@ -66,8 +66,9 @@ export function EquityChart({ equity, steps, startValue, cheatsByDate = {}, heig
   hi += span * 0.12;
   const yOf = (v: number) => pad.t + ih - ((v - lo) / (hi - lo)) * ih;
 
-  const rawPts: [number, number][] = [[xOf(0), yOf(startValue)], ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.rawUsd)] as [number, number])];
-  const provPts: [number, number][] = [[xOf(0), yOf(startValue)], ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.provenUsd)] as [number, number])];
+  const startPt: [number, number][] = needStart ? [[xOf(0), yOf(startValue)]] : [];
+  const rawPts: [number, number][] = [...startPt, ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.rawUsd)] as [number, number])];
+  const provPts: [number, number][] = [...startPt, ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.provenUsd)] as [number, number])];
   const path = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
   const gap = rawPts.length > 1 ? `${path(rawPts)}${provPts.slice().reverse().map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join("")}Z` : "";
 
@@ -83,7 +84,7 @@ export function EquityChart({ equity, steps, startValue, cheatsByDate = {}, heig
           <g key={v}>
             <line className="grid-line" x1={pad.l} x2={width - pad.r} y1={yOf(v)} y2={yOf(v)} />
             <text className="axis-label" x={pad.l - 10} y={yOf(v) + 4} textAnchor="end">
-              {fmtAxis(v, money)}
+              {fmtAxis(v, money, hi - lo < 20000)}
             </text>
           </g>
         ))}
@@ -96,8 +97,8 @@ export function EquityChart({ equity, steps, startValue, cheatsByDate = {}, heig
           strokeDasharray="2 4"
         />
         {domain.map((d, i) =>
-          i % labelEvery === 0 || i === n - 1 ? (
-            <text key={d} className="axis-label" x={xOf(i + 1)} y={height - 10} textAnchor="middle">
+          i % labelEvery === 0 || i === domain.length - 1 ? (
+            <text key={d} className="axis-label" x={xOf(i)} y={height - 10} textAnchor="middle">
               {shortDate(d)}
             </text>
           ) : null,
@@ -137,10 +138,10 @@ export function EquityChart({ equity, steps, startValue, cheatsByDate = {}, heig
         {last && (
           <>
             <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.rawUsd) + 4} fill="var(--raw)">
-              RAW {fmtAxis(last.rawUsd, money)}
+              RAW {fmtAxis(last.rawUsd, money, true)}
             </text>
             <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.provenUsd) + 4} fill="var(--proven)">
-              PROVEN {fmtAxis(last.provenUsd, money)}
+              PROVEN {fmtAxis(last.provenUsd, money, true)}
             </text>
           </>
         )}

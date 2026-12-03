@@ -539,12 +539,11 @@ table.table {
   font-family: var(--mono);
   font-size: 13.5px;
   line-height: 1.5;
-  scroll-behavior: smooth;
   padding-right: 6px;
 }
 .log-line {
   display: grid;
-  grid-template-columns: 92px 64px minmax(0, 1fr) auto;
+  grid-template-columns: 92px 132px minmax(0, 1fr) auto;
   gap: 10px;
   padding: 6px 8px;
   border-radius: 6px;

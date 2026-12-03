@@ -19,6 +19,8 @@ import type {
   Side,
   ToolCall,
 } from "@/contracts/types";
+import harnessEvents from "../../../data/demo/fixtures/run-events.sample.json";
+import harnessReport from "../../../data/demo/fixtures/report.sample.json";
 import { SAMPLE_BENCHMARKS } from "./benchmarks";
 
 export type RunEvent =
@@ -139,6 +141,11 @@ export function makeSampleRun(opts: SampleRunOptions): SampleRun {
 
   steps.forEach((simDate, stepIdx) => {
     events.push({ type: "status", data: { status: "running", currentStep: stepIdx, simDate } });
+    if (stepIdx === 0) {
+      const p0: EquityPoint = { simDate, rawUsd: raw, provenUsd: proven };
+      equity.push(p0);
+      events.push({ type: "equity", data: p0 });
+    }
 
     // research: a few searches and fetches
     const nCalls = 5 + Math.floor(rand() * 4);
@@ -250,7 +257,7 @@ export function makeSampleRun(opts: SampleRunOptions): SampleRun {
     }
     raw = raw * (1 + rawR / N);
     proven = proven * (1 + provenR / N);
-    const pt: EquityPoint = { simDate, rawUsd: Math.round(raw), provenUsd: Math.round(proven) };
+    const pt: EquityPoint = { simDate: addDays(simDate, benchmark.stepDays), rawUsd: Math.round(raw), provenUsd: Math.round(proven) };
     equity.push(pt);
     events.push({ type: "equity", data: pt });
   });
@@ -387,14 +394,14 @@ export function makeSampleRun(opts: SampleRunOptions): SampleRun {
   return { run: { ...run, status: "done", currentStep: steps.length - 1, creditsCharged, finishedAt: report.certificate.issuedAt }, benchmark, events, report };
 }
 
-/** Known sample runs (the demo run and the autopilot iterations / holdouts). Any other id gets the demo run. */
+/** Known generated sample runs (autopilot iterations and holdouts). */
 export const SAMPLE_RUN_VARIANTS: Record<string, Omit<SampleRunOptions, "id">> = {
-  demo: { seed: 20251203, provenHitRate: 0.48, configVersion: 1, attempt: 1 },
-  "demo-v2": { seed: 11, mix: { proven: 0.72, memory: 0.1, cheated: 0.12, invented: 0.06 }, provenHitRate: 0.58, configVersion: 2, attempt: 2 },
-  "demo-v3": { seed: 12, mix: { proven: 0.82, memory: 0.06, cheated: 0.08, invented: 0.04 }, provenHitRate: 0.63, configVersion: 3, attempt: 3 },
-  "demo-v4": { seed: 13, mix: { proven: 0.86, memory: 0.05, cheated: 0.06, invented: 0.03 }, provenHitRate: 0.66, configVersion: 4, attempt: 4 },
-  "demo-holdout-v1": { kind: "holdout", seed: 31, provenHitRate: 0.5, configVersion: 1, attempt: 4 },
-  "demo-holdout-best": {
+  "sample-markets-v1": { seed: 20251203, provenHitRate: 0.48, configVersion: 1, attempt: 1 },
+  "sample-markets-v2": { seed: 11, mix: { proven: 0.72, memory: 0.1, cheated: 0.12, invented: 0.06 }, provenHitRate: 0.58, configVersion: 2, attempt: 2 },
+  "sample-markets-v3": { seed: 12, mix: { proven: 0.82, memory: 0.06, cheated: 0.08, invented: 0.04 }, provenHitRate: 0.63, configVersion: 3, attempt: 3 },
+  "sample-markets-v4": { seed: 13, mix: { proven: 0.86, memory: 0.05, cheated: 0.06, invented: 0.03 }, provenHitRate: 0.66, configVersion: 4, attempt: 4 },
+  "sample-markets-holdout-v1": { kind: "holdout", seed: 31, provenHitRate: 0.5, configVersion: 1, attempt: 4 },
+  "sample-markets-holdout-best": {
     kind: "holdout",
     seed: 32,
     mix: { proven: 0.86, memory: 0.05, cheated: 0.06, invented: 0.03 },
@@ -404,13 +411,29 @@ export const SAMPLE_RUN_VARIANTS: Record<string, Omit<SampleRunOptions, "id">> =
   },
 };
 
+/**
+ * HARNESS sample fixture (data/demo/fixtures): hand-written decisions and proof statuses on the Mini benchmark,
+ * curves and score computed by src/bench/score.ts from real prices. Still SAMPLE, not a recorded run.
+ */
+function harnessSample(): SampleRun {
+  const f = harnessEvents as unknown as { run: Run; events: { type: string; data: unknown }[] };
+  const report = harnessReport as unknown as Report;
+  const benchmark = SAMPLE_BENCHMARKS.find((b) => b.id === f.run.request.benchmarkId) ?? SAMPLE_BENCHMARKS[0];
+  return {
+    run: f.run,
+    benchmark,
+    events: f.events.map((e) => ({ type: e.type, data: e.data }) as RunEvent),
+    report,
+  };
+}
+
 const cache = new Map<string, SampleRun>();
-/** The demo run: Markets, dev period, v1 of the demo agent (memory and look-ahead heavy). */
-export function sampleRun(id = "demo", overrides: Partial<SampleRunOptions> = {}): SampleRun {
-  const key = `${id}|${JSON.stringify(overrides)}`;
-  const hit = cache.get(key);
+/** Any unknown id (e.g. "demo") replays the HARNESS fixture; generated variants serve the autopilot sample. */
+export function sampleRun(id = "demo"): SampleRun {
+  const hit = cache.get(id);
   if (hit) return hit;
-  const r = makeSampleRun({ ...(SAMPLE_RUN_VARIANTS[id] ?? SAMPLE_RUN_VARIANTS.demo), ...overrides, id });
-  cache.set(key, r);
+  const variant = SAMPLE_RUN_VARIANTS[id];
+  const r = variant ? makeSampleRun({ ...variant, id }) : harnessSample();
+  cache.set(id, r);
   return r;
 }

@@ -8,7 +8,7 @@ import { SourceBadge } from "../../../_components/SourceBadge";
 import { SAMPLE_BENCHMARKS } from "../../../_fixtures/benchmarks";
 import { sampleRun } from "../../../_fixtures/run";
 import { apiFetch, getRun, verifyCertificateUrl } from "../../../_lib/api";
-import { clamp, dateTime, int, pct, smallUsd } from "../../../_lib/format";
+import { addDays, clamp, dateTime, int, pct, smallUsd } from "../../../_lib/format";
 import type { DataSource } from "../../../_lib/useRunStream";
 
 export const DIAGNOSIS_LABEL: Record<DiagnosisKind, { label: string; fix: string }> = {
@@ -39,9 +39,11 @@ function ScoreRing({ score }: { score: number }) {
         strokeWidth={14}
         strokeLinecap="round"
         strokeDasharray={c}
-        strokeDashoffset={c * (1 - clamp(shown, 0, 100) / 100)}
         transform="rotate(-90 90 90)"
-        style={{ transition: "stroke-dashoffset 1.4s cubic-bezier(0.2,0.8,0.2,1)" }}
+        style={{
+          strokeDashoffset: c * (1 - clamp(shown, 0, 100) / 100),
+          transition: "stroke-dashoffset 1.4s cubic-bezier(0.2,0.8,0.2,1)",
+        }}
       />
       <text x={90} y={98} textAnchor="middle" fontSize={54} fontWeight={850} fill="var(--text)">
         {score}
@@ -211,6 +213,7 @@ export function ReportView({ id }: { id: string }) {
           <EquityChart
             equity={report.equity}
             steps={run.steps?.length ? run.steps : report.equity.map((p) => p.simDate)}
+            endDate={run.steps?.length ? addDays(run.steps[run.steps.length - 1], benchmark?.stepDays ?? 7) : undefined}
             startValue={startValue}
             cheatsByDate={cheatsByDate}
             height={330}
