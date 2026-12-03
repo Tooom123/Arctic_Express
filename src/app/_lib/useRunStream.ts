@@ -1,19 +1,29 @@
 "use client";
 /**
- * Live run state (owner: SHOW). Tries GET /api/v1/runs/:id + SSE /stream; if the API is not there
- * (404/501/network), replays the sample event list on a timer so the live screen still works as a demo.
+ * Live run state (owner: SHOW). GET /api/v1/runs/:id + SSE /stream for a run in progress; a finished run is replayed
+ * from its real event log. No generated data: an unknown run is "missing" and the screen shows an empty state.
  */
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { Decision, EquityPoint, ProofCheck, Report, Run, RunStatus, ToolCall } from "@/contracts/types";
 import { getRun, getRunEvents, runStreamUrl } from "./api";
-import { sampleRun, type RunEvent } from "../_fixtures/run";
+import type { RunEvent as ContractEvent } from "@/contracts/types";
+
+type RunEvent = Exclude<ContractEvent, { type: "step_error" }>;
 
 /**
  * live = streaming a run in progress · replay = a finished run of this API, replayed from its real event log ·
  * recorded = a run recorded by the harness (data/demo/runs), replayed · live-sample = the API's placeholder runner ·
- * sample = generated fixture (API unreachable).
+ * missing = unknown run or API unreachable (empty state, never generated data). "sample" is kept for older callers.
  */
-export type DataSource = "loading" | "live" | "replay" | "recorded" | "live-sample" | "sample";
+export type DataSource = "loading" | "live" | "replay" | "recorded" | "live-sample" | "missing" | "sample";
+
+export interface BillingLogEntry {
+  reserved?: number;
+  charged?: number;
+  refunded?: number;
+  balance?: number;
+  at: string;
+}
 
 export interface RunState {
   run: Run | null;
@@ -25,7 +35,8 @@ export interface RunState {
   checks: Record<string, ProofCheck[]>; // by decisionId
   equity: EquityPoint[];
   report: Report | null;
-  billing: { reserved?: number; charged?: number; balance?: number };
+  billing: { reserved?: number; charged?: number; refunded?: number; balance?: number };
+  billingLog: BillingLogEntry[];
 }
 
 const EVENT_TYPES = ["tool_call", "decision", "proof_check", "equity", "status", "report", "billing"] as const;
@@ -44,9 +55,10 @@ const initial: RunState = {
   equity: [],
   report: null,
   billing: {},
+  billingLog: [],
 };
 
-type BillingEvent = { type: "billing"; data: { reserved?: number; charged?: number; refunded?: number; balance?: number } };
+type BillingEvent = { type: "billing"; data: { reserved?: number; charged?: number; refunded?: number; balance?: number }; at?: string };
 type StreamEvent = RunEvent | BillingEvent;
 type Action =
   | { kind: "reset"; run: Run | null }
@@ -86,8 +98,10 @@ function reducer(s: RunState, a: Action): RunState {
             billing: {
               reserved: ev.data.reserved ?? s.billing.reserved,
               charged: ev.data.charged ?? s.billing.charged,
+              refunded: ev.data.refunded ?? s.billing.refunded,
               balance: ev.data.balance ?? s.billing.balance,
             },
+            billingLog: [...s.billingLog, { ...ev.data, at: ev.at ?? new Date().toISOString() }],
           };
         case "tool_call":
           if (s.toolCalls.some((t) => t.id === ev.data.id)) return s;
@@ -123,7 +137,7 @@ function toEvent(name: string | null, raw: string): StreamEvent | null {
   const type = (typeof o.type === "string" ? o.type : name) as StreamEvent["type"] | null;
   if (!type || !(EVENT_TYPES as readonly string[]).includes(type)) return null;
   const data = o.data && typeof o.data === "object" ? o.data : o;
-  return { type, data } as StreamEvent;
+  return { type, data, ...(typeof o.at === "string" ? { at: o.at } : {}) } as StreamEvent;
 }
 
 export const SPEEDS = [1, 2, 4, 8] as const;
@@ -161,17 +175,11 @@ export function useRunStream(runId: string) {
       timer = setTimeout(tick, 400);
     };
 
-    const startReplay = () => {
-      const sample = sampleRun(runId);
-      setSource("sample");
-      play(sample.events, sample.run);
-    };
-
     (async () => {
       const r = await getRun(runId);
       if (cancelled) return;
       if (!r.ok || !r.data?.run) {
-        startReplay();
+        setSource("missing");
         return;
       }
       const { run, report } = r.data;

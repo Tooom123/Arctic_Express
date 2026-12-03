@@ -1,0 +1,160 @@
+/* Arena (owner: SHOW). Tokens only: see src/app/globals.css. */
+
+.arena-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.arena-head .lead {
+  max-width: none;
+}
+
+.arena-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.board {
+  padding: 16px 0 8px;
+  overflow-x: auto;
+}
+
+.board .table td {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.board .rank-col {
+  width: 56px;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.board th.rank-col {
+  font-size: 13px;
+}
+
+.board .agent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 180px;
+}
+
+.board .agent-name {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.board .score {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.board td.r {
+  white-space: nowrap;
+}
+
+.board .cheat {
+  font-weight: 500;
+}
+
+.board tr.top td {
+  background: var(--surface-2);
+}
+
+.board tr.top .rank-col {
+  color: var(--ink);
+}
+
+.board .links {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.board .links .link + .link {
+  margin-left: 16px;
+}
+
+.board .bar-col {
+  width: 140px;
+  min-width: 140px;
+}
+
+.legend-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+}
+
+.legend-mini i {
+  display: inline-block;
+  width: 10px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+.legend-mini i.lp {
+  background: var(--ink);
+}
+
+.legend-mini i.lg {
+  margin-left: 6px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+.rbar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+.rbar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.rbar .zero {
+  width: 1px;
+  top: -3px;
+  bottom: -3px;
+  background: var(--line-2);
+}
+
+.rbar .proven {
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+.rbar .gap {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  border-radius: 999px;
+}
+
+.sk-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sk-row:last-child {
+  border-bottom: 0;
+}
+
+.formula {
+  margin-top: 16px;
+}

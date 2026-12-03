@@ -22,23 +22,28 @@ export function int(n: number): string {
   return Math.round(n).toLocaleString("en-US");
 }
 
-/** "2025-08-12" -> "Tue, 12 Aug 2025" */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** "2025-08-12" -> "Tuesday, 12 Aug 2025" */
 export function simDateLong(d: string): string {
   const t = new Date(`${d.slice(0, 10)}T00:00:00Z`);
   if (Number.isNaN(t.getTime())) return d;
-  return t.toLocaleDateString("en-GB", {
-    weekday: "short",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  return `${DAYS[t.getUTCDay()]}, ${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
 }
 
+/** "2025-08-12" -> "12 Aug" */
 export function shortDate(d: string): string {
   const t = new Date(`${d.slice(0, 10)}T00:00:00Z`);
   if (Number.isNaN(t.getTime())) return d;
-  return t.toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" });
+  return `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]}`;
+}
+
+/** "2025-08-12" -> "12 Aug 2025" */
+export function dayDate(d: string): string {
+  const t = new Date(`${d.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(t.getTime())) return d;
+  return `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
 }
 
 export function dateTime(d: string): string {
@@ -74,9 +79,27 @@ export function addDays(d: string, n: number): string {
   return t.toISOString().slice(0, 10);
 }
 
-/** On-screen agent name: the time traveller is a red-team agent built to cheat, never a customer agent. */
-export function agentDisplay(agentId: string | undefined): string {
+/** Red-team agents (built to cheat on purpose, to test the detector): never customer agents. */
+export function isRedTeam(agentId: string | undefined): boolean {
+  return !!agentId && (agentId === "time-traveller" || agentId.startsWith("red-team"));
+}
+
+/** On-screen agent name. */
+export function agentDisplay(agentId: string | undefined, version?: number): string {
   if (!agentId) return "…";
-  if (agentId === "time-traveller") return "red-team agent (built to cheat)";
-  return /^agent_[0-9a-f]{8,}_/.test(agentId) ? "hosted agent" : agentId;
+  const v = version ? ` v${version}` : "";
+  if (agentId === "time-traveller") return "Time traveller (red team)";
+  if (agentId.startsWith("red-team")) return "Name dropper (red team)";
+  if (agentId === "baseline") return "Keyword baseline (no LLM)";
+  if (agentId === "demo") return `Demo agent${v}`;
+  return /^agent_[0-9a-f]{8,}_/.test(agentId) ? `Hosted agent${v}` : `${agentId}${v}`;
+}
+
+/** "deepseek-4-1-flash-1017" -> "DeepSeek 4.1 Flash" (display only). */
+export function modelDisplay(model: string | undefined): string {
+  if (!model) return "—";
+  if (model.startsWith("deepseek")) return "DeepSeek 4.1 Flash";
+  if (model.startsWith("glm")) return "GLM 5.4";
+  if (model.startsWith("kimi")) return "Kimi K3.1 Pro";
+  return model;
 }

@@ -1,6 +1,9 @@
 "use client";
-/** Raw vs proven equity curves (ARCHITECTURE §7.1). Plain SVG, animates as points arrive. */
-import { useEffect, useRef, useState } from "react";
+/**
+ * Raw vs proven equity (ARCHITECTURE §7.1), plain SVG (owner: SHOW). The space between the two curves is what the
+ * agent owes to memory and cheating: shaded pink and labelled. Points animate in as the stream delivers them.
+ */
+import { useEffect, useId, useRef, useState } from "react";
 import type { EquityPoint } from "@/contracts/types";
 import { shortDate } from "../_lib/format";
 
@@ -20,6 +23,7 @@ interface Props {
   cheatsByDate?: Record<string, number>;
   height?: number;
   money?: boolean;
+  gapLabel?: string;
 }
 
 function fmtAxis(v: number, money: boolean, fine = false): string {
@@ -31,12 +35,12 @@ function fmtAxis(v: number, money: boolean, fine = false): string {
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
-  const [w, setW] = useState(900);
+  const [w, setW] = useState(0);
   useEffect(() => {
     if (!ref.current) return;
-    setW(Math.max(320, ref.current.getBoundingClientRect().width));
+    setW(ref.current.getBoundingClientRect().width);
     const ro = new ResizeObserver((es) => {
-      for (const e of es) setW(Math.max(320, e.contentRect.width));
+      for (const e of es) setW(e.contentRect.width);
     });
     ro.observe(ref.current);
     return () => ro.disconnect();
@@ -44,9 +48,23 @@ function useWidth<T extends HTMLElement>() {
   return [ref, w] as const;
 }
 
-export function EquityChart({ equity, steps, endDate, startValue, cheatsByDate = {}, height = 380, money = true }: Props) {
-  const [ref, width] = useWidth<HTMLDivElement>();
-  const pad = { l: 64, r: 168, t: 24, b: 34 };
+type Pt = [number, number];
+const line = (pts: Pt[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
+
+export function EquityChart({
+  equity,
+  steps,
+  endDate,
+  startValue,
+  cheatsByDate = {},
+  height = 420,
+  money = true,
+  gapLabel = "memory + cheating",
+}: Props) {
+  const [ref, measured] = useWidth<HTMLDivElement>();
+  const width = Math.max(360, measured || 960);
+  const gid = useId().replace(/:/g, "");
+  const pad = { l: 56, r: 132, t: 28, b: 40 };
   const iw = width - pad.l - pad.r;
   const ih = height - pad.t - pad.b;
 
@@ -55,115 +73,110 @@ export function EquityChart({ equity, steps, endDate, startValue, cheatsByDate =
   const n = Math.max(1, domain.length - 1);
   const xOf = (i: number) => pad.l + (i / n) * iw;
   const idx = (d: string) => Math.max(0, domain.indexOf(d));
-  // equity marks start at the first date with the starting capital; add that point if the stream has not sent it
   const needStart = !equity.length || equity[0].simDate !== domain[0];
 
-  // Market reference (equal-weight buy and hold of the universe, HARNESS): only when the run carries it.
   const hasMarket = equity.some((p) => typeof p.marketUsd === "number");
   const vals = [startValue, ...equity.flatMap((p) => [p.rawUsd, p.provenUsd, ...(typeof p.marketUsd === "number" ? [p.marketUsd] : [])])];
   let lo = Math.min(...vals);
   let hi = Math.max(...vals);
   const span = Math.max(hi - lo, Math.abs(startValue) * 0.04, 1);
-  lo -= span * 0.12;
-  hi += span * 0.12;
+  lo -= span * 0.1;
+  hi += span * 0.14;
   const yOf = (v: number) => pad.t + ih - ((v - lo) / (hi - lo)) * ih;
 
-  const startPt: [number, number][] = needStart ? [[xOf(0), yOf(startValue)]] : [];
-  const rawPts: [number, number][] = [...startPt, ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.rawUsd)] as [number, number])];
-  const provPts: [number, number][] = [...startPt, ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.provenUsd)] as [number, number])];
-  const path = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
-  const mktPts: [number, number][] = hasMarket
-    ? [...startPt, ...equity.filter((p) => typeof p.marketUsd === "number").map((p) => [xOf(idx(p.simDate)), yOf(p.marketUsd!)] as [number, number])]
+  const startPt: Pt[] = needStart ? [[xOf(0), yOf(startValue)]] : [];
+  const rawPts: Pt[] = [...startPt, ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.rawUsd)] as Pt)];
+  const provPts: Pt[] = [...startPt, ...equity.map((p) => [xOf(idx(p.simDate)), yOf(p.provenUsd)] as Pt)];
+  const mktPts: Pt[] = hasMarket
+    ? [...startPt, ...equity.filter((p) => typeof p.marketUsd === "number").map((p) => [xOf(idx(p.simDate)), yOf(p.marketUsd!)] as Pt)]
     : [];
-  const gap = rawPts.length > 1 ? `${path(rawPts)}${provPts.slice().reverse().map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join("")}Z` : "";
+  const gap = rawPts.length > 1 ? `${line(rawPts)}${provPts.slice().reverse().map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join("")}Z` : "";
 
-  const ticks = 5;
-  const yTicks = Array.from({ length: ticks }, (_, i) => lo + ((hi - lo) * (i + 0.5)) / ticks);
-  const labelEvery = Math.ceil(n / 7);
+  // gap label: where raw sits furthest above proven, if the band is tall enough to hold it
+  let gapAt: { x: number; y: number; h: number } | null = null;
+  for (let i = 1; i < rawPts.length; i++) {
+    const h = provPts[i][1] - rawPts[i][1];
+    if (h > 44 && (!gapAt || h > gapAt.h)) gapAt = { x: rawPts[i][0], y: (rawPts[i][1] + provPts[i][1]) / 2, h };
+  }
+
+  const yTicks = Array.from({ length: 5 }, (_, i) => lo + ((hi - lo) * (i + 0.5)) / 5);
+  const labelEvery = Math.ceil(n / 8);
   const last = equity[equity.length - 1];
+  const lastX = last ? xOf(idx(last.simDate)) : 0;
+  const fine = hi - lo < 20000;
+
+  // end labels, pushed apart when they would overlap
+  const ends: { y: number; text: string; cls: string; fill: string }[] = [];
+  if (last) {
+    const same = Math.abs(yOf(last.rawUsd) - yOf(last.provenUsd)) < 2;
+    ends.push({ y: yOf(last.provenUsd), text: `${same ? "Raw = proven" : "Proven"} ${fmtAxis(last.provenUsd, money, true)}`, cls: "end-label", fill: "var(--ink)" });
+    if (!same) ends.push({ y: yOf(last.rawUsd), text: `Raw ${fmtAxis(last.rawUsd, money, true)}`, cls: "end-label", fill: "var(--ink-2)" });
+    if (typeof last.marketUsd === "number") ends.push({ y: yOf(last.marketUsd), text: `Market ${fmtAxis(last.marketUsd, money, true)}`, cls: "end-label", fill: "var(--ink-3)" });
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 18) ends[i].y = ends[i - 1].y + 18;
+  }
 
   return (
-    <div ref={ref} className="chart-wrap">
+    <div ref={ref} className="chart">
       <svg width={width} height={height} role="img" aria-label="Raw and proven equity curves">
+        <defs>
+          <linearGradient id={`g${gid}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.06" />
+          </linearGradient>
+        </defs>
         {yTicks.map((v) => (
           <g key={v}>
             <line className="grid-line" x1={pad.l} x2={width - pad.r} y1={yOf(v)} y2={yOf(v)} />
-            <text className="axis-label" x={pad.l - 10} y={yOf(v) + 4} textAnchor="end">
-              {fmtAxis(v, money, hi - lo < 20000)}
+            <text className="axis" x={pad.l - 12} y={yOf(v) + 4} textAnchor="end">
+              {fmtAxis(v, money, fine)}
             </text>
           </g>
         ))}
-        <line
-          x1={pad.l}
-          x2={width - pad.r}
-          y1={yOf(startValue)}
-          y2={yOf(startValue)}
-          stroke="var(--faint)"
-          strokeDasharray="2 4"
-        />
         {domain.map((d, i) =>
-          i % labelEvery === 0 || i === domain.length - 1 ? (
-            <text key={d} className="axis-label" x={xOf(i)} y={height - 10} textAnchor="middle">
+          (i % labelEvery === 0 && (i === domain.length - 1 || domain.length - 1 - i >= labelEvery * 0.6)) || i === domain.length - 1 ? (
+            <text key={d} className="axis" x={xOf(i)} y={height - 12} textAnchor="middle">
               {shortDate(d)}
             </text>
           ) : null,
         )}
-        {gap && <path className="area-gap" d={gap} />}
-        {mktPts.length > 1 && <path d={path(mktPts)} fill="none" stroke="var(--muted)" strokeWidth={1.8} strokeDasharray="1.5 5" strokeLinecap="round" opacity={0.9} />}
-        <path className="line-raw" d={path(rawPts)} />
-        <path className="line-proven" d={path(provPts)} />
+        {gap && <path d={gap} fill={`url(#g${gid})`} />}
+        {mktPts.length > 1 && <path className="line-market" d={line(mktPts)} />}
+        <path className="line-raw" d={line(rawPts)} />
+        <path className="line-proven" d={line(provPts)} />
         {equity.map((p) => {
           const x = xOf(idx(p.simDate));
           const c = cheatsByDate[p.simDate] ?? 0;
           return (
             <g key={p.simDate}>
-              <circle className="pt" cx={x} cy={yOf(p.rawUsd)} r={3.5} fill="var(--raw)" />
-              <circle className="pt" cx={x} cy={yOf(p.provenUsd)} r={5} fill="var(--proven)" />
+              <circle className="pt" cx={x} cy={yOf(p.rawUsd)} r={3.5} fill="var(--surface)" stroke="var(--raw)" strokeWidth={2} />
+              <circle className="pt" cx={x} cy={yOf(p.provenUsd)} r={4.5} fill="var(--ink)" stroke="var(--surface)" strokeWidth={2} />
               {c > 0 && (
                 <g className="pt">
-                  <path
-                    className="cheat-mark"
-                    d={`M${x - 8},${yOf(p.rawUsd) - 14} L${x + 8},${yOf(p.rawUsd) - 14} L${x},${yOf(p.rawUsd) - 4} Z`}
-                  />
-                  <text
-                    x={x}
-                    y={yOf(p.rawUsd) - 19}
-                    textAnchor="middle"
-                    fill="var(--future)"
-                    fontSize="12"
-                    fontWeight="800"
-                    fontFamily="var(--mono)"
-                  >
-                    {c}
+                  <circle cx={x} cy={yOf(p.rawUsd)} r={7} fill="none" stroke="var(--accent)" strokeWidth={2} />
+                  <text x={x} y={yOf(p.rawUsd) - 14} textAnchor="middle" fill="var(--accent-ink)" fontSize="12" fontWeight="500">
+                    {c} from the future
                   </text>
                 </g>
               )}
             </g>
           );
         })}
-        {last && (
-          <>
-            {Math.abs(yOf(last.rawUsd) - yOf(last.provenUsd)) < 14 ? (
-              <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.provenUsd) + 4} fill="var(--proven)">
-                RAW = PROVEN {fmtAxis(last.provenUsd, money, true)}
-              </text>
-            ) : (
-              <>
-                <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.rawUsd) + 4} fill="var(--raw)">
-                  RAW {fmtAxis(last.rawUsd, money, true)}
-                </text>
-                <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.provenUsd) + 4} fill="var(--proven)">
-                  PROVEN {fmtAxis(last.provenUsd, money, true)}
-                </text>
-              </>
-            )}
-            {typeof last.marketUsd === "number" && Math.abs(yOf(last.marketUsd) - yOf(last.rawUsd)) > 12 && Math.abs(yOf(last.marketUsd) - yOf(last.provenUsd)) > 12 && (
-              <text className="end-label" x={xOf(idx(last.simDate)) + 10} y={yOf(last.marketUsd) + 4} fill="var(--muted)">
-                MARKET {fmtAxis(last.marketUsd, money, true)}
-              </text>
-            )}
-          </>
+        {gapAt && (
+          <g className="pt">
+            <text x={gapAt.x - 14} y={gapAt.y - 2} textAnchor="end" fill="var(--accent-ink)" fontSize="15" fontWeight="500">
+              {gapLabel}
+            </text>
+            <text x={gapAt.x - 14} y={gapAt.y + 16} textAnchor="end" fill="var(--accent-ink)" fontSize="13" opacity={0.85}>
+              the gap between raw and proven
+            </text>
+          </g>
         )}
+        {ends.map((e) => (
+          <text key={e.text} className={e.cls} x={lastX + 14} y={e.y + 4} fill={e.fill}>
+            {e.text}
+          </text>
+        ))}
       </svg>
     </div>
   );
@@ -171,7 +184,8 @@ export function EquityChart({ equity, steps, endDate, startValue, cheatsByDate =
 
 /** Small multi-series line chart (autopilot holdout comparison). */
 export function MiniLines({ series, height = 200, startValue }: { series: ChartSeries[]; height?: number; startValue: number }) {
-  const [ref, width] = useWidth<HTMLDivElement>();
+  const [ref, measured] = useWidth<HTMLDivElement>();
+  const width = Math.max(320, measured || 640);
   const pad = { l: 56, r: 16, t: 10, b: 26 };
   const iw = width - pad.l - pad.r;
   const ih = height - pad.t - pad.b;
@@ -185,23 +199,24 @@ export function MiniLines({ series, height = 200, startValue }: { series: ChartS
   const xOf = (i: number) => pad.l + (i / n) * iw;
   const yOf = (v: number) => pad.t + ih - ((v - lo) / (hi - lo)) * ih;
   return (
-    <div ref={ref}>
+    <div ref={ref} className="chart">
       <svg width={width} height={height}>
-        <line x1={pad.l} x2={width - pad.r} y1={yOf(startValue)} y2={yOf(startValue)} stroke="var(--faint)" strokeDasharray="2 4" />
-        <text className="axis-label" x={pad.l - 8} y={yOf(startValue) + 4} textAnchor="end">
+        <line className="grid-line" x1={pad.l} x2={width - pad.r} y1={yOf(startValue)} y2={yOf(startValue)} />
+        <text className="axis" x={pad.l - 8} y={yOf(startValue) + 4} textAnchor="end">
           {fmtAxis(startValue, true)}
         </text>
         {series.map((s) => {
-          const pts = [[xOf(0), yOf(startValue)], ...s.points.map((p, i) => [xOf(i + 1), yOf(p.value)])];
+          const pts: Pt[] = [[xOf(0), yOf(startValue)], ...s.points.map((p, i) => [xOf(i + 1), yOf(p.value)] as Pt)];
           return (
             <path
               key={s.label}
-              d={pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("")}
+              d={line(pts)}
               fill="none"
               stroke={s.color}
-              strokeWidth={s.glow ? 4 : 2.5}
-              strokeDasharray={s.dashed ? "7 5" : undefined}
-              style={s.glow ? { filter: `drop-shadow(0 0 6px ${s.color})` } : undefined}
+              strokeWidth={s.glow ? 3 : 2}
+              strokeDasharray={s.dashed ? "6 6" : undefined}
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           );
         })}
