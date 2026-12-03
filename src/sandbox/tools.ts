@@ -8,6 +8,7 @@ import type {
 } from "../contracts/types";
 import { config } from "../lib/config";
 import { database } from "../lib/cache";
+import { emit } from "../bench/events";
 import * as api from "../lib/keenable/client";
 import { available, boundary, evidence, saveEvidence } from "./store";
 
@@ -54,6 +55,7 @@ function finish(ctx: RunContext, event: ToolCall) {
   database()
     .prepare("INSERT INTO tool_calls VALUES (?,?)")
     .run(event.id, JSON.stringify(event));
+  emit(ctx.runId, { type: "tool_call", data: event });
   ctx.onToolCall?.(event);
 }
 function charge(event: ToolCall, usd: number) {
@@ -187,6 +189,7 @@ export async function submitDecision(
         throw new SandboxError(409, "decision_already_submitted");
       throw error;
     }
+    emit(ctx.runId, { type: "decision", data: decision });
     event.args = {
       decisionId: decision.id,
       itemId: decision.itemId,

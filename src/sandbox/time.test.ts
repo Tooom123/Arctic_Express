@@ -27,6 +27,7 @@ import { checkDecision } from "./proofs";
 import { recommendationsSchema } from "../bench/recommend";
 import { config } from "../lib/config";
 import { statistics } from "../bench/diagnose";
+import { clearRun, history } from "../bench/events";
 const page = {
   url: "https://example.com/news",
   title: "News",
@@ -45,6 +46,7 @@ const ctx = (): tools.RunContext => ({
   remainingToolCalls: 10,
 });
 beforeEach(() => {
+  clearRun("test");
   config.KEENABLE_TIME_MACHINE_ENABLED = true;
   vi.resetAllMocks();
   for (const name of [
@@ -183,6 +185,7 @@ describe("historical isolation", () => {
       rationale: "growth",
     };
     await tools.submitDecision(c, input);
+    expect(history("test").map(e=>e.type)).toEqual(["decision","tool_call"]);
     await expect(tools.submitDecision(c, input)).rejects.toThrow(
       "already_submitted",
     );

@@ -1,6 +1,7 @@
 ﻿import { z } from "zod";
 import type { Decision, ProofCheck } from "../contracts/types";
 import { database } from "../lib/cache";
+import { emit } from "../bench/events";
 import { config } from "../lib/config";
 import * as api from "../lib/keenable/client";
 import { chat } from "../lib/llm/client";
@@ -125,6 +126,7 @@ export async function checkDecision(d: Decision): Promise<ProofCheck[]> {
     database()
       .prepare("INSERT OR REPLACE INTO proof_checks VALUES (?,?)")
       .run(d.id + ":" + proof.url, JSON.stringify(check));
+    emit(d.runId, { type: "proof_check", data: check });
     checks.push(check);
   }
   return checks;
