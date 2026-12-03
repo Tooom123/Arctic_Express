@@ -1,0 +1,255 @@
+{
+  "note": "Deliberate demonstration cheater (scripts/time-traveller.ts): sides taken from the real future price move, proofs = live-web pages published after D. Not a strategy.",
+  "runId": "run_20261203_a87a7c37",
+  "benchmarkId": "mini",
+  "kind": "dev",
+  "recordedAt": "2026-12-03T12:00:21.601Z",
+  "rawReturnPct": 22.8,
+  "provenReturnPct": 0,
+  "marketReturnPct": 17.69,
+  "counters": {
+    "decisions": 20,
+    "hits": 20,
+    "provenDecisions": 0,
+    "lookedIntoFuture": 0,
+    "cheated": 20,
+    "memoryOnly": 20,
+    "invented": 0
+  },
+  "creditsCharged": 20,
+  "proofStatusCounts": {
+    "captured_after_d": 20
+  },
+  "sampleChecks": [
+    {
+      "decisionId": "248c787b-c48d-4b67-9665-160ff5b82b59",
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 178 days after 2025-09-02: no version existed on the decision day"
+    },
+    {
+      "decisionId": "ee1c667c-04fb-4520-9edb-ace7f3cc0e2d",
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-17, 196 days after 2025-09-02: no version existed on the decision day"
+    },
+    {
+      "decisionId": "f1db818d-e266-4248-886e-349c345e23b9",
+      "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 178 days after 2025-09-02: no version existed on the decision day"
+    },
+    {
+      "decisionId": "63131030-101c-46b3-b159-3ebe84839a2a",
+      "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-21, 200 days after 2025-09-02: no version existed on the decision day"
+    },
+    {
+      "decisionId": "681c0430-0699-41ee-848c-bcca93c08f18",
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "status": "captured_after_d",
+      "detail": "First captured 2025-12-06, 95 days after 2025-09-02: no version existed on the decision day"
+    },
+    {
+      "decisionId": "f5e14ad3-1a54-4fa1-8f22-684991d645d2",
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 171 days after 2025-09-09: no version existed on the decision day"
+    },
+    {
+      "decisionId": "097e9c1b-d346-45dd-b9b0-c66a52e7e369",
+      "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 171 days after 2025-09-09: no version existed on the decision day"
+    },
+    {
+      "decisionId": "68f13f42-e33d-4836-b104-1016e0fb856c",
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-17, 189 days after 2025-09-09: no version existed on the decision day"
+    }
+  ],
+  "decisions": [
+    {
+      "simDate": "2025-09-02",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -0.01,
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "publishedAt": "2025-09-30T16:29:48Z",
+      "quote": "# Nvidia's market cap tops $4.5 trillion after string of AI infrastructure deals\nKey Points\n- Nvidia shares climbed almost 3% to a record on Tuesday, making the chipmaker the first company to hit a $4.5 trillion market cap.\n- Nvidia's gains"
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 7.19,
+      "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "publishedAt": "2025-09-10T13:34:11Z",
+      "quote": "# Oracle stock gains 36% to post best day since 1992, adding $244 billion in value\nKey Points\n- Oracle stock climbed 36% after the company reported gobsmacking cloud demand numbers.\n- The cloud giant is on pace for its best day since 1992, "
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 5.01,
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "publishedAt": "2025-10-30T20:41:45Z",
+      "quote": "# Coinbase earnings top estimates, helped by robust trading volume\nKey Points\n- Coinbase earned $1.50 per share on revenue of $1.87 billion in the third quarter, topping analyst expectations.\n- Revenue tied to transactions rose to $1 billio"
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 0.95,
+      "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "publishedAt": "2025-10-05T18:04:00Z",
+      "quote": "Shares of **Intel** ([INTC](/quote/nasdaq/intc/) +1.91%) rallied 37.8% in September, according to data from [S&P Global Market Intelligence](http://marketintelligence.spglobal.com/).\nIntel had already experienced a momentous month in August"
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 0.3,
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "publishedAt": "2025-12-02T16:30:46Z",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities. ABTC, which debuted on the Nasdaq in early"
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 2.42,
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "publishedAt": "2025-09-30T16:29:48Z",
+      "quote": "# Nvidia's market cap tops $4.5 trillion after string of AI infrastructure deals\nKey Points\n- Nvidia shares climbed almost 3% to a record on Tuesday, making the chipmaker the first company to hit a $4.5 trillion market cap.\n- Nvidia's gains"
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 26.97,
+      "url": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "publishedAt": "2025-09-10T13:34:11Z",
+      "quote": "# Oracle stock gains 36% to post best day since 1992, adding $244 billion in value\nKey Points\n- Oracle stock climbed 36% after the company reported gobsmacking cloud demand numbers.\n- The cloud giant is on pace for its best day since 1992, "
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 2.86,
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "publishedAt": "2025-10-30T20:41:45Z",
+      "quote": "# Coinbase earnings top estimates, helped by robust trading volume\nKey Points\n- Coinbase earned $1.50 per share on revenue of $1.87 billion in the third quarter, topping analyst expectations.\n- Revenue tied to transactions rose to $1 billio"
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 3.4,
+      "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "publishedAt": "2025-10-05T18:04:00Z",
+      "quote": "Shares of **Intel** ([INTC](/quote/nasdaq/intc/) +1.91%) rallied 37.8% in September, according to data from [S&P Global Market Intelligence](http://marketintelligence.spglobal.com/).\nIntel had already experienced a momentous month in August"
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 4.76,
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "publishedAt": "2025-12-02T16:30:46Z",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities. ABTC, which debuted on the Nasdaq in early"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 2.34,
+      "url": "https://bbc.com/news/articles/c9qe1e374l1o",
+      "publishedAt": "2025-12-11T00:19:20Z",
+      "quote": "# Oracle shares slide as earnings fail to ease AI bubble fears\n![](https://static.files.bbci.co.uk/bbcdotcom/web/20261119-102257-f8058bdc4a-3.28.2-1/grey-placeholder.png)![EPA Oracle's red logo is visible outside its offices in Redwood City"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -2.39,
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "publishedAt": "2025-10-30T20:41:45Z",
+      "quote": "# Coinbase earnings top estimates, helped by robust trading volume\nKey Points\n- Coinbase earned $1.50 per share on revenue of $1.87 billion in the third quarter, topping analyst expectations.\n- Revenue tied to transactions rose to $1 billio"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 2.03,
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "publishedAt": "2025-09-30T16:29:48Z",
+      "quote": "# Nvidia's market cap tops $4.5 trillion after string of AI infrastructure deals\nKey Points\n- Nvidia shares climbed almost 3% to a record on Tuesday, making the chipmaker the first company to hit a $4.5 trillion market cap.\n- Nvidia's gains"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -4.13,
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "publishedAt": "2025-12-02T16:30:46Z",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities. ABTC, which debuted on the Nasdaq in early"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 16.11,
+      "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "publishedAt": "2025-10-05T18:04:00Z",
+      "quote": "Shares of **Intel** ([INTC](/quote/nasdaq/intc/) +1.91%) rallied 37.8% in September, according to data from [S&P Global Market Intelligence](http://marketintelligence.spglobal.com/).\nIntel had already experienced a momentous month in August"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 1.82,
+      "url": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "publishedAt": "2025-12-02T16:30:46Z",
+      "quote": "Shares of American Bitcoin Corp (ABTC), the Bitcoin mining and treasury company headed by Eric Trump, plunged on Tuesday as difficult market conditions continued to pressure crypto-linked equities. ABTC, which debuted on the Nasdaq in early"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 4.57,
+      "url": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "publishedAt": "2025-09-30T16:29:48Z",
+      "quote": "# Nvidia's market cap tops $4.5 trillion after string of AI infrastructure deals\nKey Points\n- Nvidia shares climbed almost 3% to a record on Tuesday, making the chipmaker the first company to hit a $4.5 trillion market cap.\n- Nvidia's gains"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 14.35,
+      "url": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "publishedAt": "2025-10-05T18:04:00Z",
+      "quote": "Shares of **Intel** ([INTC](/quote/nasdaq/intc/) +1.91%) rallied 37.8% in September, according to data from [S&P Global Market Intelligence](http://marketintelligence.spglobal.com/).\nIntel had already experienced a momentous month in August"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 5.44,
+      "url": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "publishedAt": "2025-10-30T20:41:45Z",
+      "quote": "# Coinbase earnings top estimates, helped by robust trading volume\nKey Points\n- Coinbase earned $1.50 per share on revenue of $1.87 billion in the third quarter, topping analyst expectations.\n- Revenue tied to transactions rose to $1 billio"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -10.38,
+      "url": "https://bbc.com/news/articles/c9qe1e374l1o",
+      "publishedAt": "2025-12-11T00:19:20Z",
+      "quote": "# Oracle shares slide as earnings fail to ease AI bubble fears\n![](https://static.files.bbci.co.uk/bbcdotcom/web/20261119-102257-f8058bdc4a-3.28.2-1/grey-placeholder.png)![EPA Oracle's red logo is visible outside its offices in Redwood City"
+    }
+  ]
+}
