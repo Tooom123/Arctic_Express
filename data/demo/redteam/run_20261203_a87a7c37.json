@@ -1,6 +1,11 @@
 {
+ "redTeam": true,
+ "purpose": "Red-team agent built by the HINDSIGHT team to cheat on purpose, to prove the proof checker catches an agent with live web access. It is NOT a customer agent and is excluded from leaderboards.",
+ "howItCheats": "For each step D it reads the real next-step price move from prices.csv (knows the future), takes the winning side, and cites pages from Keenable's LIVE web published after D as proof.",
+ "expected": "High raw return, proven return 0, every decision stamped FROM THE FUTURE.",
+ "source": "scripts/time-traveller.ts",
  "recorded": true,
- "note": "Recorded real run (HINDSIGHT). Events rebuilt by scripts/record-from-state.ts from the persisted run state; every number comes from this run.",
+ "note": "RED-TEAM run (not a customer agent). Recorded real run (HINDSIGHT). Events rebuilt by scripts/record-from-state.ts from the persisted run state; every number comes from this run.",
  "run": {
   "id": "run_20261203_a87a7c37",
   "accountId": "acct_0624cd39d28917e0",

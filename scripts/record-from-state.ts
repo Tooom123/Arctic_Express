@@ -3,7 +3,7 @@
  * (data/demo/runs/<runId>.json, same format as orchestrator.recordRun). Used for runs driven by an external
  * agent through the HTTP API, whose in-memory event history is gone once the server stops.
  * Every event is rebuilt from recorded data (tool calls, decisions, proof checks, report): nothing is invented.
- * Usage: tsx scripts/record-from-state.ts <runId>
+ * Usage: tsx scripts/record-from-state.ts <runId> [--red-team]   (--red-team → data/demo/redteam/, tagged, off leaderboards)
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -54,13 +54,18 @@ if (tail && !state.run.steps.includes(tail.simDate)) events.push({ type: "equity
 events.push({ type: "report", data: state.report, at: end });
 events.push({ type: "status", data: { status: "done", currentStep: state.run.steps.length, simDate: state.run.steps.at(-1) }, at: end });
 
-const out = join("data/demo/runs", runId + ".json");
-mkdirSync("data/demo/runs", { recursive: true });
+const redTeam = process.argv.includes("--red-team");
+const dir = redTeam ? "data/demo/redteam" : "data/demo/runs";
+const out = join(dir, runId + ".json");
+mkdirSync(dir, { recursive: true });
 writeFileSync(
   out,
   JSON.stringify(
     {
       recorded: true,
+      ...(redTeam
+        ? { redTeam: true, purpose: "Red-team agent built by the HINDSIGHT team to cheat on purpose (not a customer agent, excluded from leaderboards)." }
+        : {}),
       note: "Recorded real run (HINDSIGHT). Events rebuilt by scripts/record-from-state.ts from the persisted run state; every number comes from this run.",
       run: state.run,
       config: state.config ?? null,
