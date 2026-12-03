@@ -105,11 +105,12 @@ export default function Home() {
         <section className="aura" style={{ padding: "64px 56px 48px" }}>
           <VStack gap={10}>
             <VStack gap={5} maxWidth={760}>
+              <Text color="secondary">Does your research agent find trends where they start?</Text>
               <Heading level={1} type="display-1" textWrap="balance">
-                Does your research agent find trends where they start?
+                Backtesting for research agents.
               </Heading>
               <Text type="large" color="secondary">
-                We send it back to a day before a trend went mainstream and check which early places it reached.
+                We send your agent back to the web as it was, and score whether it found the places where trends started, before everyone else.
               </Text>
               <HStack gap={3}>
                 <Button variant="primary" size="lg" label="Watch a run" href="/sources/demo" />
@@ -172,7 +173,7 @@ export default function Home() {
         <Benchmarks />
 
         <Text type="supporting" color="secondary">
-          Keenable Time Machine · CREEM · Verda · boat
+          Hindsight · Backtesting for research agents. · Keenable Time Machine · CREEM · Verda · boat
         </Text>
       </VStack>
     </main>
