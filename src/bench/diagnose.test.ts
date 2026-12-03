@@ -128,3 +128,14 @@ it("bad_timing: lost over the step, right over two steps by more than the loss",
   expect(isBadTiming("long", -0.03, null)).toBe(false);
   expect(isBadTiming("long", 0.03, 0.05)).toBe(false); // not a loss
 });
+
+import { outcomeText } from "./diagnose";
+import type { Benchmark } from "../contracts/types";
+it("trends: the hindsight prompts talk about public attention, never about a stock", () => {
+  const b = { kind: "trends", stepDays: 14, universe: [{ id: "term:labubu", label: "Labubu" }] } as unknown as Benchmark;
+  const o = outcomeText(b, { decision: dec({ itemId: "term:labubu" }), measuredReturn: -0.4 });
+  expect(o).toMatchObject({ subject: 'public attention to "Labubu"', direction: "fade", right: "short" });
+  expect(o.hint).toMatch(/not a stock/);
+  const m = outcomeText({ ...b, kind: "markets" } as Benchmark, { decision: dec({ itemId: "term:labubu" }), measuredReturn: 0.1 });
+  expect(m).toMatchObject({ subject: "Labubu", direction: "go up", hint: "" });
+});
