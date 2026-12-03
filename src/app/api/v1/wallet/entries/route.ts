@@ -1,4 +1,4 @@
-/** GET /api/v1/wallet/entries → [{ side, amount, created_at, transaction_id }] newest first (MONEY; CREEM ledger). */
+/** GET /api/v1/wallet/entries → [{ side, amount, created_at, transaction_id }] in CREEM order (oldest first) (MONEY; CREEM ledger). */
 import { walletOf } from "@/billing/accounts";
 import { entries } from "@/lib/creem/client";
 import { handle, json, requireAccount } from "@/api/http";

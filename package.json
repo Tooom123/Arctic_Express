@@ -17,6 +17,7 @@
     "mcp": "tsx src/mcp/server.ts",
     "bench": "tsx scripts/bench-cli.ts",
     "autopilot": "tsx --env-file-if-exists=.env scripts/autopilot-cli.ts",
+    "money:e2e": "tsx --env-file-if-exists=.env scripts/money-e2e.ts",
     "worker": "tsx scripts/worker.ts",
     "boat:bench": "tsx scripts/boat-bench.ts",
     "fetch-prices": "tsx scripts/fetch-prices.ts",
