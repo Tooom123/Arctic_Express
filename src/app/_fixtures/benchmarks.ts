@@ -9,8 +9,9 @@ import mini from "../../../data/benchmarks/mini/benchmark.json";
 import predictionMarkets from "../../../data/benchmarks/prediction-markets/benchmark.json";
 import startups from "../../../data/benchmarks/startups/benchmark.json";
 import trends from "../../../data/benchmarks/trends/benchmark.json";
+import year from "../../../data/benchmarks/year/benchmark.json";
 
-export const SAMPLE_BENCHMARKS: Benchmark[] = [mini, markets, trends, marketsPro, predictionMarkets, startups].map(
+export const SAMPLE_BENCHMARKS: Benchmark[] = [mini, markets, trends, year, marketsPro, predictionMarkets, startups].map(
   (b) => b as unknown as Benchmark,
 );
 

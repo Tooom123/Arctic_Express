@@ -2,11 +2,14 @@
 /** Autopilot screen (ARCHITECTURE §10, §12 priority 2): the agent pays to improve itself. Real data only. */
 import { useEffect, useState } from "react";
 import type { AutopilotIteration, AutopilotSession, Report } from "@/contracts/types";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Heading } from "@astryxdesign/core/Heading";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Text } from "@astryxdesign/core/Text";
+import { VStack } from "@astryxdesign/core/VStack";
 import { LaunchButton } from "../../_components/LaunchButton";
-import { TxPanel, type TxRow } from "../../_components/TxPanel";
 import { autopilotStreamUrl, getAutopilot, getBenchmarks, getDemoRuns, getRun, type RecordedSummary } from "../../_lib/api";
 import { agentDisplay, int, modelDisplay } from "../../_lib/format";
-import "../autopilot.css";
 import { HiddenPeriod, type HoldoutSide } from "./HiddenPeriod";
 import { Lineage, type LineageNode, type LineageRound } from "./Lineage";
 
@@ -163,149 +166,54 @@ function buildRounds(s: AutopilotSession) {
   return { rounds, queued, best, B };
 }
 
-function txRows(s: AutopilotSession, rounds: LineageRound[]): TxRow[] {
-  const rows: TxRow[] = [];
-  for (const r of rounds)
-    for (const n of r.nodes) {
-      if (n.state === "pending") continue;
-      rows.push({
-        key: n.key,
-        kind: "settled",
-        credits: n.credits ?? undefined,
-        label: `v${n.version}${n.branch ? ` (branch ${n.branch})` : ""} dev run`,
-        detail: n.title ?? "Baseline: the config as it was",
-      });
-    }
-  const b = s.baselineHoldout;
-  const f = s.finalHoldout;
-  if (b) rows.push({ key: `h-${b.runId}`, kind: "settled", credits: b.creditsCharged, label: `v${b.configVersion ?? 1} hidden-period run`, detail: "Played once, at the end" });
-  if (f && f.runId !== b?.runId)
-    rows.push({ key: `h-${f.runId}`, kind: "settled", credits: f.creditsCharged, label: `v${f.configVersion ?? "?"} hidden-period run`, detail: "Best version, played once" });
-  if (s.status === "stopped_budget")
-    rows.push({ key: "402", kind: "payment_required", label: "Budget reached", detail: "The next paid run did not fit the session budget or the wallet balance, so the agent stopped" });
-  return rows;
-}
-
-function StatusBadge({ status }: { status: AutopilotSession["status"] }) {
-  if (status === "running")
-    return (
-      <span className="badge">
-        <span className="dot dot-live" aria-hidden /> Running
-      </span>
-    );
-  return <span className={`badge ${status === "done" ? "badge-ink" : "badge-outline"}`}>{STATUS[status]}</span>;
-}
-
 function SessionView({ s }: { s: AutopilotSession }) {
   const bench = useBenchmarkName(s.benchmarkId);
-  const { rounds, queued, best, B } = buildRounds(s);
+  const { rounds, B } = buildRounds(s);
   const spentIts = s.iterations.reduce((n, it) => n + it.creditsSpent, 0);
-  const spentHold = (s.baselineHoldout?.creditsCharged ?? 0) + (s.finalHoldout && s.finalHoldout.runId !== s.baselineHoldout?.runId ? s.finalHoldout.creditsCharged : 0);
-  const spent = spentIts + spentHold;
-  const left = Math.max(0, s.maxCredits - spent);
+  const hold = [s.baselineHoldout, s.finalHoldout && s.finalHoldout.runId !== s.baselineHoldout?.runId ? s.finalHoldout : undefined].filter((h): h is Report => !!h);
+  const spent = spentIts + hold.reduce((n, h) => n + (h.creditsCharged ?? 0), 0);
+  const paidRuns = s.iterations.filter((it) => it.creditsSpent > 0).length + hold.filter((h) => h.creditsCharged).length;
   const doneRounds = rounds.filter((r) => r.key !== "pending").length;
-  const before = holdoutOf(s.baselineHoldout);
-  const after = holdoutOf(s.finalHoldout);
-  const v1 = s.iterations[0];
-  const bestIt = best && after ? s.iterations.find((it) => it.runId === best.runId) : undefined;
-  const devDelta = v1 && bestIt && bestIt !== v1 ? { provenPts: bestIt.provenReturnPct - v1.provenReturnPct, version: bestIt.configVersion } : undefined;
   const iterationsOver = s.status !== "running" || doneRounds >= s.maxIterations;
 
   return (
-    <main className="page ap">
-      <header className="ap-header">
-        <div className="stack" style={{ gap: 8 }}>
-          <div className="eyebrow">
-            Autopilot · {agentDisplay(s.agentId)} on {bench}
-            {B > 1 ? ` · ${B} parallel branches` : ""}
-          </div>
-          <h1 className="page-title">The agent pays to get better</h1>
-          <p className="lead">
-            Each round it buys dev runs with its own credits, applies one recommendation per branch, and keeps the version that scores best.
-          </p>
-        </div>
-        <div className="ap-header-side">
-          <StatusBadge status={s.status} />
+    <main className="shell">
+      <VStack gap={8}>
+        <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
+          <VStack gap={1}>
+            <Text type="supporting" color="secondary">
+              Autopilot · {bench} · {STATUS[s.status]}
+              {B > 1 ? ` · ${B} branches` : ""}
+            </Text>
+            <Heading level={1}>{agentDisplay(s.agentId)}</Heading>
+          </VStack>
           <LaunchButton what="autopilot" benchmarkId="mini" label="New autopilot" />
-        </div>
-      </header>
+        </HStack>
 
-      <section className="card ap-budget">
-        <div className="ap-budget-main">
-          <div className="stat lg">
-            <span className="label">Credit budget</span>
-            <span className="value num">
-              {int(left)} <span className="ap-unit">credits left</span>
-            </span>
-          </div>
-          <div className="meter" role="meter" aria-valuemin={0} aria-valuemax={s.maxCredits} aria-valuenow={left} aria-label="Credits left">
-            <span style={{ width: `${s.maxCredits ? Math.min(100, (left / s.maxCredits) * 100) : 0}%` }} />
-          </div>
-          <div className="caption num">
-            {int(spent)} of {int(s.maxCredits)} credits spent, paid through the public API like any customer
-          </div>
-        </div>
-        <div className="stat">
-          <span className="label">Rounds</span>
-          <span className="value num">
-            {doneRounds} <span className="ap-unit">/ {s.maxIterations}</span>
-          </span>
-          <span className="sub num">{s.iterations.length} paid dev runs</span>
-        </div>
-        <div className="stat">
-          <span className="label">Best dev score</span>
-          <span className="value num">{best ? best.devScore : "—"}</span>
-          <span className="sub">{best ? `v${best.configVersion}${v1 && best !== v1 ? `, v1 was ${v1.devScore}` : ""}` : "waiting for v1"}</span>
-        </div>
-      </section>
-
-      <section className="section ap-section">
-        <div className="section-head">
-          <div>
-            <h2>Versions</h2>
-            <p>Every version replays the same past, on the dev period. The kept branch carries on; the others are dropped.</p>
-          </div>
-        </div>
-        {rounds.length ? <Lineage rounds={rounds} queued={queued} /> : <div className="empty">No iteration yet.</div>}
-      </section>
-
-      <section className="section ap-section">
         <HiddenPeriod
-          before={before}
-          after={after}
-          devDelta={devDelta}
+          before={holdoutOf(s.baselineHoldout)}
+          after={holdoutOf(s.finalHoldout)}
           pendingCopy={
             s.status === "failed"
-              ? "The session failed before the hidden period."
-              : iterationsOver && s.status === "running"
-                ? "Playing the hidden period now: v1 first, then the best version, once each."
-                : s.status === "running"
-                  ? "Played once the rounds are over: v1 first, then the best version, once each."
-                  : "Not played for this session."
+              ? "Failed before the hidden period."
+              : s.status === "running"
+                ? iterationsOver
+                  ? "Playing now."
+                  : "Played once the rounds are over."
+                : "Not played for this session."
           }
         />
-      </section>
 
-      <section className="section ap-section ap-grid">
-        <div className="card">
-          <div className="card-head">
-            <h3>Agent transactions</h3>
-            <span className="spacer" />
-            <span className="num">{int(spent)} credits</span>
-          </div>
-          <TxPanel rows={txRows(s, rounds)} empty="No paid run yet." />
-        </div>
-        <div className="card-flat tint ap-rules">
-          <h3>How the loop decides</h3>
-          <ol>
-            <li>v1 runs on the dev period: that is the baseline.</li>
-            <li>Each round applies one recommendation per branch and pays for one dev run each.</li>
-            <li>The best branch continues. A version only becomes the best if it gains more than a point.</li>
-            <li>It stops after two rounds without a gain, or when the next round would not fit the budget.</li>
-            <li>Only then are v1 and the best version played on the hidden period, once each.</li>
-          </ol>
-        </div>
-      </section>
+        <VStack gap={3}>
+          <Heading level={2}>Versions</Heading>
+          <Lineage rounds={rounds} />
+          {spent > 0 && (
+            <Text type="supporting" color="secondary" hasTabularNumbers>
+              Spent {int(spent)} credits over {int(paidRuns)} paid run{paidRuns === 1 ? "" : "s"}
+            </Text>
+          )}
+        </VStack>
+      </VStack>
     </main>
   );
 }
@@ -393,62 +301,39 @@ function useRecordedLineage(): Recorded | null | "loading" {
 
 function NoSession() {
   const rec = useRecordedLineage();
+  if (rec === "loading") return <main className="shell" aria-busy="true" />;
+  const launch = <LaunchButton what="autopilot" benchmarkId="mini" label="Start an autopilot on Mini" primary />;
+  if (!rec)
+    return (
+      <main className="shell">
+        <EmptyState title="No autopilot yet" description="The agent buys its own runs to get better." actions={launch} />
+      </main>
+    );
   return (
-    <main className="page ap">
-      <header className="ap-header">
-        <div className="stack" style={{ gap: 8 }}>
-          <div className="eyebrow">Autopilot</div>
-          <h1 className="page-title">The agent pays to get better</h1>
-          <p className="lead">It buys its own dev runs with credits, applies the platform&apos;s recommendations, keeps what scores best, then faces a period it has never seen.</p>
-        </div>
-      </header>
-
-      <div className="empty ap-empty">
-        <h3>No autopilot session yet</h3>
-        <p>Start one and watch every version land here as the agent pays for its runs. Mini is the shortest benchmark.</p>
-        <LaunchButton what="autopilot" benchmarkId="mini" label="Start an autopilot on Mini" primary />
-      </div>
-
-      <section className="section ap-section">
-        <div className="section-head">
-          <div>
-            <h2>Recorded lineage — Markets</h2>
-            <p>
-              Tuned by hand from the platform&apos;s recommendations, recorded on Verda{rec && rec !== "loading" && rec.model ? ` (${modelDisplay(rec.model)})` : ""} and the Keenable Time Machine. Not an autopilot session: these runs were not billed.
-            </p>
-          </div>
-        </div>
-        {rec === "loading" ? (
-          <div className="ap-flow">
-            {[0, 1, 2].map((k) => (
-              <div key={k} className="skeleton" style={{ height: 280, flex: 1 }} />
-            ))}
-          </div>
-        ) : rec ? (
-          <>
-            <Lineage rounds={rec.rounds} />
-            <div className="ap-section-gap">
-              <HiddenPeriod before={rec.before} after={rec.after} devDelta={rec.devDelta} pendingCopy="No hidden-period run recorded for this lineage." />
-            </div>
-          </>
-        ) : (
-          <div className="empty">No recorded run for Markets yet.</div>
-        )}
-      </section>
+    <main className="shell">
+      <VStack gap={8}>
+        <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
+          <VStack gap={1}>
+            <Text type="supporting" color="secondary">
+              Markets · recorded lineage{rec.model ? ` · ${modelDisplay(rec.model)}` : ""} · tuned by hand, not billed
+            </Text>
+            <Heading level={1}>Autopilot</Heading>
+          </VStack>
+          {launch}
+        </HStack>
+        <HiddenPeriod before={rec.before} after={rec.after} pendingCopy="No hidden-period run recorded." />
+        <VStack gap={3}>
+          <Heading level={2}>Versions</Heading>
+          <Lineage rounds={rec.rounds} />
+        </VStack>
+      </VStack>
     </main>
   );
 }
 
 export function AutopilotView({ id }: { id: string }) {
   const load = useAutopilot(id);
-  if (load.state === "loading")
-    return (
-      <main className="page ap" aria-busy="true">
-        <div className="skeleton" style={{ height: 20, width: 220 }} />
-        <div className="skeleton" style={{ height: 48, width: 520, marginTop: 16 }} />
-        <div className="skeleton" style={{ height: 140, marginTop: 48 }} />
-      </main>
-    );
+  if (load.state === "loading") return <main className="shell" aria-busy="true" />;
   if (load.state === "none") return <NoSession />;
   return <SessionView s={load.session} />;
 }

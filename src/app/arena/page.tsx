@@ -5,7 +5,7 @@ export const metadata = { title: "Arena — HINDSIGHT" };
 
 export default function ArenaPage() {
   return (
-    <Suspense fallback={<main className="page" />}>
+    <Suspense fallback={<main className="shell" />}>
       <ArenaView />
     </Suspense>
   );

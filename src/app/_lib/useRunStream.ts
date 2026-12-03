@@ -155,12 +155,12 @@ export function useRunStream(runId: string) {
     let es: EventSource | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
 
-    /** Plays an event list on a timer. Long runs are compressed to ~40 s at 1× (steps still breathe). */
+    /** Plays an event list on a timer. Long runs are compressed to ~25 s at 1× (steps still breathe). */
     const play = (events: StreamEvent[], run: Run, done?: { run: Run; report: Report }) => {
       dispatch({ kind: "reset", run: { ...run, status: "running", currentStep: 0, creditsCharged: 0 } });
       const base = (ev: StreamEvent) => (ev.type === "equity" ? 650 : ev.type === "status" ? 250 : ev.type === "tool_call" ? 170 : 90);
       const total = events.reduce((n, e) => n + base(e), 0);
-      const scale = Math.min(1, 40_000 / Math.max(1, total));
+      const scale = Math.min(1, 25_000 / Math.max(1, total));
       let i = 0;
       const tick = () => {
         if (cancelled) return;

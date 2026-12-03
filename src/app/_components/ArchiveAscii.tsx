@@ -1,11 +1,10 @@
 /**
- * The one ASCII element of the product (owner: SHOW): the web archive as the agent sees it on day D.
- * Each row is a site, each mark a captured version. Left of D: readable. Right of D: invisible to the agent.
- * Illustration only: no data, no numbers. Static, deterministic, server-rendered.
+ * The one ASCII element (owner: SHOW): a web archive split at the simulated day D. Left: what the agent can read.
+ * Right: invisible to it. × = a look ahead, blocked. Illustration only: no data. Deterministic, server-rendered.
  */
-const SITES = ["reuters.com", "sec.gov", "nasdaq.com", "bloomberg.com", "techcrunch.com", "coindesk.com", "wikipedia.org", "ft.com"];
-const COLS = 104;
-const D = 62;
+const SITES = ["reuters.com", "sec.gov", "nasdaq.com", "bloomberg.com", "coindesk.com", "ft.com"];
+const COLS = 34;
+const D = 20;
 
 function rand(seed: number) {
   let a = seed >>> 0;
@@ -19,55 +18,33 @@ function rand(seed: number) {
 }
 
 export function ArchiveAscii() {
-  const r = rand(7);
-  const rows = SITES.map((site, i) => {
-    const before: string[] = [];
-    const after: string[] = [];
-    const density = 0.35 + r() * 0.4;
-    for (let c = 0; c < COLS; c++) {
-      const hit = r() < density;
-      if (c < D) before.push(hit ? "|" : r() < 0.5 ? "." : " ");
-      else after.push(hit ? ":" : " ");
-    }
-    // two sites where the agent tried to read ahead and was blocked
-    const blocked = i === 2 || i === 5 ? 3 + Math.floor(r() * 18) : -1;
-    return { site, before: before.join(""), after, blocked };
-  });
+  const r = rand(11);
   return (
-    <figure className="archive" aria-label="Illustration: the web archive split at the simulated day D">
-      <div className="archive-head">
-        <span>The archive, as your agent sees it</span>
-        <span className="faint">each mark is a captured version of a page</span>
-      </div>
-      <pre className="archive-pre">
-        {rows.map((row) => (
-          <div key={row.site} className="archive-row">
-            <span className="archive-site">{row.site.padEnd(16, " ")}</span>
-            <span className="archive-before">{row.before}</span>
-            <span className="archive-d">┃</span>
-            <span className="archive-after">
-              {row.after.map((ch, k) =>
-                k === row.blocked ? (
-                  <span key={k} className="archive-blocked">
-                    ×
-                  </span>
-                ) : (
-                  ch
-                ),
-              )}
-            </span>
-          </div>
-        ))}
-        <div className="archive-row archive-axis">
-          <span className="archive-site">{"".padEnd(16, " ")}</span>
-          <span className="archive-before">{"the web as it was".padStart(D - 2, " ").padEnd(D, " ")}</span>
-          <span className="archive-d">D</span>
-          <span className="archive-after">{"  the web after: invisible".padEnd(COLS - D, " ")}</span>
-        </div>
-      </pre>
-      <figcaption className="caption">
-        <span className="archive-blocked">×</span> a look ahead, blocked by the sandbox. A proof captured after D is stamped <b>From the future</b>.
-      </figcaption>
-    </figure>
+    <pre className="ascii" aria-label="Illustration: the archive as the agent sees it on day D">
+      {SITES.map((site, i) => {
+        let before = "";
+        let after = "";
+        const density = 0.4 + r() * 0.35;
+        for (let c = 0; c < COLS; c++) {
+          const hit = r() < density;
+          if (c < D) before += hit ? "|" : r() < 0.5 ? "." : " ";
+          else after += hit ? (i === 2 && c === D + 4 ? "×" : ":") : " ";
+        }
+        return (
+          <span key={site} className="ascii-row">
+            <span className="ascii-dim">{site.padEnd(14, " ")}</span>
+            {before}
+            <b>┃</b>
+            <span className="ascii-dim">{after}</span>
+            {"\n"}
+          </span>
+        );
+      })}
+      <span className="ascii-row">
+        {"".padEnd(14, " ")}
+        {"as it was".padStart(D - 1, " ")} <b>D</b>
+        <span className="ascii-dim"> after: hidden</span>
+      </span>
+    </pre>
   );
 }

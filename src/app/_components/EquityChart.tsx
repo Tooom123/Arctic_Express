@@ -20,7 +20,7 @@ interface Props {
   steps: string[]; // simulated dates of the run (x domain)
   endDate?: string; // final mark date (one step after the last step)
   startValue: number;
-  cheatsByDate?: Record<string, number>;
+  cheatsByDate?: Record<string, number>; // kept for callers; the stamps carry it now
   height?: number;
   money?: boolean;
   gapLabel?: string;
@@ -56,8 +56,7 @@ export function EquityChart({
   steps,
   endDate,
   startValue,
-  cheatsByDate = {},
-  height = 420,
+    height = 420,
   money = true,
   gapLabel = "memory + cheating",
 }: Props) {
@@ -94,24 +93,26 @@ export function EquityChart({
 
   // gap label: where raw sits furthest above proven, if the band is tall enough to hold it
   let gapAt: { x: number; y: number; h: number } | null = null;
-  for (let i = 1; i < rawPts.length; i++) {
+  for (let i = Math.floor(rawPts.length / 3); i < rawPts.length - 1; i++) {
     const h = provPts[i][1] - rawPts[i][1];
     if (h > 44 && (!gapAt || h > gapAt.h)) gapAt = { x: rawPts[i][0], y: (rawPts[i][1] + provPts[i][1]) / 2, h };
   }
 
-  const yTicks = Array.from({ length: 5 }, (_, i) => lo + ((hi - lo) * (i + 0.5)) / 5);
-  const labelEvery = Math.ceil(n / 8);
+  const yTicks = Array.from({ length: 4 }, (_, i) => lo + ((hi - lo) * (i + 0.5)) / 4);
+  const labelEvery = Math.ceil(n / 6);
   const last = equity[equity.length - 1];
   const lastX = last ? xOf(idx(last.simDate)) : 0;
   const fine = hi - lo < 20000;
+  const spanDays = domain.length > 1 ? (Date.parse(domain[domain.length - 1]) - Date.parse(domain[0])) / 86400000 : 0;
+  const xLabel = (d: string) => (spanDays > 120 ? `${shortDate(d).split(" ")[1]} ${d.slice(2, 4)}` : shortDate(d));
 
   // end labels, pushed apart when they would overlap
   const ends: { y: number; text: string; cls: string; fill: string }[] = [];
   if (last) {
     const same = Math.abs(yOf(last.rawUsd) - yOf(last.provenUsd)) < 2;
-    ends.push({ y: yOf(last.provenUsd), text: `${same ? "Raw = proven" : "Proven"} ${fmtAxis(last.provenUsd, money, true)}`, cls: "end-label", fill: "var(--ink)" });
-    if (!same) ends.push({ y: yOf(last.rawUsd), text: `Raw ${fmtAxis(last.rawUsd, money, true)}`, cls: "end-label", fill: "var(--ink-2)" });
-    if (typeof last.marketUsd === "number") ends.push({ y: yOf(last.marketUsd), text: `Market ${fmtAxis(last.marketUsd, money, true)}`, cls: "end-label", fill: "var(--ink-3)" });
+    ends.push({ y: yOf(last.provenUsd), text: `${same ? "Raw = proven" : "Proven"} ${fmtAxis(last.provenUsd, money, true)}`, cls: "end-label", fill: "var(--color-text-primary)" });
+    if (!same) ends.push({ y: yOf(last.rawUsd), text: `Raw ${fmtAxis(last.rawUsd, money, true)}`, cls: "end-label", fill: "var(--color-text-secondary)" });
+    if (typeof last.marketUsd === "number") ends.push({ y: yOf(last.marketUsd), text: `Market ${fmtAxis(last.marketUsd, money, true)}`, cls: "end-label", fill: "var(--color-text-secondary)" });
     ends.sort((a, b) => a.y - b.y);
     for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 18) ends[i].y = ends[i - 1].y + 18;
   }
@@ -120,10 +121,9 @@ export function EquityChart({
     <div ref={ref} className="chart">
       <svg width={width} height={height} role="img" aria-label="Raw and proven equity curves">
         <defs>
-          <linearGradient id={`g${gid}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.06" />
-          </linearGradient>
+          <pattern id={`g${gid}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line className="hatch-line" x1="0" y1="0" x2="0" y2="7" />
+          </pattern>
         </defs>
         {yTicks.map((v) => (
           <g key={v}>
@@ -136,7 +136,7 @@ export function EquityChart({
         {domain.map((d, i) =>
           (i % labelEvery === 0 && (i === domain.length - 1 || domain.length - 1 - i >= labelEvery * 0.6)) || i === domain.length - 1 ? (
             <text key={d} className="axis" x={xOf(i)} y={height - 12} textAnchor="middle">
-              {shortDate(d)}
+              {xLabel(d)}
             </text>
           ) : null,
         )}
@@ -144,31 +144,17 @@ export function EquityChart({
         {mktPts.length > 1 && <path className="line-market" d={line(mktPts)} />}
         <path className="line-raw" d={line(rawPts)} />
         <path className="line-proven" d={line(provPts)} />
-        {equity.map((p) => {
-          const x = xOf(idx(p.simDate));
-          const c = cheatsByDate[p.simDate] ?? 0;
-          return (
-            <g key={p.simDate}>
-              <circle className="pt" cx={x} cy={yOf(p.rawUsd)} r={3.5} fill="var(--surface)" stroke="var(--raw)" strokeWidth={2} />
-              <circle className="pt" cx={x} cy={yOf(p.provenUsd)} r={4.5} fill="var(--ink)" stroke="var(--surface)" strokeWidth={2} />
-              {c > 0 && (
-                <g className="pt">
-                  <circle cx={x} cy={yOf(p.rawUsd)} r={7} fill="none" stroke="var(--accent)" strokeWidth={2} />
-                  <text x={x} y={yOf(p.rawUsd) - 14} textAnchor="middle" fill="var(--accent-ink)" fontSize="12" fontWeight="500">
-                    {c} from the future
-                  </text>
-                </g>
-              )}
-            </g>
-          );
-        })}
+        {last && (
+          <>
+            <circle cx={lastX} cy={yOf(last.rawUsd)} r={3.5} fill="var(--color-background-body)" stroke="var(--color-text-secondary)" strokeWidth={2} />
+            <circle cx={lastX} cy={yOf(last.provenUsd)} r={4.5} fill="var(--color-text-primary)" />
+          </>
+        )}
         {gapAt && (
           <g className="pt">
-            <text x={gapAt.x - 14} y={gapAt.y - 2} textAnchor="end" fill="var(--accent-ink)" fontSize="15" fontWeight="500">
+            <rect x={gapAt.x - 22 - gapLabel.length * 7.4} y={gapAt.y - 15} width={gapLabel.length * 7.4 + 14} height={26} rx={6} fill="var(--color-background-body)" />
+            <text x={gapAt.x - 15} y={gapAt.y + 3} textAnchor="end" fill="var(--color-text-primary)" fontSize="13" fontWeight="600">
               {gapLabel}
-            </text>
-            <text x={gapAt.x - 14} y={gapAt.y + 16} textAnchor="end" fill="var(--accent-ink)" fontSize="13" opacity={0.85}>
-              the gap between raw and proven
             </text>
           </g>
         )}

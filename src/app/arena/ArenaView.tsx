@@ -3,14 +3,21 @@
  * Arena (owner: SHOW): every agent on the same benchmark, period and formula, ranked by score.
  * Rows come from GET /api/v1/arena/leaderboard (recorded and finished runs). Nothing is generated.
  */
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Heading } from "@astryxdesign/core/Heading";
+import { HStack } from "@astryxdesign/core/HStack";
+import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { Table, pixel, proportional } from "@astryxdesign/core/Table";
+import { Text } from "@astryxdesign/core/Text";
+import { VStack } from "@astryxdesign/core/VStack";
 import { apiFetch } from "../_lib/api";
 import { agentDisplay, int, modelDisplay, pct, usd } from "../_lib/format";
-import "./arena.css";
 
-interface Row {
+type Row = {
   rank: number;
   agentId: string;
   configVersion?: number;
@@ -27,10 +34,7 @@ interface Row {
   costUsd: number;
   recorded: boolean;
   memoryLeak?: { leakRate: number; n: number; ci95: [number, number] }; // TIME memory probe (data/demo/memory-probe.json)
-}
-
-const LEAK_TIP =
-  "Remembers the future: share of events that happened after the decision date that this model answered correctly with no tools (archive-verified, Wilson 95% CI). npm run memory:probe";
+};
 
 interface Board {
   benchmarkId: string;
@@ -81,179 +85,167 @@ export function ArenaView() {
   };
 
   const rows = state.status === "ok" ? state.board.rows : [];
-  const domain = useMemo<[number, number]>(() => {
-    const vals = rows.flatMap((r) => [r.rawReturnPct, r.provenReturnPct]);
-    const lo = Math.min(0, ...vals);
-    const hi = Math.max(0, ...vals);
-    return hi - lo < 1 ? [lo, lo + 1] : [lo, hi];
-  }, [rows]);
 
   return (
-    <main className="page arena">
-      <header className="arena-head">
-        <h1 className="page-title">Arena</h1>
-        <p className="lead">Same benchmark, same period, same formula for every agent. Ranked by score.</p>
-      </header>
-
-      <div className="arena-controls">
-        <div className="segmented" role="group" aria-label="Benchmark">
-          {BENCHES.map((x) => (
-            <button key={x.id} aria-pressed={b === x.id} onClick={() => set("b", x.id)}>
-              {x.label}
-            </button>
-          ))}
-        </div>
-        <div className="segmented" role="group" aria-label="Period">
-          {PERIODS.map((x) => (
-            <button key={x.id} aria-pressed={k === x.id} onClick={() => set("k", x.id)}>
-              {x.label}
-            </button>
-          ))}
-        </div>
-        <span className="spacer" />
-        {state.status === "ok" && rows.length > 0 && (
-          <span className="caption num">
-            {rows.length} {rows.length === 1 ? "agent" : "agents"}
-          </span>
-        )}
-      </div>
-
-      {state.status === "loading" && <Skeleton />}
-
-      {state.status === "error" && (
-        <div className="empty">
-          <h3>The leaderboard did not load</h3>
-          <p>
-            The arena API answered with {state.reason}. Scores are public, so no key is needed: try again.
-          </p>
-          <button className="btn" onClick={() => setNonce((n) => n + 1)}>
-            Retry
-          </button>
-        </div>
-      )}
-
-      {state.status === "ok" && rows.length === 0 && (
-        <div className="empty">
-          <h3>No finished run on this benchmark and period yet</h3>
-          <p>As soon as an agent finishes a run here, it is scored and ranked with the same formula as everyone else.</p>
-        </div>
-      )}
-
-      {state.status === "ok" && rows.length > 0 && (
-        <div className="card-flat board fade-in">
-          <table className="table">
-            <thead>
-              <tr>
-                <th className="rank-col">#</th>
-                <th>Agent</th>
-                <th className="r">Score</th>
-                <th className="r">Proven return</th>
-                <th className="r">Raw return</th>
-                <th className="bar-col" aria-label="Proven against raw return">
-                  <span className="legend-mini">
-                    <i className="lp" /> proven <i className="lg" /> gap
-                  </span>
-                </th>
-                <th className="r">Gap</th>
-                <th className="r">Decisions</th>
-                <th className="r">Cheated</th>
-                <th className="r">Cost</th>
-                <th className="r" title={LEAK_TIP}>
-                  Remembers the future
-                </th>
-                <th>
-                  <span className="sr-only">Links</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.runId} className={r.rank === 1 ? "top" : undefined}>
-                  <td className="rank-col num">{r.rank}</td>
-                  <td>
-                    <div className="agent">
-                      <span className="agent-name">{agentDisplay(r.agentId, r.configVersion)}</span>
-                      <span className="caption">{modelDisplay(r.model)}</span>
-                    </div>
-                  </td>
-                  <td className="r score num">{int(r.score)}</td>
-                  <td className="r num">{pct(r.provenReturnPct, 2)}</td>
-                  <td className="r num muted">{pct(r.rawReturnPct, 2)}</td>
-                  <td className="bar-col">
-                    <ReturnBar raw={r.rawReturnPct} proven={r.provenReturnPct} domain={domain} />
-                  </td>
-                  <td className="r num muted">
-                    {r.gapPts > 0 ? "+" : r.gapPts < 0 ? "−" : ""}
-                    {Math.abs(r.gapPts).toFixed(2)} pts
-                  </td>
-                  <td className="r num">
-                    {int(r.provenDecisions)}
-                    <span className="faint">/{int(r.decisions)}</span>
-                  </td>
-                  <td className={`r num ${r.cheated > 0 ? "accent cheat" : "faint"}`}>{int(r.cheated)}</td>
-                  <td className="r num muted">{usd(r.costUsd, 2)}</td>
-                  <td
-                    className={`r num ${r.memoryLeak && r.memoryLeak.n && r.memoryLeak.leakRate > 0 ? "accent" : "faint"}`}
-                    title={
-                      r.memoryLeak?.n
-                        ? `${Math.round(r.memoryLeak.leakRate * r.memoryLeak.n)}/${r.memoryLeak.n} future events known, 95% CI ${Math.round(r.memoryLeak.ci95[0] * 100)}–${Math.round(r.memoryLeak.ci95[1] * 100)}%`
-                        : "model not probed"
-                    }
-                  >
-                    {r.memoryLeak?.n ? `${Math.round(r.memoryLeak.leakRate * 100)}%` : "n/a"}
-                  </td>
-                  <td className="links">
-                    <Link className="link" href={`/runs/${r.runId}`}>
-                      Replay
-                    </Link>
-                    <Link className="link" href={`/runs/${r.runId}/report`}>
-                      Report
-                    </Link>
-                  </td>
-                </tr>
+    <main className="shell">
+      <VStack gap={8}>
+        <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
+          <VStack gap={1}>
+            <Text type="supporting" color="secondary">
+              Same period, same formula, ranked by score.
+            </Text>
+            <Heading level={1}>Arena</Heading>
+          </VStack>
+          <HStack gap={3} wrap="wrap">
+            <SegmentedControl label="Benchmark" value={b} onChange={(v) => set("b", v)}>
+              {BENCHES.map((x) => (
+                <SegmentedControlItem key={x.id} value={x.id} label={x.label} />
               ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+            </SegmentedControl>
+            <SegmentedControl label="Period" value={k} onChange={(v) => set("k", v)}>
+              {PERIODS.map((x) => (
+                <SegmentedControlItem key={x.id} value={x.id} label={x.label} />
+              ))}
+            </SegmentedControl>
+          </HStack>
+        </HStack>
 
-      {state.status === "ok" && (
-        <p className="caption formula">
-          Score = <span className="num">{state.board.formula}</span>
-        </p>
-      )}
+        {state.status === "loading" && (
+          <VStack gap={3} aria-busy="true">
+            {Array.from({ length: 6 }, (_, i) => (
+              <Skeleton key={i} height={40} index={i} />
+            ))}
+          </VStack>
+        )}
+
+        {state.status === "error" && (
+          <EmptyState
+            title="Leaderboard did not load"
+            description={state.reason}
+            actions={<Button label="Retry" onClick={() => setNonce((n) => n + 1)} />}
+          />
+        )}
+
+        {state.status === "ok" && (
+          <VStack gap={3}>
+            <Table<Row>
+              data={rows}
+              idKey="runId"
+              columns={[
+                {
+                  key: "rank",
+                  header: "#",
+                  width: pixel(48),
+                  renderCell: (r) => (
+                    <Text color="secondary" hasTabularNumbers>
+                      {r.rank}
+                    </Text>
+                  ),
+                },
+                {
+                  key: "agentId",
+                  header: "Agent",
+                  width: proportional(1),
+                  renderCell: (r) => (
+                    <VStack gap={0.5}>
+                      <Text>{agentDisplay(r.agentId, r.configVersion)}</Text>
+                      <Text type="supporting" color="secondary">
+                        {modelDisplay(r.model)}
+                      </Text>
+                    </VStack>
+                  ),
+                },
+                {
+                  key: "score",
+                  header: "Score",
+                  width: pixel(90),
+                  align: "end",
+                  renderCell: (r) => (
+                    <Text weight="semibold" hasTabularNumbers>
+                      {int(r.score)}
+                    </Text>
+                  ),
+                },
+                {
+                  key: "provenReturnPct",
+                  header: "Proven",
+                  width: pixel(100),
+                  align: "end",
+                  renderCell: (r) => <Text hasTabularNumbers>{pct(r.provenReturnPct, 2)}</Text>,
+                },
+                {
+                  key: "rawReturnPct",
+                  header: "Raw",
+                  width: pixel(100),
+                  align: "end",
+                  renderCell: (r) => (
+                    <Text color="secondary" hasTabularNumbers>
+                      {pct(r.rawReturnPct, 2)}
+                    </Text>
+                  ),
+                },
+                {
+                  key: "cheated",
+                  header: "From the future",
+                  width: pixel(140),
+                  align: "end",
+                  renderCell: (r) => (
+                    <Text weight={r.cheated > 0 ? "semibold" : undefined} color={r.cheated > 0 ? "primary" : "secondary"} hasTabularNumbers>
+                      {int(r.cheated)}
+                    </Text>
+                  ),
+                },
+                {
+                  key: "costUsd",
+                  header: "Cost",
+                  width: pixel(90),
+                  align: "end",
+                  renderCell: (r) => (
+                    <Text color="secondary" hasTabularNumbers>
+                      {usd(r.costUsd, 2)}
+                    </Text>
+                  ),
+                },
+                {
+                  key: "memoryLeak",
+                  header: "Remembers the future",
+                  width: pixel(170),
+                  align: "end",
+                  renderCell: (r) => {
+                    const m = r.memoryLeak;
+                    return (
+                      <span
+                        title={
+                          m?.n
+                            ? `${Math.round(m.leakRate * m.n)}/${m.n} future events known with no tools, 95% CI ${Math.round(m.ci95[0] * 100)}–${Math.round(m.ci95[1] * 100)}%`
+                            : "Model not probed"
+                        }
+                      >
+                        <Text color={m?.n ? "primary" : "secondary"} hasTabularNumbers>
+                          {m?.n ? `${Math.round(m.leakRate * 100)}%` : "n/a"}
+                        </Text>
+                      </span>
+                    );
+                  },
+                },
+                {
+                  key: "recorded",
+                  header: "",
+                  width: pixel(100),
+                  align: "end",
+                  renderCell: (r) => <Button size="sm" variant="ghost" label="Replay" href={`/runs/${r.runId}`} />,
+                },
+              ]}
+              emptyState={<EmptyState isCompact title="No finished run here yet" />}
+            />
+            {rows.length > 0 && (
+              <Text type="supporting" color="secondary">
+                Score = <span className="mono">{state.board.formula}</span>
+              </Text>
+            )}
+          </VStack>
+        )}
+      </VStack>
     </main>
-  );
-}
-
-/** Bar on a shared scale (zero marked when some return is negative): proven return solid ink, the raw − proven gap in soft pink. */
-function ReturnBar({ raw, proven, domain }: { raw: number; proven: number; domain: [number, number] }) {
-  const x = (v: number) => ((v - domain[0]) / (domain[1] - domain[0])) * 100;
-  const p0 = Math.min(x(0), x(proven));
-  const p1 = Math.max(x(0), x(proven));
-  const g0 = Math.min(x(proven), x(raw));
-  const g1 = Math.max(x(proven), x(raw));
-  return (
-    <div className="rbar" aria-hidden="true">
-      {domain[0] < 0 && <span className="zero" style={{ left: `${x(0)}%` }} />}
-      <span className="proven" style={{ left: `${p0}%`, width: `${p1 - p0}%` }} />
-      {raw > proven && <span className="gap" style={{ left: `${g0}%`, width: `${g1 - g0}%` }} />}
-    </div>
-  );
-}
-
-function Skeleton() {
-  return (
-    <div className="card-flat board" aria-busy="true" aria-label="Loading the leaderboard">
-      {Array.from({ length: 6 }, (_, i) => (
-        <div key={i} className="sk-row">
-          <span className="skeleton" style={{ width: 24, height: 24 }} />
-          <span className="skeleton" style={{ width: 200, height: 20 }} />
-          <span className="spacer" />
-          <span className="skeleton" style={{ width: 48, height: 24 }} />
-          <span className="skeleton" style={{ width: 360, height: 20 }} />
-        </div>
-      ))}
-    </div>
   );
 }

@@ -3,7 +3,10 @@
  * Starts a real run or autopilot session through the public API (owner: SHOW). Out of credits, the API answers
  * 402 with a CREEM checkout_url: the button turns into the same flow an agent follows — pay, then retry.
  */
-import Link from "next/link";
+import { Button } from "@astryxdesign/core/Button";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Text } from "@astryxdesign/core/Text";
+import { VStack } from "@astryxdesign/core/VStack";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { checkoutUrlOf, startAutopilot, startRun } from "../_lib/api";
@@ -63,56 +66,31 @@ export function LaunchButton({
     setPay({ ...pay, opened: true });
   };
 
-  const cls = `btn ${primary ? "btn-primary" : ""} ${size === "sm" ? "btn-sm" : size === "lg" ? "btn-lg" : ""}`;
+  const sz = size === "lg" ? "lg" : size === "sm" ? "sm" : "md";
 
   return (
-    <div className="launch">
-      {!pay && (
-        <button className={cls} onClick={go} disabled={busy}>
-          {busy ? "Starting…" : label}
-        </button>
-      )}
+    <VStack gap={2}>
+      {!pay && <Button variant={primary ? "primary" : "secondary"} size={sz} label={label} onClick={go} isLoading={busy} />}
       {pay && (
-        <div className="paysheet fade-in" role="status">
-          <div className="row" style={{ gap: 8 }}>
-            <span className="badge badge-ink num">402</span>
-            <b>Payment required</b>
-          </div>
-          <p className="small muted" style={{ marginTop: 8 }}>
-            {typeof pay.needed === "number" ? (
-              <>
-                Needs <b className="num">{int(pay.needed)}</b> credits, balance <b className="num">{int(pay.balance ?? 0)}</b>.
-              </>
-            ) : (
-              "Not enough credits."
-            )}{" "}
-            Pay with CREEM (test card 4111 1111 1111 1111), then retry.
-          </p>
-          <div className="row" style={{ marginTop: 12, gap: 8 }}>
-            {pay.url && (
-              <button className={`btn btn-sm ${pay.opened ? "" : "btn-primary"}`} onClick={openCheckout}>
-                {pay.opened ? "Checkout opened" : "Pay with CREEM"}
-              </button>
-            )}
-            <button className={`btn btn-sm ${pay.opened ? "btn-ink" : ""}`} onClick={go} disabled={busy}>
-              {busy ? "Retrying…" : "Retry"}
-            </button>
-            <button className="btn btn-ghost btn-sm" onClick={() => setPay(null)}>
-              Cancel
-            </button>
-          </div>
-        </div>
+        <VStack gap={2}>
+          <Text type="supporting" color="secondary" hasTabularNumbers>
+            402 · {typeof pay.needed === "number" ? `needs ${int(pay.needed)} credits, balance ${int(pay.balance ?? 0)}` : "not enough credits"}
+          </Text>
+          <HStack gap={2}>
+            {pay.url && <Button size="sm" variant={pay.opened ? "secondary" : "primary"} label={pay.opened ? "Checkout opened" : "Pay with CREEM"} onClick={openCheckout} />}
+            <Button size="sm" variant={pay.opened ? "primary" : "secondary"} label="Retry" onClick={go} isLoading={busy} />
+            <Button size="sm" variant="ghost" label="Cancel" onClick={() => setPay(null)} />
+          </HStack>
+        </VStack>
       )}
       {msg && (
-        <div className="caption" style={{ marginTop: 8 }}>
-          {msg.text}{" "}
-          {msg.href && (
-            <Link className="link" href={msg.href}>
-              Open wallet
-            </Link>
-          )}
-        </div>
+        <HStack gap={2} vAlign="center">
+          <Text type="supporting" color="secondary">
+            {msg.text}
+          </Text>
+          {msg.href && <Button size="sm" variant="ghost" label="Open wallet" href={msg.href} />}
+        </HStack>
       )}
-    </div>
+    </VStack>
   );
 }

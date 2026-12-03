@@ -1,5 +1,5 @@
 "use client";
-/** Small return chart for the hidden-period comparison (owner: SHOW). Lines are % return from the starting capital. */
+/** Small black-and-white return chart for the hidden-period comparison (owner: SHOW). Lines are % return from the starting capital. */
 import { useEffect, useRef, useState } from "react";
 import { shortDate } from "../../_lib/format";
 
@@ -67,7 +67,7 @@ export function ReturnChart({ series, height = 240 }: { series: ChartSeries[]; h
 
   // End labels: keep them apart vertically.
   const ends = lines
-    .map((l) => ({ key: l.key, cls: l.cls, v: l.pcts[l.pcts.length - 1], i: l.pcts.length - 1, y: y(l.pcts[l.pcts.length - 1]) }))
+    .map((l) => ({ key: l.key, label: l.label, cls: l.cls, v: l.pcts[l.pcts.length - 1], i: l.pcts.length - 1, y: y(l.pcts[l.pcts.length - 1]) }))
     .sort((a, b) => a.y - b.y);
   for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 18) ends[k].y = ends[k - 1].y + 18;
 
@@ -76,7 +76,7 @@ export function ReturnChart({ series, height = 240 }: { series: ChartSeries[]; h
       <svg width={width} height={height} role="img" aria-label={lines.map((l) => `${l.label} ${signedPct(l.pcts[l.pcts.length - 1], 2)}`).join(", ")}>
         {ticks.map((t) => (
           <g key={t}>
-            <line className="grid-line" x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} style={t === 0 ? { stroke: "var(--line-2)" } : undefined} />
+            <line className="grid-line" x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} style={t === 0 ? { stroke: "var(--color-text-secondary)", opacity: 0.4 } : undefined} />
             <text className="axis" x={PAD.left - 12} y={y(t) + 4} textAnchor="end">
               {signedPct(t, step < 1 ? 1 : 0)}
             </text>
@@ -93,9 +93,9 @@ export function ReturnChart({ series, height = 240 }: { series: ChartSeries[]; h
         ))}
         {ends.map((e) => (
           <g key={e.key}>
-            <circle cx={x(e.i)} cy={y(e.v)} r={e.cls === "line-proven" ? 4 : 3} style={{ fill: e.cls === "line-proven" ? "var(--ink)" : e.cls === "line-raw" ? "var(--ink-3)" : "var(--market)" }} />
-            <text className="end-label" x={x(e.i) + 10} y={e.y + 4} style={{ fill: e.cls === "line-proven" ? "var(--ink)" : "var(--ink-2)" }}>
-              {signedPct(e.v, 1)}
+            <circle cx={x(e.i)} cy={y(e.v)} r={e.cls === "line-proven" ? 4 : 3} style={{ fill: e.cls === "line-proven" ? "var(--color-text-primary)" : "var(--color-text-secondary)" }} />
+            <text className="end-label" x={x(e.i) + 10} y={e.y + 4} style={{ fill: e.cls === "line-proven" ? "var(--color-text-primary)" : "var(--color-text-secondary)" }}>
+              {e.label === "Buy and hold" ? "Market" : e.label} {signedPct(e.v, 1)}
             </text>
           </g>
         ))}

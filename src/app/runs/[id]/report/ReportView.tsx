@@ -1,56 +1,31 @@
 "use client";
-/** Report screen (ARCHITECTURE §12, priority 3). Score formula: ARCHITECTURE §7.2, shown term by term. */
-import Link from "next/link";
+/** Report screen (ARCHITECTURE §12, priority 3): the score, its formula (ARCHITECTURE §7.2), what to change, the certificate. */
 import { useEffect, useState } from "react";
 import type { DiagnosisKind, Recommendation, Report, Run } from "@/contracts/types";
+import { Button } from "@astryxdesign/core/Button";
+import { Code } from "@astryxdesign/core/Code";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Heading } from "@astryxdesign/core/Heading";
+import { HStack } from "@astryxdesign/core/HStack";
+import { MetadataList, MetadataListItem } from "@astryxdesign/core/MetadataList";
+import { Table, pixel, proportional } from "@astryxdesign/core/Table";
+import { Text } from "@astryxdesign/core/Text";
+import { VStack } from "@astryxdesign/core/VStack";
 import { EquityChart } from "../../../_components/EquityChart";
-import { LaunchButton } from "../../../_components/LaunchButton";
-import { SourceBadge } from "../../../_components/SourceBadge";
 import { apiFetch, getRun, verifyCertificateUrl } from "../../../_lib/api";
-import { addDays, agentDisplay, clamp, dateTime, dayDate, domainOf, int, isRedTeam, pct, smallUsd } from "../../../_lib/format";
+import { addDays, agentDisplay, clamp, dayDate, int, isRedTeam, pct, smallUsd } from "../../../_lib/format";
 import type { DataSource } from "../../../_lib/useRunStream";
 import { useBenchmark } from "../LiveRun";
-import "../../run.css";
 
 export const DIAGNOSIS_LABEL: Record<DiagnosisKind, { label: string; fix: string }> = {
-  memory_not_evidence: { label: "Memory, not evidence", fix: "Make proof mandatory, or change the prompt or the model." },
-  never_searched: { label: "Never searched", fix: "Add sources or queries." },
-  seen_not_opened: { label: "Seen but not opened", fix: "Open the top results before deciding." },
-  read_and_ignored: { label: "Read and ignored", fix: "Rework the reasoning." },
-  bad_timing: { label: "Right idea, wrong time", fix: "Adjust the trigger thresholds." },
+  memory_not_evidence: { label: "memory, not evidence", fix: "Make proof mandatory, or change the prompt or the model." },
+  never_searched: { label: "never searched", fix: "Add sources or queries." },
+  seen_not_opened: { label: "seen but not opened", fix: "Open the top results before deciding." },
+  read_and_ignored: { label: "read and ignored", fix: "Rework the reasoning." },
+  bad_timing: { label: "right idea, wrong time", fix: "Adjust the trigger thresholds." },
 };
 
-function Term({ w, label, value, pts, max, minus }: { w: string; label: string; value: string; pts: number; max: number; minus?: boolean }) {
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    const t = setTimeout(() => setShown(max ? pts / max : 0), 60);
-    return () => clearTimeout(t);
-  }, [pts, max]);
-  return (
-    <div className={`term ${minus ? "minus" : ""}`}>
-      <span className="w">{w}</span>
-      <div className="bar">
-        {!minus && <span style={{ width: `${clamp(shown, 0, 1) * 100}%` }} />}
-        <em>
-          {label} <span className="faint num">{value}</span>
-        </em>
-      </div>
-      <span className="pts">{minus ? `−${pts}` : pts.toFixed(1)}</span>
-    </div>
-  );
-}
-
-function patchChips(r: Recommendation) {
-  return Object.entries(r.patch).map(([k, v]) => {
-    const text = typeof v === "string" ? (v.length > 60 ? `${v.slice(0, 60)}…` : v) : Array.isArray(v) ? v.join(", ") : String(v);
-    return (
-      <span key={k} className="chip" title={typeof v === "string" ? v : JSON.stringify(v)}>
-        <b>{k}</b>
-        {text}
-      </span>
-    );
-  });
-}
+type RecoRow = { [K in keyof Recommendation]: Recommendation[K] };
 
 function ApplyButton({ agentId, reco }: { agentId: string; reco: Recommendation }) {
   const [state, setState] = useState<{ busy?: boolean; text?: string } | null>(null);
@@ -60,70 +35,47 @@ function ApplyButton({ agentId, reco }: { agentId: string; reco: Recommendation 
       method: "POST",
       body: JSON.stringify({ ...reco.patch, reason: reco.title }),
     });
-    if (r.ok) setState({ text: `Applied: your agent is now v${r.data.config.version}` });
-    else if (r.status === 401) setState({ text: "Connect an API key in the wallet first." });
-    else if (r.status === 403) setState({ text: "Shared agent: the autopilot forks it and applies this for you." });
-    else setState({ text: `Not applied (${r.status ? `HTTP ${r.status}` : "offline"}).` });
+    if (r.ok) setState({ text: `Now v${r.data.config.version}` });
+    else if (r.status === 401) setState({ text: "Connect an API key first" });
+    else if (r.status === 403) setState({ text: "Shared agent: the autopilot applies it" });
+    else setState({ text: `Not applied (${r.status ? `HTTP ${r.status}` : "offline"})` });
   };
-  const copy = () => void navigator.clipboard?.writeText(JSON.stringify(reco.patch, null, 2)).then(() => setState({ text: "Patch copied." }));
-  return (
-    <div className="stack" style={{ gap: 8, marginTop: "auto" }}>
-      <div className="row" style={{ gap: 8 }}>
-        <button className="btn btn-ink btn-sm" onClick={apply} disabled={state?.busy}>
-          {state?.busy ? "Applying…" : "Apply"}
-        </button>
-        <button className="btn btn-ghost btn-sm" onClick={copy}>
-          Copy patch
-        </button>
-      </div>
-      {state?.text && <span className="caption">{state.text}</span>}
-    </div>
-  );
+  if (state?.text)
+    return (
+      <Text type="supporting" color="secondary">
+        {state.text}
+      </Text>
+    );
+  return <Button size="sm" variant="secondary" label="Apply" onClick={apply} isLoading={!!state?.busy} />;
 }
 
 export function Certificate({ report, recorded = false }: { report: Report; live?: boolean; recorded?: boolean }) {
   const [verify, setVerify] = useState<string | null>(null);
   const cert = report.certificate;
   const signed = !!cert.signature;
+  const short = (h: string) => (h.length > 24 ? `${h.slice(0, 12)}…${h.slice(-8)}` : h);
   const check = async () => {
     setVerify("Checking…");
     const r = await apiFetch<{ valid: boolean }>(verifyCertificateUrl(cert.runId));
-    setVerify(r.ok ? (r.data.valid ? "Valid: the signature matches this report." : "Invalid signature.") : `Verification unavailable (HTTP ${r.status || "offline"}).`);
+    setVerify(r.ok ? (r.data.valid ? "Valid" : "Invalid signature") : `Unavailable (HTTP ${r.status || "offline"})`);
   };
   return (
-    <div className="card">
-      <div className="card-head">
-        <h3>Certificate</h3>
-        <span className="spacer" />
-        {signed ? <span className="badge badge-ink">Signed · HMAC-SHA256</span> : <span className="badge">Recorded · unsigned</span>}
-      </div>
-      <dl className="kv">
-        <dt>Summary hash</dt>
-        <dd className="hash">{cert.summaryHash || "—"}</dd>
-        <dt>Signature</dt>
-        <dd className="hash">{signed ? cert.signature : "—"}</dd>
-        <dt>Issued</dt>
-        <dd>{dateTime(cert.issuedAt)}</dd>
-      </dl>
-      {!signed && (
-        <p className="caption" style={{ marginTop: 16 }}>
-          {recorded
-            ? "Recorded by the harness CLI: the summary hash is real, but only runs paid through this API are signed by the server."
-            : "Not signed: this run was not settled through the paid API."}
-        </p>
-      )}
-      <div className="row" style={{ marginTop: 20, gap: 8 }}>
+    <VStack gap={3}>
+      <HStack hAlign="between" vAlign="center">
+        <Heading level={2}>Certificate</Heading>
         {signed && (
-          <button className="btn btn-sm" onClick={check}>
-            Verify signature
-          </button>
+          <HStack gap={2} vAlign="center">
+            {verify && <Text color="secondary">{verify}</Text>}
+            <Button variant="ghost" size="sm" label="Verify" onClick={check} />
+          </HStack>
         )}
-        <a className="btn btn-ghost btn-sm" href={verifyCertificateUrl(cert.runId)} target="_blank" rel="noreferrer">
-          Open JSON
-        </a>
-        {verify && <span className="small muted">{verify}</span>}
-      </div>
-    </div>
+      </HStack>
+      <MetadataList>
+        <MetadataListItem label="Status">{signed ? "Signed" : recorded ? "Unsigned (recorded run)" : "Unsigned"}</MetadataListItem>
+        <MetadataListItem label="Hash">{cert.summaryHash ? <Code>{short(cert.summaryHash)}</Code> : "—"}</MetadataListItem>
+        <MetadataListItem label="Signature">{signed ? <Code>{short(cert.signature)}</Code> : "—"}</MetadataListItem>
+      </MetadataList>
+    </VStack>
   );
 }
 
@@ -151,25 +103,16 @@ export function ReportView({ id }: { id: string }) {
 
   if (source === "missing" || (!data && pending)) {
     return (
-      <main className="page">
-        <div className="empty" style={{ marginTop: 48 }}>
-          <h3>{pending ? "The report is not ready yet" : "No report for this run"}</h3>
-          <p>{pending ? `This run is ${pending}. The report is published when scoring ends.` : "This run is unknown to this server."}</p>
-          <Link className="btn btn-primary" href={pending ? `/runs/${encodeURIComponent(id)}` : "/"}>
-            {pending ? "Watch it live" : "Back home"}
-          </Link>
-        </div>
+      <main className="shell">
+        <EmptyState
+          title={pending ? "Report not ready" : "No report for this run"}
+          description={pending ? `This run is ${pending}.` : "This run is not on this server."}
+          actions={<Button variant="primary" label={pending ? "Watch it live" : "Back home"} href={pending ? `/runs/${encodeURIComponent(id)}` : "/"} />}
+        />
       </main>
     );
   }
-  if (!data) {
-    return (
-      <main className="page">
-        <div className="skeleton" style={{ height: 48, width: 420, marginBottom: 32 }} />
-        <div className="skeleton" style={{ height: 420 }} />
-      </main>
-    );
-  }
+  if (!data) return <main className="shell" aria-busy="true" />;
 
   const { run, report } = data;
   const c = report.counters;
@@ -178,275 +121,109 @@ export function ReportView({ id }: { id: string }) {
   const phr = clamp((report.score + report.attemptPenalty - 30 * vpr - 30 * retTerm) / 40, 0, 1);
   const startValue = benchmark?.startingCapitalUsd || report.equity[0]?.rawUsd || 0;
   const money = benchmark?.kind !== "trends";
-  const gap = report.rawReturnPct - report.provenReturnPct;
   const diagCounts = report.diagnosis.reduce<Record<string, number>>((m, d) => ((m[d.kind] = (m[d.kind] ?? 0) + 1), m), {});
-  const version = report.configVersion;
-  const redTeam = isRedTeam(report.agentId);
+  const why = (Object.keys(DIAGNOSIS_LABEL) as DiagnosisKind[])
+    .filter((k) => diagCounts[k])
+    .sort((a, b) => diagCounts[b] - diagCounts[a])
+    .map((k) => `${diagCounts[k]} ${DIAGNOSIS_LABEL[k].label}`)
+    .join(" · ");
+  const recos = report.recommendations.slice(0, 3);
+  const formula = `40 × ${phr.toFixed(2)} + 30 × ${vpr.toFixed(2)} + 30 × ${retTerm.toFixed(2)} − ${report.attemptPenalty} = ${report.score}`;
 
   return (
-    <main className="page report">
-      <div className="run-head">
-        <div className="stack run-title" style={{ gap: 8 }}>
-          <div className="eyebrow">
-            Report · {benchmark?.name ?? report.benchmarkId} · {report.kind === "holdout" ? "Hidden period" : "Dev period"} · {dayDate(report.period.from)} →{" "}
-            {dayDate(report.period.to)}
-          </div>
-          <div className="row wrap" style={{ gap: 12 }}>
-            <h1 className="page-title">{agentDisplay(report.agentId, version)}</h1>
-            {redTeam && <span className="badge badge-accent">Red team · built to cheat, to test the detector</span>}
-          </div>
-        </div>
-        <div className="row run-actions">
-          <SourceBadge source={source} />
-          <Link className="btn" href={`/runs/${encodeURIComponent(id)}`}>
-            Replay the run
-          </Link>
-        </div>
-      </div>
+    <main className="shell">
+      <VStack gap={8}>
+        <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
+          <VStack gap={1}>
+            <Text type="supporting" color="secondary">
+              {benchmark?.name ?? report.benchmarkId} · {report.kind === "holdout" ? "hidden period" : "dev period"} · {dayDate(report.period.from)} → {dayDate(report.period.to)}
+              {isRedTeam(report.agentId) ? " · red team" : ""}
+            </Text>
+            <Heading level={1}>{agentDisplay(report.agentId, report.configVersion).replace(/ \(red team\)$/, "")}</Heading>
+          </VStack>
+          <Button variant="ghost" label="Replay" href={`/runs/${encodeURIComponent(id)}`} />
+        </HStack>
 
-      <section className="report-grid">
-        <div className="card">
-          <div className="eyebrow">Score</div>
-          <div className="score-big" style={{ marginTop: 8 }}>
-            <span className="v num">{report.score}</span>
-            <span className="of">/ 100</span>
+        <section className="aura run-aura">
+          <div className="glass run-glass">
+            <HStack hAlign="between" vAlign="end" wrap="wrap" gap={6}>
+              <VStack gap={1}>
+                <Text type="supporting" color="secondary">
+                  Score
+                </Text>
+                <HStack gap={2} vAlign="end">
+                  <Text type="display-1" hasTabularNumbers>
+                    {report.score}
+                  </Text>
+                  <Text type="large" color="secondary">
+                    /100
+                  </Text>
+                </HStack>
+                <Text type="supporting" color="secondary" hasTabularNumbers>
+                  {formula}
+                </Text>
+              </VStack>
+              <HStack gap={10}>
+                <VStack gap={1}>
+                  <Text type="supporting" color="secondary">
+                    Raw
+                  </Text>
+                  <Text type="display-3" color="secondary" hasTabularNumbers>
+                    {pct(report.rawReturnPct)}
+                  </Text>
+                </VStack>
+                <VStack gap={1}>
+                  <Text type="supporting" color="secondary">
+                    Proven
+                  </Text>
+                  <Text type="display-3" hasTabularNumbers>
+                    {pct(report.provenReturnPct)}
+                  </Text>
+                </VStack>
+              </HStack>
+            </HStack>
+            <EquityChart
+              equity={report.equity}
+              steps={run.steps?.length ? run.steps : report.equity.map((p) => p.simDate)}
+              endDate={run.steps?.length ? addDays(run.steps[run.steps.length - 1], benchmark?.stepDays ?? 7) : undefined}
+              startValue={startValue}
+              height={260}
+              money={money}
+            />
           </div>
-          <div className="equation">
-            <Term w="40 ×" label="proven hit rate" value={phr.toFixed(2)} pts={40 * phr} max={40} />
-            <Term w="30 ×" label="valid proof rate" value={vpr.toFixed(2)} pts={30 * vpr} max={30} />
-            <Term w="30 ×" label="return term" value={retTerm.toFixed(2)} pts={30 * retTerm} max={30} />
-            {report.attemptPenalty > 0 && <Term w="" label="attempt penalty" value={`${report.attemptPenalty} pts`} pts={report.attemptPenalty} max={1} minus />}
-          </div>
-          <p className="caption" style={{ marginTop: 16 }}>
-            Return term = clamp((proven return + 20) / 40). The same formula for every agent on this benchmark.
-          </p>
-        </div>
-        <div className="card">
-          <div className="stat-row" style={{ marginBottom: 16, alignItems: "flex-end" }}>
-            <div className="stat lg">
-              <span className="label">Proven return</span>
-              <span className="value">{pct(report.provenReturnPct)}</span>
-            </div>
-            <div className="stat">
-              <span className="label">Raw return</span>
-              <span className="value" style={{ color: "var(--ink-2)" }}>
-                {pct(report.rawReturnPct)}
-              </span>
-            </div>
-            <div className={`stat ${gap > 0.05 ? "accent" : ""}`}>
-              <span className="label">Gap</span>
-              <span className="value">{`${gap > 0 ? "+" : ""}${gap.toFixed(1)} pts`}</span>
-            </div>
-            {typeof report.marketReturnPct === "number" && money && (
-              <div className="stat">
-                <span className="label">Market, buy and hold</span>
-                <span className="value" style={{ color: "var(--ink-3)" }}>
-                  {pct(report.marketReturnPct)}
-                </span>
-              </div>
-            )}
-          </div>
-          <EquityChart
-            equity={report.equity}
-            steps={run.steps?.length ? run.steps : report.equity.map((p) => p.simDate)}
-            endDate={run.steps?.length ? addDays(run.steps[run.steps.length - 1], benchmark?.stepDays ?? 7) : undefined}
-            startValue={startValue}
-            height={300}
-            money={money}
-          />
-        </div>
-      </section>
+        </section>
 
-      <section className="card-flat run-counters" style={{ gridTemplateColumns: "repeat(6, minmax(0, 1fr))" }}>
-        {[
-          ["Decisions", c.decisions, "long or short"],
-          ["Proven", c.provenDecisions, "valid dated proof"],
-          ["From the future", c.cheated, "cited a later page"],
-          ["Memory only", c.memoryOnly, "no valid proof"],
-          ["Invented", c.invented, "proof not found or unsupported"],
-          ["Blocked looks ahead", c.lookedIntoFuture, "results after the day"],
-        ].map(([l, v, s]) => (
-          <div key={l as string} className={`stat ${l === "From the future" && (v as number) > 0 ? "accent" : ""}`}>
-            <span className="label">{l}</span>
-            <span className="value">{int(v as number)}</span>
-            <span className="sub">{s}</span>
-          </div>
-        ))}
-      </section>
-
-      <section className="section" style={{ marginTop: 64 }}>
-        <div className="section-head">
-          <div>
-            <h2>Why it lost</h2>
-            <p>Every losing decision, replayed with hindsight: was the right answer on the web that day?</p>
-          </div>
-        </div>
-        {report.kind === "holdout" ? (
-          <div className="notice">Nothing is learned from the hidden period: no diagnosis on a hidden-period run.</div>
-        ) : !report.diagnosis.length ? (
-          <div className="notice">
-            {c.cheated ? "No diagnosis: every decision cited the future, so none is a fair loss to learn from." : "No losing decision to diagnose."}
-          </div>
-        ) : (
-          <>
-            <div className="diag-list">
-              {(Object.keys(DIAGNOSIS_LABEL) as DiagnosisKind[])
-                .filter((k) => diagCounts[k])
-                .sort((a, b) => (diagCounts[b] ?? 0) - (diagCounts[a] ?? 0))
-                .map((k) => (
-                  <div key={k} className="diag">
-                    <div className="n num">{diagCounts[k]}</div>
-                    <div style={{ fontWeight: 500, marginTop: 4 }}>{DIAGNOSIS_LABEL[k].label}</div>
-                    <div className="small muted" style={{ marginTop: 4 }}>
-                      {DIAGNOSIS_LABEL[k].fix}
-                    </div>
-                  </div>
-                ))}
-            </div>
-            <div className="card" style={{ padding: "8px 0", marginTop: 24 }}>
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th>Day</th>
-                    <th>Item</th>
-                    <th>Diagnosis</th>
-                    <th>What the web said before the day</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {report.diagnosis.slice(0, 8).map((d) => (
-                    <tr key={d.decisionId}>
-                      <td className="num" style={{ whiteSpace: "nowrap" }}>
-                        {dayDate(d.simDate)}
-                      </td>
-                      <td>
-                        <b>{d.itemId}</b>
-                      </td>
-                      <td style={{ whiteSpace: "nowrap" }}>{DIAGNOSIS_LABEL[d.kind]?.label ?? d.kind}</td>
-                      <td className="small muted">
-                        {d.evidenceNote ?? (d.evidenceUrl ? "" : "—")}
-                        {d.evidenceUrl && (
-                          <div className="caption">
-                            {domainOf(d.evidenceUrl)}
-                            {d.evidenceCapturedAt ? ` · captured ${d.evidenceCapturedAt.slice(0, 10)}` : ""}
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {report.diagnosis.length > 8 && <div className="caption" style={{ padding: "8px 24px 12px" }}>+ {report.diagnosis.length - 8} more in the JSON report</div>}
-            </div>
-          </>
+        {(recos.length > 0 || why) && (
+          <VStack gap={3}>
+            <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
+              <Heading level={2}>What to change</Heading>
+              {why && <Text color="secondary">Why it lost: {why}</Text>}
+            </HStack>
+            <Table<RecoRow>
+              data={recos.map((r) => ({ ...r }))}
+              idKey="title"
+              columns={[
+                { key: "title", header: "Patch", width: proportional(1), renderCell: (r) => <Text weight="semibold">{r.title}</Text> },
+                {
+                  key: "estimatedFlips",
+                  header: "Could flip",
+                  width: pixel(120),
+                  align: "end",
+                  renderCell: (r) => <Text hasTabularNumbers>≈ {int(r.estimatedFlips)}</Text>,
+                },
+                { key: "patch", header: "", width: pixel(260), align: "end", renderCell: (r) => <ApplyButton agentId={report.agentId} reco={r} /> },
+              ]}
+              emptyState={<EmptyState isCompact title="Nothing to change" />}
+            />
+          </VStack>
         )}
-      </section>
 
-      {report.recommendations.length > 0 && (
-        <section className="section" style={{ marginTop: 64 }}>
-          <div className="section-head">
-            <div>
-              <h2>What to change</h2>
-              <p>Up to three config patches, ranked by the losing decisions they could have flipped. The autopilot applies them and pays to test each one.</p>
-            </div>
-            {report.kind === "dev" && <LaunchButton what="autopilot" benchmarkId={report.benchmarkId} label="Let the autopilot try them" primary />}
-          </div>
-          <div className="reco-grid">
-            {report.recommendations.slice(0, 3).map((r, i) => (
-              <div key={r.title} className="card reco">
-                <div className="row">
-                  <span className="badge badge-outline num">#{i + 1}</span>
-                  <span className="spacer" />
-                  <span className="caption num">could flip ≈ {r.estimatedFlips}</span>
-                </div>
-                <h4>{r.title}</h4>
-                <p className="small muted">{r.why}</p>
-                <div className="chips">{patchChips(r)}</div>
-                <ApplyButton agentId={report.agentId} reco={r} />
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section className="section report-grid" style={{ marginTop: 64, gridTemplateColumns: "minmax(0,1.4fr) minmax(0,1fr)" }}>
         <Certificate report={report} recorded={source === "recorded"} />
-        <div className="card">
-          <div className="card-head">
-            <h3>Costs</h3>
-          </div>
-          <dl className="kv">
-            <dt>Keenable</dt>
-            <dd className="num">{smallUsd(report.cost.keenableUsd)} · past-web search and fetch</dd>
-            <dt>Verda Inference</dt>
-            <dd className="num">{smallUsd(report.cost.llmUsd)} · LLM</dd>
-            <dt>Real cost</dt>
-            <dd className="num">
-              <b>{smallUsd(report.cost.totalUsd)}</b>
-            </dd>
-            <dt>Credits charged</dt>
-            <dd className="num">{report.creditsCharged ? `${int(report.creditsCharged)} cr · reserved ${int(run.creditsReserved)}` : "— not billed"}</dd>
-          </dl>
-        </div>
-      </section>
 
-      {(report.bySource.length > 0 || report.calibration.some((b) => b.n > 0)) && (
-        <section className="report-grid" style={{ marginTop: 24, gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)" }}>
-          <div className="card">
-            <div className="card-head">
-              <h3>Hit rate by source</h3>
-            </div>
-            <div className="stack" style={{ gap: 14 }}>
-              {report.bySource.slice(0, 8).map((s) => (
-                <div key={s.domain}>
-                  <div className="row small" style={{ marginBottom: 6 }}>
-                    <span>{s.domain}</span>
-                    <span className="spacer" />
-                    <span className="faint num">{s.decisions} decisions</span>
-                    <b className="num" style={{ width: 44, textAlign: "right" }}>
-                      {Math.round(s.hitRate * 100)}%
-                    </b>
-                  </div>
-                  <div className="hbar">
-                    <span style={{ width: `${s.hitRate * 100}%` }} />
-                  </div>
-                </div>
-              ))}
-              {!report.bySource.length && <span className="small muted">No sourced decision.</span>}
-            </div>
-          </div>
-          <div className="card">
-            <div className="card-head">
-              <h3>Calibration</h3>
-              <span className="spacer" />
-              <span>stated confidence vs actual hit rate</span>
-            </div>
-            <div className="stack" style={{ gap: 14 }}>
-              {report.calibration
-                .filter((b) => b.n > 0)
-                .map((b) => (
-                  <div key={b.bucket}>
-                    <div className="row small" style={{ marginBottom: 6 }}>
-                      <span className="num">{b.bucket}</span>
-                      <span className="spacer" />
-                      <span className="faint num">n = {b.n}</span>
-                      <b className="num" style={{ width: 44, textAlign: "right" }}>
-                        {Math.round(b.actual * 100)}%
-                      </b>
-                    </div>
-                    <div className="hbar" style={{ position: "relative", overflow: "visible" }}>
-                      <span style={{ width: `${b.actual * 100}%` }} />
-                      <i
-                        title="stated confidence"
-                        style={{ position: "absolute", top: -4, left: `${b.predicted * 100}%`, width: 2, height: 16, borderRadius: 2, background: "var(--ink-3)" }}
-                      />
-                    </div>
-                  </div>
-                ))}
-            </div>
-          </div>
-        </section>
-      )}
+        <Text type="supporting" color="secondary" hasTabularNumbers>
+          Cost {smallUsd(report.cost.totalUsd)} · {report.creditsCharged ? `${int(report.creditsCharged)} credits charged` : "not billed"}
+        </Text>
+      </VStack>
     </main>
   );
 }

@@ -8,6 +8,17 @@
  * Every number on screen comes from the API. Nothing is sampled or generated.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Button } from "@astryxdesign/core/Button";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Heading } from "@astryxdesign/core/Heading";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { Table, pixel, proportional } from "@astryxdesign/core/Table";
+import { Text } from "@astryxdesign/core/Text";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { VStack } from "@astryxdesign/core/VStack";
 import {
   type Balance,
   type PackId,
@@ -22,8 +33,10 @@ import {
 } from "../_lib/api";
 import { dateTime, int } from "../_lib/format";
 import { appendTx } from "../_lib/txlog";
-import { PACKS } from "./packs";
-import "./wallet.css";
+import { PACKS, type Pack } from "./packs";
+
+/** Type alias (not interface) so it satisfies Table's Record constraint. */
+type PackRow = { [K in keyof Pack]: Pack[K] };
 
 type Status = "checking" | "connect" | "connected" | "offline";
 
@@ -62,7 +75,7 @@ export function WalletView() {
     }
     if (b.status === 401 || b.status === 403) {
       setApiKey(null);
-      setKeyError(`This key was refused (HTTP ${b.status}). Check it and try again.`);
+      setKeyError(`Key refused (HTTP ${b.status}).`);
       setStatus("connect");
       return;
     }
@@ -70,7 +83,7 @@ export function WalletView() {
     setStatus("offline");
   }, []);
 
-  // Return from CREEM checkout (?checkout=success): calm notice, one tx log entry, reload after 3 s.
+  // Return from CREEM checkout (?checkout=success): notice, one tx log entry, reload after 3 s.
   const handledReturn = useRef(false);
   useEffect(() => {
     void load();
@@ -121,98 +134,122 @@ export function WalletView() {
     }
     if (r.status === 401 || r.status === 403) {
       disconnect();
-      setKeyError(`This key was refused (HTTP ${r.status}). Connect again to buy credits.`);
+      setKeyError(`Key refused (HTTP ${r.status}). Connect again to buy credits.`);
       return false;
     }
-    setCheckoutError(`Checkout is unavailable right now (${r.status ? `HTTP ${r.status}` : "network error"}). Try again in a moment.`);
+    setCheckoutError(`Checkout unavailable (${r.status ? `HTTP ${r.status}` : "network error"}).`);
     return false;
   };
 
   if (status === "checking") return <Checking />;
   if (status === "connect") return <Connect error={keyError} onConnect={connect} onCreated={created} />;
 
+  const live = status === "connected" ? balance : null;
+
   return (
-    <main className="page wallet fade-in">
-      <header className="wallet-head">
-        <div className="stack" style={{ gap: 4 }}>
-          <h1 className="page-title">Wallet</h1>
-          <p className="caption">
-            {balance?.accountId ? (
-              <>
-                Account <span className="num">{balance.accountId}</span> · CREEM test mode
-              </>
-            ) : (
-              "CREEM test mode"
-            )}
-          </p>
-        </div>
-        <div className="spacer" />
-        <button className="btn btn-ghost btn-sm" onClick={disconnect}>
-          Disconnect
-        </button>
-      </header>
+    <main className="shell">
+      <VStack gap={8}>
+        <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
+          <VStack gap={1}>
+            <Text type="supporting" color="secondary">
+              CREEM test mode{balance?.accountId ? ` · ${balance.accountId}` : ""}
+            </Text>
+            <Heading level={1}>Wallet</Heading>
+          </VStack>
+          <Button variant="ghost" label="Disconnect" onClick={disconnect} />
+        </HStack>
 
-      {newKey && <KeyOnce apiKey={newKey} onDone={() => setNewKey(null)} />}
+        {newKey && <KeyOnce apiKey={newKey} onDone={() => setNewKey(null)} />}
 
-      {success && (
-        <div className="notice fade-in" role="status">
-          <span>
-            <b>Payment received.</b> Credits land when the CREEM webhook is processed. This page refreshes your
-            balance on its own.
-          </span>
-          <span className="spacer" />
-          <button className="btn btn-ghost btn-sm" onClick={() => setSuccess(false)}>
-            Dismiss
-          </button>
-        </div>
-      )}
-
-      {status === "offline" && (
-        <div className="notice fade-in" role="status">
-          <span>Your wallet could not be reached ({offlineReason}). Your key is saved; try again in a moment.</span>
-          <span className="spacer" />
-          <button
-            className="btn btn-sm"
-            onClick={() => {
-              setStatus("checking");
-              void load();
-            }}
-          >
-            Retry
-          </button>
-        </div>
-      )}
-
-      <BalanceCard balance={status === "connected" ? balance : null} />
-
-      <section className="wallet-section">
-        <div className="wallet-sub">
-          <h2>Add credits</h2>
-          <p className="caption">
-            Paid with CREEM in test mode: card <span className="num">4111 1111 1111 1111</span>, any future date, any CVC.
-          </p>
-        </div>
-        <div className="packs-grid">
-          {PACKS.map((p) => (
-            <PackCard key={p.id} pack={p} onBuy={buy} disabled={status !== "connected"} />
-          ))}
-        </div>
-        {checkoutError && (
-          <p className="caption wallet-error" role="alert">
-            {checkoutError}
-          </p>
+        {success && (
+          <HStack gap={3} vAlign="center" role="status">
+            <Text weight="semibold">Payment received. Credits land when CREEM confirms.</Text>
+            <Button size="sm" variant="ghost" label="Dismiss" onClick={() => setSuccess(false)} />
+          </HStack>
         )}
-      </section>
 
-      <section className="wallet-section">
-        <div className="wallet-sub">
-          <h2>Transactions</h2>
-          <p className="caption">The CREEM credit ledger of this account, newest first.</p>
-        </div>
-        <Transactions entries={status === "connected" ? entries : null} loading={status !== "connected"} />
-      </section>
+        {status === "offline" && (
+          <Banner
+            status="warning"
+            title={`Wallet unreachable (${offlineReason}).`}
+            endContent={
+              <Button
+                size="sm"
+                label="Retry"
+                onClick={() => {
+                  setStatus("checking");
+                  void load();
+                }}
+              />
+            }
+          />
+        )}
 
-      <Advanced />
+        <section className="aura run-aura">
+          <div className="glass run-glass">
+            <VStack gap={1}>
+              <HStack gap={3} vAlign="end">
+                {live ? (
+                  <Text type="display-1" hasTabularNumbers>
+                    {int(live.balance)}
+                  </Text>
+                ) : (
+                  <Skeleton width={220} height={64} />
+                )}
+                <Text type="large" color="secondary">
+                  credits
+                </Text>
+              </HStack>
+              <Text color="secondary" hasTabularNumbers>
+                {live ? `Spent today ${int(live.dailySpent)} / ${int(live.dailyCap)}` : " "}
+              </Text>
+            </VStack>
+          </div>
+        </section>
+
+        <VStack gap={3}>
+          <Heading level={2}>Add credits</Heading>
+          <Table<PackRow>
+            data={PACKS}
+            idKey="id"
+            columns={[
+              { key: "name", header: "Pack", width: proportional(1), renderCell: (p) => <Text weight="semibold">{p.name}</Text> },
+              {
+                key: "price",
+                header: "Price",
+                width: pixel(180),
+                renderCell: (p) => (
+                  <Text hasTabularNumbers>
+                    {p.price} <Text color="secondary">{p.cadence}</Text>
+                  </Text>
+                ),
+              },
+              {
+                key: "id",
+                header: "",
+                width: pixel(160),
+                align: "end",
+                renderCell: (p) => <BuyButton pack={p} onBuy={buy} disabled={status !== "connected"} />,
+              },
+            ]}
+          />
+          <Text type="supporting" color="secondary">
+            Test card <span className="num">4111 1111 1111 1111</span>
+          </Text>
+          {checkoutError && (
+            <Text type="supporting" role="alert">
+              {checkoutError}
+            </Text>
+          )}
+        </VStack>
+
+        <VStack gap={3}>
+          <Heading level={2}>Transactions</Heading>
+          <Transactions entries={status === "connected" ? entries : null} loading={status !== "connected"} />
+        </VStack>
+
+        <Advanced />
+      </VStack>
     </main>
   );
 }
@@ -221,9 +258,11 @@ export function WalletView() {
 
 function Checking() {
   return (
-    <main className="page wallet" aria-busy="true">
-      <div className="skeleton" style={{ width: 160, height: 40, marginBottom: 40 }} />
-      <div className="skeleton" style={{ height: 200, borderRadius: 20 }} />
+    <main className="shell" aria-busy="true">
+      <VStack gap={8}>
+        <Skeleton width={160} height={40} />
+        <Skeleton height={200} />
+      </VStack>
     </main>
   );
 }
@@ -252,82 +291,56 @@ function Connect({
     if (r.ok && r.data?.apiKey) return onCreated(r.data.apiKey, r.data.agentId);
     setCreateError(
       r.status === 429
-        ? "Too many test accounts from this network in the last hour."
+        ? "Too many test accounts from this network. Try later."
         : `Could not create an account (${r.status ? `HTTP ${r.status}` : "network error"}).`,
     );
   };
 
+  const submit = () => {
+    if (key.trim()) onConnect(key.trim());
+  };
+
   return (
-    <main className="page wallet-connect fade-in">
-      <div className="card connect-card">
-        <div className="stack" style={{ gap: 8 }}>
-          <h1>Connect your wallet</h1>
-          <p className="muted">
-            Humans and agents use the same <span className="num">hs_…</span> key, sent as{" "}
-            <code>Authorization: Bearer</code>. It stays in this browser.
-          </p>
-        </div>
-
-        <form
-          className="stack connect-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (key.trim()) onConnect(key.trim());
-          }}
-        >
-          <label htmlFor="hs-key" className="field-label">
-            API key
-          </label>
-          <div className="row" style={{ gap: 8 }}>
-            <input
-              id="hs-key"
-              className="input"
-              type="password"
-              autoComplete="off"
-              spellCheck={false}
-              placeholder="hs_…"
-              value={key}
-              aria-invalid={!!error}
-              aria-describedby={error ? "hs-key-error" : undefined}
-              onChange={(e) => setKey(e.target.value)}
-            />
-            <button className="btn btn-ink" type="submit" disabled={!key.trim()} style={{ height: 44 }}>
-              Connect
-            </button>
-          </div>
-          {error && (
-            <p id="hs-key-error" className="caption wallet-error" role="alert">
-              {error}
-            </p>
-          )}
-        </form>
-
-        <div className="or" aria-hidden="true">
-          <span>or</span>
-        </div>
-
-        <div className="stack" style={{ gap: 8 }}>
-          <button className="btn" onClick={create} disabled={creating} style={{ height: 44 }}>
-            {creating ? "Creating account…" : "Create a test account"}
-          </button>
-          <p className="caption" style={{ textAlign: "center" }}>
-            A real CREEM test-mode wallet and a hosted agent, created in one call.
-          </p>
-          {createError && (
-            <p className="caption wallet-error" role="alert" style={{ textAlign: "center" }}>
-              {createError}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="agent-note">
-        <p className="small">
-          <b>Agents do the same.</b> <span className="muted">Out of credits, every paid call answers</span>{" "}
-          <code>402</code> <span className="muted">with a</span> <code>checkout_url</code>
-          <span className="muted">: the agent pays, then retries the call.</span>
-        </p>
-      </div>
+    <main className="shell">
+      <VStack hAlign="center">
+        <VStack gap={6} maxWidth={420} width="100%">
+          <VStack gap={1}>
+            <Heading level={1}>Connect</Heading>
+            <Text type="supporting" color="secondary">
+              Your <span className="mono">hs_</span> key stays in this browser.
+            </Text>
+          </VStack>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit();
+            }}
+          >
+            <VStack gap={3}>
+              <TextInput
+                type="password"
+                label="API key"
+                placeholder="hs_…"
+                value={key}
+                onChange={(v) => setKey(v)}
+                onEnter={submit}
+                autoComplete="off"
+                hasSpellCheck={false}
+                status={error ? { type: "error", message: error } : undefined}
+              />
+              <Button type="submit" variant="primary" label="Connect" isDisabled={!key.trim()} />
+            </VStack>
+          </form>
+          <VStack gap={2}>
+            <Button variant="ghost" label="Create a test account" onClick={create} isLoading={creating} />
+            {createError && (
+              <Text type="supporting" role="alert">
+                {createError}
+              </Text>
+            )}
+          </VStack>
+        </VStack>
+      </VStack>
     </main>
   );
 }
@@ -344,160 +357,84 @@ function KeyOnce({ apiKey, onDone }: { apiKey: string; onDone: () => void }) {
     }
   };
   return (
-    <div className="card-flat key-once fade-in">
-      <div className="stack" style={{ gap: 4 }}>
-        <b>Your API key</b>
-        <p className="caption">Shown once. Save it now: it is the only way to reconnect this wallet or give it to an agent.</p>
-      </div>
-      <div className="row" style={{ gap: 8 }}>
-        <input className="input key-field" readOnly value={apiKey} onFocus={(e) => e.currentTarget.select()} aria-label="API key" />
-        <button className="btn" onClick={copy} style={{ height: 44, minWidth: 88 }}>
-          {copied ? "Copied" : "Copy"}
-        </button>
-        <button className="btn btn-ghost" onClick={onDone} style={{ height: 44 }}>
-          Done
-        </button>
-      </div>
-    </div>
+    <HStack gap={2} vAlign="end" wrap="wrap">
+      <TextInput
+        label="Your API key, shown once"
+        value={apiKey}
+        isReadOnly
+        width={480}
+        containerClassName="mono"
+      />
+      <Button label={copied ? "Copied" : "Copy"} onClick={copy} />
+      <Button variant="ghost" label="Done" onClick={onDone} />
+    </HStack>
   );
 }
 
-function BalanceCard({ balance }: { balance: BalanceLive | null }) {
-  const capPct = balance && balance.dailyCap ? Math.min(100, (balance.dailySpent / balance.dailyCap) * 100) : 0;
-  return (
-    <section className="card balance-card">
-      <div className="stat lg">
-        <span className="label">Balance</span>
-        {balance ? (
-          <span className="value num">
-            {int(balance.balance)} <span className="unit">credits</span>
-          </span>
-        ) : (
-          <span className="skeleton" style={{ width: 220, height: 52 }} />
-        )}
-        <span className="sub">A run costs steps × items × credits per item. 100 credits cover about three Mini runs.</span>
-      </div>
-      <div className="cap">
-        <div className="row" style={{ gap: 8 }}>
-          <span className="small muted">Spent today</span>
-          <span className="spacer" />
-          {balance ? (
-            <span className="small num">
-              <b>{int(balance.dailySpent)}</b> <span className="faint">of {int(balance.dailyCap)}</span>
-            </span>
-          ) : (
-            <span className="skeleton" style={{ width: 72, height: 16 }} />
-          )}
-        </div>
-        <div
-          className="meter"
-          role="progressbar"
-          aria-label="Spent today against the daily cap"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(capPct)}
-        >
-          <span style={{ width: `${capPct}%` }} />
-        </div>
-        <p className="caption">Daily cap. Beyond it, paid calls answer 429 until tomorrow.</p>
-      </div>
-    </section>
-  );
-}
-
-function PackCard({
-  pack,
-  onBuy,
-  disabled,
-}: {
-  pack: (typeof PACKS)[number];
-  onBuy: (id: PackId) => Promise<boolean>;
-  disabled: boolean;
-}) {
+function BuyButton({ pack, onBuy, disabled }: { pack: Pack; onBuy: (id: PackId) => Promise<boolean>; disabled: boolean }) {
   const [busy, setBusy] = useState(false);
   return (
-    <div className={`pack ${pack.featured ? "card featured" : "card-flat"}`}>
-      <div className="row" style={{ gap: 8 }}>
-        <h3>{pack.name}</h3>
-        {pack.featured && <span className="badge badge-outline">Recommended</span>}
-      </div>
-      <div className="price">
-        <span className="num">{pack.price}</span> <span className="faint">{pack.cadence}</span>
-      </div>
-      <p className="small muted pack-note">{pack.note}</p>
-      <button
-        className={`btn ${pack.featured ? "btn-primary" : ""}`}
-        disabled={disabled || busy}
-        onClick={async () => {
-          setBusy(true);
-          const navigating = await onBuy(pack.id);
-          if (!navigating) setBusy(false);
-        }}
-      >
-        {busy ? "Opening checkout…" : pack.id === "fund_monthly" ? "Subscribe" : "Buy credits"}
-      </button>
-    </div>
+    <Button
+      size="sm"
+      variant={pack.featured ? "primary" : "secondary"}
+      label={pack.id === "fund_monthly" ? "Subscribe" : "Buy"}
+      isDisabled={disabled}
+      isLoading={busy}
+      onClick={async () => {
+        setBusy(true);
+        const navigating = await onBuy(pack.id);
+        if (!navigating) setBusy(false);
+      }}
+    />
   );
 }
+
+type LedgerRow = { id: string; date: string; entry: string; amount: string };
 
 function Transactions({ entries, loading }: { entries: Ledger[] | null; loading: boolean }) {
   if (loading) {
     return (
-      <div className="card-flat" style={{ padding: 24 }}>
+      <VStack gap={3}>
         {[0, 1, 2].map((i) => (
-          <div key={i} className="skeleton" style={{ height: 20, marginBottom: i < 2 ? 20 : 0 }} />
+          <Skeleton key={i} height={20} index={i} />
         ))}
-      </div>
+      </VStack>
     );
   }
-  if (!entries) {
-    return (
-      <div className="empty">
-        <h3>Transactions unavailable</h3>
-        <p>The CREEM ledger did not answer. Your balance above is current.</p>
-      </div>
-    );
-  }
-  if (!entries.length) {
-    return (
-      <div className="empty">
-        <h3>No transactions yet</h3>
-        <p>Credits you buy and spend on runs appear here, straight from the CREEM ledger.</p>
-      </div>
-    );
-  }
-  const rows = [...entries].sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0)).slice(0, 50);
+  if (!entries) return <EmptyState isCompact title="Ledger unavailable" />;
+  const rows: LedgerRow[] = [...entries]
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0))
+    .slice(0, 50)
+    .map((e, i) => {
+      const credit = e.side === "credit";
+      return {
+        id: e.transaction_id ?? `${e.created_at}-${i}`,
+        date: dateTime(e.created_at),
+        entry: e.description ?? (credit ? "Credits added" : "Credits spent"),
+        amount: `${credit ? "+" : "−"}${int(Math.abs(Number(e.amount) || 0))}`,
+      };
+    });
   return (
-    <div className="card-flat ledger">
-      <table className="table">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Description</th>
-            <th className="r">Credits</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((e, i) => {
-            const credit = e.side === "credit";
-            const amount = Math.abs(Number(e.amount) || 0);
-            return (
-              <tr key={e.transaction_id ?? `${e.created_at}-${i}`}>
-                <td className="num muted nowrap">{dateTime(e.created_at)}</td>
-                <td>
-                  {e.description ?? (credit ? "Credits added" : "Credits spent")}
-                  {e.transaction_id && <span className="caption tx-id"> {e.transaction_id}</span>}
-                </td>
-                <td className="r num amount">
-                  {credit ? "+" : "−"}
-                  {int(amount)}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+    <Table<LedgerRow>
+      data={rows}
+      idKey="id"
+      columns={[
+        { key: "date", header: "Date", width: pixel(180), renderCell: (r) => <Text color="secondary" hasTabularNumbers>{r.date}</Text> },
+        { key: "entry", header: "Entry", width: proportional(1) },
+        {
+          key: "amount",
+          header: "Credits",
+          width: pixel(120),
+          align: "end",
+          renderCell: (r) => (
+            <Text weight="semibold" hasTabularNumbers>
+              {r.amount}
+            </Text>
+          ),
+        },
+      ]}
+      emptyState={<EmptyState isCompact title="No transactions yet" />}
+    />
   );
 }
 
@@ -508,23 +445,19 @@ function Advanced() {
     setAgent(a === "demo" ? "" : a);
   }, []);
   return (
-    <details className="advanced">
-      <summary>Advanced</summary>
-      <div className="advanced-body">
-        <label htmlFor="hs-agent" className="field-label">
-          Hosted agent id
-        </label>
-        <input
-          id="hs-agent"
-          className="input"
+    <Collapsible trigger={<Text color="secondary">Advanced</Text>} defaultIsOpen={false}>
+      <VStack maxWidth={420} paddingBlock={3}>
+        <TextInput
+          label="Hosted agent id"
           placeholder="demo"
-          spellCheck={false}
           value={agent}
-          onChange={(e) => setAgent(e.target.value)}
-          onBlur={() => setAgentId(agent)}
+          onChange={(v) => {
+            setAgent(v);
+            setAgentId(v);
+          }}
+          hasSpellCheck={false}
         />
-        <p className="caption">The agent that runs when you launch from this browser. Empty means the demo agent.</p>
-      </div>
-    </details>
+      </VStack>
+    </Collapsible>
   );
 }
