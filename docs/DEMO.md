@@ -21,6 +21,22 @@ Round 1: **1:30 pitch + demo, then 1:30 of questions**. Final: 3:00 + 1:00. Rubr
 - "We don't make your agent look good. We tell you if it really is."
 - "Proven, not remembered."
 
+### The VC close (last 10 seconds, Emile's idea): build speed → ambition → a concrete promise
+
+Facts to stand on: build started at 09:30, feature freeze at 15:00 (**about 5 and a half hours of code**), 3 people, 4 parallel tracks, a public repo with every commit. Keenable told us the Time Machine is in beta at a hedge fund for exactly this use, so a first customer profile already exists.
+
+Pick one, say it slowly, look at the jury:
+- "This is what three of us built in five and a half hours. Give us two weeks, and we'll come back with a paying customer."
+- "Five hours of code: a time machine, a lie detector and a wallet an agent can pay with. Imagine two weeks."
+- "Every fund building an AI agent will need to know if its backtest lies. We're the team that already built the test, today, in one afternoon. Give us two weeks and we'll put it in front of the first fund."
+- "You saw it run. You saw it catch a real model inventing proofs. That's day one. Two weeks from now, it's a customer's agent on that screen."
+- "We didn't build a demo. We built the test every AI trading agent will have to pass, and we're the first ones there."
+- "We move fast and we measure honestly. That combination is rare, and it's exactly what this market needs."
+
+Rules for this part:
+- "A paying customer in two weeks" is a **commitment** we make, not a fact: say "we'll come back with", never "we have" or "we guarantee".
+- "The best" is shown, not claimed: the 142/142 checker, the 20/20 catch, the hidden period that caught our own agent. Say "first" and "already built", which are true; avoid "the only ones" (we can't check that).
+
 ---
 
 ## 1. Lines by rubric criterion (pick the ones that fit the question)
