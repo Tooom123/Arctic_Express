@@ -1,0 +1,11 @@
+{
+ "checkedAt": "2026-12-03T14:08:53.989Z",
+ "kind": "agent-checked",
+ "model": "deepseek-4-1-flash-1017",
+ "placesChecked": 655,
+ "placesRejected": 20,
+ "agentErrorRate": 0.031,
+ "checkCalls": 55,
+ "checkCostUsd": 0.0068,
+ "retypedV2": 167
+}

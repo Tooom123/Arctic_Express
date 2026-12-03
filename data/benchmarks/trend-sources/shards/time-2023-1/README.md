@@ -3,21 +3,21 @@
 Ground truth of the right places to spot past trends early, same schema as the core set ([docs/BENCHMARK-SOURCES.md](../../../../../docs/BENCHMARK-SOURCES.md)).
 
 ## Coverage
-- Year labelled: **2023** · domains: ai 5
-- **5 trends**: 2 exploded, 3 faded
-- **125 dated places** (388 candidates mined), median lead time 75 days before the reference date
-- Place types: web 41, blog 38, news 36, forum 4, social 3, reddit 2, github 1 — early-community types (hn, reddit, github, forum, blog, paper): 45
+- Year labelled: **2023** · domains: ai 4
+- **4 trends**: 2 exploded, 2 faded
+- **100 dated places** (388 candidates mined), median lead time 79 days before the reference date
+- Place types: web 34, blog 34, news 23, forum 3, social 3, reddit 2, github 1 — early-community types (hn, reddit, github, forum, blog, paper): 40
 - Flagged `year-start-boundary` (already mainstream when the year began): chatgpt
-- Flagged `low-pageviews` (peak 7-day mean < 100/day, weak label evidence): auto-gpt
+- Flagged `low-pageviews` (peak 7-day mean < 100/day, weak label evidence): none
 - Trends with 0 places:none
 
 ## Method
 1. Candidates: `data/benchmarks/trend-sources/candidates/time-2023-1.json` (resolved to canonical Wikipedia articles by `scripts/sources-candidates.py`; ids never reused).
 2. Built with HARNESS's unchanged builder through `scripts/sources-build.ts` (adds the cost meter): Wikipedia pageviews label (mainstream = first day of the year whose 7-day mean ≥ max(5 × baseline, 3,000/day), else faded), Keenable Time Machine search as of the reference date, pages captured in the 365 days before it, Verda Flash relevance judge in batches of 20, earliest 25 kept.
-3. Finished by `scripts/sources-finish.ts`: place typing v2 (20 places retyped, old type kept in `typeV1`) and an independent, stricter Verda Flash re-check of every place (`agentCheck`).
+3. Finished by `scripts/sources-finish.ts`: place typing v2 (9 places retyped, old type kept in `typeV1`) and an independent, stricter Verda Flash re-check of every place (`agentCheck`).
 
 ## Quality
-- **Agent-checked** (deepseek-4-1-flash-1017, 125 places): 7 rejected → error rate **5.6%**.
+- **Agent-checked** (deepseek-4-1-flash-1017, 100 places): 7 rejected → error rate **7.0%**.
 - **Human-checked**: see `data/benchmarks/trend-sources/human-check-sources.json` (50 places across the SOURCES shards, checked by Kushaal; rate reported in docs/TRACKS.md once done).
 
 ## Cost (measured)

@@ -38,24 +38,6 @@
    "places": 25
   },
   {
-   "id": "gemini-chatbot",
-   "label": "Google Gemini chatbot",
-   "article": "Google_Gemini",
-   "domain": "ai",
-   "outcome": "faded",
-   "mainstreamDate": null,
-   "referenceDate": "2024-02-22",
-   "baselineViews": 4,
-   "peak7DayMeanViews": 43,
-   "ratio": 10.8,
-   "candidates": 35,
-   "named": 35,
-   "places": 25,
-   "sourcesFlags": [
-    "low-pageviews"
-   ]
-  },
-  {
    "id": "kling",
    "label": "Kling AI video",
    "article": "Kling_AI",

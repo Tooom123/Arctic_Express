@@ -143,24 +143,6 @@
    "places": 25
   },
   {
-   "id": "reddit-api",
-   "label": "Reddit API protest blackout",
-   "article": "Reddit_API_controversy",
-   "domain": "social",
-   "outcome": "faded",
-   "mainstreamDate": null,
-   "referenceDate": "2023-06-18",
-   "baselineViews": 0,
-   "peak7DayMeanViews": 2,
-   "ratio": null,
-   "candidates": 46,
-   "named": 46,
-   "places": 25,
-   "sourcesFlags": [
-    "low-pageviews"
-   ]
-  },
-  {
    "id": "rubiales",
    "label": "Luis Rubiales",
    "article": "Luis_Rubiales",

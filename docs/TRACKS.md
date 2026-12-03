@@ -275,12 +275,13 @@ _Updated 2026-12-03 15:55 EET by SHOW. Story = IDEA §9 (trend sources first, ch
 
 ## SOURCES status
 
-_Updated 15:53 EET by `scripts/sources-status.py` from the shard files._
+_Updated 16:09 EET by `scripts/sources-status.py` from the shard files._
 
-- **184 trends** (128 exploded, 56 faded) and **3935 dated places** in 12 shards (`data/benchmarks/trend-sources/shards/time-*`); by year: 2023 59, 2024 59, 2025 66.
-- Place types: news 1862, web 1398, blog 417, forum 159, social 43, reddit 25, github 13, paper 12, hn 6; early-community types (hn, reddit, github, forum, blog, paper): 632 (16%).
-- Error rate, **agent-checked** (Verda Flash, stricter independent re-judge of every place): 148/3935 rejected → **3.8%**.
+- **257 trends** (171 exploded, 86 faded) and **5364 dated places** in 15 shards (`data/benchmarks/trend-sources/shards/time-*`); by year: 2023 90, 2024 77, 2025 90.
+- Place types: news 2607, web 1822, blog 553, forum 236, social 84, reddit 28, paper 14, github 13, hn 7; early-community types (hn, reddit, github, forum, blog, paper): 851 (16%).
+- Error rate, **agent-checked** (Verda Flash, stricter independent re-judge of every place): 188/5364 rejected → **3.5%**.
 - Error rate, **human-checked**: pending (sample of 50 places ready for Kushaal: `data/benchmarks/trend-sources/human-check-sources.json`).
+- Relabelled (article renamed after its year, rebuilt from the historical title by `scripts/sources-relabel.py`): auto-gpt (Auto-GPT), reddit-api (2023_Reddit_API_controversy), gemini-chatbot (Bard_(chatbot)), windows-recall (Microsoft_Recall).
 - For scoring (HARNESS): every SOURCES place carries `agentCheck` ("ok" | "rejected"); exclude or down-weight "rejected" places. Trends flagged `sourcesFlags: ["year-start-boundary"]` were already mainstream when their year began, and `["low-pageviews"]` marks weak label evidence (e.g. an article renamed after the year).
-- Cost (measured, build + check): **$3.04**; a first batch attempt that crashed on Wikimedia rate limits was not metered.
+- Cost (measured, build + check): **$4.86**; a first batch attempt that crashed on Wikimedia rate limits was not metered.
 - Method and per-shard counts: each shard's README.md. Pipeline: `scripts/sources-candidates.py` → `scripts/sources-lane.sh` (HARNESS's builder, one run per trend, via `scripts/sources-build.ts` cost meter) → `scripts/sources-merge.py` → `scripts/sources-finish.ts` (typing v2, agent check, README) → `scripts/sources-human-check.py`.

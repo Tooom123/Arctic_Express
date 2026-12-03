@@ -1,0 +1,18 @@
+[
+ {
+  "id": "auto-gpt",
+  "label": "Auto-GPT",
+  "article": "Auto-GPT",
+  "domain": "ai",
+  "canonical": "AutoGPT",
+  "relabel": "historical title (renamed after the year)"
+ },
+ {
+  "id": "reddit-api",
+  "label": "Reddit API protest blackout",
+  "article": "2023_Reddit_API_controversy",
+  "domain": "social",
+  "canonical": "Reddit_API_controversy",
+  "relabel": "historical title (renamed after the year)"
+ }
+]

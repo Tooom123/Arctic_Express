@@ -8,24 +8,6 @@
  "builtBy": "track SOURCES: scripts/sources-lane.sh (one build-trend-sources.ts run per trend) + scripts/sources-merge.py",
  "trends": [
   {
-   "id": "auto-gpt",
-   "label": "Auto-GPT",
-   "article": "AutoGPT",
-   "domain": "ai",
-   "outcome": "faded",
-   "mainstreamDate": null,
-   "referenceDate": "2023-04-18",
-   "baselineViews": 0,
-   "peak7DayMeanViews": 13,
-   "ratio": null,
-   "candidates": 43,
-   "named": 30,
-   "places": 25,
-   "sourcesFlags": [
-    "low-pageviews"
-   ]
-  },
-  {
    "id": "chatgpt",
    "label": "ChatGPT",
    "article": "ChatGPT",

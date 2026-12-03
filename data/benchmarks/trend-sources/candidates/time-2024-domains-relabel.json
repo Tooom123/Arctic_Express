@@ -1,0 +1,18 @@
+[
+ {
+  "id": "gemini-chatbot",
+  "label": "Google Gemini chatbot",
+  "article": "Bard_(chatbot)",
+  "domain": "ai",
+  "canonical": "Google_Gemini",
+  "relabel": "historical title (renamed after the year)"
+ },
+ {
+  "id": "windows-recall",
+  "label": "Windows Recall",
+  "article": "Microsoft_Recall",
+  "domain": "software",
+  "canonical": "Windows_Recall",
+  "relabel": "historical title (renamed after the year)"
+ }
+]

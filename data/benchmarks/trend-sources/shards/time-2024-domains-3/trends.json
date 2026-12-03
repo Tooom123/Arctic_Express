@@ -329,24 +329,6 @@
    "places": 0
   },
   {
-   "id": "windows-recall",
-   "label": "Windows Recall",
-   "article": "Windows_Recall",
-   "domain": "software",
-   "outcome": "faded",
-   "mainstreamDate": null,
-   "referenceDate": "2024-10-19",
-   "baselineViews": 0,
-   "peak7DayMeanViews": 4,
-   "ratio": null,
-   "candidates": 96,
-   "named": 96,
-   "places": 25,
-   "sourcesFlags": [
-    "low-pageviews"
-   ]
-  },
-  {
    "id": "wuthering-waves",
    "label": "Wuthering Waves",
    "article": "Wuthering_Waves",
