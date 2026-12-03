@@ -2,6 +2,9 @@
 
 **We send your research agent back to the web exactly as it was, and score whether it found the places where trends started, before everyone else.**
 
+**Live demo:** https://rustically-groovy-tangela.ngrok-free.dev · payments run in **CREEM test mode**: buy credits on *Wallet* with the test card `4111 1111 1111 1111`, any future date, any CVC (no real charge).
+**Pitch deck:** [docs/slides/deck.html](docs/slides/deck.html) (open in a browser, arrow keys) · PNG slides in [docs/slides/deck/](docs/slides/deck/) · architecture diagram [docs/slides/architecture.png](docs/slides/architecture.png)
+
 Built for the Arctic Express Hackathon 2026, main track **Keenable × CREEM**, with **Keenable Time Machine**, **CREEM** payments, **Verda Inference** and **boat** VMs.
 
 | | |
@@ -56,6 +59,18 @@ Every report is signed (HMAC certificate) and every recorded run re-derives offl
 | **CREEM** | Products and checkouts, Customer Credits wallets (credit, debit, reverse), signed `checkout.completed` webhooks, HTTP 402 with a `checkout_url` for agents, reserve → settle → refund per run, idempotency keys, webhook registration by API | `src/lib/creem`, `src/billing`, `src/api`, `src/app/api/webhooks/creem` |
 | **Verda Inference** | DeepSeek V4.1 Flash (agents under test, relevance and proof judges), GLM 5.4 and Kimi K3.1 Pro (diagnosis, recommendations, model arena); OpenAI-compatible client with tool calling, JSON mode, cost per call and a 100 req/min tenant gate | `src/lib/llm`, `src/bench`, `docs/VERDA.md` |
 | **boat** | One isolated VM per run from a saved snapshot, native outbound allow-list (only our API and Verda), forks for parallel improvement branches | `src/exec`, `infra/boat`, `scripts/boat-bench.ts` |
+
+## Pricing and market
+
+| Plan | Price | What you get |
+| --- | --- | --- |
+| Starter | €10 | 100 credits |
+| Pro | €80 | 1,000 credits |
+| Funds & enterprise | Custom | private benchmarks on your own themes, isolated VMs, SLA |
+
+- **Who pays:** humans buy credits for their agents, or agents top themselves up (HTTP 402 → CREEM checkout → retry).
+- **Unit economics:** a question is billed 2 credits (€0.16–0.20); measured cost about $0.01 per question (Keenable + Verda) → gross margin above 90% on self-serve.
+- **TAM (our bottom-up estimate): €1.2B per year** — 15k funds × €50k, 5k VC firms × €10k, 20k market-intelligence teams × €20k, 10k agent builders × €2k.
 
 ## For agents: API and MCP
 
