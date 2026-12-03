@@ -254,8 +254,34 @@ async function execute(run: Run, b: Benchmark, sample: boolean) {
   }
 }
 
+/**
+ * HARNESS emits on its own bus (src/bench/events.ts, re-exported by the orchestrator): forward every event of this run
+ * to the API bus (SSE + billing). History first, so nothing emitted before the bridge is lost. Stops at the report.
+ */
+function bridgeHarnessEvents(runId: string) {
+  const o = orchestrator as unknown as {
+    onEvent?: (id: string, l: (e: HarnessEvent) => void) => () => void;
+    history?: (id: string, afterSeq?: number) => HarnessEvent[];
+  };
+  if (!o.onEvent) return;
+  let lastSeq = 0;
+  let off = () => {};
+  const forward = (e: HarnessEvent) => {
+    if (e.seq !== undefined) {
+      if (e.seq <= lastSeq) return;
+      lastSeq = e.seq;
+    }
+    publishRunEvent(runId, { type: e.type, data: e.data } as RunEvent);
+    if (e.type === "report" || (e.type === "status" && (e.data as { status?: string }).status === "failed")) off();
+  };
+  off = o.onEvent(runId, forward);
+  for (const e of o.history?.(runId) ?? []) forward(e);
+}
+type HarnessEvent = { type: RunEvent["type"]; data: unknown; seq?: number };
+
 /** Follows the stream: keeps the stored run up to date, settles and signs once on report / failure. */
 function watchRun(runId: string, b: Benchmark) {
+  bridgeHarnessEvents(runId);
   let finalized = false;
   const unsub = subscribeRun(
     runId,

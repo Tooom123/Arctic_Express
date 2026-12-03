@@ -3,8 +3,9 @@
  * PUBLISH here; the SSE routes and the run store SUBSCRIBE. In-process (one Next.js server), with a replay buffer
  * so a client that connects late still sees the whole run.
  *
- * HARNESS / TIME: call `publishRunEvent(runId, { type: "tool_call", data: toolCall })` etc. Nothing else is needed:
- * the API persists the run status and the report from these events.
+ * HARNESS / TIME: emit on src/bench/events.ts (`emit(runId, …)`): the run service bridges it here (bridgeHarnessEvents
+ * in src/api/runs.ts). Calling `publishRunEvent` directly also works. The API persists the run status and the
+ * report from these events, then settles credits and signs the report.
  */
 import { EventEmitter } from "node:events";
 import type { AutopilotIteration, AutopilotSession, Decision, EquityPoint, ProofCheck, Report, RunStatus, ToolCall } from "@/contracts/types";
@@ -15,6 +16,7 @@ export type RunEvent =
   | { type: "proof_check"; data: ProofCheck }
   | { type: "equity"; data: EquityPoint }
   | { type: "status"; data: { status: RunStatus; currentStep: number; simDate?: string; error?: string; sample?: boolean } }
+  | { type: "step_error"; data: { simDate: string; itemId?: string; error: string } }
   | { type: "billing"; data: { reserved: number; charged?: number; refunded?: number; balance?: number } }
   | { type: "report"; data: Report };
 
@@ -28,8 +30,9 @@ interface Channel<E> {
   done: boolean;
 }
 
-const g = globalThis as unknown as { __hindsightBus?: { emitter: EventEmitter; channels: Map<string, Channel<unknown>> } };
-const bus = (g.__hindsightBus ??= { emitter: new EventEmitter().setMaxListeners(0), channels: new Map() });
+// Distinct global key: src/bench/events.ts (HARNESS) owns globalThis.__hindsightBus with another shape.
+const g = globalThis as unknown as { __hindsightApiBus?: { emitter: EventEmitter; channels: Map<string, Channel<unknown>> } };
+const bus = (g.__hindsightApiBus ??= { emitter: new EventEmitter().setMaxListeners(0), channels: new Map() });
 
 function channel<E>(key: string): Channel<E> {
   let c = bus.channels.get(key) as Channel<E> | undefined;
