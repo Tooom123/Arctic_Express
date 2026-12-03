@@ -14,6 +14,6 @@ export const POST = handle(async (req: Request, ctx: Ctx) => {
   const cfg = getConfig(agentId);
   if (!cfg) return err(404, "unknown_agent");
   const owner = ownerOf(agentId);
-  if (agentId !== "demo" && owner !== a.id) return err(403, "not_your_agent");
+  if (owner !== null && owner !== a.id) return err(403, "not_your_agent"); // shared agents (demo, baseline) are forkable by anyone
   return json({ config: createHostedAgent(a.id, cfg) }, 201);
 });
