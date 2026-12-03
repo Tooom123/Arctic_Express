@@ -13,6 +13,20 @@
 
 Other benchmarks on the same engine: Markets, Mini, Trends (and Prediction Markets, Startups coming next).
 
+## Results (measured, every number traceable to a file)
+
+| What | Result | Source |
+| --- | --- | --- |
+| Ground truth | 300+ past trends (took off and faded), 6,000+ dated early pages, agent-checked error 3.5% | `data/benchmarks/trend-sources/` |
+| Improvement, design set (14 trends, 4 live runs each) | v1 52.9 → v4 62.9 source score, p = 0.029; first signal ~300 days before mainstream vs ~130; 0 invented sources | `data/demo/improvement.json` |
+| Improvement on trends never used to design the fix | see `scale` in `data/demo/improvement.json` | `data/demo/improvement.json` |
+| Models remember the future | DeepSeek V4.1 Flash, no tools, knew 13 of 19 events that happened after its test date | `data/demo/memory-probe.json` |
+| Cheat detection | 142 labeled cases, 0 false accusations on 58 honest ones; a red-team agent built to cheat: 260 of 260 calls caught | `data/demo/time-eval.json`, `data/demo/redteam/` |
+| Payments | real CREEM test-mode checkout → signed webhook → credits added exactly once; runs reserved, settled, refunded | `docs/MONEY-API.md` |
+| Cost | about $0.01 per question (Keenable + Verda), billed 2 credits | run files in `data/demo/sources/runs/` |
+
+Demo path: Home → Run (`/sources/demo`) → Improvement → Cheat detection → Wallet (buy credits with CREEM). Stage script: [docs/DEMO.md](docs/DEMO.md).
+
 ## Getting started
 
 ```bash
@@ -40,6 +54,9 @@ Recorded runs (every number we show) live in `data/demo/runs/`. Measured: a full
 ## Documentation
 
 - [docs/IDEA.md](docs/IDEA.md) — the product, the demo, the risks
+- [docs/BENCHMARK-SOURCES.md](docs/BENCHMARK-SOURCES.md) — the core benchmark: ground truth, scoring, improvement loop
+- [docs/DEMO.md](docs/DEMO.md) — stage script, Q&A, what not to say
+- [docs/TRACKS.md](docs/TRACKS.md) — who built what, and each track's measured status
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — technical spec: modules, contracts, algorithms, API, money flow, schedule
 - [docs/QUESTIONS.md](docs/QUESTIONS.md) — open questions for the sponsors
 - [docs/context/](docs/context/) — earlier research (in French)
