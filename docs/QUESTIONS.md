@@ -18,7 +18,7 @@
 
 ## 2. Open — CREEM
 
-- [ ] Are **Customer Credits** wallets available with a **sandbox** key (`POST /v1/sandboxes`)? And meters / usage-based billing?
+- [x] **Customer Credits work with our test key** (tested 2026-12-03, `scripts/creem-smoke.ts`): customer → account (`cca_…`) → credit → debit → `insufficient_balance` (422, balance unchanged) → reverse → entries. Same `idempotency_key` returns the same transaction (no double credit). Meters / usage-based billing not tested (not needed: we debit explicitly).
 - [ ] Is the **Sell to AI Agents** marketplace (`seller_access`) open to hackathon teams? Which autonomous purchase flow is actually enabled?
 - [ ] Partial refunds: `reverse` cancels a whole transaction; is `credit` the right way to refund a difference? Behavior of `credits.reversed` in test mode?
 - [ ] Exact names of the credits webhooks (`credits.granted`, `credits.consumed`, `customer_credits.exhausted`?)
