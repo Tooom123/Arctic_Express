@@ -127,6 +127,12 @@ Secours : `DEMO_MODE=cached` avec des runs enregistrés pendant la journée.
 
 ## 10. Points de coupe
 
+**Périmètre minimal, décidé d'avance (le risque n°1 est la taille du chantier) :**
+- en démo, **seulement notre agent** (mode `demo`). Le mode HTTP pour l'agent d'un client reste un bouchon documenté ;
+- **10 actifs sur 3 mois** simulés (période A), plus 1 à 2 mois cachés (période B) ;
+- **3 catégories de diagnostic** d'abord : *mémoire, pas preuve*, *n'a jamais cherché*, *a lu et ignoré*. Les 2 autres seulement si le temps le permet ;
+- l'écran qui compte : **les deux courbes (brute / prouvée) + les tampons « FROM THE FUTURE »**. Le soigner avant tout le reste de l'UI.
+
 - **Dès maintenant** : obtenir l'activation de **Time Machine** (Keenable, `request_id` dans `doc-contexct-arctic`). Sans `fetch` daté, l'agent lit les pages d'aujourd'hui.
 - **13:00** : un run de bout en bout (v1, 1 mois simulé, 5 actifs) avec courbe et compteurs. Sinon on réduit l'univers.
 - **14:00** : diagnostic + v2. Si v2 ne bat pas v1 sur la période cachée, on montre la boucle **honnêtement** (sans chiffre inventé).
