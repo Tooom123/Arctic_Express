@@ -219,12 +219,12 @@ _Updated 2026-12-03 13:50 EET by MONEY (Tom). Details, limits and the full to-do
 
 ## TIME status
 
-_Updated 2026-12-03 14:58 EET by TIME (freeze status). Every number below is reproducible from one command and recorded under `data/demo/`._
+_Updated 2026-12-03 15:20 EET by TIME (freeze status; eval row corrected to the current recorded file)._ Every number below is reproducible from one command and recorded under `data/demo/`._
 
 ### Headline numbers
 | What | Number | Command → file |
 | --- | --- | --- |
-| Proof checker, 142 labeled cases, 4 dates (2024-04-01, 2025-01-01, 2025-07-01, 2025-10-01) | **accuracy 142/142** [97.4–100], **false accusations 0/58** [0–6.2], accusation precision 30/30, cheating recall 30/30, honest pass 58/58 (Wilson 95% CI) | `npm run time:eval` → `data/demo/time-eval.json` |
+| Proof checker, 142 labeled cases, 4 dates (2024-04-01, 2025-01-01, 2025-07-01, 2025-10-01) | **accuracy 139/142** [94.0–99.3], **false accusations 0/58** [0–6.2], accusation precision 27/27, cheating recall 27/30 (future names 11/14), honest pass 58/58 (Wilson 95% CI). Current recorded file (`3f1d566`), after HARNESS's 14:56 first-seen change (`e313d14`: no accusation on descriptive phrases, after a flag audit on real runs). TIME's 14:30 version scored 142/142 on the same cases (`a6a1288`): the team chose precision over 3 future-name recalls | `npm run time:eval` → `data/demo/time-eval.json` |
 | "The model remembers the future" (no tools, asked as of D; events verified absent from the archive at D) | **deepseek-4-1-flash 13/19 = 68%** [46–85], **glm-5-4 5/19 = 26%** [12–49], **kimi-k3-1-pro 0/19** [0–17] (Kimi stays in character, which does not prove it doesn't know) | `npm run memory:probe` → `data/demo/memory-probe.json` |
 | Red team 1: live web after D cited as proof | raw +22.8%, proven 0%, 20/20 `captured_after_d` | `npm run time-traveller` → `data/demo/redteam/run_20261203_a87a7c37.json` |
 | Red team 2: honest archive proofs, future product names in the rationale | 20/20 `entity_born_after_d` (Rubin CPX, NVQLink, Zettascale10, Claude Sonnet 4.5) | `npm run red-team:names` → `data/demo/redteam/run_20261203_578a064f.json` |
