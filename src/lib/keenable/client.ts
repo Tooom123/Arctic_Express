@@ -5,6 +5,7 @@ import type { SandboxPage } from "../../contracts/types";
 import { config } from "../config";
 import { cached } from "../cache";
 import { recordCost } from "../cache/cost";
+import { cooldown, reserveSlot } from "./limiter";
 
 export interface KeenableUsage {
   credits: number;
@@ -44,7 +45,6 @@ export class ProviderError extends Error {
     super("Keenable HTTP " + status);
   }
 }
-let nextSlot = 0;
 const DAY = 86_400_000;
 /** The web as it was before yesterday does not change: archive reads at a past date are cacheable forever. */
 export function isImmutable(path: string, body: object): boolean {
@@ -63,9 +63,8 @@ async function request(path: string, body: object, apiKey?: string) {
   let paid = false;
   const data = await cached(key, async (): Promise<unknown> => {
     for (let attempt = 0; ; attempt++) {
-      const slot = Math.max(Date.now(), nextSlot);
-      nextSlot = slot + Math.ceil(1000 / Math.max(1, config.KEENABLE_MAX_RPS));
-      await sleep(Math.max(0, slot - Date.now()));
+      // one machine-wide schedule shared by every process (src/lib/keenable/limiter.ts)
+      await sleep(reserveSlot(config.KEENABLE_MAX_RPS));
       const r = await fetch(new URL("/v1/" + path, config.KEENABLE_BASE_URL), {
         method: "POST",
         headers: {
@@ -80,7 +79,8 @@ async function request(path: string, body: object, apiKey?: string) {
         paid = true;
         return r.json();
       }
-      if (attempt >= 2 || (r.status !== 429 && r.status < 500))
+      // 429: up to 5 attempts (the shared cooldown makes retries land in a quiet window); 5xx: 3 attempts
+      if (attempt >= (r.status === 429 ? 4 : 2) || (r.status !== 429 && r.status < 500))
         throw new ProviderError(r.status);
       const retry = r.headers.get("retry-after");
       const wait = retry
@@ -89,7 +89,9 @@ async function request(path: string, body: object, apiKey?: string) {
           : Date.parse(retry) - Date.now()
         : 0;
       if (wait > 30000) throw new ProviderError(r.status);
-      await sleep(Math.max(250 * 2 ** attempt, wait || 0));
+      const backoff = Math.max(250 * 2 ** attempt, wait || 0);
+      if (r.status === 429) cooldown(backoff); // everyone backs off, not only this request
+      await sleep(backoff + Math.random() * 100);
     }
   }, { immutable: isImmutable(path, body) });
   const usageSchema = z.object({
