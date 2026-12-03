@@ -26,17 +26,28 @@ export class PullClient {
 
   async post<T>(path: string, body?: unknown): Promise<T> {
     for (let attempt = 0; ; attempt++) {
-      const res = await fetch(`${this.baseUrl.replace(/\/$/, "")}/api/v1${path}`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${this.apiKey}`,
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "1", // tunnels: never the HTML interstitial
-          ...(this.keenableKey ? { "X-Keenable-Key": this.keenableKey } : {}),
-        },
-        body: JSON.stringify(body ?? {}),
-        signal: AbortSignal.timeout(180_000),
-      });
+      let res: Response;
+      try {
+        res = await fetch(`${this.baseUrl.replace(/\/$/, "")}/api/v1${path}`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${this.apiKey}`,
+            "Content-Type": "application/json",
+            "ngrok-skip-browser-warning": "1", // tunnels: never the HTML interstitial
+            ...(this.keenableKey ? { "X-Keenable-Key": this.keenableKey } : {}),
+          },
+          body: JSON.stringify(body ?? {}),
+          signal: AbortSignal.timeout(180_000),
+        });
+      } catch (e) {
+        // the request surely never left (DNS): safe to resend, even a submit_decision
+        const code = String((e as { cause?: { code?: string } }).cause?.code ?? "");
+        if (/ENOTFOUND|EAI_AGAIN|ECONNREFUSED/.test(code) && attempt < 4) {
+          await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+          continue;
+        }
+        throw e;
+      }
       const data = await res.json().catch(() => ({}));
       if (res.ok) return data as T;
       // transient: the dev server compiling a route, a tunnel hiccup

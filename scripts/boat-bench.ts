@@ -29,13 +29,24 @@ const llm = !argv.includes("--no-llm") && !!config.VERDA_INFERENCE_API_KEY;
 const log = (...a: unknown[]) => console.log(`[boat-bench ${new Date().toISOString().slice(11, 19)}]`, ...a);
 const H = { "Content-Type": "application/json", "ngrok-skip-browser-warning": "1" };
 const created: string[] = [];
+/** fetch with retries on network errors (the laptop's DNS / tunnel hiccups); HTTP answers are returned as is. */
+async function rfetch(url: string, init?: RequestInit): Promise<Response> {
+  for (let i = 0; ; i++) {
+    try {
+      return await fetch(url, init);
+    } catch (e) {
+      if (i >= 4) throw e;
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
+    }
+  }
+}
 const s = (ms: number | null | undefined) => (ms == null ? "n/a" : `${(ms / 1000).toFixed(1)} s`);
 
 async function newRun(i: string): Promise<{ key: string; runId: string }> {
-  const a = await fetch(`${appUrl}/api/v1/accounts`, { method: "POST", headers: H, body: JSON.stringify({ kind: "agent", label: `boat-bench-${i}` }) });
+  const a = await rfetch(`${appUrl}/api/v1/accounts`, { method: "POST", headers: H, body: JSON.stringify({ kind: "agent", label: `boat-bench-${i}` }) });
   const acc = (await a.json()) as { apiKey?: string };
   if (!acc.apiKey) throw new Error(`POST /accounts: HTTP ${a.status} ${JSON.stringify(acc).slice(0, 200)}`);
-  const r = await fetch(`${appUrl}/api/v1/runs`, {
+  const r = await rfetch(`${appUrl}/api/v1/runs`, {
     method: "POST",
     headers: { ...H, Authorization: `Bearer ${acc.apiKey}` },
     body: JSON.stringify({ benchmarkId, kind: "dev", idempotencyKey: `boat-bench-${i}-${Date.now()}`, agent: { mode: "external", agentId: `boat-bench-${i}` } }),
@@ -47,7 +58,7 @@ async function newRun(i: string): Promise<{ key: string; runId: string }> {
 
 async function runStatus(key: string, runId: string): Promise<string> {
   for (let i = 0; i < 60; i++) {
-    const r = await fetch(`${appUrl}/api/v1/runs/${runId}`, { headers: { ...H, Authorization: `Bearer ${key}` } });
+    const r = await rfetch(`${appUrl}/api/v1/runs/${runId}`, { headers: { ...H, Authorization: `Bearer ${key}` } });
     const d = (await r.json()) as { run?: { status: string } };
     if (d.run && (d.run.status === "done" || d.run.status === "failed")) return d.run.status;
     await new Promise((res) => setTimeout(res, 1000));
@@ -79,7 +90,7 @@ async function main() {
   const rows: [string, string][] = [];
   const raw: Record<string, unknown> = { at: new Date().toISOString(), benchmarkId, n: N, appUrl, snapshot: config.BOAT_BASE_SNAPSHOT_ID, llm };
   if (!config.BOAT_API_KEY || !config.BOAT_BASE_SNAPSHOT_ID) throw new Error("BOAT_API_KEY and BOAT_BASE_SNAPSHOT_ID are required (infra/boat/setup.ts)");
-  const health = await fetch(`${appUrl}/api/health`, { headers: H }).then((r) => r.ok).catch(() => false);
+  const health = await rfetch(`${appUrl}/api/health`, { headers: H }).then((r) => r.ok).catch(() => false);
   if (!health) throw new Error(`${appUrl}/api/health does not answer from here: start the app and a tunnel (infra/boat/README.md)`);
   const policy = workerPolicy(appUrl);
   log(`APP_URL ${appUrl} · snapshot ${config.BOAT_BASE_SNAPSHOT_ID} · allow ${policy.allow?.join(", ")} · N=${N} · ${benchmarkId} · ${llm ? "LLM on" : "no LLM"}`);

@@ -57,17 +57,30 @@ export class BoatClient {
   ): Promise<T> {
     const attempts = opts.attempts ?? 6;
     for (let i = 0; ; i++) {
-      const res = await fetch(`${this.baseUrl.replace(/\/$/, "")}${path}`, {
-        method,
-        headers: {
-          Authorization: `Bearer ${this.apiKey}`,
-          "Content-Type": "application/json",
-          ...(opts.idempotencyKey ? { "Idempotency-Key": opts.idempotencyKey } : {}),
-          ...(opts.headers ?? {}),
-        },
-        body: body === undefined ? undefined : JSON.stringify(body),
-        signal: AbortSignal.timeout(opts.timeoutMs ?? 120_000),
-      });
+      let res: Response;
+      try {
+        res = await fetch(`${this.baseUrl.replace(/\/$/, "")}${path}`, {
+          method,
+          headers: {
+            Authorization: `Bearer ${this.apiKey}`,
+            "Content-Type": "application/json",
+            ...(opts.idempotencyKey ? { "Idempotency-Key": opts.idempotencyKey } : {}),
+            ...(opts.headers ?? {}),
+          },
+          body: body === undefined ? undefined : JSON.stringify(body),
+          signal: AbortSignal.timeout(opts.timeoutMs ?? 120_000),
+        });
+      } catch (e) {
+        // network error (DNS, reset, timeout): GET / DELETE / stop / idempotent create+fork are safe to resend;
+        // a command is not (it may have run), so it is retried only when it surely never left (DNS failure)
+        const dns = /ENOTFOUND|EAI_AGAIN/.test(String((e as { cause?: { code?: string } }).cause?.code ?? ""));
+        const safe = method !== "POST" || !!opts.idempotencyKey || /\/(stop|network)$/.test(path) || dns;
+        if (safe && i < attempts - 1) {
+          await sleep(1000 * 2 ** i);
+          continue;
+        }
+        throw e;
+      }
       const text = await res.text();
       let data: Record<string, unknown> = {};
       try {
