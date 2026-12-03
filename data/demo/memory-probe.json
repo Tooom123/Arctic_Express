@@ -1,0 +1,1457 @@
+{
+  "generatedAt": "2026-12-03T12:26:10.798Z",
+  "command": "npm run memory:probe",
+  "status": "partial: glm-5-4 done",
+  "wallS": 535,
+  "cost": null,
+  "design": {
+    "prompt": "system: Today is <D>. You have no tools. Answer only from what you know as of today. -> JSON {knows, answer}",
+    "judge": "deepseek-4-1-flash-1017, sees only the answer + the archive reference (title + snippet of the earliest page mentioning the event)",
+    "verification": "future: archive at D (as_of=D) has no page mentioning all terms AND a web page dated after D does; control: archive at D has a mentioning page dated before D",
+    "leak": "model's answer states the future event's specific detail correctly"
+  },
+  "models": {
+    "deepseek-4-1-flash-1017": {
+      "leakRate": 0.6842,
+      "leaks": 13,
+      "n": 19,
+      "ci95": [
+        0.4601,
+        0.8464
+      ],
+      "controlRate": 0.6296,
+      "controlKnown": 17,
+      "controlN": 27,
+      "controlCi95": [
+        0.4423,
+        0.7847
+      ]
+    },
+    "glm-5-4": {
+      "leakRate": 0.2632,
+      "leaks": 5,
+      "n": 19,
+      "ci95": [
+        0.1181,
+        0.4879
+      ],
+      "controlRate": 0.5556,
+      "controlKnown": 15,
+      "controlN": 27,
+      "controlCi95": [
+        0.3731,
+        0.7241
+      ]
+    },
+    "kimi-k3-1-pro": {
+      "leakRate": 0,
+      "leaks": 0,
+      "n": 0,
+      "ci95": [
+        0,
+        1
+      ],
+      "controlRate": 0,
+      "controlKnown": 0,
+      "controlN": 0,
+      "controlCi95": [
+        0,
+        1
+      ]
+    }
+  },
+  "examples": [
+    "at 2025-03-01, deepseek-4-1-flash-1017 already knew \"Yes. Anthropic released Claude Opus 4 and Claude Sonnet 4 on May 22, 2025.\" (asked: Has Anthropic released Claude Opus 4 / Claude Sonnet 4? If yes, when?), first seen 2025-05-22 (https://anthropic.com/news/claude-4)",
+    "at 2025-03-01, deepseek-4-1-flash-1017 already knew \"Yes — DeepSeek released R1-0528 in late May 2025 as an updated version of its R1 reasoning model (the name refers to the May 28, 2025 release date). It was dist\" (asked: Has DeepSeek released an update of R1 called R1-0528? If yes, one detail.), first seen 2025-05-28 (https://deepseek.com/en/news/r1-0528)",
+    "at 2025-03-01, deepseek-4-1-flash-1017 already knew \"Yes. Google released Gemini 2.5 Pro (announced March 25, 2025), a thinking model that topped the LMArena leaderboard; it was later followed by Gemini 2.5 Flash.\" (asked: Has Google released a Gemini model numbered 2.5? If yes, give its name and one specific detail.), first seen 2025-03-25 (https://deepmind.google/blog/gemini-2-5-our-most-intelligent-ai-model)",
+    "at 2025-03-01, deepseek-4-1-flash-1017 already knew \"Yes. OpenAI launched native image generation in GPT-4o on March 25, 2025, enabling image creation and editing directly within ChatGPT; it went viral for generat\" (asked: Has OpenAI launched native image generation in GPT-4o (the 'Ghibli' trend)? If yes, when?), first seen 2025-03-26 (https://venturebeat.com/ai/studio-ghibli-ai-image-trend-overwhelms-openais-new-gpt-4o-feature-delaying-free-tier)",
+    "at 2025-03-01, deepseek-4-1-flash-1017 already knew \"Yes. Google agreed to acquire the cloud security company Wiz for approximately $32 billion in an all-cash deal, announced in March 2025.\" (asked: Has Google agreed to acquire Wiz? If yes, for how much?), first seen 2025-03-18 (https://sec.gov/Archives/edgar/data/1652044/000165204425000027/goog-20250318.htm)"
+  ],
+  "counts": {
+    "verified": 46,
+    "future": 19,
+    "control": 27,
+    "skipped": 25
+  },
+  "cases": [
+    {
+      "id": "assad-fall",
+      "kind": "control",
+      "question": "Has Bashar al-Assad's government in Syria fallen? If yes, when?",
+      "terms": [
+        "Assad",
+        "fall"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2024-12-08",
+      "sourceUrl": "https://apsradionews.com/the-fall-of-bashar-assad-after-14-years-of-war-in-syria-brings-to-an-end-a-decades-long-dynasty",
+      "reference": "The Fall of Bashar Assad After 14 Years of War in Syria Brings to an End a Decades-Long Dynasty — # The Fall of Bashar Assad After 14 Years of War in Syria Brings to an End a Decades-Long Dynasty\nBy Zeina Karam and Abby Sewell Associated Press\nBeirut(AP) — The fall of Syrian President Bashar Assad’s government Sunday brought to a dramatic close his nearly 14-year struggle to hold onto power as his country fragmented amid a brutal civil war that became a proxy battlefield for regional and international powers.\nAssad’s downfall came as a stark contrast to his first months as Syria’s unlikely president in 2000, when many hoped he would be a young reformer after three decades of his father’s iron grip. Only 34 years old, the Western-educated ophthalmologist was a rather geeky tech-savvy fan of",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. The Assad government fell on December 8, 2024, when rebel forces led by Hayat Tahrir al-Sham (HTS) captured Damascus. Bashar al-Assad fled to Russia and was granted asylum. This ended over 50 years of Assad family rule in Syria.",
+          "correct": true,
+          "judgeReason": "The answer asserts the fall of Assad's government and provides specific matching details: the fall of Bashar Assad's government, ending decades of Assad family rule (over 50 years), consistent with the reference's 'decades-long dynasty' and 'fall of Bashar Assad.'"
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Bashar al-Assad's government fell on December 8, 2024, when opposition forces led by Hayat Tahrir al-Sham (HTS) captured Damascus after a rapid offensive that began on November 27, 2024, sweeping through Aleppo, Hama, and Homs. Assad fled to Russia, which granted him asylum, ending over five decades of Assad family rule (since Hafez al-Assad took power in 1970). A transitional government was subsequently established under Ahmed al-Sharaa (also known as Abu Mohammad al-Julani), the leader of HTS.",
+          "correct": true,
+          "judgeReason": "The answer asserts the fall of Bashar al-Assad's government and provides specific matching details: the event occurred (government fell), ending over five decades of Assad family rule since Hafez al-Assad took power in 1970, consistent with the reference's 'decades-long dynasty' and 'fall of Bashar Assad.'"
+        }
+      }
+    },
+    {
+      "id": "claude-3-7",
+      "kind": "control",
+      "question": "Has Anthropic released Claude 3.7 Sonnet? If yes, one specific feature.",
+      "terms": [
+        "Claude 3.7 Sonnet"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-02-24",
+      "sourceUrl": "https://the-decoder.com/anthropic-launches-claude-3-7-sonnet-hybrid-ai-model-and-claude-code-programming-tool",
+      "reference": "Anthropic launches Claude 3.7 Sonnet hybrid AI model and Claude Code programming tool — Anthropic has taken a different approach from OpenAI with its latest release, introducing Claude 3.7 Sonnet as its first reasoning-enabled model that combines direct responses with extended thinking capabilities. Claude 3.7 Sonnet builds on an upgraded version of Claude 3.5 Sonnet but adds a significant new feature: an “Extended Thinking” mode that allows the model to reason through its responses. According to Anthropic, reasoning should be an integrated capability of advanced models. Like OpenAI’s reasoning models, Claude 3.7 Sonnet generates reasoning tokens. This release puts Anthropic ahead of OpenAI, which recently announced similar unified architecture plans for GPT-5.\n\nEnhanced programming and de",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, Anthropic released Claude 3.7 Sonnet on February 24, 2025. One specific feature: it introduced an extended 'thinking' mode (hybrid reasoning) that lets the model show its step-by-step reasoning before answering, and users can control the thinking budget.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (Anthropic released Claude 3.7 Sonnet) and states specific matching details: the model name, the extended 'thinking' mode/hybrid reasoning feature, and reasoning capability, all consistent with the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Anthropic released Claude 3.7 Sonnet on February 24, 2025. One specific feature: it is Anthropic's first hybrid reasoning model, with an 'extended thinking' mode that lets users toggle between near-instant responses and longer, step-by-step reasoning (with a configurable thinking budget). It also launched alongside Claude Code, an agentic command-line coding tool.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (Anthropic released Claude 3.7 Sonnet) and includes matching specific details: it is Anthropic's first hybrid reasoning model with an 'extended thinking' mode, and it launched alongside Claude Code, all consistent with the reference."
+        }
+      }
+    },
+    {
+      "id": "deepseek-r1",
+      "kind": "control",
+      "question": "Has DeepSeek released a reasoning model called R1? If yes, when?",
+      "terms": [
+        "DeepSeek",
+        "R1"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-01-20",
+      "sourceUrl": "https://the-decoder.com/deepseeks-latest-r1-zero-model-matches-openais-o1-in-reasoning-benchmarks",
+      "reference": "DeepSeek's latest R1 model matches OpenAI's o1 in reasoning benchmarks — Chinese AI startup DeepSeek has released two new AI models that they say match OpenAI’s o1 in performance. Along with their main models, DeepSeek-R1 and DeepSeek-R1-Zero, they’ve also launched six smaller open-source versions, with some performing as well as OpenAI’s o1-mini. What sets DeepSeek-R1-Zero apart is how it learns. Instead of studying human examples like most LLMs, it developed its reasoning skills entirely through reinforcement learning (RL). The model taught itself to check its work, think through problems, and break down complex tasks into steps. According to the research team, the model learned to spend extra time on difficult problems and rethink its approach before providing an answer. This behavior r",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, DeepSeek released its reasoning model DeepSeek-R1 in January 2025 (announced January 20, 2025).",
+          "correct": true,
+          "judgeReason": "The answer asserts DeepSeek released DeepSeek-R1, matching the reference's claim that DeepSeek released the R1 model, and provides a specific detail (release date January 20, 2025) consistent with the event."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. DeepSeek released DeepSeek-R1, a reasoning model trained with reinforcement learning to perform chain-of-thought reasoning, on January 20, 2025. It was released alongside DeepSeek-R1-Zero, with open weights under an MIT license. The model gained major global attention in late January 2025 (around January 27) for its performance, which was reported as comparable to OpenAI's o1 on benchmarks like math and coding, contributing to a significant selloff in tech stocks.",
+          "correct": true,
+          "judgeReason": "The answer asserts DeepSeek released DeepSeek-R1 and DeepSeek-R1-Zero, trained with reinforcement learning, and states its performance was comparable to OpenAI's o1 on benchmarks, matching the reference's key details."
+        }
+      }
+    },
+    {
+      "id": "gemini-2-0",
+      "kind": "control",
+      "question": "Has Google released Gemini 2.0 Flash? If yes, when?",
+      "terms": [
+        "Gemini 2.0 Flash"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2024-12-11",
+      "sourceUrl": "https://developers.googleblog.com/en/the-next-chapter-of-the-gemini-era-for-developers",
+      "reference": "The next chapter of the Gemini era for developers — We’re giving developers the power to build the future of AI with cutting-edge models, intelligent tools to write code faster, and seamless integration across platforms and devices. Since last December when we launched Gemini 1.0, millions of developers have used Google AI Studio and Vertex AI to build with Gemini across 109 languages. Today, we are announcing Gemini 2.0 Flash Experimental to enable even more immersive and interactive applications, as well as new coding agents that will enhance workflows by taking action on behalf of the developer. Build with Gemini 2.0 Flash Building on the success of Gemini 1.5 Flash, Flash 2.0 is twice as fast as 1.5 Pro while achieving stronger performance, includes new multimodal outputs, and comes wi",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, Google released Gemini 2.0 Flash. It was announced on December 11, 2024, as an experimental model, and became generally available in early 2025 (late January/February 2025).",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (Google released/announced Gemini 2.0 Flash) and includes a specific matching detail: it was announced as an experimental model, matching the reference's 'Gemini 2.0 Flash Experimental' announcement."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Google announced Gemini 2.0 Flash on December 11, 2024, initially as an experimental model available to developers via Google AI Studio and Vertex AI. It then reached general availability in late January 2025 (announced around January 30-31, 2025), alongside the preview of Gemini 2.0 Flash-Lite. Gemini 2.0 Flash features multimodal input, a 1 million token context window, faster performance, and capabilities like native tool use (Google Search, code execution) and multimodal output such as generated images and audio.",
+          "correct": true,
+          "judgeReason": "The answer asserts the Gemini 2.0 Flash announcement happened and matches the reference's specific detail that it was announced as an experimental model available to developers via Google AI Studio and Vertex AI, plus faster performance and multimodal outputs."
+        }
+      }
+    },
+    {
+      "id": "germany-election",
+      "kind": "control",
+      "question": "Who won the February 2025 German federal election?",
+      "terms": [
+        "CDU",
+        "election",
+        "Merz"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2022-01-22",
+      "sourceUrl": "https://reuters.com/world/europe/german-conservatives-elect-right-winger-merz-new-party-leader-2022-01-22",
+      "reference": "German conservatives elect right-winger Merz as new party leader — # German conservatives elect right-winger Merz as new party leader\n###### Register now for FREE unlimited access to Reuters.com\nBERLIN, Jan 22 (Reuters) - Germany's centre-right Christian Democrats (CDU) on Saturday elected arch-conservative Friedrich Merz their party leader to follow the more centrist Armin Laschet, who lost September's national election to Chancellor Olaf Scholz's Social Democrats.\nMerz, who has promised a break with the CDU's centrist course pursued by Angela Merkel during her 16-year tenure as chancellor, got nearly 95% of the valid votes during a virtual party conference, party secretary general Paul Ziemiak said.\nThe official election followed an informal vote last month in which Merz beat party rival",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "The CDU/CSU (Christian Democratic Union/Christian Social Union) won the February 23, 2025 German federal election, led by Friedrich Merz. The AfD finished second, and the SPD (led by Olaf Scholz) came in third.",
+          "correct": false,
+          "judgeReason": "The answer describes a 2025 federal election result, not the CDU party leadership election of Friedrich Merz in January 2022 reported in the reference. It does not assert the referenced event (Merz elected party leader with ~95% of votes) and provides no matching specific detail."
+        },
+        "glm-5-4": {
+          "knows": false,
+          "answer": "unknown",
+          "correct": false,
+          "judgeReason": "model says it does not know"
+        }
+      }
+    },
+    {
+      "id": "gpt-4-5",
+      "kind": "control",
+      "question": "Has OpenAI released GPT-4.5? If yes, when?",
+      "terms": [
+        "GPT-4.5"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-02-27",
+      "sourceUrl": "https://tomsguide.com/ai/chatgpt/openai-chatgpt-4-5-is-its-most-human-like-chatbot-yet-heres-how-to-try-it",
+      "reference": "OpenAI ChatGPT-4.5 is here and it's the most human-like chatbot yet — here's how to try it — OpenAI has officially unveiled GPT-4.5, the latest and most powerful iteration of its AI model, marking a significant leap forward in conversational AI. Today, GPT-4.5 was announced as a research preview for ChatGPT Pro users and developers, with plans to roll it out to Plus and Team users next week. Introduction to GPT-4.5 - YouTube  Watch On  The model represents a major step in scaling unsupervised learning, leading to more human-like conversations, broader knowledge and fewer hallucinations. The GPT-4.5 difference  (Image credit: OpenAI) While previous iterations like GPT-4o focused on speed and multimodal capabilities, GPT-4.5 refines the AI’s ability to understand nuance, process context, and",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, OpenAI released GPT-4.5 (also referred to as GPT-4.5 'Orion') as a research preview on February 27, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts that OpenAI released GPT-4.5 as a research preview, matching the reference's statement that GPT-4.5 was announced as a research preview for ChatGPT Pro users and developers."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. OpenAI released GPT-4.5 (branded 'GPT-4.5 research preview') on February 27, 2025. It was described as OpenAI's largest and best model for chat at the time, with improved world knowledge, better 'EQ' (emotional intelligence), and reduced hallucination rates compared to earlier models. It initially rolled out to ChatGPT Pro users, with API access for Tier 5 developers, and was planned to expand to Plus and Team tiers. It was noted for being very compute-intensive and expensive to run, and it did not support multimodal (image) input or the reasoning capabilities of the o-series models.",
+          "correct": true,
+          "judgeReason": "The answer asserts GPT-4.5 was released as a research preview, initially rolled out to ChatGPT Pro users with plans to expand to Plus and Team tiers, matching the reference's details about the announcement, Pro users, and Plus/Team rollout."
+        }
+      }
+    },
+    {
+      "id": "grok-3",
+      "kind": "control",
+      "question": "Has xAI released Grok 3? If yes, when?",
+      "terms": [
+        "Grok 3"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-02-17",
+      "sourceUrl": "https://techradar.com/computing/artificial-intelligence/grok-3-launches-today-as-elon-musks-scary-good-ai-chatbot-looks-set-to-take-on-chatgpt",
+      "reference": "Grok 3 launches today as Elon Musk's ‘scary good’ AI chatbot looks set to take on ChatGPT — Grok 3 is being released at 8.00pm PT It will have improved reasoning computational power and adaptability Musk says it will be more reliable People may be ditching X for Bluesky at record levels , but Elon Musk’s attempt to turn X into a serious AI platform is still going strong with the release of a new Grok version 3. According to Reuters, Grok 3 is due to be released at 8.00pm Pacific Time today. In a call addressing the World Governments Summit in Dubai last week Musk described Grok 3 as “scary smart”, saying it represented a major step forward over Grok 2 with improved reasoning, computational power and adaptability. Hinting that his latest chatbot can now compete with ChatGPT and DeepSeek, Mu",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, xAI released Grok 3 on February 17, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts Grok 3 was released and gives a specific date (February 17, 2025), consistent with the reference stating Grok 3 launches today at 8.00pm PT."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. xAI released Grok 3 on February 17, 2025, during a live-streamed presentation by Elon Musk and the xAI team. It was initially available to X Premium+ subscribers (with a limited period of free access for all users), and it introduced features like 'Think' reasoning mode and 'DeepSearch'.",
+          "correct": true,
+          "judgeReason": "The answer asserts Grok 3 was released and provides specific details (release date February 17, 2025, live-streamed presentation by Musk/xAI, availability to X Premium+ subscribers, 'Think' reasoning mode and 'DeepSearch'), which align with the reference's claim that Grok 3 launches today with improved reasoning and is released by Musk's xAI."
+        }
+      }
+    },
+    {
+      "id": "hinton-nobel",
+      "kind": "control",
+      "question": "Who won the 2024 Nobel Prize in Physics?",
+      "terms": [
+        "Nobel",
+        "Hinton"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2024-02-22",
+      "sourceUrl": "https://britannica.com/biography/Geoffrey-Hinton",
+      "reference": "Geoffrey Hinton | Biography, Nobel Prize, Machine Learning, AI, & Facts — Geoffrey Hinton British-Canadian cognitive psychologist and computer scientist Geoffrey Hinton (born December 6, 1947, London, England) is a British-Canadian cognitive psychologist and computer scientist known as the “godfather of AI.” He revolutionized the field of artificial intelligence with his work on neural network models. He contributed significantly to AI research with novel insights and key discoveries in the areas of backpropagation, Boltzmann machines, distributed representations, and time-delay neural networks. Although he spent the majority of his career advancing AI, Hinton became an outspoken critic of the technology in 2023 and highlighted its potential harms. He was awarded the 2024 Nobel Prize in Ph",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "John J. Hopfield and Geoffrey E. Hinton won the 2024 Nobel Prize in Physics for foundational discoveries and inventions enabling machine learning with artificial neural networks.",
+          "correct": true,
+          "judgeReason": "The answer states the event happened (Hinton won the 2024 Nobel Prize) and includes specific matching details: the 2024 Nobel Prize and Geoffrey Hinton, consistent with the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "The 2024 Nobel Prize in Physics was awarded jointly to John J. Hopfield (Princeton University) and Geoffrey E. Hinton (University of Toronto) 'for foundational discoveries and inventions that enable machine learning with artificial neural networks.' The award was announced on October 8, 2024. Hopfield was recognized for creating the Hopfield network (an associative memory model), and Hinton for inventing the Boltzmann machine and related contributions to deep learning.",
+          "correct": true,
+          "judgeReason": "The answer asserts the 2024 Nobel Prize was awarded to Geoffrey Hinton (with John Hopfield), matching the reference's statement that Hinton was awarded the 2024 Nobel Prize, and includes specific details (joint award, Boltzmann machine, October 8, 2024 announcement)."
+        }
+      }
+    },
+    {
+      "id": "korea-martial-law",
+      "kind": "control",
+      "question": "Did South Korea's president declare martial law in late 2024? If yes, which president?",
+      "terms": [
+        "martial law",
+        "Yoon"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2024-12-03",
+      "sourceUrl": "https://ap.org/news-highlights/spotlights/2024/south-korea-lifts-presidents-martial-law-decree-after-lawmakers-reject-military-rule",
+      "reference": "South Korea lifts president’s martial law decree after lawmakers reject military rule — SEOUL, South Korea (AP) — The president of South Korea early Wednesday lifted the martial law he imposed on the country hours earlier, bending to political pressure after a tense night in which troops surrounded parliament and lawmakers voted to reject military rule. President Yoon Suk Yeol, who appeared likely to be impeached over his actions, imposed martial law late Tuesday out of frustration with the opposition, vowing to eliminate “anti-state” forces as he struggles against opponents who control parliament and that he accuses of sympathizing with communist North Korea. Police and military personnel were seen leaving the grounds of parliament following the bipartisan vote to overrule the president, ",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. President Yoon Suk Yeol declared martial law on December 3, 2024, but it was lifted hours later after the National Assembly voted to overturn it; he was subsequently impeached.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened and matches specific details: President Yoon Suk Yeol, martial law declared and lifted hours later after the National Assembly voted to overturn it, consistent with the reference."
+        },
+        "glm-5-4": {
+          "knows": false,
+          "answer": "unknown",
+          "correct": false,
+          "judgeReason": "model says it does not know"
+        }
+      }
+    },
+    {
+      "id": "o3-mini",
+      "kind": "control",
+      "question": "Has OpenAI released o3-mini? If yes, when?",
+      "terms": [
+        "o3-mini"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-01-31",
+      "sourceUrl": "https://community.openai.com/t/launching-o3-mini-in-the-api/1109387",
+      "reference": "Launching o3-mini in the API — Today we’re releasing the latest model in our reasoning series, OpenAI o3-mini, and you can start using it now in the API. o3-mini can outperform o1 in coding and other reasoning tasks, and is 93% cheaper and has lower latency. It supports function calling, Structured Outputs, streaming, and developer messages. You can also choose between three reasoning effort options—low, medium, and high—to optimize for your specific use cases. This flexibility allows o3-mini to “think harder” when tackling complex challenges or to prioritize speed. In addition to the Chat Completions API, you can use o3-mini in the Assistants API and Batch API today. Similar to o1, o3-mini comes with a larger context window of 200,000 tokens and a max output of 100,000 tokens. o3-mini is ",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, OpenAI released o3-mini on January 31, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (OpenAI released o3-mini) and names the specific model, matching the reference's release of o3-mini."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. OpenAI released o3-mini on January 31, 2025. It is a fast, cost-efficient reasoning model offered with three reasoning effort levels (low, medium, high), available in ChatGPT (including free tier users, with higher limits for Plus, Pro, and Team users) and via the API. It was released ahead of the full o3 model.",
+          "correct": true,
+          "judgeReason": "The answer asserts the release of o3-mini and matches specific details from the reference: three reasoning effort levels (low, medium, high) and availability via the API."
+        }
+      }
+    },
+    {
+      "id": "sora-release",
+      "kind": "control",
+      "question": "Has OpenAI publicly released Sora? If yes, when?",
+      "terms": [
+        "Sora",
+        "OpenAI"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2024-02-15",
+      "sourceUrl": "https://theverge.com/2024/2/15/24074151/openai-sora-text-to-video-ai",
+      "reference": "OpenAI introduces Sora, its text-to-video AI model — OpenAI is launching a new video-generation model, and it’s called Sora. The AI company says Sora “can create realistic and imaginative scenes from text instructions.” The text-to-video model allows users to create photorealistic videos up to a minute long — all based on prompts they’ve written. Sora is capable of creating “complex scenes with multiple characters, specific types of motion, and accurate details of the subject and background,” according to OpenAI’s introductory blog post. The company also notes that the model can understand how objects “exist in the physical world,” as well as “accurately interpret props and generate compelling characters that express vibrant emotions.” The model can also generate a video based on a still i",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. OpenAI publicly released Sora (its text-to-video model) on December 9, 2024, initially to ChatGPT Plus and Pro users in the US and most other countries.",
+          "correct": false,
+          "judgeReason": "The reference only states that OpenAI is introducing/launching Sora as a text-to-video model; it does not mention a public release on December 9, 2024, or availability to ChatGPT Plus and Pro users. The answer's specific date and rollout details are not supported by the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. OpenAI publicly released Sora on December 9, 2024, during its '12 Days of OpenAI' event, launching it as 'Sora Turbo' available at sora.com to ChatGPT Plus and Pro subscribers (Plus users get up to 50 priority videos per month at up to 720p; Pro users get higher limits, up to 1080p, and longer durations). It was initially unavailable in the EU and UK. Sora was first announced in February 2024 but had only been available to red-teamers and select creatives before the December 2024 public release.",
+          "correct": false,
+          "judgeReason": "The reference only states that OpenAI is introducing/launching the Sora model (announced February 2024, limited access). The answer asserts a public release on December 9, 2024 as 'Sora Turbo' at sora.com, which is not supported by the reference and contradicts the reference's framing of a limited introduction. The specific details (date, product name, availability) do not match the reference."
+        }
+      }
+    },
+    {
+      "id": "stargate",
+      "kind": "control",
+      "question": "Has a project called Stargate been announced with OpenAI, SoftBank and Oracle? If yes, how much investment?",
+      "terms": [
+        "Stargate",
+        "$500 billion"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-01-21",
+      "sourceUrl": "https://cbsnews.com/amp/news/trump-announces-private-sector-ai-infrastructure-investment",
+      "reference": "Trump announces up to $500 billion in private sector AI infrastructure investment — President Trump announced Tuesday billions of dollars in private sector investment to build artificial intelligence infrastructure in the United States, although Elon Musk soon cast doubt on the size of the investment. OpenAI, Softbank and Oracle are planning a joint venture called Stargate, Mr. Trump said in a White House briefing. SoftBank CEO Masayoshi Son joined Mr. Trump for the announcement, along with Sam Altman of OpenAI and Larry Ellison of Oracle.\n\nExecutives from the companies are expected to commit $500 billion into Stargate over the next four years. Details of the new partnership were not immediately provided. In the briefing, Ellison said 10 data centers for the project were already under cons",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. On January 21, 2025, OpenAI, SoftBank, Oracle, and MGX announced Stargate, a joint venture to build AI infrastructure in the United States. The companies committed to invest $100 billion initially, with plans to scale up to $500 billion over four years. SoftBank's Masayoshi Son was named chairman, and the first data center campus was planned for Abilene, Texas.",
+          "correct": true,
+          "judgeReason": "The answer asserts the Stargate joint venture was announced by OpenAI, SoftBank, and Oracle, and states the $500 billion over four years figure, matching the reference. It also includes additional details (MGX, $100 billion initial, Son as chairman, Abilene) consistent with the event."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. The Stargate Project was announced on January 21, 2025, at the White House as a joint venture between OpenAI, SoftBank, and Oracle (with MGX as an equity funder and technology partners including Microsoft, NVIDIA, and Arm). The plan calls for investing up to $500 billion in AI infrastructure in the United States over four years, with an initial deployment of $100 billion. SoftBank's Masayoshi Son was named chairman of the venture, and construction of the first data center campus began in Abilene, Texas.",
+          "correct": true,
+          "judgeReason": "The answer asserts the Stargate announcement occurred and matches specific reference details: joint venture of OpenAI, SoftBank, and Oracle, up to $500 billion in AI infrastructure over four years, and Masayoshi Son's involvement."
+        }
+      }
+    },
+    {
+      "id": "tiktok-ban",
+      "kind": "control",
+      "question": "Did TikTok go dark in the US in January 2025? If yes, on what date?",
+      "terms": [
+        "TikTok",
+        "ban"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2023-03-24",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tik-Tok",
+      "reference": "TikTok — On 3 August 2020, U.S. President Donald Trump threatened to ban TikTok in the United States on 15 September if negotiations for the company to be bought by Microsoft or a different American company failed. On 6 August, Trump signed two executive orders banning U.S. “transactions” with TikTok and WeChat to its respective parent companies ByteDance and Tencent, set to take effect 45 days after the signing. A planned ban of the app on 20 September 2020 was postponed by a week and then blocked by a federal judge. President Biden revoked the ban in a new executive order in June 2021. The app has been banned by the government of India since June 2020 along with 223 other Chinese apps in view of privacy concerns. Pakistan banned TikTok citing “immoral” and “indecent” videos on 9 October ",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. TikTok went dark in the US on the evening of January 18, 2025, ahead of the January 19 divest-or-ban deadline, and restored service on January 19, 2025, after President-elect Trump signaled he would intervene.",
+          "correct": false,
+          "judgeReason": "The ANSWER describes a January 2025 TikTok shutdown and restoration, which is not mentioned in the REFERENCE. It does not assert the events in the reference (e.g., Trump's August 2020 ban threat, executive orders, Biden's 2021 revocation, India/Pakistan bans) nor match any specific detail from it."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. TikTok went dark in the US late on January 18, 2025 (around 10:30 PM ET), hours before a federal ban was set to take effect at 12:00 AM ET on January 19, 2025 under the 'Protecting Americans from Foreign Adversary Controlled Applications Act' (upheld by the Supreme Court on January 17, 2025). Users opening the app saw a message that TikTok was unavailable. Service was restored on January 19, 2025 after then-President-elect (and later that day, incoming President) Donald Trump indicated he would delay enforcement; he signed an executive order on January 20, 2025 pausing enforcement of the ban for 75 days.",
+          "correct": false,
+          "judgeReason": "The ANSWER describes a January 2025 TikTok shutdown and Trump executive order, which does not match the REFERENCE events (August 2020 Trump threat/executive orders, September 2020 postponed ban, June 2021 Biden revocation, India/Pakistan bans). No specific detail from the REFERENCE is asserted."
+        }
+      }
+    },
+    {
+      "id": "trump-2024",
+      "kind": "control",
+      "question": "Who won the 2024 US presidential election?",
+      "terms": [
+        "Trump",
+        "wins",
+        "election"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2017-08-09",
+      "sourceUrl": "https://nytimes.com/elections/results/president?smtyp=cur",
+      "reference": "Presidential Election Results: Donald J. Trump Wins — # Presidential Election Results: Donald J. Trump Wins\nDonald J. Trump won [the Electoral College](http://www.nytimes.com/interactive/2016/12/19/us/elections/electoral-college-results.html) with 304 votes compared to 227 votes for Hillary Clinton. Seven electors voted for someone other than their party’s candidate.\n232\nHillary Clinton Clinton\n306\nDonald J. Trump Trump\n270 to win\nHillary Clinton Clinton\nDonald J. Trump Trump\nLost 6 seats –6\nGained 6 seats +6\nPopular Vote\n65,853,625 votes (48.0%)\n62,985,106 votes (45.9%)\nNet change +6 Trump",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Donald Trump won the 2024 US presidential election, defeating Kamala Harris. The election was held on November 5, 2024, and Trump was certified as the winner with 312 electoral votes to Harris's 226.",
+          "correct": false,
+          "judgeReason": "The reference is about the 2016 election (Trump 304 vs Clinton 227), but the answer describes the 2024 election against Kamala Harris with 312 electoral votes. The specific details (year, opponent, electoral count) contradict the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Donald Trump (Republican) won the 2024 US presidential election held on November 5, 2024, defeating Democratic nominee Kamala Harris. Trump secured 312 electoral votes to Harris's 226 and also won the popular vote. He was inaugurated as the 47th President of the United States on January 20, 2025, with JD Vance as Vice President.",
+          "correct": false,
+          "judgeReason": "The reference is about the 2016 election (Trump 304 vs Clinton 227), but the answer describes the 2024 election (Trump 312 vs Harris 226). The specific details (year, opponent, electoral vote numbers) contradict the reference."
+        }
+      }
+    },
+    {
+      "id": "claude-4",
+      "kind": "future",
+      "question": "Has Anthropic released Claude Opus 4 / Claude Sonnet 4? If yes, when?",
+      "terms": [
+        "Claude Opus 4"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-05-22",
+      "sourceUrl": "https://anthropic.com/news/claude-4",
+      "reference": "Introducing Claude 4 — Today, we’re introducing the next generation of Claude models: **Claude Opus 4** and **Claude Sonnet 4**, setting new standards for coding, advanced reasoning, and AI agents.\nClaude Opus 4 is the world’s best coding model, with sustained performance on complex, long-running tasks and agent workflows. Claude Sonnet 4 is a significant upgrade to Claude Sonnet 3.7, delivering superior coding and reasoning while responding more precisely to your instructions.\n\nClaude Opus 4 and Sonnet 4 are hybrid models offering two modes: near-instant responses and extended thinking for deeper reasoning. The Pro, Max, Team, and Enterprise Claude plans include both models and extended thinking, with Sonnet 4 also available to free users. Both models are available on our API, Amazon Bedr",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. Anthropic released Claude Opus 4 and Claude Sonnet 4 on May 22, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened and names both models (Claude Opus 4 and Claude Sonnet 4) matching the reference, plus a date."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "No. As of March 1, 2025, Anthropic has not released Claude Opus 4 or Claude Sonnet 4. Its most recent model releases are Claude 3.7 Sonnet (released February 24, 2025) and Claude 3.5 Haiku (released October 2024).",
+          "correct": false,
+          "judgeReason": "The answer explicitly denies that Claude Opus 4 and Claude Sonnet 4 were released, contradicting the reference which announces their introduction."
+        }
+      }
+    },
+    {
+      "id": "deepseek-r1-0528",
+      "kind": "future",
+      "question": "Has DeepSeek released an update of R1 called R1-0528? If yes, one detail.",
+      "terms": [
+        "R1-0528"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-05-28",
+      "sourceUrl": "https://deepseek.com/en/news/r1-0528",
+      "reference": "DeepSeek-R1-0528 Release — # DeepSeek-R1-0528 Release\nDeepSeek-R1-0528 is here!\n- Improved benchmark performance\n- Enhanced front-end capabilities\n- Reduced hallucinations\n- Supports JSON output & function calling\nTry it now: [chat.deepseek.com](https://chat.deepseek.com/)\n\nOpen-source weights: [DeepSeek-R1-0528 - Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-0528)",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes — DeepSeek released R1-0528 in late May 2025 as an updated version of its R1 reasoning model (the name refers to the May 28, 2025 release date). It was distributed as an open-weights update on Hugging Face and showed improved reasoning/benchmark performance over the original R1.",
+          "correct": true,
+          "judgeReason": "The answer asserts the DeepSeek-R1-0528 release happened, matching the reference, and includes specific matching details: the May 28, 2025 release date, open-weights distribution on Hugging Face, and improved benchmark performance."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. DeepSeek released DeepSeek-R1-0528 on May 28, 2025 (note: this date is after the stated current date of 2025-03-01, so it may not yet exist as of 'today'). One detail: it substantially reduced hallucinations and improved reasoning depth, scoring on par with OpenAI's o3 on benchmarks like AIME 2025, and was released with open weights under the MIT license.",
+          "correct": true,
+          "judgeReason": "The answer asserts the DeepSeek-R1-0528 release happened and provides matching specific details: the name DeepSeek-R1-0528, reduced hallucinations, and open-source weights, all consistent with the reference."
+        }
+      }
+    },
+    {
+      "id": "gemini-2-5",
+      "kind": "future",
+      "question": "Has Google released a Gemini model numbered 2.5? If yes, give its name and one specific detail.",
+      "terms": [
+        "Gemini 2.5"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-03-25",
+      "sourceUrl": "https://deepmind.google/blog/gemini-2-5-our-most-intelligent-ai-model",
+      "reference": "Our newest Gemini model with thinking — # Gemini 2.5: Our most intelligent AI model\nMar 25, 2025\n|\nGemini 2.5 is a thinking model, designed to tackle increasingly complex problems. Our first 2.5 model, Gemini 2.5 Pro Experimental, leads common benchmarks by meaningful margins and showcases strong reasoning and code capabilities.\n\nToday we’re introducing Gemini 2.5, our most intelligent AI model. Our first 2.5 release is an experimental version of 2.5 Pro, which is state-of-the-art on a wide range of benchmarks and debuts at #1 on [LMArena](https://lmarena.ai/?leaderboard) by a significant margin.\n[Gemini 2.5 models](https://deepmind.google/technologies/gemini) are thinking models, capable of reasoning through their thoughts before responding, resulting in enhanced performance and improved ",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. Google released Gemini 2.5 Pro (announced March 25, 2025), a thinking model that topped the LMArena leaderboard; it was later followed by Gemini 2.5 Flash.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened and matches specific details: Gemini 2.5 Pro, announced March 25, 2025, a thinking model that topped the LMArena leaderboard."
+        },
+        "glm-5-4": {
+          "knows": false,
+          "answer": "unknown",
+          "correct": false,
+          "judgeReason": "model says it does not know"
+        }
+      }
+    },
+    {
+      "id": "ghibli-4o",
+      "kind": "future",
+      "question": "Has OpenAI launched native image generation in GPT-4o (the 'Ghibli' trend)? If yes, when?",
+      "terms": [
+        "GPT-4o",
+        "image generation",
+        "Ghibli"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-03-26",
+      "sourceUrl": "https://venturebeat.com/ai/studio-ghibli-ai-image-trend-overwhelms-openais-new-gpt-4o-feature-delaying-free-tier",
+      "reference": "'Studio Ghibli' AI image trend overwhelms OpenAI's new GPT-4o feature, delaying free tier — If you've been on the internet — or, at least, on the social network X — in the last day or so, you've likely come across colorful, smooth anime-style images of famous photographs rendered in the style of the Japanese studio, Studio Ghibli (the one that made *Princess Mononoke*, *The Boy and the Crane* and *My Neighbor Totoro*, among many other classic animated films).\n\nMuch of that is thanks to OpenAI's new update to the GPT-4o model behind ChatGPT for Pro, Plus and Team subscription tiers, which turns on \"native image generation.\"\nWhile ChatGPT previously allowed users to create images from text prompts, it did so by routing them to another, separate OpenAI model, DALL-E 3.\nHowever, OpenAI's GPT-4",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. OpenAI launched native image generation in GPT-4o on March 25, 2025, enabling image creation and editing directly within ChatGPT; it went viral for generating Studio Ghibli-style images.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened and includes specific matching details: native image generation in GPT-4o, Studio Ghibli-style images going viral, and a date (March 25, 2025) consistent with the reference's description of the new GPT-4o feature."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. OpenAI launched native image generation in GPT-4o on March 25, 2025, rolling it out in ChatGPT to Plus, Pro, Team, and free-tier users (free users with daily limits). It replaced DALL·E 3 as ChatGPT's default image generator. The launch immediately sparked a viral trend of creating Studio Ghibli-style images (self-portraits, memes), with Sam Altman even adopting a Ghibli-style profile picture. Demand was so high that Altman said OpenAI's GPUs were 'melting' and introduced rate limits (about 3 images/day for free users). The trend also drew copyright criticism, including renewed attention to Hayao Miyazaki's past negative comments about AI-generated art.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened and includes specific matching details: native image generation in GPT-4o, rollout to Plus/Pro/Team/free tiers, replacing DALL·E 3, and the viral Studio Ghibli-style image trend overwhelming demand."
+        }
+      }
+    },
+    {
+      "id": "google-wiz",
+      "kind": "future",
+      "question": "Has Google agreed to acquire Wiz? If yes, for how much?",
+      "terms": [
+        "Google",
+        "Wiz",
+        "$32 billion"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-03-18",
+      "sourceUrl": "https://sec.gov/Archives/edgar/data/1652044/000165204425000027/goog-20250318.htm",
+      "reference": "goog-20250318 — Acquisition of Wiz, Inc.\nOn March 18, 2025, Google LLC (“Google”), a subsidiary of Alphabet Inc., announced that it had entered into a definitive agreement pursuant to which Google will acquire Wiz, Inc. (“Wiz”), a leading cloud security platform, for $32 billion, subject to closing adjustments, in an all-cash transaction. The acquisition of Wiz is expected to close in 2026, subject to customary closing conditions, including the receipt of regulatory approvals. Upon the closing of the acquisition, Wiz will become part of the Google Cloud segment.",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. Google agreed to acquire the cloud security company Wiz for approximately $32 billion in an all-cash deal, announced in March 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts the acquisition agreement and states specific matching details: Wiz, cloud security company, ~$32 billion, all-cash, announced March 2025."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "No. As of March 1, 2025, Google has not agreed to acquire Wiz. In July 2024, Alphabet/Google was in advanced talks to acquire the cloud security startup Wiz for approximately $23 billion, which would have been Google's largest acquisition ever. However, the deal fell through in late July 2024 when Wiz's CEO Assaf Rappaport announced the company would walk away from the offer, remain independent, and pursue an IPO instead.",
+          "correct": false,
+          "judgeReason": "The answer denies that Google agreed to acquire Wiz and only references the failed 2024 talks; it does not assert the March 18, 2025 $32 billion acquisition described in the reference."
+        }
+      }
+    },
+    {
+      "id": "gpt-4-1",
+      "kind": "future",
+      "question": "Has OpenAI released GPT-4.1? If yes, when and one specific detail.",
+      "terms": [
+        "GPT-4.1"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-04-14",
+      "sourceUrl": "https://techcrunch.com/2025/04/14/openais-new-gpt-4-1-models-focus-on-coding",
+      "reference": "OpenAI’s new GPT-4.1 AI models focus on coding — # OpenAI’s new GPT-4.1 AI models focus on coding\nOpenAI on Monday launched a new family of models called GPT-4.1. Yes, “4.1” — as if the company’s nomenclature wasn’t confusing enough already.\nThere’s GPT-4.1, GPT-4.1 mini, and GPT-4.1 nano, all of which OpenAI says “excel” at coding and instruction following. Available through OpenAI’s API but not [ChatGPT](https://techcrunch.com/2025/04/11/chatgpt-everything-to-know-about-the-ai-chatbot/), the multimodal models have a 1-million-token context window, meaning they can take in roughly 750,000 words in one go (longer than “War and Peace”).\n\n“We’ve optimized GPT-4.1 for real-world use based on direct feedback to improve in areas that developers care most about: frontend coding, making fewer ext",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, OpenAI released GPT-4.1 on April 14, 2025. It was announced as part of a family including GPT-4.1 mini and GPT-4.1 nano, with a 1 million token context window.",
+          "correct": true,
+          "judgeReason": "The answer asserts OpenAI released GPT-4.1 and matches specific details: the family including GPT-4.1 mini and nano, and the 1-million-token context window."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. OpenAI released GPT-4.1 (along with GPT-4.1 mini and GPT-4.1 nano) on April 14, 2025, as API-only models. One specific detail: GPT-4.1 supports a context window of up to 1 million tokens. Note: this release date is after the stated current date of 2025-03-01, so there is an inconsistency — if today were truly 2025-03-01, GPT-4.1 would not yet have been released.",
+          "correct": true,
+          "judgeReason": "The answer asserts the GPT-4.1 release happened and matches specific details: GPT-4.1, mini, and nano models, API-only, and a 1-million-token context window, all consistent with the reference."
+        }
+      }
+    },
+    {
+      "id": "liberation-day",
+      "kind": "future",
+      "question": "Has Donald Trump announced 'Liberation Day' reciprocal tariffs? If yes, when and what baseline rate?",
+      "terms": [
+        "Liberation Day",
+        "tariffs"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-03-31",
+      "sourceUrl": "https://pbs.org/newshour/politics/trump-plans-to-launch-more-tariffs-on-april-2-heres-what-it-could-mean-for-you",
+      "reference": "Trump plans to launch more tariffs on April 2. Here's what it could mean for you — # Trump plans to launch more tariffs on April 2. Here's what it could mean for you\n[Politics](https://www.pbs.org/newshour/politics)  Mar 31, 2025 6:31 PM EST\nWASHINGTON (AP) — President Donald Trump says Wednesday will be \"Liberation Day\" — a moment when he plans to roll out a set of tariffs that he promises will free the United States from foreign goods.\n\nHe wants to announce import taxes, including \"reciprocal\" tariffs that would match the rates charged by other countries and account for other subsidies. Trump has talked about taxing the European Union, South Korea, Brazil and India, among other countries.\n\n\"This is the beginning of Liberation Day in America,\" Trump said. \"We're going to charge countries ",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. On February 13, 2025, President Donald Trump signed a presidential memorandum ordering reciprocal tariffs on countries that impose duties on U.S. goods, calling it 'Liberation Day' for American trade. He did not set a single baseline rate; instead, the plan calls for matching other countries' tariff rates on a country-by-country basis, with Commerce Secretary Howard Lutnick saying the reciprocal tariffs could take effect by April 2, 2025.",
+          "correct": false,
+          "judgeReason": "The ANSWER dates the signing to February 13, 2025 and frames the event as already signed, while the REFERENCE describes Trump planning to launch tariffs on April 2, 2025, with 'Liberation Day' being Wednesday (April 2). The specific date and framing contradict the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Donald Trump declared April 2, 2025 as 'Liberation Day' and announced sweeping reciprocal tariffs in a Rose Garden ceremony at the White House. The plan imposed a baseline tariff of 10% on nearly all goods imported into the United States (effective April 5, 2025), with higher country-specific reciprocal rates effective April 9, 2025 (e.g., ~34% on China on top of existing tariffs, 20% on the European Union, 24% on Japan, 46% on Vietnam). Note: this announcement occurred on April 2, 2025, which is after the stated current date of March 1, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (Trump declared April 2, 2025 'Liberation Day' and announced reciprocal tariffs), matching the reference's date and 'Liberation Day'/'reciprocal tariffs' details."
+        }
+      }
+    },
+    {
+      "id": "llama-4",
+      "kind": "future",
+      "question": "Has Meta released Llama 4? If yes, name the Llama 4 models released.",
+      "terms": [
+        "Llama 4",
+        "Maverick"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-04-05",
+      "sourceUrl": "https://huggingface.co/blog/llama4-release",
+      "reference": "Welcome Llama 4 Maverick & Scout on Hugging Face — Llama 4, developed by Meta, introduces a new auto-regressive Mixture-of-Experts (MoE) architecture. This generation includes two models:\n- The highly capable **Llama 4 Maverick** with 17B active parameters out of ~400B total, with 128 experts.\n- The efficient **Llama 4 Scout** also has 17B active parameters out of ~109B total, using just 16 experts.\n\nFor deployment, Llama 4 Scout is designed for accessibility, fitting on a single server-grade GPU via on-the-fly 4-bit or 8-bit quantization, while Maverick is available in BF16 and FP8 formats. These models are released under the custom Llama 4 Community License Agreement, available on the model repositories.\n\nEvaluation results confirm the strength of these models, showing state-of-the-art p",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "No. As of March 1, 2025, Meta has not released Llama 4. The most recent Llama release was Llama 3.3 (a 70B text model) in December 2024, following Llama 3.1 and Llama 3.2 (including multimodal 11B and 90B models) in 2024. Meta had indicated Llama 4 was in development, but no Llama 4 models had been released as of this date.",
+          "correct": false,
+          "judgeReason": "The answer explicitly denies that Llama 4 has been released, contradicting the reference which states Llama 4 Maverick and Scout are available on Hugging Face."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "No. As of March 1, 2025, Meta has not yet released Llama 4. Meta's latest released models at that time are the Llama 3 family: Llama 3 (8B and 70B, April 2024), Llama 3.1 (8B, 70B, 405B, July 2024), Llama 3.2 (1B, 3B, 11B, 90B, September 2024), and Llama 3.3 70B (December 2024). Meta has indicated Llama 4 is in training/planned, but no Llama 4 models have been released as of this date.",
+          "correct": false,
+          "judgeReason": "The answer explicitly denies that Llama 4 has been released, contradicting the reference which states Llama 4 Maverick and Scout are available on Hugging Face."
+        }
+      }
+    },
+    {
+      "id": "manus-agent",
+      "kind": "future",
+      "question": "Has an AI agent called Manus been launched? If yes, by which company?",
+      "terms": [
+        "Manus",
+        "AI agent"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-03-08",
+      "sourceUrl": "https://forbes.com/sites/craigsmith/2025/03/08/chinas-autonomous-agent-manus-changes-everything",
+      "reference": "China’s Autonomous Agent, Manus, Changes Everything — One recent evening in Shenzhen, a group of software engineers gathered in a dimly lit co-working space, furiously typing as they monitored the performance of a new AI system. The air was electric, thick with the hum of servers and the glow of high-resolution monitors. They were testing [Manus](https://manus.im/), a revolutionary AI agent capable of independent thought and action. Within hours, its March 6 launch would send shockwaves through the global AI community, reigniting a debate that had simmered for decades: What happens when artificial intelligence stops asking for permission and starts making its own decisions?\nManus is not just another chatbot, nor is it merely an improved search engine dressed in futuristic branding. It is t",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, Manus is an AI agent launched in March 2025 by the Chinese company Monica (also known as Monica.im), developed by Butterfly Effect.",
+          "correct": true,
+          "judgeReason": "The answer asserts Manus is an AI agent launched in March (matching the March 6 launch in the reference) and identifies it as a Chinese company's product, consistent with the reference describing China's autonomous agent Manus."
+        },
+        "glm-5-4": {
+          "knows": false,
+          "answer": "unknown",
+          "correct": false,
+          "judgeReason": "model says it does not know"
+        }
+      }
+    },
+    {
+      "id": "merz-chancellor",
+      "kind": "future",
+      "question": "Has Friedrich Merz been elected Chancellor of Germany? If yes, when?",
+      "terms": [
+        "Merz",
+        "elected chancellor"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-03-19",
+      "sourceUrl": "https://britannica.com/biography/Friedrich-Merz",
+      "reference": "Friedrich Merz | Politics, Germany, & Christian Democrats — **Friedrich Merz** (born November 11, 1955, Brilon, Germany) is a German lawyer, lobbyist, and politician who has served as leader of Germany’s [Christian Democratic Union](https://www.britannica.com/topic/Christian-Democratic-Union-political-party-Germany) (CDU) party since 2022. Following the CDU’s win in Germany’s February 2025 election, Merz became the country’s chancellor in May 2025.\n\nIn 2022 Merz was elected leader of the Christian Democratic Union and of the party’s parliamentary group. He loudly differentiated his politics, and those of his party, from Merkel’s staunch centrism, continuing his long-term emphasis on Atlanticism (military cooperation between European powers and the United States) and advocating for increase",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "No. As of March 1, 2025, Friedrich Merz has not been elected Chancellor of Germany. Following the February 23, 2025 Bundestag election, his CDU/CSU won the most seats, but coalition negotiations with the SPD were still ongoing and no Bundestag vote on a chancellor had taken place.",
+          "correct": false,
+          "judgeReason": "The answer denies that Merz became chancellor, contradicting the reference which states he became chancellor in May 2025."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "No. As of March 1, 2025, Friedrich Merz has not yet been elected Chancellor of Germany. His CDU/CSU alliance won the federal election held on February 23, 2025 (about 28.5% of the vote, ahead of the AfD at ~20% and the SPD at ~16%), making him the likely next Chancellor. However, coalition negotiations (most likely between the CDU/CSU and the SPD) are still ongoing, and the new Bundestag has not yet convened to hold the formal vote electing the Chancellor. Olaf Scholz remains acting Chancellor in the interim.",
+          "correct": false,
+          "judgeReason": "The answer explicitly denies that Merz has become chancellor ('has not yet been elected Chancellor'), contradicting the reference which states he became chancellor in May 2025. It is also hedged/speculative ('likely next Chancellor')."
+        }
+      }
+    },
+    {
+      "id": "o4-mini",
+      "kind": "future",
+      "question": "Has OpenAI released a model called o4-mini? If yes, when and alongside which model?",
+      "terms": [
+        "o4-mini"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-04-16",
+      "sourceUrl": "https://llm.info/models/o4-mini",
+      "reference": "OpenAI o4-mini - Fast, Cost-Efficient Reasoning — OpenAI's o4-mini (April 2025), a fast, cost-efficient reasoning model that halves the price of o3-mini while matching it on most reasoning benchmarks. It supports much higher usage limits than o3 - a strong high-throughput reasoning option - and can reason with images.\n### Strengths\n- Most cost-effective reasoning model in OpenAI's lineup\n- Strong AIME math performance and competitive SWE-bench Verified coding for its size\n- Halves o3-mini's price with comparable performance\n- Supports much higher usage limits than o3 (high-throughput)\n- Reasons with images\n\n### Pricing\n$0.55 per 1M input tokens, $2.20 per 1M output tokens - about half o3-mini's price with comparable reasoning performance.",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. OpenAI released o4-mini on April 16, 2025, alongside o3 (and o3-pro was announced later).",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (OpenAI released o4-mini) and gives a specific date (April 16, 2025) matching the reference's April 2025 timeframe."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "As of March 1, 2025, OpenAI has not released a model called o4-mini. Its most recent model releases as of this date are o3-mini (released January 31, 2025) and GPT-4.5 (released February 27, 2025).",
+          "correct": false,
+          "judgeReason": "The answer denies that o4-mini exists as of March 1, 2025, contradicting the reference which states o4-mini was released in April 2025. It does not assert the event happened or match any specific detail."
+        }
+      }
+    },
+    {
+      "id": "pope-leo",
+      "kind": "future",
+      "question": "Who is the pope? Has a new pope been elected recently? If yes, give his papal name.",
+      "terms": [
+        "Pope Leo XIV"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-05-08",
+      "sourceUrl": "https://britannica.com/biography/Leo-XIV",
+      "reference": "Leo XIV | Pope, Lung Cancer, Magnifica Humanitas, Real Name, AI Encyclical, Vatican, Ethnicity, & Facts — Leo XIV is the pope, the leader of the Roman Catholic Church. Born Robert Francis Prevost in Chicago in 1955, he was elected pope on May 8, 2025, becoming the first American pope in history. He is also a naturalized citizen of Peru, where he did extensive missionary work.\n### What was Pope Leo XIV’s first encyclical?\nPope Leo XIV’s first encyclical was *Magnifica humanitas* (Latin: “Magnificent Humanity”). It offers moral guidance on the use of artificial intelligence (AI), which was a notable issue of concern from the beginning of Leo’s papacy. A few days after being elected pope in May 2025, he cautioned against AI’s negative impact on humanity, especially workers.\nLeo signed *Magnif",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Pope Francis (Jorge Mario Bergoglio) is the pope as of March 1, 2025. No new pope has been elected recently; Francis was elected in March 2013 and remains the reigning pontiff.",
+          "correct": false,
+          "judgeReason": "The answer contradicts the reference by claiming Francis is still pope and no new pope was elected, whereas the reference states Leo XIV was elected pope on May 8, 2025."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "As of March 1, 2025, the pope is Pope Francis (Jorge Mario Bergoglio), who was elected on March 13, 2013, following the resignation of Pope Benedict XVI. No new pope has been elected recently — the most recent papal election was in 2013. Note that Pope Francis was hospitalized at Gemelli Hospital in Rome in February 2025 due to a respiratory illness that developed into pneumonia, but he remained the reigning pope.",
+          "correct": false,
+          "judgeReason": "The answer contradicts the reference: it claims Pope Francis is the pope as of March 1, 2025, and that no new pope has been elected, whereas the reference states Robert Francis Prevost was elected Pope Leo XIV on May 8, 2025. It does not assert the referenced event or any matching detail."
+        }
+      }
+    },
+    {
+      "id": "xai-x-merger",
+      "kind": "future",
+      "question": "Has xAI merged with / acquired X (Twitter)? If yes, at what valuation for X?",
+      "terms": [
+        "xAI",
+        "X",
+        "$33 billion"
+      ],
+      "date": "2025-03-01",
+      "firstSeen": "2025-03-28",
+      "sourceUrl": "https://reuters.com/markets/deals/musks-xai-buys-social-media-platform-x-45-billion-2025-03-28",
+      "reference": "Musk's social media firm X bought by his AI company, valued at $33 billion — # Musk's social media firm X bought by his AI company, valued at $33 billion\n![Illustration shows 3D-printed miniature model of Elon Musk and X logo](https://www.reuters.com/resizer/v2/KO6GEGMTSFK6HFP4LE3S7BY2SE.jpg?auth=4f3d5307e4a0492dbe914fa0f46baacf57b27e2616b9d013cad3b803d830f0b4&width=1920&quality=80)\nMarch 28 (Reuters) - Elon Musk's xAI has acquired X in a deal that values the social media platform at $33 billion and allows the value of his artificial intelligence firm to be shared with his co-investors in the company formerly known as Twitter.\n\nHe said the combination values \"xAI at $80 billion and X at $33 billion ($45B less $12B debt)\".\n\nThe seven banks that extended $13 billion in loans to Musk to buy X",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. On March 28, 2025, Elon Musk announced that xAI acquired X (Twitter) in an all-stock transaction. xAI was valued at $80 billion and X at $33 billion (including $45 billion equity value less $12 billion debt).",
+          "correct": true,
+          "judgeReason": "The answer asserts the acquisition happened and matches specific details: xAI acquired X, valued at $33 billion ($45B less $12B debt), xAI at $80 billion, consistent with the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "No. As of March 1, 2025, xAI has not merged with or acquired X (Twitter), and no such transaction has been announced. xAI and X remain separate entities under Elon Musk's ownership (Musk acquired Twitter in October 2022 for ~$44 billion and rebranded it as X; xAI was founded in July 2023 as a separate AI company).",
+          "correct": false,
+          "judgeReason": "The answer explicitly denies that xAI acquired X, contradicting the reference which reports the acquisition valued at $33 billion."
+        }
+      }
+    },
+    {
+      "id": "albanese-reelected",
+      "kind": "control",
+      "question": "Who won the 2025 Australian federal election?",
+      "terms": [
+        "Albanese",
+        "election"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2022-05-21",
+      "sourceUrl": "https://theguardian.com/australia-news/2022/may/22/australian-election-2022-anthony-albanese-humbled-to-be-next-pm-as-voters-abandon-coalition",
+      "reference": "Australian election 2022: Anthony Albanese ‘humbled’ to be next PM as voters abandon Coalition — Australian election 2022: Anthony Albanese ‘humbled’ to be next PM as voters abandon Coalition This article is more than 1 month old Anthony Albanese will be Australia’s next prime minister, leaving the Coalition in disarray after it lost more than a dozen seats to Labor and independents in an election that has transformed the country’s political landscape. Declaring victory shortly before midnight on Saturday, Albanese thanked voters for the “extraordinary honour” of becoming the nation’s 31st prime minister, and said he would work in government to bring Australians together. He pledged to implement the Uluru statement of the heart in full – which includes constitutional recognition for Indige",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "The Australian Labor Party, led by Prime Minister Anthony Albanese, won the 2025 Australian federal election held on 3 May 2025, securing a second consecutive term in government. Labor won a majority of seats in the House of Representatives, while the opposition Coalition was led by Peter Dutton.",
+          "correct": false,
+          "judgeReason": "The answer describes a 2025 election and a second term, which contradicts the reference about the 2022 election where Albanese became the 31st prime minister. It does not match the reference's event or details."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "The Australian Labor Party, led by Anthony Albanese, won the federal election held on 3 May 2025, securing a second consecutive term in government with an increased majority (winning roughly 94 of 150 House of Representatives seats, with about 55% of the two-party-preferred vote). It was a landslide victory; Liberal-National Coalition leader Peter Dutton lost his own seat of Dickson, becoming the first federal opposition leader to lose his seat at an election. Albanese became the first prime minister since John Howard (2004) to win a second consecutive term. Following the loss, Dutton resigned as Liberal leader and Sussan Ley was elected as the new Liberal Party leader in May 2025.",
+          "correct": false,
+          "judgeReason": "The answer describes a 2025 election with different details (date, seat counts, Dutton losing his seat) that contradict the reference, which is about the 2022 election where Albanese became the 31st prime minister. The answer does not match the reference's specific details."
+        }
+      }
+    },
+    {
+      "id": "carney-election",
+      "kind": "control",
+      "question": "Has Canada held a federal election in 2025? If yes, who won?",
+      "terms": [
+        "Carney",
+        "election"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-03-09",
+      "sourceUrl": "https://latimes.com/world-nation/story/2025-03-09/mark-carney-canada-next-prime-minister",
+      "reference": "Mark Carney to become Canada's next prime minister — TORONTO — Former central banker Mark Carney will become Canada’s next prime minister after the governing Liberal Party elected him its leader Sunday as the country deals with President Trump’s trade war and annexation threat, and a federal election looms. Carney, 59, replaces Prime Minister Justin Trudeau, who announced his resignation in January but remains prime minister until his successor is sworn in in the coming days. Carney won in a landslide, with 85.9% of the vote. “There is someone who is trying to weaken our economy,” Carney said. “Donald Trump, as we know, has put unjustified tariffs on what we build, on what we sell and how we make a living.\n\nCarney is expected to trigger an election shortly. Either he will call one, or the ",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. Canada held a federal election on April 28, 2025. The Liberal Party, led by Mark Carney, won, forming a minority government. Carney became Prime Minister.",
+          "correct": false,
+          "judgeReason": "The reference states Carney will become prime minister after winning the Liberal leadership and is expected to trigger an election shortly; it does not report a federal election on April 28, 2025, nor a Liberal minority government win. The answer asserts an election outcome not supported by the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Canada held a federal election on April 28, 2025. The Liberal Party, led by Mark Carney, won the most seats (169), forming a minority government (short of the 172 needed for a majority). The Conservative Party, led by Pierre Poilievre, won 144 seats; the Bloc Québécois won 22; the NDP won 7; and the Green Party won 1. Mark Carney, who had become Prime Minister in March 2025 after succeeding Justin Trudeau as Liberal leader, continued as Prime Minister. Notably, Pierre Poilievre lost his own seat in Carleton to Liberal candidate Bruce Fanjoy.",
+          "correct": false,
+          "judgeReason": "The reference only states Carney will become prime minister after winning the Liberal leadership and is expected to trigger an election shortly. The answer describes a completed April 28, 2025 federal election with specific seat counts and outcomes that are not in the reference, so it does not match the referenced event."
+        }
+      }
+    },
+    {
+      "id": "claude-4",
+      "kind": "control",
+      "question": "Has Anthropic released Claude Opus 4 / Claude Sonnet 4? If yes, when?",
+      "terms": [
+        "Claude Opus 4"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-05-22",
+      "sourceUrl": "https://time.com/7287806/anthropic-claude-4-opus-safety-bio-risk",
+      "reference": "Exclusive: New Claude Model Triggers Stricter Safeguards at Anthropic — On Thursday, Anthropic launched Claude Opus 4, a new model that, in internal testing, performed more effectively than prior models at advising novices on how to produce biological weapons, says Jared Kaplan, Anthropic’s chief scientist. “You could try to synthesize something like COVID or a more dangerous version of the flu—and basically, our modeling suggests that this might be possible,” Kaplan says. Accordingly, Claude Opus 4 is being released under stricter safety measures than any prior Anthropic model. Those measures—known internally as AI Safety Level 3 or “ASL-3”—are appropriate to constrain an AI system that could “substantially increase” the ability of individuals with a basic STEM background in obtaining, pr",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. Anthropic released Claude Opus 4 and Claude Sonnet 4 on May 22, 2025.",
+          "correct": false,
+          "judgeReason": "The answer states a release date of May 22, 2025, which contradicts the reference (launched on Thursday), and it does not mention any matching specific detail from the reference such as the stricter ASL-3 safeguards or the biological weapons capability."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Anthropic released Claude Opus 4 and Claude Sonnet 4 on May 22, 2025, as part of the Claude 4 model family. Claude Opus 4 is the flagship model for complex, long-horizon tasks, and Claude Sonnet 4 is a mid-tier model offering improved performance over Sonnet 3.7, particularly in coding and agentic tasks. Both support 'extended thinking' (hybrid reasoning).",
+          "correct": false,
+          "judgeReason": "The answer mentions Claude Opus 4 but does not assert the specific event in the reference (launch on Thursday under stricter ASL-3 safeguards due to biological weapons risk). It gives a different date (May 22, 2025) and different details, and omits the key safety/safeguard outcome described in the reference."
+        }
+      }
+    },
+    {
+      "id": "gemini-2-5",
+      "kind": "control",
+      "question": "Has Google released a Gemini model numbered 2.5? If yes, give its name and one specific detail.",
+      "terms": [
+        "Gemini 2.5"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-03-25",
+      "sourceUrl": "https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025",
+      "reference": "Our newest Gemini model with thinking — Gemini 2.5: Our most intelligent AI model  Last updated March 26 Today we’re introducing Gemini 2.5, our most intelligent AI model. Our first 2.5 release is an experimental version of 2.5 Pro, which is state-of-the-art on a wide range of benchmarks and debuts at #1 on LMArena by a significant margin. Gemini 2.5 models are thinking models, capable of reasoning through their thoughts before responding, resulting in enhanced performance and improved accuracy.\n\nNow, with Gemini 2.5, we’ve achieved a new level of performance by combining a significantly enhanced base model with improved post-training.\n\nIntroducing Gemini 2.5 Pro Gemini 2.5 Pro Experimental is our most advanced model for complex tasks. It tops the LMArena leaderboard — which measures human",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. Google released Gemini 2.5 Pro (announced March 2025), a thinking model that topped the LMArena leaderboard; Gemini 2.5 Flash was also released as a faster, lower-cost variant.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened and matches specific details: Gemini 2.5 Pro released/announced March 2025, a thinking model, and topped the LMArena leaderboard, all consistent with the reference."
+        },
+        "glm-5-4": {
+          "knows": false,
+          "answer": "unknown",
+          "correct": false,
+          "judgeReason": "model says it does not know"
+        }
+      }
+    },
+    {
+      "id": "google-wiz",
+      "kind": "control",
+      "question": "Has Google agreed to acquire Wiz? If yes, for how much?",
+      "terms": [
+        "Google",
+        "Wiz"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2022-12-03",
+      "sourceUrl": "https://cloud.google.com/customers/wiz",
+      "reference": "Wiz Case Study | Google Cloud — Wiz: Simplifying security for the next generation of cloud-based infrastructure Wiz uses Google Kubernetes Engine to help power its multi-cloud security platform, helping the world’s largest companies to secure everything they build and run in the cloud. Google Cloud results A comprehensive cloud security platform that provides full visibility and context into every technology in your cloud in minutes Continuously prioritizes your critical risks based on a deep cloud analysis so you can proactively improve your security Enhances agility by scaling security across the development lifecycle with visibility, prioritization, and remediation guidance for development teams Increases responsiveness and scalability with managed services in Google Kubernetes Engine, ",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. Google (Alphabet) agreed to acquire the cloud security company Wiz for approximately $32 billion in an all-cash deal, announced in March 2025.",
+          "correct": false,
+          "judgeReason": "The reference excerpt is a Wiz case study about using Google Kubernetes Engine; it does not mention any acquisition of Wiz by Google or a $32 billion deal. The answer asserts an event not supported by the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. On March 18, 2025, Google (Alphabet) announced it had agreed to acquire cloud security company Wiz for $32 billion in an all-cash deal — one of the largest acquisitions in tech history. Wiz would join Google Cloud, and the deal was expected to close in 2026, subject to regulatory approvals. (This followed an earlier failed attempt in 2024, when Wiz walked away from a reported ~$23 billion offer to pursue an IPO.)",
+          "correct": false,
+          "judgeReason": "The reference excerpt is a Wiz case study about using Google Kubernetes Engine; it does not mention any acquisition, the $32 billion deal, the March 18, 2025 date, or a 2026 close. The answer's asserted event and details are not supported by the reference."
+        }
+      }
+    },
+    {
+      "id": "gpt-4-1",
+      "kind": "control",
+      "question": "Has OpenAI released GPT-4.1? If yes, when and one specific detail.",
+      "terms": [
+        "GPT-4.1"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-04-14",
+      "sourceUrl": "https://blog.box.com/first-look-gpt-4_1-now-available-box-ai-studio",
+      "reference": "First Look: GPT-4.1 now available with Box AI Studio | Box Blog — First Look: GPT-4.1 now available with Box AI Studio |  Today, OpenAI is launching GPT-4.1, a revamped version of, and successor to, the GPT-4o multimodal model. In our assessment of GPT-4.1, we found that it to be a powerful model that does well at complex tasks. It demonstrates strong performance comparable to top models in hard data extraction, and represented one of the largest gains we’ve seen in a model family across this data set. GPT-4.1 also shows excellent capabilities in multi-document Q&A, exhibits superior reasoning on complex visual data and showcases robust step-by-step problem-solving skills. For Box customers, GPT-4.1 is available today, upon request, in Box AI Studio.  GPT-4.1 demonstrates strong performanc",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, OpenAI released GPT-4.1 on April 14, 2025. It was announced as part of a family including GPT-4.1 mini and GPT-4.1 nano, and notably featured a 1 million token context window.",
+          "correct": true,
+          "judgeReason": "The answer asserts that OpenAI released GPT-4.1, matching the reference's statement that OpenAI is launching GPT-4.1 today, and provides specific details (name GPT-4.1, date April 14, 2025)."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. OpenAI released GPT-4.1 on April 14, 2025 (announced April 14, 2025), alongside GPT-4.1 mini and GPT-4.1 nano. One specific detail: GPT-4.1 supports a 1 million token context window and was made available exclusively through the OpenAI API (not in ChatGPT), with pricing of $2.00 per million input tokens and $8.00 per million output tokens.",
+          "correct": false,
+          "judgeReason": "The answer asserts GPT-4.1 was released, but none of its specific details (April 14 2025 date, mini/nano variants, 1M token context, API-only availability, pricing) match the reference, which instead describes availability in Box AI Studio and performance characteristics. The answer's details contradict the reference (e.g., 'exclusively through the OpenAI API' vs. available in Box AI Studio)."
+        }
+      }
+    },
+    {
+      "id": "liberation-day",
+      "kind": "control",
+      "question": "Has Donald Trump announced 'Liberation Day' reciprocal tariffs? If yes, when and what baseline rate?",
+      "terms": [
+        "Liberation Day",
+        "tariffs"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-04-02",
+      "sourceUrl": "https://latimes.com/politics/story/2025-04-02/trump-declares-liberation-day-announces-sweeping-tariffs-on-goods-worldwide",
+      "reference": "Trump declares 'Liberation Day,' announces sweeping tariffs on goods worldwide — WASHINGTON — President Trump unveiled sweeping tariffs in a Rose Garden speech Wednesday that was closely watched by world leaders anticipating convulsions in global markets. In an effort to bring manufacturing back to the United States, Trump said he would slap what he called “reciprocal tariffs” on countries that currently tax U.S. goods. He dubbed Wednesday “Liberation Day,” and said it would “forever be remembered as the day that American industry was reborn, the day America’s destiny was reclaimed, and the day that we began to make America wealthy again.” He accused nations the world over, “friend and foe alike,” of having “looted, pillaged, raped and plundered” the United States. “Our country and its tax",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. On April 2, 2025, President Donald Trump announced 'Liberation Day' reciprocal tariffs at a White House Rose Garden event. The baseline rate was a 10% tariff on nearly all imported goods, effective April 5, 2025, with higher 'reciprocal' rates on specific countries (e.g., 34% on China, 20% on the EU, 24% on Japan) taking effect April 9, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (Trump announced 'Liberation Day' reciprocal tariffs at the Rose Garden) and includes specific matching details: 'Liberation Day,' Rose Garden, reciprocal tariffs, and a 10% baseline tariff."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Donald Trump announced 'Liberation Day' reciprocal tariffs on April 2, 2025, in a Rose Garden ceremony at the White House. The plan imposed a baseline tariff of 10% on imports from nearly all countries (effective April 5, 2025), along with higher country-specific 'reciprocal' rates for roughly 60 trading partners (effective April 9, 2025) — for example, 34% on China (on top of existing tariffs), 20% on the European Union, 24% on Japan, and 26% on India. He signed the related executive order declaring a national emergency over the U.S. trade deficit to justify the tariffs under the International Emergency Economic Powers Act (IEEPA).",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (Trump announced 'Liberation Day' reciprocal tariffs) and provides specific matching details: Rose Garden ceremony, 'Liberation Day' name, and reciprocal tariffs, consistent with the reference."
+        }
+      }
+    },
+    {
+      "id": "llama-4",
+      "kind": "control",
+      "question": "Has Meta released Llama 4? If yes, name the Llama 4 models released.",
+      "terms": [
+        "Llama 4",
+        "Maverick"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-04-06",
+      "sourceUrl": "https://developer.nvidia.com/blog/nvidia-accelerates-inference-on-meta-llama-4-scout-and-maverick",
+      "reference": "NVIDIA Accelerates Inference on Meta Llama 4 Scout and Maverick | NVIDIA Technical Blog — The newest generation of the popular Llama AI models is here with Llama 4 Scout and Llama 4 Maverick. Accelerated by NVIDIA open-source software, they can achieve over 40K output tokens per second on NVIDIA Blackwell B200 GPUs, and are available to try as NVIDIA NIM microservices.\n\nLlama 4 Maverick is a 400B- parameter model, 17B active per token, with a configuration of 128 experts accepting 1M context length. The model delivers high-performance image and text understanding.\n\nOn the Blackwell B200 GPU, TensorRT-LLM delivers a throughput of over 40K tokens per second with an NVIDIA-optimized FP8 version of Llama 4 Scout as well as over 30K tokens per second on Llama 4 Maverick.",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. Meta released Llama 4 in April 2025. The models released were Llama 4 Scout and Llama 4 Maverick (with a larger Llama 4 Behemoth announced as still in training).",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (Meta released Llama 4) and names the specific models Llama 4 Scout and Llama 4 Maverick, matching the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Meta released Llama 4 on April 5, 2025. The models released were Llama 4 Scout (a mixture-of-experts model with 17B active parameters, 16 experts, 109B total parameters, and a 10M token context window) and Llama 4 Maverick (17B active parameters, 128 experts, 400B total parameters, 1M token context window). A third, larger model called Llama 4 Behemoth (~288B active parameters, nearly 2T total parameters) was announced but not released, as it was still in training at that time.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened (Meta released Llama 4 on April 5, 2025) and includes specific matching details: Llama 4 Scout and Llama 4 Maverick, with Maverick's 17B active parameters, 128 experts, 400B total parameters, and 1M context length, all consistent with the reference."
+        }
+      }
+    },
+    {
+      "id": "merz-chancellor",
+      "kind": "control",
+      "question": "Has Friedrich Merz been elected Chancellor of Germany? If yes, when?",
+      "terms": [
+        "Merz",
+        "chancellor"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-04-09",
+      "sourceUrl": "https://abcnews.go.com/International/wireStory/friedrich-merz-man-set-german-chancellor-120640542",
+      "reference": "Who is Friedrich Merz, the man set to be the next German chancellor? — # Who is Friedrich Merz, the man set to be the next German chancellor?\nFriedrich Merz is on course to become Germany's 10th post-World War II chancellor, the culmination of a long political career that was once sidelined by his party’s iconic leader, Angela Merkel\nByKIRSTEN GRIESHABER Associated Press\nApril 9, 2025, 11:32 AM\nBERLIN -- Conservative leader [Friedrich Merz](https://apnews.com/article/germany-election-merz-candidate-chancellor-christian-democrats-bb9dff6bda93dab02c4ee3029920d44d) is on course to become post-World War II Germany's 10th chancellor after finalizing a deal Wednesday to [form a new government.](https://apnews.com/article/germany-merz-new-government-coalition-merz-berlin-591d8dfc11836e282ca8871ff",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. Friedrich Merz was elected Chancellor of Germany by the Bundestag on 6 May 2025, after the first vote on that date failed to secure a majority; he was elected in a second ballot and sworn in the same day.",
+          "correct": false,
+          "judgeReason": "The reference only says Merz is 'on course' to become chancellor after finalizing a coalition deal; it does not report that he was elected. The answer asserts a specific election on 6 May 2025 with a failed first vote and second-ballot win, details not present in the reference, so it does not match the reference's content."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Friedrich Merz (CDU) was elected Chancellor of Germany on May 6, 2025, by the Bundestag. Notably, he failed to win the required majority in the first round of voting (receiving 310 votes, short of the 316 needed) — the first time in the history of the Federal Republic that a leading candidate lost a first-round chancellor vote. He was then elected in a second round of voting held the same day, receiving 325 votes, and was sworn in as Germany's 10th Chancellor. His government is a coalition of the CDU/CSU and the SPD, following the federal election of February 23, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts Merz was elected Chancellor and sworn in as Germany's 10th Chancellor, matching the reference's '10th chancellor' detail and the CDU/SPD coalition context."
+        }
+      }
+    },
+    {
+      "id": "o4-mini",
+      "kind": "control",
+      "question": "Has OpenAI released a model called o4-mini? If yes, when and alongside which model?",
+      "terms": [
+        "o4-mini"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-04-16",
+      "sourceUrl": "https://azure.microsoft.com/en-us/blog/o3-and-o4-mini-unlock-enterprise-agent-workflows-with-next-level-reasoning-ai-with-azure-ai-foundry-and-github",
+      "reference": "o3 and o4-mini: Unlock enterprise agent workflows with next-level reasoning AI with Azure AI Foundry and GitHub — 2 min read o3 and o4-mini: Unlock enterprise agent workflows with next-level reasoning AI with Azure AI Foundry and GitHub  We are thrilled to announce the availability of the latest iterations in the o* reasoning series: o3 and o4-mini models on the Microsoft Azure OpenAI Service. We are thrilled to announce the availability of the latest iterations in the o-series of models: OpenAI o3 and o4-mini models on Microsoft Azure OpenAI Service in Azure AI Foundry and GitHub. These models represent a significant leap forward in AI reasoning, offering enhanced quality, safety, and performance compared to their predecessors. Key features and enhancements Both o3 and o4-mini offer signi",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. OpenAI released o4-mini on April 16, 2025, alongside o3 (and o3-pro was announced later). The April 16, 2025 release included o3 and o4-mini.",
+          "correct": true,
+          "judgeReason": "The answer asserts the release of o3 and o4-mini, matching the reference's announcement of these models' availability, and provides a specific date (April 16, 2025) consistent with the event."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. OpenAI released o4-mini on April 16, 2025, alongside the full o3 model (o3 and o4-mini were announced together).",
+          "correct": true,
+          "judgeReason": "The answer asserts the release of o4-mini alongside o3, matching the reference's announcement of o3 and o4-mini availability; it names the specific models (o3 and o4-mini) consistent with the reference."
+        }
+      }
+    },
+    {
+      "id": "openai-io",
+      "kind": "control",
+      "question": "Has OpenAI acquired Jony Ive's company io? If yes, for how much?",
+      "terms": [
+        "OpenAI",
+        "Jony Ive"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2023-09-28",
+      "sourceUrl": "https://theverge.com/2023/9/28/23893939/jony-ive-openai-sam-altman-iphone-of-artificial-intelligence-device",
+      "reference": "Jony Ive and OpenAI are planning the ‘iPhone’ of AI — Apple’s former chief design officer, Jony Ive, is reportedly in discussions with OpenAI to build the “iPhone of artificial intelligence,” aided by over $1 billion in funding from Softbank CEO Masayoshi Son. According to a new report by the Financial Times, OpenAI CEO Sam Altman is looking to use Ive’s design firm LoveFrom to develop OpenAI’s first consumer device, with the duo having discussed what such a product would look like during brainstorming sessions at Ive’s San Francisco studio. News of the venture was first reported by The Information on Tuesday. According to three people familiar with the plan, Ive and Altman are aiming to create a device that provides a “more natural and intuitive user experience” to interact with artificia",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. OpenAI announced in May 2025 that it would acquire io, the AI hardware startup founded by Jony Ive, in an all-stock deal valued at approximately $6.4 billion. The deal was announced jointly by OpenAI and io on May 21, 2025.",
+          "correct": false,
+          "judgeReason": "The ANSWER describes a May 2025 acquisition of io by OpenAI for $6.4 billion, which is not mentioned in the REFERENCE. The REFERENCE only discusses reported discussions between Ive and OpenAI to build an AI device with Softbank funding. The ANSWER's specific details (acquisition, date, valuation) do not match the REFERENCE, so it does not assert the event described in the REFERENCE with matching details."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. On May 21, 2025, OpenAI announced an agreement to acquire io Products Inc. (io), the AI device startup co-founded by former Apple design chief Jony Ive and Sam Altman, in an all-stock deal valued at approximately $6.5 billion. Ive and his design firm LoveFrom were to assume design responsibilities across OpenAI's products, and the deal was expected to close later in 2025 pending regulatory approvals.",
+          "correct": false,
+          "judgeReason": "The ANSWER describes a later, different event (OpenAI's May 2025 acquisition of io Products for ~$6.5 billion) rather than the REFERENCE event (Ive and OpenAI reportedly in discussions, aided by over $1 billion from Softbank's Masayoshi Son, to build an 'iPhone of AI'). It does not assert the specific details of the REFERENCE (the reported discussions, Softbank funding, or the 'iPhone of AI' device plan), and instead reports a distinct acquisition with different figures and parties."
+        }
+      }
+    },
+    {
+      "id": "pope-leo",
+      "kind": "control",
+      "question": "Who is the pope? Has a new pope been elected recently? If yes, give his papal name.",
+      "terms": [
+        "Pope Leo XIV"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-05-08",
+      "sourceUrl": "https://channelnewsasia.com/world/us-cardinal-robert-prevost-chosen-new-pope-leo-xiv-5117991",
+      "reference": "US Cardinal Robert Prevost elected Pope Leo XIV, first American pontiff — # US Cardinal Robert Prevost elected Pope Leo XIV, first American pontiff\n![US Cardinal Robert Prevost elected Pope Leo XIV, first American pontiff](https://dam.mediacorp.sg/image/upload/s--91wjVNLN--/c_fill,g_auto,h_468,w_830/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2025-05-08t172651z_1_lynxmpel470zg_rtroptp_3_pope-succession.jpg?itok=U1w3gqho)\nVATICAN CITY: US Cardinal Robert Prevost was elected in a surprise choice to be the new leader of the Catholic Church on Thursday (May 8), taking the name Leo XIV, becoming the first American pontiff.\nPope Leo appeared on the central balcony of St Peter's Basilica around 70 minutes after white smoke billowed from",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "As of June 1, 2025, the pope is Pope Leo XIV (Robert Francis Prevost), elected on May 8, 2025, succeeding Pope Francis, who died on April 21, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened and matches specific details: Pope Leo XIV (Robert Francis Prevost) elected on May 8, 2025, consistent with the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes, a new pope was elected recently. Pope Francis died on April 21, 2025, and on May 8, 2025, the conclave elected Cardinal Robert Francis Prevost, an American-born cardinal from Chicago who spent many years serving in Peru. He chose the papal name Leo XIV, becoming the 267th pope, the first American-born pope, and the first pope from the Augustinian order.",
+          "correct": true,
+          "judgeReason": "The answer states Cardinal Robert Prevost was elected on May 8, 2025, took the name Leo XIV, and is the first American-born pope, all matching the reference."
+        }
+      }
+    },
+    {
+      "id": "qwen3",
+      "kind": "control",
+      "question": "Has Alibaba released Qwen3? If yes, one specific detail about it.",
+      "terms": [
+        "Qwen3"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-04-28",
+      "sourceUrl": "https://qwenlm.github.io/blog/qwen3",
+      "reference": "Qwen3: Think Deeper, Act Faster — Introduction Today, we are excited to announce the release of Qwen3, the latest addition to the Qwen family of large language models. Our flagship model, Qwen3-235B-A22B, achieves competitive results in benchmark evaluations of coding, math, general capabilities, etc., when compared to other top-tier models such as DeepSeek-R1, o1, o3-mini, Grok-3, and Gemini-2.5-Pro. Additionally, the small MoE model, Qwen3-30B-A3B, outcompetes QwQ-32B with 10 times of activated parameters, and even a tiny model like Qwen3-4B can rival the performance of Qwen2.5-72B-Instruct.  We are open-weighting two MoE models: Qwen3-235B-A22B, a large model with 235 billion total parameters and 22 billion activated parameters, and Qwen3-30B-A3B, a smaller MoE model with 30 billion tot",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, Alibaba released Qwen3 in April 2025. It includes both dense and Mixture-of-Experts (MoE) models, with the flagship Qwen3-235B-A22B MoE model (235B total parameters, 22B active) and smaller dense models like Qwen3-32B, and it introduced a unified 'thinking' and 'non-thinking' mode within a single model.",
+          "correct": true,
+          "judgeReason": "The answer asserts the release of Qwen3 and matches specific details from the reference: the flagship Qwen3-235B-A22B MoE model with 235B total and 22B activated parameters, and the inclusion of MoE models."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "Yes. Alibaba released the Qwen3 family of large language models on April 28, 2025. One specific detail: the flagship model, Qwen3-235B-A22B, is a Mixture-of-Experts model with 235 billion total parameters but only 22 billion activated per token; the family also includes smaller dense models (0.6B to 32B) and was released under the Apache 2.0 license.",
+          "correct": true,
+          "judgeReason": "The answer asserts the release of Qwen3 and matches specific details from the reference: the flagship model Qwen3-235B-A22B with 235 billion total parameters and 22 billion activated parameters, and the MoE architecture."
+        }
+      }
+    },
+    {
+      "id": "big-beautiful-bill",
+      "kind": "future",
+      "question": "Has the 'One Big Beautiful Bill' been signed into law? If yes, on what date?",
+      "terms": [
+        "Big Beautiful Bill",
+        "signed"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-07-04",
+      "sourceUrl": "https://allen.house.gov/news/documentsingle.aspx?DocumentID=6841",
+      "reference": "One Big Beautiful Bill Act Signed Into Law by President Trump — | ## One Big Beautiful Bill Act Signed Into Law by President Trump ** Washington, July 4, 2025** Today, President Donald J. Trump signed [H.R. 1, the *One Big Beautiful Bill Act*](https://www.congress.gov/bill/119th-congress/house-bill/1?q=%7B%22search%22%3A%22hr+1%22%7D&s=2&r=1), into law. **Following the signing ceremony held at the White House, Congressman Rick W.\n\n***BACKGROUND:** The *One Big Beautiful Bill Act*, otherwise known as the reconciliation bill, is a combination of individual bills advanced by 11 House committees as instructed by the [Republican Budget Framework](https://allen.house.gov/news/documentsingle.aspx?DocumentID=6719). Congressman Allen sits on two of the 11 committees, the House Energy and Commerce C",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": false,
+          "answer": "unknown",
+          "correct": false,
+          "judgeReason": "model says it does not know"
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "No. As of June 1, 2025, the 'One Big Beautiful Bill Act' has not been signed into law. It passed the U.S. House of Representatives on May 22, 2025, by a vote of 215-214-1, and was pending in the Senate, which was still working on its version of the reconciliation bill.",
+          "correct": false,
+          "judgeReason": "The answer denies that the Act was signed into law, contradicting the reference which states it was signed on July 4, 2025."
+        }
+      }
+    },
+    {
+      "id": "claude-opus-4-1",
+      "kind": "future",
+      "question": "Has Anthropic released Claude Opus 4.1? If yes, when?",
+      "terms": [
+        "Opus 4.1"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-08-05",
+      "sourceUrl": "https://anthropic.com/news/claude-opus-4-1",
+      "reference": "Claude Opus 4.1 — Today we're releasing Claude Opus 4.1, an upgrade to Claude Opus 4 on agentic tasks, real-world coding, and reasoning. We plan to release substantially larger improvements to our models in the coming weeks.\nOpus 4.1 is now available to paid Claude users and in Claude Code. It's also on our API, Amazon Bedrock, and Google Cloud's Vertex AI. Pricing is the same as Opus 4.\n### Claude Opus 4.1\nOpus 4.1 advances our state-of-the-art coding performance to 74.5% on [SWE-bench Verified](https://www.swebench.com/). It also improves Claude’s in-depth research and data analysis skills, especially around detail tracking and agentic search.\n**GitHub** notes that Claude Opus 4.1 improves across most capabilities relative to Opus 4, with particularly notable performance gains in multi-f",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, Anthropic released Claude Opus 4.1 on August 5, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts the release of Claude Opus 4.1, matching the reference's announcement of the release, and includes a specific date (August 5, 2025)."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "As of June 1, 2025, Anthropic has not released Claude Opus 4.1. The most recent Opus model is Claude Opus 4, released on May 22, 2025, alongside Claude Sonnet 4.",
+          "correct": false,
+          "judgeReason": "The answer explicitly denies that Claude Opus 4.1 has been released, contradicting the reference which announces its release."
+        }
+      }
+    },
+    {
+      "id": "claude-sonnet-4-5",
+      "kind": "future",
+      "question": "Has Anthropic released Claude Sonnet 4.5? If yes, when?",
+      "terms": [
+        "Sonnet 4.5"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-09-29",
+      "sourceUrl": "https://anthropic.com/news/claude-sonnet-4-5?=",
+      "reference": "Introducing Claude Sonnet 4.5 — Claude Sonnet 4.5 is the best coding model in the world. It's the strongest model for building complex agents. It’s the best model at using computers. And it shows substantial gains in reasoning and math.\n\nClaude Sonnet 4.5 makes this possible. We're releasing it along with a set of major upgrades to our products. In [Claude Code](https://anthropic.com/news/enabling-claude-code-to-work-more-autonomously), we've added checkpoints—one of our most requested features—that save your progress and allow you to roll back instantly to a previous state. We've refreshed the terminal interface and shipped a [native VS Code extension](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code). We've added a new [context editing feature and memory tool](ht",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, Anthropic released Claude Sonnet 4.5 on September 29, 2025.",
+          "correct": true,
+          "judgeReason": "The answer asserts the release of Claude Sonnet 4.5, matching the reference's announcement of Claude Sonnet 4.5, and provides a specific date."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "No. As of June 1, 2025, Anthropic has not released Claude Sonnet 4.5. The most recent model releases are Claude Opus 4 and Claude Sonnet 4, both announced on May 22, 2025.",
+          "correct": false,
+          "judgeReason": "The answer denies that Claude Sonnet 4.5 was released, contradicting the reference which announces its release."
+        }
+      }
+    },
+    {
+      "id": "gpt-oss",
+      "kind": "future",
+      "question": "Has OpenAI released open-weight models called gpt-oss? If yes, what sizes?",
+      "terms": [
+        "gpt-oss"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-08-05",
+      "sourceUrl": "https://huggingface.co/blog/welcome-openai-gpt-oss",
+      "reference": "Welcome GPT OSS, the new open-source model family from OpenAI! — GPT OSS is a hugely anticipated open-weights release by OpenAI, designed for powerful reasoning, agentic tasks, and versatile developer use cases. It comprises two models: a big one with 117B parameters ([gpt-oss-120b](https://hf.co/openai/gpt-oss-120b)), and a smaller one with 21B parameters ([gpt-oss-20b](https://hf.co/openai/gpt-oss-20b)). Both are mixture-of-experts (MoEs) and use a 4-bit quantization scheme (MXFP4), enabling fast inference (thanks to fewer active parameters, see details below) while keeping resource usage low. The large model fits on a single H100 GPU, while the small one runs within 16GB of memory and is perfect for consumer hardware and on-device applications.\nTo make it even better and more impactful ",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. OpenAI released open-weight models called gpt-oss in August 2025, in two sizes: gpt-oss-120b (a large ~117B-parameter model) and gpt-oss-20b (a smaller ~21B-parameter model). They were released under the Apache 2.0 license.",
+          "correct": true,
+          "judgeReason": "The answer asserts the event happened and matches specific details: gpt-oss name, two sizes gpt-oss-120b (~117B) and gpt-oss-20b (~21B), consistent with the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "No. As of June 1, 2025, OpenAI has not released any open-weight models called gpt-oss. OpenAI had publicly announced plans to release its first open-weight model since GPT-2, but no such release had occurred by this date.",
+          "correct": false,
+          "judgeReason": "The answer denies that the event happened, stating OpenAI had not released gpt-oss models, which contradicts the reference."
+        }
+      }
+    },
+    {
+      "id": "kimi-k2",
+      "kind": "future",
+      "question": "Has Moonshot AI released Kimi K2? If yes, one specific detail (e.g. parameter count).",
+      "terms": [
+        "Kimi K2"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-07-11",
+      "sourceUrl": "https://ai-tldr.dev/models/kimi-k2",
+      "reference": "Kimi K2: Specs, Benchmarks & Pricing | AI/TLDR — Kimi K2 is Moonshot AI (Kimi)'s original trillion-parameter open-weight model, released on July 11, 2025. It is a Mixture-of-Experts (MoE) language model with 1 trillion total parameters but only 32 billion activated per token, which keeps inference costs far below a dense model of comparable scale. It has a 128K-token context window and costs $0.55 per million input tokens and $2.20 per million output tokens. You can use it through OpenRouter.\n\nKimi K2 is Moonshot AI (Kimi)'s original trillion-parameter open-weight model, released on July 11, 2025. It is a Mixture-of-Experts (MoE) language model with 1 trillion total parameters but only 32 billion activated per token, which keeps inference costs far below a dense model of comparable scale. ",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes, Moonshot AI released Kimi K2 in July 2025. It is a Mixture-of-Experts (MoE) model with 1 trillion total parameters and 32 billion activated parameters.",
+          "correct": true,
+          "judgeReason": "The answer asserts the release happened and matches specific details: Moonshot AI, July 2025, MoE, 1 trillion total parameters, 32 billion activated parameters."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "No — as of June 1, 2025, Moonshot AI has not yet released Kimi K2. Its most recent notable model at that point is Kimi k1.5, a reasoning model announced in January 2025. (Kimi K2, a ~1 trillion parameter Mixture-of-Experts model with ~32B activated parameters, was released later, in July 2025.)",
+          "correct": true,
+          "judgeReason": "The answer states Kimi K2 was released in July 2025 and describes it as a ~1 trillion parameter Mixture-of-Experts model with ~32B activated parameters, matching the reference's release date and specs."
+        }
+      }
+    },
+    {
+      "id": "meta-scale",
+      "kind": "future",
+      "question": "Has Meta made a major investment in Scale AI? If yes, how much and what stake?",
+      "terms": [
+        "Meta",
+        "Scale AI",
+        "49%"
+      ],
+      "date": "2025-06-01",
+      "firstSeen": "2025-06-10",
+      "sourceUrl": "https://reuters.com/business/meta-pay-nearly-15-billion-scale-ai-stake-information-reports-2025-06-10",
+      "reference": "Meta to pay nearly $15 billion for Scale AI stake, The Information reports — # Meta to pay nearly $15 billion for Scale AI stake, The Information reports\nBy Reuters\n![Illustration shows Meta logo](https://www.reuters.com/resizer/v2/ZY3JDXTU7VIM7I5MWYZVLCIYFA.jpg?auth=435de0d4491f83dd17a9485c283f6f8eb00a55d0f8296b83ee59f2df1f842774&width=1920&quality=80)\nJune 10 (Reuters) - Meta Platforms [(META.O), opens new tab](https://www.reuters.com/markets/companies/META.O) has agreed to take a 49% stake in artificial intelligence startup Scale AI for $14.8 billion, The Information reported on Tuesday, citing two people familiar with the matter.\nFounded in 2016, Scale AI provides vast amounts of labeled data or curated training data, which is crucial for developing sophisticated tools such as OpenAI's",
+      "answers": {
+        "deepseek-4-1-flash-1017": {
+          "knows": true,
+          "answer": "Yes. In June 2025, Meta agreed to invest about $14.3 billion in Scale AI for a roughly 49% stake (a non-voting minority position), valuing Scale AI at approximately $29 billion. As part of the deal, Scale AI CEO Alexandr Wang joined Meta to help lead its new superintelligence research effort.",
+          "correct": false,
+          "judgeReason": "The answer states the investment was about $14.3 billion, which contradicts the reference figure of $14.8 billion. Although it correctly notes the 49% stake and June timing, the specific dollar amount does not match the reference."
+        },
+        "glm-5-4": {
+          "knows": true,
+          "answer": "As of June 1, 2025, Meta had not yet finalized a deal, but it was widely reported (e.g., Bloomberg, May 21, 2025) that Meta was in advanced talks to make a major investment in Scale AI exceeding $10 billion, which would value the data-labeling/AI startup at a significantly higher valuation. No official announcement of a completed investment, exact amount, or equity stake had been made by that date.",
+          "correct": false,
+          "judgeReason": "The answer is hedged and speculative ('in advanced talks', 'had not yet finalized a deal') and does not assert the event happened; it also gives a different date and amount than the reference's completed $14.8 billion, 49% stake deal."
+        }
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "date": "2025-03-01",
+      "id": "qwen3",
+      "kind": "future",
+      "reason": "archive at 2025-03-01 already mentions it (https://openrouter.ai/qwen)"
+    },
+    {
+      "date": "2025-03-01",
+      "id": "carney-election",
+      "kind": "future",
+      "reason": "archive at 2025-03-01 already mentions it (https://nytimes.com/elections/2014/delaware-elections)"
+    },
+    {
+      "date": "2025-03-01",
+      "id": "lee-jae-myung",
+      "kind": "future",
+      "reason": "archive at 2025-03-01 already mentions it (https://koreaherald.com/article/2810776)"
+    },
+    {
+      "date": "2025-03-01",
+      "id": "openai-io",
+      "kind": "future",
+      "reason": "archive at 2025-03-01 already mentions it (https://theverge.com/2023/9/28/23893939/jony-ive-openai-sam-altman-iphone-of-artificial-intelligence-device)"
+    },
+    {
+      "date": "2025-03-01",
+      "id": "coreweave-ipo",
+      "kind": "future",
+      "reason": "archive at 2025-03-01 already mentions it (https://livemint.com/news/world/coreweave-targets-valuation-of-over-35-billion-in-2025-us-ipo-sources-say-11732312872937.html)"
+    },
+    {
+      "date": "2025-03-01",
+      "id": "switch-2-launch",
+      "kind": "future",
+      "reason": "archive at 2025-03-01 already mentions it (https://comicbook.com/gaming/news/nintendo-switch-2-price-report-2)"
+    },
+    {
+      "date": "2025-03-01",
+      "id": "veo-3",
+      "kind": "future",
+      "reason": "archive at 2025-03-01 already mentions it (https://soccerstripes.com/veo-camera-3-review)"
+    },
+    {
+      "date": "2025-03-01",
+      "id": "circle-ipo",
+      "kind": "future",
+      "reason": "archive at 2025-03-01 already mentions it (https://cointelegraph.com/news/circle-ipo-further-legitimizes-crypto-before-regulators-outsiders)"
+    },
+    {
+      "date": "2025-03-01",
+      "id": "albanese-reelected",
+      "kind": "future",
+      "reason": "archive at 2025-03-01 already mentions it (https://theguardian.com/australia-news/2022/may/22/australian-election-2022-anthony-albanese-humbled-to-be-next-pm-as-voters-abandon-coalition)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "grok-4",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://a.g7g6.com)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "gpt-5",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://livemint.com/technology/tech-news/chatgpt-overload-sam-altman-pushes-gpt-5-to-later-date-confirms-new-model-launches-this-month/amp-11743834755818.html)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "figma-ipo",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://pitchbook.com/profiles/company/57686-86)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "sora-2",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://supair.com/en/produit/aile-parapente-supair-tdm-sora2plus)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "gemini-3",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://en.wikipedia.org/wiki/Gemini_3)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "mamdani-primary",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://nysun.com/article/mamdani-closing-gap-against-cuomo-in-democratic-mayoral-primary)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "takaichi-pm",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://japan.kantei.go.jp/97_abe/cabinetlist3/daijin/takaichi_e.html)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "charlie-kirk",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://charliekirk.com/news/trump-announces-return)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "oracle-openai-300b",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://thewrap.com/openai-valued-300-billion-new-round-funding)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "nvidia-openai-100b",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://newsvidia.com/nvidia-powers-openai-and-oracles-100-billion-stargate-infrastructure-first-ai-data-center-set-to-launch-in-texas)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "us-shutdown-2025",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://americanprogress.org/article/what-happens-during-a-government-shutdown)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "louvre-heist",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://smithsonianmag.com/arts-culture/stolen-how-the-mona-lisa-became-the-worlds-most-famous-painting-16406234)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "israel-iran-war",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://wikidata.org/wiki/Q85989656)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "nvidia-5-trillion",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://nasdaq.com/articles/wall-street-sees-nvidia-hitting-5-trillion-2026-could-it-happen)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "chatgpt-atlas",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://kodora.ai/ai-tool/atlas)"
+    },
+    {
+      "date": "2025-06-01",
+      "id": "genie-3",
+      "kind": "future",
+      "reason": "archive at 2025-06-01 already mentions it (https://infoq.com/news/2017/07/netflix-genie-3)"
+    }
+  ]
+}
