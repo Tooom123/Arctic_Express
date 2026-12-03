@@ -16,6 +16,7 @@
     "creem:bootstrap": "tsx --env-file-if-exists=.env scripts/creem-bootstrap.ts",
     "mcp": "tsx src/mcp/server.ts",
     "bench": "tsx --env-file-if-exists=.env scripts/bench-cli.ts",
+    "rec:replay": "tsx --env-file-if-exists=.env scripts/rec-replay.ts",
     "autopilot": "tsx --env-file-if-exists=.env scripts/autopilot-cli.ts",
     "money:e2e": "tsx --env-file-if-exists=.env scripts/money-e2e.ts",
     "worker": "tsx scripts/worker.ts",
