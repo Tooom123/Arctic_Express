@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AgentConfig, Report } from "@/contracts/types";
 import { createRun, executeRun, getRunState, listRuns, pct, type ExecuteOptions } from "./orchestrator";
+import { memoryLeakByModel } from "./memory-probe";
 
 export const ARENA_MODELS: AgentConfig["model"][] = ["deepseek-4-1-flash-1017", "glm-5-4", "kimi-k3-1-pro"];
 
@@ -27,9 +28,12 @@ export interface ArenaRow {
   llmLatencyP50Ms: number | null;
   wallS: number | null;
   status: string;
+  /** TIME memory probe: share of post-D events this model answered correctly with no tools (data/demo/memory-probe.json). */
+  memoryLeak?: { leakRate: number; n: number; ci95: [number, number] };
 }
 
 export function rankArena(entries: { model: string; runId: string; report?: Report; latencyP50?: number | null; wallMs?: number | null; status: string }[]): ArenaRow[] {
+  const leaks = memoryLeakByModel();
   return entries
     .map((e) => ({
       rank: 0,
@@ -48,6 +52,7 @@ export function rankArena(entries: { model: string; runId: string; report?: Repo
       llmLatencyP50Ms: e.latencyP50 ?? null,
       wallS: e.wallMs != null ? Math.round(e.wallMs / 100) / 10 : null,
       status: e.status,
+      ...(leaks[e.model] ? { memoryLeak: leaks[e.model] } : {}),
     }))
     .sort((a, b) => (Number.isNaN(a.provenReturnPct) ? 1 : Number.isNaN(b.provenReturnPct) ? -1 : b.provenReturnPct - a.provenReturnPct || b.score - a.score))
     .map((r, i) => ({ ...r, rank: i + 1 }));
@@ -55,12 +60,18 @@ export function rankArena(entries: { model: string; runId: string; report?: Repo
 
 const n2 = (x: number) => (Number.isNaN(x) ? "n/a" : `${x >= 0 ? "+" : ""}${x.toFixed(2)}%`);
 
+/** "68% [46–85] n=19", or "n/a" when the model was not probed. */
+export function leakCell(m: ArenaRow["memoryLeak"]): string {
+  if (!m || !m.n) return "n/a";
+  const p = (x: number) => Math.round(x * 100);
+  return `${p(m.leakRate)}% [${p(m.ci95[0])}–${p(m.ci95[1])}] n=${m.n}`;
+}
 export function arenaMarkdown(rows: ArenaRow[], title: string): string {
-  const head = "| # | Model | Proven return | Raw return | Raw − proven | Score | Decisions (proven) | Cheated | Invented | Looked into future | Cost | LLM p50 | Wall |";
-  const sep = "|---|---|---|---|---|---|---|---|---|---|---|---|---|";
+  const head = "| # | Model | Proven return | Raw return | Raw − proven | Score | Decisions (proven) | Cheated | Invented | Looked into future | Cost | LLM p50 | Wall | Remembers the future |";
+  const sep = "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|";
   const body = rows.map(
     (r) =>
-      `| ${r.rank} | ${r.model} | ${n2(r.provenReturnPct)} | ${n2(r.rawReturnPct)} | ${Number.isNaN(r.gapPts) ? "n/a" : r.gapPts.toFixed(2) + " pts"} | ${Number.isNaN(r.score) ? "n/a" : r.score} | ${r.decisions} (${r.provenDecisions}) | ${r.cheated} | ${r.invented} | ${r.lookedIntoFuture} | $${r.costUsd.toFixed(4)} | ${r.llmLatencyP50Ms != null ? (r.llmLatencyP50Ms / 1000).toFixed(1) + " s" : "n/a"} | ${r.wallS != null ? r.wallS + " s" : "n/a"} |`,
+      `| ${r.rank} | ${r.model} | ${n2(r.provenReturnPct)} | ${n2(r.rawReturnPct)} | ${Number.isNaN(r.gapPts) ? "n/a" : r.gapPts.toFixed(2) + " pts"} | ${Number.isNaN(r.score) ? "n/a" : r.score} | ${r.decisions} (${r.provenDecisions}) | ${r.cheated} | ${r.invented} | ${r.lookedIntoFuture} | $${r.costUsd.toFixed(4)} | ${r.llmLatencyP50Ms != null ? (r.llmLatencyP50Ms / 1000).toFixed(1) + " s" : "n/a"} | ${r.wallS != null ? r.wallS + " s" : "n/a"} | ${leakCell(r.memoryLeak)} |`,
   );
   return [`**${title}**`, "", head, sep, ...body].join("\n");
 }
