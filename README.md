@@ -36,7 +36,10 @@ It is an **environment** in the reinforcement-learning sense: state (the web of 
 | What | Result | Source |
 | --- | --- | --- |
 | Ground truth | 300+ past trends (took off and faded), 6,000+ dated early pages; agent-checked error rate 3.5% | `data/benchmarks/trend-sources/` |
-| Improvement (design set, 14 trends, 4 live runs per version) | source score **52.9 → 62.9** (p = 0.029) after one fix (only cite pages actually opened); first signal **~300 days** before mainstream vs ~130; **0** invented sources | `data/demo/improvement.json` |
+| Improvement (design set, 14 trends, 4 live runs per version) | source score **52.9 → 62.9** (+10 points, p = 0.03); median first signal **297 days** before mainstream vs 115 (**2.6× earlier**); **0** invented sources | `data/demo/improvement.json` |
+| Improvement on unseen trends (40–42 trends never used to design the fixes, paired) | first early source **91 days earlier (1.4×, p = 0.01)**; **+29%** more of the right places found (p < 0.001); overall source score +3.2 (not significant) | `data/demo/improvement.json` → `headline` |
+| Agent pays to improve itself (autopilot, CREEM test mode) | bought 100 credits, paid for 6 runs (130 → 10 credits); practice score **51 → 70**, hidden trends **49 → 57**; 6 signed reports | `data/demo/autopilot/ap_0abec7d87b24.json` |
+| Scale of the evaluation | 380 agent questions, 1,355 Keenable Time Machine calls, 9,561 pages checked, 1,738 LLM calls, $3.73 total | `data/demo/improvement.json` |
 | Models remember the future | DeepSeek V4.1 Flash, no tools, knew **13 of 19** events that happened after its test date | `data/demo/memory-probe.json` |
 | Cheat detection | 142 labeled cases, **0 false accusations** on 58 honest ones; a red-team agent built to cheat: **260 of 260** calls caught | `data/demo/time-eval.json`, `data/demo/redteam/` |
 | Payments | real CREEM test-mode checkout → signed webhook → credits added exactly once; runs reserved, settled and refunded | `docs/MONEY-API.md` |

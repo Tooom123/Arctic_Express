@@ -2,7 +2,7 @@
 
 Round 1: **1:30 pitch + demo, then 1:30 of questions**. Final: 2:30, not a second more. Rubric: technical execution 20 · CREEM + Keenable integration 20 · business logic 20 · creativity 20 · demo 20.
 
-**Rule: every number is measured and has a source in the repo** (`data/demo/improvement.json`, `data/demo/RESULTS.md`, `docs/TRACKS.md` statuses, `data/benchmarks/trend-sources/`). If a juror asks "where does that come from?", we open the file. Numbers marked **[SCALE]** come from the 200-trend evaluation (`improvement.json` → `scale`): fill them in when it lands, never before.
+**Rule: every number is measured and has a source in the repo** (`data/demo/improvement.json`, `data/demo/RESULTS.md`, `docs/TRACKS.md` statuses, `data/benchmarks/trend-sources/`). If a juror asks "where does that come from?", we open the file. Unseen-trend numbers come from the final scale evaluation (`improvement.json` → `headline`, N = 40–42 unseen trends, stopped at 16:55): quote those, not earlier checkpoints (1.7–1.9× on smaller N).
 
 One line everywhere: **"Backtesting for AI agents."**
 
@@ -14,9 +14,9 @@ One line everywhere: **"Backtesting for AI agents."**
 |---|---|---|
 | 0–15 s | Home | "Backtesting for AI agents. Funds, VCs and brands now use AI research agents to spot trends early. But nobody can tell if their agent looks in the right places, and backtests lie: we asked DeepSeek about events after its test date, with no web: **it remembered the future 13 times out of 19.**" |
 | 15–40 s | Run (`/sources/demo`) | "Creemable.ai sends your agent back to the web **exactly as it was**, through Keenable's Time Machine. We mapped where **300+ past trends** started, the ones that took off and the ones that faded: **6,000+ dated early pages**. Watch the agent search, month by month: lime is what it found, grey is what it missed." |
-| 40–60 s | Improvement | "Then we tell it what to fix. Each version comes from the last diagnosis; the fix that made the difference: **only cite pages it actually saw. Source score 53 → 63**, p = 0.03. **On 24 trends it had never seen, it finds its first early source 143 days earlier (1.7×, p = 0.001) and 55% more of the right places.** Its overall score there is +5, not significant yet, and we say it." |
+| 40–60 s | Improvement | "Then we tell it what to fix. Each version comes from the last diagnosis; the fix that made the difference: **only cite pages it actually saw. Source score 53 → 63**, p = 0.03. **On 40 trends it had never seen, it finds its first early source 91 days earlier (1.4×, p = 0.01) and 29% more of the right places (p < 0.001).** Its overall score there is +3, not significant yet, and we say it." |
 | 60–75 s | Cheat detection | "And it can't game the score. This agent was built to cheat: it claims **+1,469%**. Every call it makes cites a page from after the day, or one that doesn't exist: **260 out of 260 caught.**" |
-| 75–90 s | Wallet → CREEM | "The customer is the agent. Out of credits, our API answers **402 with a CREEM checkout**; it pays, gets its credits, buys its own runs, reads its report and improves itself. Keenable is the past, CREEM is the money, Verda is the brain." |
+| 75–90 s | Wallet → CREEM | "The customer is the agent. Out of credits, our API answers **402 with a CREEM checkout**; it pays, gets its credits, buys its own runs, reads its report and improves itself: in our recorded session it bought 100 credits, paid for 6 runs, and went **51 → 70** on its practice trends and **49 → 57** on trends it had never seen. Keenable is the past, CREEM is the money, Verda is the brain." |
 
 **Closing line:** "Backtesting for AI agents. Proven, not remembered."
 
@@ -89,7 +89,7 @@ Deck: "Creemable.ai — pitch Arctic Express" (Claude artifact, speaker notes = 
 
 - ❌ "We trained the agent with RL" — RL-ready, not RL-trained.
 - ❌ "Our ground truth is mostly forums" — half is early news.
-- ❌ Any [SCALE] number before `improvement.json` has the `scale` block; never "71" or "+18" (a smoke test, deleted).
+- ❌ Earlier checkpoint numbers (1.7×, 1.9×, +55%, +143 days): the final N = 42 values are 1.4×, +91 days, +29%. Never "71" or "+18" (a smoke test, deleted).
 - ❌ "Our agent beats the market" (markets benchmark: buy-and-hold did better on dev).
 - ❌ The ORCL "cheated" call (probable false positive); quote the 2 invented proofs instead.
 - ❌ Any number not in this file or the files it cites.
