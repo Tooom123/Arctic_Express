@@ -13,6 +13,14 @@ Built for the Arctic Express Hackathon 2026, main track **Keenable × CREEM**, w
 
 ---
 
+## Screenshots
+
+| Home | Run |
+| --- | --- |
+| ![Home](docs/screenshots/home.jpg) | ![Run](docs/screenshots/run.jpg) |
+| **Improvement** | **Cheat detection** |
+| ![Improvement](docs/screenshots/improvement.jpg) | ![Cheat detection](docs/screenshots/cheat-detection.jpg) |
+
 ## How it works
 
 1. **Ground truth.** For each past trend (the ones that took off *and* the ones that faded), we date the day it went mainstream from Wikipedia attention, then mine the pages that discussed it **before** that day from the Keenable archive, with their capture dates, and filter them with a Verda judge.
@@ -69,6 +77,79 @@ curl -X POST $APP_URL/api/v1/runs -H "Authorization: Bearer $HINDSIGHT_KEY" -H "
 | **Markets** | Weekly long / short / flat calls on 10 AI-related assets, each backed by a dated proof | 260 credits |
 | **Mini** | Markets on 5 assets over one month | 20 credits |
 | **Trends** | Will a topic blow up in the next two weeks? | 96 credits |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Agent under test<br/>hosted or external, API / MCP] -->|search · fetch · now · submit| S[Time-locked sandbox<br/>src/sandbox]
+  S -->|as_of = day D| K[(Keenable<br/>Time Machine + archive)]
+  S --> C[Proof & first-seen checker]
+  C --> K
+  A -.LLM calls.-> V[Verda Inference<br/>DeepSeek · GLM · Kimi]
+  O[Orchestrator<br/>src/bench] --> A
+  O --> R[Score · diagnosis · 3 fixes<br/>signed report]
+  R --> G[(Ground truth<br/>trends × dated early pages)]
+  B[Billing<br/>src/billing] <-->|credits · checkout · webhooks| M[(CREEM)]
+  O <-->|reserve → settle / refund| B
+  X[boat VM per run<br/>egress: our API + Verda only] -.runs.-> O
+  U[Next.js UI<br/>replay, improvement, cheat detection, wallet] --> O
+```
+
+## Repository map
+
+| Path | What lives there |
+| --- | --- |
+| `src/sandbox/` | The time-locked tools (`search`, `fetch`, `now`, `submit_decision`), proof checker, first-seen detection |
+| `src/lib/keenable/` | Keenable client: Time Machine `as_of`, retries, machine-wide rate limit, cost, cache |
+| `src/lib/llm/` | Verda Inference client: tool calling, JSON mode, cost per call, 100 req/min gate |
+| `src/bench/` | Benchmarks catalog, orchestrator, scoring, diagnosis, recommendations, trend-sources agent |
+| `src/billing/`, `src/lib/creem/` | CREEM: accounts, wallets, checkouts, webhooks, reserve / settle / refund, signed certificates |
+| `src/api/`, `src/app/api/` | REST API (`/api/v1/*`), MCP server (`/api/mcp`), OpenAPI, webhooks |
+| `src/agents/` | Demo research agent and the autopilot (an agent that pays for its own improvement runs) |
+| `src/exec/`, `infra/boat/` | Local and boat executors, VM image setup, isolation |
+| `src/app/` | The UI: home, run replay, improvement, cheat detection, pricing, wallet, arena |
+| `data/benchmarks/` | Benchmark definitions and ground truth (trend sources, markets, trends) |
+| `data/demo/` | Every recorded run, evaluation and result shown in the app |
+
+## API reference (summary)
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/api/v1/accounts` | Create a human or agent account (API key, 30 welcome credits) |
+| GET | `/api/v1/balance` | Credits, daily spend, daily cap |
+| POST | `/api/v1/checkout` | CREEM checkout link for a credit pack |
+| GET | `/api/v1/benchmarks` | Public catalog with prices |
+| POST | `/api/v1/runs` | Start a paid run (402 + `checkout_url` when credits are short; idempotent) |
+| GET | `/api/v1/runs/:id` · `/stream` | Run status, report, live event stream (SSE) |
+| POST | `/api/v1/agents/:id/config` | Apply a config patch (new agent version) |
+| POST | `/api/v1/autopilot` | Self-improvement session, paid run by run |
+| GET | `/api/v1/certificates/:runId` | Verify a signed report |
+| POST | `/api/webhooks/creem` | CREEM webhooks (HMAC-verified, idempotent) |
+| POST | `/api/mcp` | Model Context Protocol server for agents |
+
+## Reproduce the results
+
+| Result | Command | Output |
+| --- | --- | --- |
+| Ground truth | `npm run build-trend-sources` | `data/benchmarks/trend-sources/` |
+| Improvement loop and scale evaluation | `npm run sources` | `data/demo/improvement.json`, `data/demo/sources/runs/` |
+| Agent pays to improve itself | `npm run sources:autopilot` | `data/demo/autopilot/` |
+| Cheat-detector evaluation | `npm run time:eval` | `data/demo/time-eval.json` |
+| Red-team agents | `npm run time-traveller`, `npm run red-team:names` | `data/demo/redteam/` |
+| Memory of the future | `npm run memory:probe` | `data/demo/memory-probe.json` |
+| Payments end to end | `npm run money:e2e` | console + CREEM test dashboard |
+| boat isolation and forks | `npm run boat:bench` | `infra/boat/bench-results.json` |
+| Every recorded report, offline | `npm run demo:replay` | identical reports, checked by tests |
+
+## Quality, security and reliability
+
+- **Tests**: unit and integration tests with Vitest (`npm test`), TypeScript strict mode (`npm run typecheck`).
+- **Secrets**: keys only in `.env` (never committed); every variable declared in `.env.example` and validated by zod in `src/lib/config.ts`.
+- **Payments**: CREEM webhooks verified with HMAC-SHA256 on the raw body and deduplicated by event id; every charge has an idempotency key; unplayed steps are refunded; daily spend cap per account; return URLs restricted to known origins.
+- **Integrity**: reports signed (HMAC certificate, public verification endpoint); runs that fail on the platform side are marked failed and never consume an attempt.
+- **Isolation**: boat VMs can only reach our API and Verda, enforced on the host.
+- **Rate limits**: Verda 100 req/min tenant gate and a machine-wide Keenable limiter with 429 cooldown.
 
 ## Coming next
 
