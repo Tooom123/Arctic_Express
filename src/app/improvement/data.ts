@@ -47,6 +47,21 @@ export interface Headline {
   bestStats: { mean: number; ci: number | null; n: number };
   baseStats: { mean: number; ci: number | null; n: number };
 }
+/** The "scale" block of improvement.json: every non-design trend, one live run per version, paired per trend vs v1. */
+export interface ScaleHeadline {
+  version: number;
+  trends: number;
+  delta: number;
+  deltaCi: number | null;
+  better: number;
+  worse: number;
+  p: number;
+  significant: boolean;
+  test: string;
+  best: { mean: number; ci: number | null; lead: number | null; invented: number | null } | null;
+  base: { mean: number; ci: number | null; lead: number | null; invented: number | null } | null;
+}
+
 export interface Place {
   url: string;
   date: string;
@@ -127,7 +142,41 @@ const questionCount = (runId: string): number => {
   }
 };
 
-export function loadImprovement(): { versions: Version[]; headline: Headline | null; single: Version | null; designTrends: number | null; beforeAfter: BeforeAfter | null } | null {
+function scaleOf(raw: Obj, prefer: number | null): ScaleHeadline | null {
+  if (!raw.scale || typeof raw.scale !== "object") return null;
+  const sc = obj(raw.scale);
+  const paired = arr(sc.paired).filter((x) => num(x.version) != null && num(x.deltaMean) != null && num(x.trends));
+  if (!paired.length) return null;
+  const pick = paired.find((x) => num(x.version) === prefer) ?? [...paired].sort((a, b) => (num(b.version) ?? 0) - (num(a.version) ?? 0))[0];
+  const stats = (v: number) => {
+    const r = arr(sc.versions).find((x) => num(x.version) === v);
+    return r ? { mean: num(r.sourceScoreMean) ?? NaN, ci: num(r.sourceScoreCi95) ?? null, lead: num(r.leadDaysMedian) ?? null, invented: num(r.invented) ?? null } : null;
+  };
+  const version = num(pick.version)!;
+  const p = num(pick.pSignFlip) ?? 1;
+  return {
+    version,
+    trends: num(pick.trends)!,
+    delta: num(pick.deltaMean)!,
+    deltaCi: num(pick.deltaCi95) ?? null,
+    better: num(pick.better) ?? 0,
+    worse: num(pick.worse) ?? 0,
+    p,
+    significant: typeof pick.significantAt05 === "boolean" ? pick.significantAt05 : p < 0.05,
+    test: typeof pick.test === "string" ? pick.test : "paired sign-flip test per trend",
+    best: stats(version),
+    base: stats(num(pick.vs) ?? 1),
+  };
+}
+
+export function loadImprovement(): {
+  versions: Version[];
+  headline: Headline | null;
+  single: Version | null;
+  designTrends: number | null;
+  beforeAfter: BeforeAfter | null;
+  scale: ScaleHeadline | null;
+} | null {
   const file = join(process.cwd(), "data/demo/improvement.json");
   if (!existsSync(file)) return null;
   let raw: Obj;
@@ -257,5 +306,5 @@ export function loadImprovement(): { versions: Version[]; headline: Headline | n
       beforeAfter = null;
     }
   }
-  return { versions, headline, single, designTrends, beforeAfter };
+  return { versions, headline, single, designTrends, beforeAfter, scale: scaleOf(raw, best?.v ?? null) };
 }

@@ -6,7 +6,7 @@
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
-import { loadImprovement, type BeforeAfter, type Headline, type Version } from "./data";
+import { loadImprovement, type BeforeAfter, type Headline, type ScaleHeadline, type Version } from "./data";
 import css from "./Improvement.module.css";
 
 export const metadata = { title: "Improvement — HINDSIGHT" };
@@ -27,7 +27,7 @@ export default function ImprovementPage() {
       </main>
     );
   }
-  const { versions, headline, single, beforeAfter } = data;
+  const { versions, headline, single, beforeAfter, scale } = data;
   const hoTrends = versions.find((v) => v.ho?.trends != null)?.ho?.trends ?? null;
   return (
     <main className="shell">
@@ -35,7 +35,16 @@ export default function ImprovementPage() {
         <Text type="supporting" color="secondary">
           Improvement loop · trend sources
         </Text>
-        {headline ? <Hero h={headline} /> : <Heading level={1}>Source score per agent version</Heading>}
+        {scale ? (
+          <>
+            <ScaleHero sc={scale} />
+            {headline ? <DesignLine h={headline} /> : null}
+          </>
+        ) : headline ? (
+          <Hero h={headline} />
+        ) : (
+          <Heading level={1}>Source score per agent version</Heading>
+        )}
         {single ? (
           <Text color="secondary">
             <span className={css.num}>
@@ -71,6 +80,39 @@ export default function ImprovementPage() {
 
       {beforeAfter ? <Before ba={beforeAfter} /> : null}
     </main>
+  );
+}
+
+/** Headline from the scale evaluation: every trend never used to design the fixes, paired per trend vs v1. */
+function ScaleHero({ sc }: { sc: ScaleHeadline }) {
+  const up = sc.delta > 0;
+  const stat = (v: number, x: ScaleHeadline["best"]) =>
+    x ? `v${v} ${f1(x.mean)}${x.ci != null ? ` ± ${f1(x.ci)}` : ""}${x.lead != null ? `, first good source ${Math.round(x.lead)} days ahead (median)` : ""}${x.invented != null ? `, ${x.invented} invented links` : ""}` : null;
+  return (
+    <>
+      <h1 className={css.hero}>
+        <span className={css.heroNum}>{signed(sc.delta)} points</span> on {sc.trends.toLocaleString("en-US")} trends never used to design the fixes
+      </h1>
+      <p className={css.heroSub}>
+        v{sc.version} vs v1, one live run each, paired per trend: {sc.better} better, {sc.worse} worse · {pStr(sc.p)}, paired sign-flip test ·{" "}
+        <span className={sc.significant && up ? css.sigYes : css.sigNo}>
+          {!up ? "no improvement" : sc.significant ? "significant at 5%" : "not significant at 5%"}
+        </span>
+      </p>
+      <p className={css.heroSub}>
+        {[stat(sc.version, sc.best), stat(1, sc.base)].filter(Boolean).join(" · ")}
+      </p>
+    </>
+  );
+}
+
+/** The 14-design-trend result, as the secondary line under the scale headline. */
+function DesignLine({ h }: { h: Headline }) {
+  return (
+    <p className={css.heroSub}>
+      On the {h.trends ?? ""} design trends: {signed(h.delta)} points (v{h.best} {f1(h.bestStats.mean)} vs v{h.base} {f1(h.baseStats.mean)}, {runs(h.bestStats.n)} each) · {pStr(h.p)},{" "}
+      {h.test}
+    </p>
   );
 }
 
