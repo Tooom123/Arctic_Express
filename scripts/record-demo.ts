@@ -1,10 +1,10 @@
 /**
  * The recorded demo protocol (track HARNESS), one command, every number from real runs:
- *   npm run demo:record [-- --skip-mini] [-- --skip-dev] [-- --skip-holdout] [-- --skip-arena] [-- --arena-benchmark mini] [-- --step-par 2]
+ *   npm run demo:record [-- --skip-mini] [-- --skip-dev] [-- --skip-holdout] [-- --skip-arena] [-- --configs v1,v2] [-- --arena-benchmark mini] [-- --arena-config v2] [-- --step-par 2]
  * 1. mini v1 dev → replaces data/demo/fixtures/report.sample.json + run-events.sample.json (same shape, recorded: true)
- * 2. markets v1 dev and v2 dev (in parallel)
- * 3. markets v1 holdout and v2 holdout (in parallel; once per config version; no diagnosis)
- * 4. Verda arena: config v2 on the three models in parallel (mini dev by default: Verda allows 100 requests / minute
+ * 2. markets dev for every config of --configs (default v1,v2), in parallel
+ * 3. markets holdout for the same configs (in parallel; once per config version; no diagnosis)
+ * 4. Verda arena: --arena-config (default v2) on the three models in parallel (mini dev by default: Verda allows 100 requests / minute
  *    per tenant, so a markets arena alone is ~1,800 LLM calls ≈ 20 min)
  * Phases can run in separate invocations (dev, look at dev only, then holdout). Writes data/demo/runs/*.json and
  * data/demo/arena/*; `npm run demo:results` then rebuilds data/demo/RESULTS.md from every recorded run file.
@@ -24,6 +24,9 @@ const { values: a } = parseArgs({
     "skip-mini": { type: "boolean", default: false },
     "skip-arena": { type: "boolean", default: false },
     "skip-dev": { type: "boolean", default: false },
+    // configs compared on markets (dev, then holdout), and the config played by every model in the arena
+    configs: { type: "string", default: "v1,v2" },
+    "arena-config": { type: "string", default: "v2" },
     "skip-holdout": { type: "boolean", default: false },
     "arena-benchmark": { type: "string", default: "mini" },
     // 2 steps × 10 items in flight keeps every step well inside the 120 s step timeout under the 90 rpm client gate
@@ -75,20 +78,21 @@ async function main() {
     console.log("[record] fixtures replaced by the recorded mini run");
   }
 
-  if (!a["skip-dev"]) results.push(...(await Promise.all([play("markets", "v1", "dev"), play("markets", "v2", "dev")])));
-  if (!a["skip-holdout"]) results.push(...(await Promise.all([play("markets", "v1", "holdout"), play("markets", "v2", "holdout")])));
+  const configs = a.configs!.split(",").map((c) => c.trim()).filter(Boolean);
+  if (!a["skip-dev"]) results.push(...(await Promise.all(configs.map((c) => play("markets", c, "dev")))));
+  if (!a["skip-holdout"]) results.push(...(await Promise.all(configs.map((c) => play("markets", c, "holdout")))));
 
   let arenaMd = "";
   if (!a["skip-arena"]) {
     const ab = a["arena-benchmark"]!;
-    const rows = await runArenaLocal(loadDemoConfig("v2"), ab, "dev", undefined, { stepParallelism: par });
+    const rows = await runArenaLocal(loadDemoConfig(a["arena-config"]!), ab, "dev", undefined, { stepParallelism: par });
     for (const r of rows) {
       const s = getRunState(r.runId);
       if (s?.report) recordRun(s);
     }
-    arenaMd = arenaMarkdown(rows, `Verda model arena — ${ab} dev, config demo v2, ${new Date().toISOString().slice(0, 16)}Z`);
+    arenaMd = arenaMarkdown(rows, `Verda model arena — ${ab} dev, config demo ${a["arena-config"]}, ${new Date().toISOString().slice(0, 16)}Z`);
     mkdirSync("data/demo/arena", { recursive: true });
-    writeFileSync("data/demo/arena/latest.json", JSON.stringify({ benchmarkId: ab, kind: "dev", config: "demo v2", rows }, null, 1));
+    writeFileSync("data/demo/arena/latest.json", JSON.stringify({ benchmarkId: ab, kind: "dev", config: `demo ${a["arena-config"]}`, rows }, null, 1));
     writeFileSync("data/demo/arena/latest.md", arenaMd + "\n");
     console.log("\n" + arenaMd);
   }

@@ -14,12 +14,12 @@ import type { Benchmark } from "../src/contracts/types";
 
 const ROOT = join(process.cwd(), "data/benchmarks");
 
-interface Daily {
+export interface Daily {
   date: string;
   close: number;
 }
 
-async function yahooDaily(symbol: string, from: string, to: string): Promise<Daily[]> {
+export async function yahooDaily(symbol: string, from: string, to: string): Promise<Daily[]> {
   const p1 = Math.floor(Date.parse(from + "T00:00:00Z") / 1000) - 10 * 86400;
   const p2 = Math.floor(Date.parse(to + "T00:00:00Z") / 1000) + 3 * 86400;
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&period1=${p1}&period2=${p2}`;
@@ -53,7 +53,7 @@ async function coinbaseDaily(product: string, from: string, to: string): Promise
   return j.map((c) => ({ date: new Date(c[0]! * 1000).toISOString().slice(0, 10), close: c[4]! }));
 }
 
-function closeOnOrBefore(series: Daily[], date: string): Daily | undefined {
+export function closeOnOrBefore(series: Daily[], date: string): Daily | undefined {
   let best: Daily | undefined;
   for (const d of series) if (d.date <= date && (!best || d.date > best.date)) best = d;
   return best;
@@ -101,7 +101,9 @@ async function main() {
   }
 }
 
-main().catch((e) => {
+// run only as a script (memory-probe.ts imports the Yahoo helpers)
+if (process.argv[1]?.endsWith("fetch-prices.ts"))
+  main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
