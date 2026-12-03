@@ -1,4 +1,4 @@
-# HINDSIGHT — Backtesting for research agents
+# HINDSIGHT — Backtesting for AI agents
 
 > Arctic Express Hackathon 2026 · main track **Keenable × CREEM**.
 
