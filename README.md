@@ -49,6 +49,8 @@ It is an **environment** in the reinforcement-learning sense: state (the web of 
 | Unit cost | about **$0.01 per question** (Keenable + Verda), billed 2 credits | `data/demo/sources/runs/` |
 | Isolation and scale (boat) | VM start 4.5 s, fork ~3 s; 4 improvement branches in 26.8 s on forked VMs vs 77.7 s sequential; outbound traffic locked to our API and Verda | `infra/boat/bench-results.json` |
 
+**Real examples, using only the web of that day:** asked two weeks before **DeepSeek** went mainstream (Jan 2025), our agent cited a Reddit post captured in **Feb 2024**, 314 days earlier. Asked before **Baby Reindeer** blew up (Apr 2024), it cited **The Guardian**'s review of Richard Gadd's stage show from **June 2023**, 306 days earlier. (`data/demo/sources/runs/`)
+
 Every report is signed (HMAC certificate) and every recorded run re-derives offline from its own events: `npm run demo:replay`.
 
 ## How each sponsor powers it
