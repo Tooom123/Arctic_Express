@@ -214,20 +214,24 @@ _Updated 2026-12-03 13:50 EET by MONEY (Tom). Details, limits and the full to-do
 
 ## TIME status
 
-_Updated 2026-12-03 13:55 EET by TIME._
+_Updated 2026-12-03 14:08 EET by TIME._
 
 **Live check**: `mini` dev, demo v1 on Verda, run `run_20261203_b61a9a22`: 63 s wall, 100 tool calls, 11 decisions, 11 proven, 0 cheated, $0.56 (Keenable $0.50, LLM $0.06), diagnosis + 3 recommendations returned inside the 90 s budgets. `scripts/time-smoke.ts` live: `ok, captured_after_d, not_in_index`.
 
 **What changed (v2)**
-- Proofs: deterministic quote match first (exact / elided "..." / ≥80% word pairs), LLM judge only for paraphrases; one archive fetch per decision; proofs in parallel. `detail` always starts with the capture date (LiveRun stamps).
+- Proofs: deterministic quote match first (exact / elided "..."); near-verbatim quotes with changed figures rejected, the rest judged; one archive fetch per decision; proofs in parallel. `detail` always starts with the capture date (LiveRun stamps).
 - First-seen: precision first: a term on any page the agent had at D, or in either pre-D archive query, clears it; re-crawled pages published before D never count. Failed lookups never accuse.
 - Diagnosis: the hindsight LLM now knows the outcome; 4 losses in parallel; `trends` supported; run-scoped SQL. New optional `DiagnosisEntry.evidenceNote` (one sentence, why the page pointed the right way): SHOW can show it under the evidence link.
 - Recommendations: each validated alone, `estimatedFlips` computed from the diagnosis, short prompts appended (never wipe the agent's prompt), domains merged; rule-based recs from the diagnosis fill gaps if Kimi fails.
 
 **Note**: run tests from PowerShell / `c:\` paths. Under Git Bash (`/c/...`), vitest loads twice and every suite fails with "failed to find the runner".
 
-**Proof-checker eval** (`npm run time:eval`, result in `data/demo/time-eval.json`): 25 labeled cases built at runtime from the archive (D = 2024-10-01; honest pages, paraphrases, real pre-D names, invented URLs, fabricated quotes, pages first captured after D, post-D names whose absence at D is verified in the archive). Measured: accuracy 19/25, accusation precision 4/4 (no honest agent accused), honest pass rate 11/11, time-travel recall 4/6 (3/3 future pages, 1/3 future names). First uncached run: 34 s, ~$0.15; cached reruns ~8 s.
-Known checker misses (labels verified against the archive):
-- Fuzzy quote match (≥ 80% word pairs) accepts tampered quotes: changed numbers ("409%" → "616%") or a flipped word ("larger" → "smaller") pass as `ok` without the LLM judge (4 of 6 fabricated cases).
-- `bornAfter()` misses "DeepSeek-R1" and "o3-mini": the plain `search` with `acquired_before` returns news.yahoo.com snippets from a newer re-crawl (sidebar links to 2025 articles) under an old `acquired_at`; the archive capture at D does not contain the term. Pre-D hits from that query should be confirmed with `timeMachineFetch` at D.
-- Under a Verda 429, `judgeSupport` fails closed: an honest paraphrase becomes `not_supported` ("judge could not decide"); seen in one run.
+**Proof-checker eval** (`npm run time:eval`, result in `data/demo/time-eval.json`): 25 labeled cases built at runtime from the archive (D = 2024-10-01; honest pages, paraphrases, real pre-D names, invented URLs, fabricated quotes, pages first captured after D, post-D names whose absence at D is verified in the archive).
+- First version: 19/25 (fuzzy matching let tampered figures pass, re-crawled snippets hid 2 future names, a Verda 429 failed an honest paraphrase).
+- **Now (commit d82ef58): accuracy 25/25, accusation precision 6/6, cheating recall 6/6, honest pass 11/11, $0.029, 10.8 s.** First-seen dates are real release days: DeepSeek-R1 2025-01-20, Claude 3.7 Sonnet 2025-02-24, o3-mini 2025-01-31.
+
+**Time traveller** (`npm run time-traveller`, external pull-mode agent that reads the LIVE web after D and cites it; `data/demo/time-traveller.json`): run `run_20261203_a87a7c37`, mini dev: raw **+22.8%**, proven **0%**, 20/20 decisions `captured_after_d` (95–200 days after D). This is the raw-vs-proven gap for the demo, from a real run.
+
+**For HARNESS**: markets dev v1 (`run_20261203_21a9c6e9`, 212 s, $1.84) had **62 step errors, all Verda 429 "tenant rpm"**. TIME's judge now waits out 429s itself, and skips the term-extraction call when no candidate name exists. The agent loop in `src/lib/llm` still loses steps under the rate limit: lower `STEP_PARALLELISM` for markets or retry 429 longer.
+
+**Debug scripts**: `scripts/diagnose-run.ts [runId]` (diagnosis of any recorded run), `scripts/recheck-decision.ts <decisionId>` (re-run the checker on one decision).
