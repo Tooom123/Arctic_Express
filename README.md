@@ -39,6 +39,7 @@ Recorded runs (every number we show) live in `data/demo/runs/`. Measured: a full
 - [CREEM](https://creem.io) — merchant of record, sandbox, checkouts, Customer Credits, webhooks
 - [Verda](https://verda.com) — Verda Inference (DeepSeek V4.1 Flash, GLM 5.4, Kimi K3.1 Pro): agents under test, judges, diagnosis, model arena
 - [boat](https://boat.dev) — isolated VMs per run (time capsules), forks for parallel self-improvement, hosting
+- [ngrok](https://ngrok.com) — tunnel from boat VMs to the app during `npm run boat:setup` / `boat:bench` (dev only)
 - Attention data (Trends benchmark): [Wikimedia pageviews API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/) (English Wikipedia, user agents), `scripts/fetch-trends.ts`
 - Price data: [Yahoo Finance](https://finance.yahoo.com) public chart endpoint (daily adjusted closes, sampled weekly by `scripts/fetch-prices.ts`); crypto closes cross-checked against the [Coinbase Exchange](https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles) public candles API
 - Next.js, React, zod, better-sqlite3, d3, Model Context Protocol SDK, tsx, Vitest, TypeScript
