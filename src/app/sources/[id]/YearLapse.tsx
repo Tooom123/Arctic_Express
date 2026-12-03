@@ -7,12 +7,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { Heading } from "@astryxdesign/core/Heading";
+import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Slider } from "@astryxdesign/core/Slider";
 import { Text } from "@astryxdesign/core/Text";
 import { Tooltip } from "@astryxdesign/core/Tooltip";
 import { modelDisplay } from "../../_lib/format";
-import type { PlaceState, SourcesView, ViewRow } from "../load";
+import type { CompareOption, PlaceState, SourcesView, ViewRow } from "../load";
 import css from "./YearLapse.module.css";
 
 const YEAR = 2024;
@@ -44,7 +45,10 @@ const STATE_LABEL: Record<PlaceState, string> = {
   missed: "missed",
 };
 
-export function YearLapse({ view }: { view: SourcesView }) {
+export function YearLapse({ view: initial, options, totalTrends }: { view: SourcesView; options?: CompareOption[] | null; totalTrends?: number | null }) {
+  // v1 against the best version on the same trends: switching swaps the run, the clock keeps going
+  const [pick, setPick] = useState(() => String(Math.max(0, options?.findIndex((o) => o.view.runId === initial.runId) ?? 0)));
+  const view = options?.[Number(pick)]?.view ?? initial;
   const [clock, setClock] = useState(YEAR_DAYS);
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
@@ -117,6 +121,14 @@ export function YearLapse({ view }: { view: SourcesView }) {
           <Text color="secondary">
             {[runLabel, scope, `${s.questions} questions, each asked on the web as it was that day`].filter(Boolean).join(" · ")}
           </Text>
+          {totalTrends ? (
+            <Text type="supporting" color="secondary">
+              <span className="num">
+                {view.rows.length} of {totalTrends}
+              </span>{" "}
+              trends in the dataset are in this run.
+            </Text>
+          ) : null}
           {view.change ? (
             <Text type="supporting" color="secondary">
               Method: {view.change}
@@ -163,7 +175,14 @@ export function YearLapse({ view }: { view: SourcesView }) {
                 )}
               </span>
             </div>
-            <HStack gap={2}>
+            <HStack gap={2} vAlign="center" wrap="wrap">
+              {options && options.length === 2 ? (
+                <SegmentedControl label="Agent version" size="sm" value={pick} onChange={(v: string) => setPick(v)}>
+                  {options.map((o, i) => (
+                    <SegmentedControlItem key={o.view.runId} value={String(i)} label={o.label} />
+                  ))}
+                </SegmentedControl>
+              ) : null}
               {ended ? null : <Button size="sm" variant="secondary" label={playing ? "Pause" : "Play"} onClick={toggle} />}
               <Button size="sm" variant={ended ? "secondary" : "ghost"} label="Replay" onClick={replay} />
             </HStack>

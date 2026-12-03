@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { demoRunId, loadSourcesView } from "../load";
+import { compareOptions, datasetTrendCount, demoRunId, loadSourcesView } from "../load";
 import { YearLapse } from "./YearLapse";
 
 export const metadata = { title: "Trend sources run — HINDSIGHT" };
@@ -25,5 +25,5 @@ export default async function SourcesRunPage({ params }: { params: Promise<{ id:
       </main>
     );
   }
-  return <YearLapse view={view} />;
+  return <YearLapse view={view} options={compareOptions(view)} totalTrends={datasetTrendCount()} />;
 }

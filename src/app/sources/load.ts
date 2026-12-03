@@ -123,23 +123,119 @@ function runFile(runId: string): string | null {
   return null;
 }
 
+/** One version of the agent as recorded in data/demo/improvement.json (smoke tests excluded). */
+export interface VersionRow {
+  version: number;
+  change: string;
+  n: number;
+  mean: number;
+  ci95: number | null;
+  weightedRecall: number | null;
+  precision: number | null;
+  costUsdPerRun: number | null;
+  runIds: string[];
+  mainRunId: string | null; // the "sources" lineage run (newest), else the first run
+}
+
+/** Versions from improvement.json, keeping only runs that are real (more than one question) and exist on disk. */
+export function loadVersions(): VersionRow[] {
+  let raw: { rows?: unknown };
+  try {
+    raw = JSON.parse(readFileSync(join(process.cwd(), "data/demo/improvement.json"), "utf8")) as { rows?: unknown };
+  } catch {
+    return [];
+  }
+  const runs = new Map(listRuns().map((r) => [r.runId, r]));
+  const rows = Array.isArray(raw.rows) ? (raw.rows as Record<string, unknown>[]) : [];
+  return rows
+    .map((r): VersionRow | null => {
+      const dev = (r.dev ?? null) as Record<string, unknown> | null;
+      const version = num(r.version);
+      if (!dev || version == null) return null;
+      const list = (Array.isArray(dev.runs) ? (dev.runs as { runId?: string; lineage?: string }[]) : []).filter(
+        (x): x is { runId: string; lineage?: string } => typeof x.runId === "string" && (runs.get(x.runId)?.questions ?? 0) > 1,
+      );
+      if (!list.length) return null;
+      const main = list.filter((x) => x.lineage === "sources").sort((a, b) => (runs.get(b.runId)!.startedAt).localeCompare(runs.get(a.runId)!.startedAt))[0] ?? list[0]!;
+      const mean = num(dev.sourceScoreMean);
+      if (mean == null) return null;
+      return {
+        version,
+        change: typeof r.change === "string" ? r.change : "",
+        n: list.length,
+        mean,
+        ci95: num(dev.sourceScoreCi95),
+        weightedRecall: num(dev.weightedRecall),
+        precision: num(dev.precision),
+        costUsdPerRun: num(dev.costUsdPerRun),
+        runIds: list.map((x) => x.runId),
+        mainRunId: main.runId,
+      };
+    })
+    .filter((x): x is VersionRow => x != null)
+    .sort((a, b) => a.version - b.version);
+}
+
 /**
- * The demo run: the id HARNESS names in docs/TRACKS.md ("sources demo run: src_…"), else the newest year-long run, else
- * the recorded run with the most questions (the main lineage first, newest first).
+ * The demo run: the id HARNESS names in docs/TRACKS.md ("sources demo run: src_…") only when it is a year-long run, else
+ * the newest year-long run, else the main run of the version with the best mean source score.
  */
 export function demoRunId(): string | null {
-  const runs = listRuns();
+  const runs = listRuns().filter((r) => r.questions > 1);
   if (!runs.length) return null;
   try {
     const tracks = readFileSync(join(process.cwd(), "docs/TRACKS.md"), "utf8");
     const m = /sources[^\n]{0,40}?demo[^\n]{0,40}?(src_(?:year_)?[0-9]{8}_[0-9a-f]+)/i.exec(tracks);
-    if (m && runs.some((r) => r.runId === m[1])) return m[1]!;
+    if (m && runs.some((r) => r.runId === m[1] && r.year)) return m[1]!;
   } catch {
     /* no TRACKS: fall through */
   }
   const year = runs.filter((r) => r.year).sort((a, b) => b.startedAt.localeCompare(a.startedAt))[0];
   if (year) return year.runId;
+  const best = [...loadVersions()].sort((a, b) => b.mean - a.mean)[0];
+  if (best?.mainRunId) return best.mainRunId;
   return [...runs].sort((a, b) => b.questions - a.questions || Number(b.lineage === "sources") - Number(a.lineage === "sources") || b.startedAt.localeCompare(a.startedAt))[0]!.runId;
+}
+
+/** A comparison option for the run page toggle. */
+export interface CompareOption {
+  label: string;
+  view: SourcesView;
+}
+
+/**
+ * v1 against the best version on the same questions: returns two options (v1 first) when the run is one of the two
+ * main runs (or is v1 / the best version) and both runs asked the same trends; otherwise null.
+ */
+export function compareOptions(view: SourcesView): CompareOption[] | null {
+  const versions = loadVersions();
+  const v1 = versions.find((v) => v.version === 1);
+  const best = [...versions].sort((a, b) => b.mean - a.mean)[0];
+  if (!v1 || !best || v1 === best || !v1.mainRunId || !best.mainRunId) return null;
+  const isV1 = view.version === 1 || v1.runIds.includes(view.runId);
+  const isBest = view.version === best.version || best.runIds.includes(view.runId);
+  if (!isV1 && !isBest) return null;
+  const otherId = isV1 ? best.mainRunId : v1.mainRunId;
+  const other = otherId === view.runId ? null : loadSourcesView(otherId);
+  if (!other) return null;
+  const key = (v: SourcesView) => v.rows.map((r) => `${r.trendId}@${r.d}`).sort().join("|");
+  if (key(other) !== key(view)) return null;
+  const v1View = isV1 ? view : other;
+  const bestView = isV1 ? other : view;
+  const lbl = (v: SourcesView, ver: VersionRow) => `v${ver.version} · ${Math.round(v.summary.sourceScore ?? ver.mean)}`;
+  return [
+    { label: lbl(v1View, v1), view: v1View },
+    { label: lbl(bestView, best), view: bestView },
+  ];
+}
+
+/** Total trends in the dataset (exploded + faded), for "N of M trends in this run". */
+export function datasetTrendCount(): number | null {
+  try {
+    return loadTrendSources().trends.length;
+  } catch {
+    return null;
+  }
 }
 
 export function loadSourcesView(runId: string): SourcesView | null {
