@@ -14,4 +14,5 @@ Read before any task: [docs/TRACKS.md](docs/TRACKS.md) (your track), [docs/IDEA.
 - LLM through **Verda Inference** (`src/lib/llm`). Anthropic is an emergency fallback only, with team agreement.
 - No made-up demo numbers: every amount shown comes from a recorded run.
 - The boat layer stays behind `EXECUTOR=local|boat`: `local` must always work.
+- **Commit and push after every feature** (small, working increments, never a big batch at the end): `npx tsc --noEmit` passes → `git pull --rebase` → `git push`. Teammates must always see the latest working state.
 - Small, clear commits. Every library or API used → README Credits section.
