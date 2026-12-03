@@ -60,6 +60,8 @@ export interface ScaleHeadline {
   test: string;
   best: { mean: number; ci: number | null; lead: number | null; invented: number | null } | null;
   base: { mean: number; ci: number | null; lead: number | null; invented: number | null } | null;
+  /** Every version of the scale evaluation (one run each, smoke runs of a single trend left out), for the chart. */
+  bars: { v: number; mean: number; ci: number | null }[];
 }
 
 export interface Place {
@@ -145,7 +147,7 @@ const questionCount = (runId: string): number => {
 function scaleOf(raw: Obj, prefer: number | null): ScaleHeadline | null {
   if (!raw.scale || typeof raw.scale !== "object") return null;
   const sc = obj(raw.scale);
-  const paired = arr(sc.paired).filter((x) => num(x.version) != null && num(x.deltaMean) != null && num(x.trends));
+  const paired = arr(sc.paired).filter((x) => num(x.version) != null && num(x.deltaMean) != null && (num(x.trends) ?? 0) > 1);
   if (!paired.length) return null;
   const pick = paired.find((x) => num(x.version) === prefer) ?? [...paired].sort((a, b) => (num(b.version) ?? 0) - (num(a.version) ?? 0))[0];
   const stats = (v: number) => {
@@ -166,6 +168,10 @@ function scaleOf(raw: Obj, prefer: number | null): ScaleHeadline | null {
     test: typeof pick.test === "string" ? pick.test : "paired sign-flip test per trend",
     best: stats(version),
     base: stats(num(pick.vs) ?? 1),
+    bars: arr(sc.versions)
+      .filter((x) => num(x.version) != null && num(x.sourceScoreMean) != null && (num(x.trends) ?? 0) > 1)
+      .map((x) => ({ v: num(x.version)!, mean: num(x.sourceScoreMean)!, ci: num(x.sourceScoreCi95) ?? null }))
+      .sort((a, b) => a.v - b.v),
   };
 }
 

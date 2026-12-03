@@ -1,13 +1,12 @@
 /**
- * Improvement (owner: SHOW): does fixing the agent actually help? One headline computed from the recorded runs (best
- * version with ≥ 2 runs vs v1, with its test), the source score per version with 95% error bars and held-out diamonds,
- * and one trend before/after. Every number comes from data/demo/improvement.json and the run files (see ./data.ts).
+ * Improvement (owner: SHOW): does fixing the agent actually help? One huge number (best version vs v1), one line, one
+ * bar chart per version (winner in lime), one trend before/after as two cards. Everything else (per-version changes,
+ * tests, confidence intervals) lives in "How we measure this". When the scale evaluation (trends never used to design the
+ * fixes) lands in data/demo/improvement.json, the page switches to it. Every number comes from the data files (./data.ts).
  */
 import { EmptyState } from "@astryxdesign/core/EmptyState";
-import { Heading } from "@astryxdesign/core/Heading";
 import { FinePrint, PageHeader } from "../_components/PageHeader";
-import { loadTrendSources } from "@/bench/trend-sources-data";
-import { loadImprovement, type BeforeAfter, type Headline, type ScaleHeadline, type Version } from "./data";
+import { loadImprovement, type BeforeAfter, type Headline, type ScaleHeadline } from "./data";
 import css from "./Improvement.module.css";
 
 export const metadata = { title: "Improvement — HINDSIGHT" };
@@ -16,8 +15,14 @@ export const dynamic = "force-dynamic";
 const f1 = (x: number) => x.toFixed(1);
 const signed = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}`;
 const pStr = (p: number) => (p < 0.001 ? "p < 0.001" : `p = ${p < 0.1 ? p.toFixed(3) : p.toFixed(2)}`);
-const ciStr = (s: { mean: number; ci: number | null }) => (s.ci != null ? `95% CI ${f1(s.mean - s.ci)}–${f1(s.mean + s.ci)}` : "no CI yet");
 const runs = (n: number) => `${n} run${n === 1 ? "" : "s"}`;
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+interface Bar {
+  v: number;
+  mean: number;
+  ci: number | null;
+}
 
 export default function ImprovementPage() {
   const data = loadImprovement();
@@ -29,58 +34,46 @@ export default function ImprovementPage() {
     );
   }
   const { versions, headline, single, beforeAfter, scale } = data;
-  // trends the scale evaluation covers: every trend of the dataset not used to design the fixes (read from the loader)
-  const pending = (() => {
-    try {
-      const total = loadTrendSources().trends.length;
-      return data.designTrends ? total - data.designTrends : null;
-    } catch {
-      return null;
-    }
-  })();
-  const hoTrends = versions.find((v) => v.ho?.trends != null)?.ho?.trends ?? null;
-  const title = scale ? (
-    <>
-      <span className={css.heroNum}>{signed(scale.delta)} points</span> on {scale.trends.toLocaleString("en-US")} unseen trends
-    </>
-  ) : headline ? (
-    <>
-      <span className={css.heroNum}>{signed(headline.delta)} points</span>{" "}
-      {headline.split === "heldout" ? `on ${headline.trends ?? ""} unseen trends` : `on the same ${headline.trends ?? ""} trends`}
-    </>
-  ) : (
-    "Does fixing the agent actually help?"
-  );
-  const scaleUp = scale ? scale.delta > 0 : false;
-  const subtitle = scale
-    ? `v${scale.version} vs v1 on trends never used to design the fixes: ${scale.better} better, ${scale.worse} worse, ${!scaleUp ? "no improvement" : scale.significant ? "significant" : "not significant"}.`
+
+  // The headline: the scale evaluation (unseen trends) when it exists, else the design-set result.
+  const hero: { delta: number; best: number; base: number; line: string; significant: boolean; p: number } | null = scale
+    ? { delta: scale.delta, best: scale.version, base: 1, line: `v1 → v${scale.version}, on ${scale.trends.toLocaleString("en-US")} trends it had never seen`, significant: scale.delta > 0 && scale.significant, p: scale.p }
     : headline
-      ? `v${headline.best} vs v${headline.base}, ${runs(headline.bestStats.n)} each, ${headline.p < 0.05 ? "significant" : "not significant"}; the evaluation on ${pending ? `up to ${pending.toLocaleString("en-US")} ` : ""}trends never used to design the fixes is in progress.`
-      : "Source score of each version of our trend-sources agent.";
+      ? {
+          delta: headline.delta,
+          best: headline.best,
+          base: headline.base,
+          line:
+            headline.split === "heldout"
+              ? `v${headline.base} → v${headline.best}, on ${headline.trends ?? ""} trends it had never seen`
+              : `Source score, v${headline.base} → v${headline.best}, on the same ${headline.trends ?? ""} trends`,
+          significant: headline.delta > 0 && headline.p < 0.05,
+          p: headline.p,
+        }
+      : null;
+
+  const bars: Bar[] = scale && scale.bars.length >= 2 ? scale.bars : versions.filter((v) => v.dev.n >= 2).map((v) => ({ v: v.v, mean: v.dev.mean, ci: v.dev.ci }));
+
   return (
     <main className="shell">
-      <PageHeader page="Improvement" title={title} subtitle={subtitle} />
+      <PageHeader
+        page="Improvement"
+        title={hero ? <span className={css.big}>{signed(hero.delta)} points</span> : "Does fixing the agent actually help?"}
+        subtitle={
+          hero ? (
+            <span className={css.sub}>
+              {hero.line}
+              <span className={hero.significant ? css.pillYes : css.pillNo}>{hero.significant ? "significant" : "not significant"}</span>
+            </span>
+          ) : (
+            "Source score of each version of our trend-sources agent."
+          )
+        }
+      />
 
       <section className={`aura ${css.stage}`}>
         <div className={`glass ${css.panel}`}>
-          <div className={css.legend}>
-            <span>
-              <i className={css.kMean} /> mean of the live runs
-            </span>
-            <span>
-              <i className={css.kBar} /> 95% confidence interval
-            </span>
-            <span>
-              <i className={css.kRun} /> single run
-            </span>
-            {hoTrends != null ? (
-              <span>
-                <i className={css.kHo} /> judged on {hoTrends} trends never used to design the fixes
-              </span>
-            ) : null}
-            <span className={css.legendNote}>Source score, 0–100{data.designTrends ? `, same ${data.designTrends} trends for every version` : ""}</span>
-          </div>
-          <Chart versions={versions} highlight={headline?.best ?? null} />
+          <Chart bars={bars} highlight={hero?.best ?? null} base={hero?.base ?? 1} />
         </div>
       </section>
 
@@ -89,16 +82,35 @@ export default function ImprovementPage() {
       <FinePrint>
         <p>
           Each version of the agent is run on the same {data.designTrends ? `${data.designTrends} ` : ""}design trends, then on trends never used to design the fixes. The source score
-          (0–100) rewards early pages the agent opened or cited before the day it was asked. Dots are single runs, bars are 95% confidence intervals.
+          (0–100) rewards early pages the agent opened or cited before the day it was asked. The chart shows the mean score per version; the thin lines are 95% confidence intervals
+          {scale ? `, here over the ${scale.trends.toLocaleString("en-US")} unseen trends (one live run per version)` : ", over the repeated live runs"}.
         </p>
+        <ul className={css.versions}>
+          {versions.map((v) => (
+            <li key={v.v}>
+              <span className={css.vTag}>v{v.v}</span> {v.plain}.{" "}
+              <span className={css.num}>
+                {f1(v.dev.mean)}
+                {v.dev.ci != null ? ` ± ${f1(v.dev.ci)}` : ""}
+              </span>{" "}
+              on the design set, {runs(v.dev.n)}
+              {v.dev.invented != null ? `, ${plural(v.dev.invented, "invented link")}` : ""}
+              {v.ho ? (
+                <>
+                  ; held-out set{v.ho.trends != null ? ` (${v.ho.trends} trends)` : ""}: <span className={css.num}>{f1(v.ho.mean)}</span>, {runs(v.ho.n)}
+                </>
+              ) : null}
+              {v.v === single?.v ? " — reruns pending before it can be compared" : ""}.
+            </li>
+          ))}
+        </ul>
         {scale ? <ScaleDetail sc={scale} /> : null}
         {headline ? <DesignLine h={headline} /> : null}
-        {single ? (
+        {beforeAfter ? (
           <p>
-            <span className={css.num}>
-              v{single.v}: {f1(single.dev.mean)}, 1 run so far
-            </span>{" "}
-            — reruns pending before it can be compared.
+            Before/after trend ({beforeAfter.trend}): the {beforeAfter.total} early pages are the dataset&apos;s pages captured before the question date ({beforeAfter.d}); a page counts as
+            found when the agent opened or cited it. Runs: <a href={`/sources/${beforeAfter.base.runId}`}>v{beforeAfter.base.v}</a> ·{" "}
+            <a href={`/sources/${beforeAfter.best.runId}`}>v{beforeAfter.best.v}</a>.
           </p>
         ) : null}
       </FinePrint>
@@ -109,198 +121,119 @@ export default function ImprovementPage() {
 /** The scale evaluation's statistics (fine print): test, p-value, per-version stats. */
 function ScaleDetail({ sc }: { sc: ScaleHeadline }) {
   const stat = (v: number, x: ScaleHeadline["best"]) =>
-    x ? `v${v} ${f1(x.mean)}${x.ci != null ? ` ± ${f1(x.ci)}` : ""}${x.lead != null ? `, first good source ${Math.round(x.lead)} days ahead (median)` : ""}${x.invented != null ? `, ${x.invented} invented links` : ""}` : null;
+    x ? `v${v} ${f1(x.mean)}${x.ci != null ? ` ± ${f1(x.ci)}` : ""}${x.lead != null ? `, first good source ${Math.round(x.lead)} days ahead (median)` : ""}${x.invented != null ? `, ${plural(x.invented, "invented link")}` : ""}` : null;
   return (
     <p>
-      Unseen trends ({sc.trends.toLocaleString("en-US")}): v{sc.version} vs v1, one live run each, paired per trend: {sc.better} better, {sc.worse} worse · {pStr(sc.p)}, paired
-      sign-flip test{sc.significant ? " · significant at 5%" : " · not significant at 5%"}. {[stat(sc.version, sc.best), stat(1, sc.base)].filter(Boolean).join(" · ")}.
+      Unseen trends ({sc.trends.toLocaleString("en-US")}): v{sc.version} vs v1, one live run each, paired per trend: {sc.better} better, {sc.worse} worse, mean difference{" "}
+      {signed(sc.delta)}
+      {sc.deltaCi != null ? ` ± ${f1(sc.deltaCi)}` : ""} · {pStr(sc.p)}, {sc.test}
+      {sc.significant ? " · significant at 5%" : " · not significant at 5%"}. {[stat(sc.version, sc.best), stat(1, sc.base)].filter(Boolean).join(" · ")}.
     </p>
   );
 }
 
-/** The 14-design-trend result, as the secondary line under the scale headline. */
+/** The design-set (or held-out) result with its test. */
 function DesignLine({ h }: { h: Headline }) {
   return (
     <p>
-      {h.split === "heldout" ? `Held-out set (${h.trends ?? ""} trends):` : `Design set (${h.trends ?? ""} trends):`} {signed(h.delta)} points (v{h.best} {f1(h.bestStats.mean)} vs v{h.base} {f1(h.baseStats.mean)}, {runs(h.bestStats.n)} each) · {pStr(h.p)},{" "}
-      {h.test}
-      {h.p < 0.05 ? " · significant at 5%" : " · not significant at 5%"}
+      {h.split === "heldout" ? `Held-out set (${h.trends ?? ""} trends):` : `Design set (${h.trends ?? ""} trends):`} {signed(h.delta)} points (v{h.best} {f1(h.bestStats.mean)} vs v{h.base}{" "}
+      {f1(h.baseStats.mean)}, {runs(h.bestStats.n)} each) · {pStr(h.p)}, {h.test}
+      {h.p < 0.05 ? " · significant at 5%" : " · not significant at 5%"}.
     </p>
   );
 }
 
-function Chart({ versions, highlight }: { versions: Version[]; highlight: number | null }) {
+/** A bar with rounded top corners and a flat base. */
+const topRounded = (x: number, y: number, w: number, h: number, r: number) => {
+  const k = Math.min(r, w / 2, h);
+  return `M${x},${y + h}V${y + k}Q${x},${y} ${x + k},${y}H${x + w - k}Q${x + w},${y} ${x + w},${y + k}V${y + h}Z`;
+};
+
+/** One bar per version from 0, winner in lime, thin 95% error bars, value on each bar, dashed line at the v1 level. */
+function Chart({ bars, highlight, base }: { bars: Bar[]; highlight: number | null; base: number }) {
   const W = 1000;
-  const H = 420;
-  const L = 48;
-  const R = 16;
-  const T = 24;
-  const B = 92;
-  const vals = versions.flatMap((v) => [v.dev.mean, ...v.dev.runs.map((r) => r.score), ...(v.dev.ci != null ? [v.dev.mean - v.dev.ci, v.dev.mean + v.dev.ci] : []), ...(v.ho ? [v.ho.mean, ...v.ho.runs.map((r) => r.score), ...(v.ho.ci != null ? [v.ho.mean - v.ho.ci, v.ho.mean + v.ho.ci] : [])] : [])]);
-  const lo = Math.max(0, Math.floor((Math.min(...vals) - 4) / 5) * 5);
-  const hi = Math.min(100, Math.ceil((Math.max(...vals) + 4) / 5) * 5);
-  const span = Math.max(5, hi - lo);
-  const step = span > 40 ? 10 : 5;
-  const y = (v: number) => T + (1 - (v - lo) / span) * (H - T - B);
-  const slot = (W - L - R) / versions.length;
+  const H = 400;
+  const T = 44;
+  const B = 44;
+  const L = 24;
+  const R = 24;
+  const top = Math.max(10, Math.ceil(Math.max(...bars.map((b) => b.mean + (b.ci ?? 0))) / 10) * 10);
+  const y = (v: number) => T + (1 - v / top) * (H - T - B);
+  const slot = (W - L - R) / Math.max(1, bars.length);
+  const bw = Math.min(150, slot * 0.56);
   const cx = (i: number) => L + slot * (i + 0.5);
-  const ticks: number[] = [];
-  for (let v = lo; v <= hi + 1e-9; v += step) ticks.push(v);
-  const wrap = (s: string, max = Math.max(14, Math.floor(slot / 7.6))) => {
-    const lines: string[] = [];
-    for (const w of s.split(/\s+/)) {
-      const cur = lines.at(-1);
-      if (cur != null && (cur + " " + w).length <= max) lines[lines.length - 1] = `${cur} ${w}`;
-      else lines.push(w);
-    }
-    return lines.slice(0, 3);
-  };
-  const jitter = (k: number, n: number) => (n <= 1 ? 0 : (k / (n - 1) - 0.5) * 14);
-  const errBar = (x: number, m: number, c: number) => (
-    <g className={css.bar}>
-      <line x1={x} x2={x} y1={y(m - c)} y2={y(m + c)} />
-      <line x1={x - 7} x2={x + 7} y1={y(m - c)} y2={y(m - c)} />
-      <line x1={x - 7} x2={x + 7} y1={y(m + c)} y2={y(m + c)} />
-    </g>
-  );
+  const ref = bars.find((b) => b.v === base) ?? null;
   return (
-    <div className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={versions.map((v) => `v${v.v}: mean ${f1(v.dev.mean)} over ${runs(v.dev.n)}${v.dev.ci != null ? ` (${ciStr(v.dev)})` : ""}${v.ho ? `, held-out ${f1(v.ho.mean)}` : ""}`).join("; ")}>
-        {ticks.map((v) => (
-          <g key={v}>
-            <line className="grid-line" x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
-            <text className={css.tick} x={L - 10} y={y(v) + 4} textAnchor="end">
-              {v}
-            </text>
-          </g>
-        ))}
-        {versions.map((v, i) => {
-          const hot = v.v === highlight;
-          const xd = cx(i) - (v.ho ? 20 : 0);
-          const xh = cx(i) + 26;
+    <div className={css.chart}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Source score by version: ${bars.map((b) => `v${b.v} ${f1(b.mean)}${b.ci != null ? ` (95% CI ± ${f1(b.ci)})` : ""}`).join(", ")}`}>
+        <line className={css.axis} x1={L} x2={W - R} y1={y(0)} y2={y(0)} />
+        {bars.map((b, i) => {
+          const hot = b.v === highlight;
+          const x = cx(i);
+          const yTop = y(b.mean);
+          const labelY = (b.ci != null ? Math.min(yTop, y(b.mean + b.ci)) : yTop) - 12;
           return (
-            <g key={v.v}>
-              {hot ? <rect className={css.hotCol} x={cx(i) - slot / 2 + 6} y={T - 14} width={slot - 12} height={H - T - B + 28} rx={14} /> : null}
-              {v.dev.runs.map((r, k) => (
-                <circle key={r.runId} className={css.run} cx={xd - 20 + jitter(k, v.dev.runs.length)} cy={y(r.score)} r={4} />
-              ))}
-              {v.dev.ci != null ? errBar(xd, v.dev.mean, v.dev.ci) : null}
-              <circle className={hot ? css.meanHot : css.mean} cx={xd} cy={y(v.dev.mean)} r={hot ? 9 : 7} />
-              <text className={hot ? css.valHot : css.val} x={xd + 14} y={y(v.dev.mean) + 5}>
-                {f1(v.dev.mean)}
-              </text>
-              {v.ho ? (
-                <>
-                  {v.ho.ci != null ? errBar(xh, v.ho.mean, v.ho.ci) : null}
-                  <rect className={css.ho} x={xh - 7} y={y(v.ho.mean) - 7} width={14} height={14} transform={`rotate(45 ${xh} ${y(v.ho.mean)})`} />
-                  <text className={css.val} x={xh + 13} y={y(v.ho.mean) + 5}>
-                    {f1(v.ho.mean)}
-                  </text>
-                </>
+            <g key={b.v}>
+              <path className={hot ? css.barHot : css.bar} d={topRounded(x - bw / 2, yTop, bw, y(0) - yTop, 10)} />
+              {b.ci != null ? (
+                <g className={hot ? css.errHot : css.err}>
+                  <line x1={x} x2={x} y1={y(Math.max(0, b.mean - b.ci))} y2={y(b.mean + b.ci)} />
+                  <line x1={x - 6} x2={x + 6} y1={y(b.mean + b.ci)} y2={y(b.mean + b.ci)} />
+                  <line x1={x - 6} x2={x + 6} y1={y(Math.max(0, b.mean - b.ci))} y2={y(Math.max(0, b.mean - b.ci))} />
+                </g>
               ) : null}
-              <text className={hot ? css.versionHot : css.version} x={cx(i)} y={H - B + 30} textAnchor="middle">
-                v{v.v}
+              <text className={hot ? css.valHot : css.val} x={x} y={labelY} textAnchor="middle">
+                {f1(b.mean)}
               </text>
-              <text className={css.change} x={cx(i)} y={H - B + 50} textAnchor="middle">
-                {wrap(v.plain).map((line, k) => (
-                  <tspan key={k} x={cx(i)} dy={k ? 16 : 0}>
-                    {line}
-                  </tspan>
-                ))}
-              </text>
-              <text className={css.meta} x={cx(i)} y={H - 4} textAnchor="middle">
-                {`${runs(v.dev.n)}${v.ho ? ` · ${runs(v.ho.n)} held-out` : ""}${v.dev.invented != null ? ` · ${v.dev.invented} invented link${v.dev.invented === 1 ? "" : "s"}` : ""}`}
+              <text className={hot ? css.verHot : css.ver} x={x} y={H - 14} textAnchor="middle">
+                v{b.v}
               </text>
             </g>
           );
         })}
+        {ref ? <line className={css.ref} x1={L} x2={W - R} y1={y(ref.mean)} y2={y(ref.mean)} /> : null}
       </svg>
     </div>
   );
 }
 
+/** One trend, before and after: two mini cards (v1, best version), each with its found pages on a small timeline. */
 function Before({ ba }: { ba: BeforeAfter }) {
-  const W = 1000;
-  const L = 110;
-  const R = 70;
-  const row = 64;
-  const T = 34;
-  const H = T + row * 2 + 34;
   const t = (s: string) => Date.parse(`${s}T00:00:00Z`);
-  const dates = [...ba.base.places.map((p) => p.date), ba.d, ba.m];
-  const t0 = Math.min(...dates.map(t));
+  const t0 = Math.min(...ba.base.places.map((p) => t(p.date)), t(ba.d));
   const t1 = t(ba.m);
-  const x = (s: string) => L + ((t(s) - t0) / Math.max(1, t1 - t0)) * (W - L - R);
-  const fmt = (s: string) => new Date(t(s)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  const lane = (places: BeforeAfter["base"]["places"], cy: number) => {
-    // simple stacking: dots closer than 11 px move up/down a step
-    const out: { px: number; py: number; found: boolean; url: string }[] = [];
-    const sorted = [...places].sort((a, b) => Number(a.found) - Number(b.found) || a.date.localeCompare(b.date));
-    for (const p of sorted) {
-      const px = x(p.date);
-      let k = 0;
-      while (out.some((o) => Math.abs(o.px - px) < 11 && o.py === cy + [0, -11, 11, -22, 22][k]!) && k < 4) k++;
-      out.push({ px, py: cy + [0, -11, 11, -22, 22][k]!, found: p.found, url: p.url });
-    }
-    return out.map((o, i) => (
-      <circle key={i} className={o.found ? css.found : css.missed} cx={o.px} cy={o.py} r={o.found ? 6 : 4.5}>
-        <title>{`${o.url} — ${o.found ? "found" : "missed"}`}</title>
-      </circle>
-    ));
+  const days = (a: string, b: string) => Math.round((t(b) - t(a)) / 86_400_000);
+  const card = (side: BeforeAfter["base"], hot: boolean) => {
+    const found = side.places.filter((p) => p.found).sort((a, b) => a.date.localeCompare(b.date));
+    const lead = found[0] ? days(found[0].date, ba.m) : null;
+    const pos = (s: string) => `${((t(s) - t0) / Math.max(1, t1 - t0)) * 100}%`;
+    return (
+      <div className={hot ? css.cardHot : css.card}>
+        <span className={css.cardV}>v{side.v}</span>
+        <div className={css.cardNum}>
+          {side.found}
+          <span className={css.cardOf}>/ {ba.total}</span>
+        </div>
+        <div className={css.cardLbl}>{side.found === 1 ? "early page found" : "early pages found"}</div>
+        <div className={css.track} aria-hidden>
+          <span className={css.asked} style={{ left: pos(ba.d) }} />
+          {side.places.map((p, i) => (
+            <span key={i} className={p.found ? css.dotOn : css.dotOff} style={{ left: pos(p.date) }} />
+          ))}
+        </div>
+        <div className={css.cardFoot}>{lead != null ? `first one ${lead} days before it went mainstream` : "none before it went mainstream"}</div>
+      </div>
+    );
   };
-  const rows = [ba.base, ba.best];
   return (
     <section className={css.before}>
-      <Heading level={2}>One trend, before and after</Heading>
-      <p className={css.baLine}>
-        <b>{ba.trend}</b> — v{ba.base.v} found <span className={css.num}>{ba.base.found}</span> of {ba.total} early places, v{ba.best.v} found{" "}
-        <span className={css.num}>{ba.best.found}</span>.
-      </p>
-      <div className={css.baPanel}>
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${ba.trend}: v${ba.base.v} found ${ba.base.found} of ${ba.total} early places, v${ba.best.v} found ${ba.best.found}`}>
-          <line className={css.dLine} x1={x(ba.d)} x2={x(ba.d)} y1={T - 12} y2={T + row * 2} />
-          <text className={css.axisLbl} x={x(ba.d) - 6} y={T - 18} textAnchor="end">
-            asked {fmt(ba.d)}
-          </text>
-          <line className={css.mLine} x1={x(ba.m)} x2={x(ba.m)} y1={T - 12} y2={T + row * 2} />
-          <text className={css.axisLbl} x={x(ba.m) + 6} y={T - 18} textAnchor="start">
-            mainstream
-          </text>
-          {rows.map((r, i) => {
-            const cy = T + row * i + row / 2;
-            return (
-              <g key={r.v}>
-                <line className="grid-line" x1={L} x2={x(ba.m)} y1={cy} y2={cy} />
-                <text className={css.laneLbl} x={L - 16} y={cy + 6} textAnchor="end">
-                  v{r.v}
-                </text>
-                <text className={css.laneCount} x={W - R + 16} y={cy + 6}>
-                  {r.found}/{ba.total}
-                </text>
-                {lane(r.places, cy)}
-              </g>
-            );
-          })}
-          <text className={css.axisLbl} x={L} y={H - 6}>
-            {fmt(ba.base.places.map((p) => p.date).sort()[0] ?? ba.d)}
-          </text>
-          <text className={css.axisLbl} x={x(ba.m)} y={H - 6} textAnchor="end">
-            {fmt(ba.m)}
-          </text>
-        </svg>
-        <div className={css.baKey}>
-          <span>
-            <i className={css.kFound} /> early place the agent opened or cited
-          </span>
-          <span>
-            <i className={css.kMissed} /> missed
-          </span>
-          <span>Each dot is a page that existed before the question was asked, placed at its capture date.</span>
-          <span className={css.baLinks}>
-            <a href={`/sources/${ba.base.runId}`}>v{ba.base.v} run</a>
-            <a href={`/sources/${ba.best.runId}`}>v{ba.best.v} run</a>
-          </span>
-        </div>
+      <div className={css.baHead}>
+        <span className={css.eyebrow}>One trend, before and after</span>
+        <h2 className={css.baTitle}>{ba.trend}</h2>
+      </div>
+      <div className={css.cards}>
+        {card(ba.base, false)}
+        {card(ba.best, true)}
       </div>
     </section>
   );
