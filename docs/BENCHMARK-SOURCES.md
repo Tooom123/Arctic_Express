@@ -15,6 +15,17 @@ Built from data, not opinion (`scripts/build-trend-sources.ts`, track HARNESS):
 3. **Relevance** — pages that do not mention the topic are dropped without an LLM; the rest are judged by Verda Flash in batches. Up to 25 relevant places per trend, ranked by capture date, each with its lead time in days before M.
 4. **Checks** — a sample is re-checked and labeled `agent-checked` or `human-checked`, with the measured error rate.
 
+Builder options (no need to edit the builder for a new batch):
+
+```bash
+npm run build-trend-sources -- --year 2023 --candidates path/to/candidates-2023.json \
+  --out-dir data/benchmarks/trend-sources/shards/<owner>-<batch> --rpm 30 [--only <id>]
+```
+
+- `--year YYYY` (default 2024): pageviews from Jul 1 of the previous year to Dec 31 of YYYY; M is searched within YYYY.
+- `--candidates <file.json>`: `[{ "id", "label", "article", "domain", "tech"? }]` instead of the built-in 2024 list (`tech: true` adds a GitHub query).
+- `--out-dir`: write a shard; the loader (`src/bench/trend-sources-data.ts`, `loadTrendSources()`) merges it and rejects duplicate trend ids.
+
 ### Schema (source of truth: the builder)
 
 `trends.json` → `{ trends: Trend[] }`

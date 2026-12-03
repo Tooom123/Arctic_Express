@@ -32,7 +32,8 @@ const { values: a } = parseArgs({
     design: { type: "string", default: "14" }, // design trends per dev run (quota)
   },
 });
-Object.assign(config, { DEMO_MODE: "live", LLM_TEMPERATURE: 0 });
+// live calls only (no LLM cache), temperature 0, and ≤ 55 requests / minute: the Verda quota is shared with other tracks
+Object.assign(config, { DEMO_MODE: "live", LLM_TEMPERATURE: 0, LLM_MAX_RPM: 55 });
 
 const DATA = "data/benchmarks/trend-sources";
 const OUT = "data/demo/sources";

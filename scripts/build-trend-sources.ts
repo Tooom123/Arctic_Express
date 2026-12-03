@@ -1,11 +1,14 @@
 /**
- * Builds the trend-sources ground truth (track HARNESS): where could a research agent have spotted a 2024 trend early?
+ * Builds the trend-sources ground truth (track HARNESS): where could a research agent have spotted a trend early?
  *   npm run build-trend-sources [-- --only labubu] [-- --rpm 40] [-- --out-dir data/benchmarks/trend-sources/shards/<owner>-<batch>]
+ *                               [-- --year 2023] [-- --candidates path/to/candidates.json]
+ * --year YYYY labels the trends of that year (default 2024); --candidates reads the topics from a JSON file of the same
+ * shape as CANDIDATES below instead of the built-in 2024 list; --out-dir writes a shard instead of the core set.
  *
- * 1. Labels from data, not opinion: for each candidate topic (an English Wikipedia article), daily pageviews 2023-07-01 →
- *    2024-12-31. Mainstream date M = the first day of 2024 whose 7-day mean views reach max(5 × baseline, 3,000/day),
+ * 1. Labels from data, not opinion: for each candidate topic (an English Wikipedia article), daily pageviews from Jul 1 of
+ *    the previous year to Dec 31 of --year. Mainstream date M = the first day of the year whose 7-day mean views reach max(5 × baseline, 3,000/day),
  *    baseline = median daily views over [M−90, M−30] (0 when the article did not exist). exploded = such a day exists;
- *    faded = never (its reference date is then its 2024 peak, the moment of most buzz).
+ *    faded = never (its reference date is then its peak of the year, the moment of most buzz).
  * 2. Right places: Keenable Time Machine search AS OF M (the web before the mainstream moment) with the topic alone and
  *    with community hints (reddit, hacker news, forum, github, blog). Kept: pages captured before M and within the
  *    365 days before it, deduplicated, typed by domain.
@@ -23,7 +26,12 @@ import { config } from "../src/lib/config";
 import { addDays } from "../src/bench/dates";
 
 // --out-dir: write a shard (e.g. data/benchmarks/trend-sources/shards/<owner>-<batch>) instead of the core set
-const { values: a } = parseArgs({ options: { only: { type: "string" }, rpm: { type: "string", default: "40" }, "out-dir": { type: "string" } } });
+// --year: the year whose trends are labelled (pageviews from Jul 1 of the previous year to Dec 31 of that year)
+// --candidates: a JSON file of candidate topics ([{ id, label, article, domain, tech? }]) instead of the built-in 2024 list
+const { values: a } = parseArgs({
+  options: { only: { type: "string" }, rpm: { type: "string", default: "40" }, "out-dir": { type: "string" }, year: { type: "string", default: "2024" }, candidates: { type: "string" } },
+});
+const YEAR = Number(a.year);
 Object.assign(config, { LLM_MAX_RPM: Number(a.rpm) });
 
 const DIR = a["out-dir"] ?? "data/benchmarks/trend-sources";
@@ -103,8 +111,8 @@ export const CANDIDATES: { id: string; article: string; label: string; domain: s
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function pageviews(article: string): Promise<Map<string, number>> {
-  const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(article)}/daily/20230701/20241231`;
+async function pageviews(article: string, year = YEAR): Promise<Map<string, number>> {
+  const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(article)}/daily/${year - 1}0701/${year}1231`;
   for (let attempt = 0; attempt < 6; attempt++) {
     const res = await fetch(url, { headers: { "User-Agent": UA } });
     if (res.status === 404) return new Map(); // article did not exist in the window
@@ -124,11 +132,11 @@ const median = (xs: number[]) => {
   return s.length ? s[Math.floor(s.length / 2)]! : 0;
 };
 
-export function mainstream(views: Map<string, number>): { label: "exploded" | "faded"; refDate: string; baseline: number; peak7: number; ratio: number } {
+export function mainstream(views: Map<string, number>, year = YEAR): { label: "exploded" | "faded"; refDate: string; baseline: number; peak7: number; ratio: number } {
   const v = (d: string) => views.get(d) ?? 0;
   const mean7 = (d: string) => [0, 1, 2, 3, 4, 5, 6].reduce((s, i) => s + v(addDays(d, -i)), 0) / 7;
-  let peak = { d: "2024-01-07", m: 0 };
-  for (let d = "2024-01-07"; d <= "2024-12-31"; d = addDays(d, 1)) {
+  let peak = { d: `${year}-01-07`, m: 0 };
+  for (let d = `${year}-01-07`; d <= `${year}-12-31`; d = addDays(d, 1)) {
     const m = mean7(d);
     const base = median(Array.from({ length: 61 }, (_, i) => v(addDays(d, -90 + i))));
     if (m >= Math.max(5 * base, 3000)) return { label: "exploded", refDate: addDays(d, -6), baseline: base, peak7: Math.round(m), ratio: base ? Math.round((m / base) * 10) / 10 : Infinity };
@@ -163,7 +171,8 @@ async function main() {
   const { timeMachineSearch } = await import("../src/lib/keenable/client");
   const { judgeJson } = await import("../src/sandbox/judge");
   mkdirSync(DIR, { recursive: true });
-  const cands = CANDIDATES.filter((c) => !a.only || c.id === a.only);
+  const list: typeof CANDIDATES = a.candidates ? JSON.parse(readFileSync(a.candidates, "utf8")) : CANDIDATES;
+  const cands = list.filter((c) => !a.only || c.id === a.only);
   const trends: Record<string, unknown>[] = [];
   const places: Record<string, unknown>[] = [];
   let judgeCalls = 0;
@@ -231,7 +240,7 @@ async function main() {
     console.log(`  ${c.id.padEnd(22)} ${m.label.padEnd(8)} ref ${m.refDate} (×${m.ratio}, peak ${m.peak7}/day) candidates ${seen.size} named ${named.length} places ${ranked.length}`);
   }
   const exploded = trends.filter((t) => t.outcome === "exploded").length;
-  const meta = { builtAt: new Date().toISOString(), rule: "exploded = first 2024 day whose 7-day mean pageviews ≥ max(5 × median of [d−90, d−30], 3000); faded = never; right places = Keenable Time Machine results as of the reference date, captured in the 365 days before it, naming the topic, judged relevant by Verda Flash in batches of 20, earliest 25 kept", judgeModel: config.LLM_MODEL_FAST, judgeCalls, candidatesMined: mined };
+  const meta = { builtAt: new Date().toISOString(), year: YEAR, rule: "exploded = first day of the year whose 7-day mean pageviews ≥ max(5 × median of [d−90, d−30], 3000); faded = never; right places = Keenable Time Machine results as of the reference date, captured in the 365 days before it, naming the topic, judged relevant by Verda Flash in batches of 20, earliest 25 kept", judgeModel: config.LLM_MODEL_FAST, judgeCalls, candidatesMined: mined };
   writeFileSync(join(DIR, "trends.json"), JSON.stringify({ ...meta, trends }, null, 1) + "\n");
   writeFileSync(join(DIR, "places.json"), JSON.stringify(places, null, 1) + "\n");
   // deterministic 30-place sample for the manual relevance check (every 1/30th place)
