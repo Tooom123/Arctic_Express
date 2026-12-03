@@ -1,54 +1,45 @@
-# Questions — ouvertes et tranchées
+# Questions — open and settled
 
-> Consolidation au 3 décembre 2026 (matin) des questions de [context.md §12](context/context.md), [Ideas_Tom.md §7](context/Ideas_Tom.md), [sponsor_feasibility.md §7](context/research/sponsor_feasibility.md) et [was_price.md §14](context/was_price.md), recoupées avec la page officielle Hackiterate ([hackathon-official.md](hackathon-official.md)).
-> **Règle** : quand une réponse tombe (workshop, Discord, test), cocher la case, écrire la réponse et la source, et mettre à jour `.env.example` si elle change une variable.
+> Consolidated from [context.md §12](context/context.md), [sponsor_feasibility.md §7](context/research/sponsor_feasibility.md) and the official Hackiterate page ([hackathon-official.md](hackathon-official.md)).
+> **Rule**: when an answer comes in (workshop, Discord, test), tick the box, write the answer and its source, and update `.env.example` if it changes a variable.
 
-## 1. Tranchées par la page officielle
+## 1. Settled by the official page
 
-| # | Question | Réponse | Impact |
+| # | Question | Answer | Impact |
 | --- | --- | --- | --- |
-| 1 | Heure du round 1 : 18:15 ou 19:30 ? | **18:15**. 6 salles de 8 équipes : **1:30 de démo + 1:30 de pitch (3 min), puis 1:30 de Q&A**. Top 2 par salle → 12 finalistes sur scène à **20:00** (**2:30 pile**). Top 40 annoncé à 21:00. | Préparer **deux** formats : round 1 (1:30 démo + 1:30 pitch) et finale (2:30 tout compris) |
-| 2 | Que soumettre ? | Vidéo 2 min **sur YouTube** (obligatoire), courte description, repo GitHub **public**, avant **18:00**. On est jugé sur la présentation live, pas sur la vidéo. | Vidéo = simple capture d'écran |
-| 3 | Barème | 5 × 20 : exécution technique, intégration CREEM + Keenable, logique business, créativité, démo. Ventes / traction : 0 point au Ground Hack. | Pas besoin de vraies ventes |
-| 4 | Détails Verda | €10 000 de crédits pour le top 3 (10k / 5k / 2,5k). Verda doit faire tourner une partie du produit, documenter le process, poster un résumé sur leur Discord. Code **ARCTIC-EXPRESS-2026** (500 €). Ground Hack uniquement. | Option : servir le LLM fast via Verda Inference API |
-| 5 | Horaires workshops | CREEM **10:30**, Keenable **11:30**, AWS 13:00 (Design Factory), boat 14:00, Verda 15:00 | Déjeuner 11:00-13:00 se chevauche : manger en décalé |
-| 6 | Crédits Anthropic | 100 $ / participant, actifs du jeudi 08:00 au dimanche 23:59 (heure d'Helsinki) | 300 $ pour l'équipe |
-| 7 | Challenge boat | Jugé par Kirill **avant 18:15** le jeudi ; 50 % profondeur technique / 50 % démo ; chiffres + baseline + script rejouable | Prospector sur VM boat = candidat naturel |
-| 8 | Lien Discord | Officiel : **https://discord.gg/yFFDfuJAf** (différent de celui noté dans context.md §13) | Utiliser celui-ci |
+| 1 | Round 1 time | **18:15**. 6 rooms of 8 teams: **1:30 demo + 1:30 pitch (3 min), then 1:30 of Q&A**. Top 2 per room → 12 finalists on stage at **20:00** (**2:30 sharp**). Top 40 announced at 21:00. | Prepare **two** formats: round 1 and final (2:30 all in) |
+| 2 | What to submit | 2-min video **on YouTube** (mandatory), short description, **public** GitHub repo, before **18:00**. Judged on the live presentation, not the video. | Video = simple screen recording |
+| 3 | Rubric | 5 × 20: technical execution, CREEM + Keenable integration, business logic, creativity, demo. Sales / traction: 0 points at the Ground Hack. | No real sales needed |
+| 4 | Verda | €10,000 in credits for the top 3 (10k / 5k / 2.5k). Verda must run part of the product; document the process; post a summary on their Discord. Code **ARCTIC-EXPRESS-2026**. Ground Hack only. | Our LLM layer runs on Verda Inference |
+| 5 | Workshop times | CREEM **10:30**, Keenable **11:30**, AWS 13:00 (Design Factory), boat 14:00, Verda 15:00 | — |
+| 6 | Anthropic credits | $100 / participant, active Thursday 08:00 to Sunday 23:59 (Helsinki time) | Emergency fallback only |
+| 7 | boat challenge | Judged by Kirill **before 18:15** on Thursday; 50% technical depth / 50% demo; numbers + baseline + replayable script | Optional |
+| 8 | Discord link | Official: **https://discord.gg/yFFDfuJAf** | Use this one |
 
-## 2. Encore ouvertes — à poser au workshop CREEM (10:30)
+## 2. Open — CREEM
 
-- [ ] Les wallets **Customer Credits** sont-ils disponibles avec une clé de **sandbox** (`POST /v1/sandboxes`) ? Et les meters / usage-based billing ?
-- [ ] Un agent peut-il créer et modifier des **produits et prix en continu** (Prospector) sans revue manuelle en test mode ?
-- [ ] Le marketplace **Sell to AI Agents** (`seller_access`) est-il accessible aux équipes du hackathon ? Quel parcours d'achat autonome est réellement activé ?
-- [ ] Des **rapports d'analyse générés par IA** tombent-ils dans la catégorie « IA générative » restreinte ?
-- [ ] Endpoint de **remboursement** et comportement des **reversals** (`credits.reversed`) disponibles en test ?
-- [ ] Peut-on rattacher un **fichier différent par commande** (rapport généré) ou seulement un fichier fixe par produit ?
-- [ ] `freeze` / `unfreeze` d'un compte de crédits : disponibles via API ?
-- [ ] Noms exacts des webhooks crédits (`credits.granted`, `credits.consumed`, `customer_credits.exhausted` ?)
-- [ ] Limites de débit en test ?
-- [ ] **Comment les juges vérifient-ils l'intégration CREEM ?** (dashboard, transactions, ledger ?)
+- [ ] Are **Customer Credits** wallets available with a **sandbox** key (`POST /v1/sandboxes`)? And meters / usage-based billing?
+- [ ] Is the **Sell to AI Agents** marketplace (`seller_access`) open to hackathon teams? Which autonomous purchase flow is actually enabled?
+- [ ] Partial refunds: `reverse` cancels a whole transaction; is `credit` the right way to refund a difference? Behavior of `credits.reversed` in test mode?
+- [ ] Exact names of the credits webhooks (`credits.granted`, `credits.consumed`, `customer_credits.exhausted`?)
+- [ ] Auto-refill of a credits account: available by API?
+- [ ] Rate limits in test mode?
+- [ ] **How do the judges check the CREEM integration?** (dashboard, transactions, ledger?)
 
-## 3. Encore ouvertes — à poser au workshop Keenable (11:30)
+## 3. Open — Keenable
 
-- [ ] **Profondeur de l'index** : jusqu'où remonte `published_at` ? Couverture 2024-2025 ? *(testé à 09:30 par `scripts/go-no-go.sh`, décisif pour ZERO)*
-- [ ] **Time Machine** activé pour les clés des participants ? Sinon, activable dans la journée ? *(test 2 du script)*
-- [ ] `published_at` est-il exposé comme colonne dans **SELECT** (`WEB_SEARCH`) ?
-- [ ] Les **tweets / posts X** sont-ils dans l'index ? Et Reddit, HN, Substack ?
-- [ ] **Monitors** (mode recherche) : délai des premiers résultats, webhook disponible ? Suivi de page déployé ?
-- [ ] **Limites de débit** de nos clés pendant le hack (10 req/s org ?) et crédits offerts ?
-- [ ] **Conditions d'utilisation** : peut-on revendre une analyse dérivée de Keenable via notre API/MCP (les ToS interdisent de reconditionner les sorties en JSON/API et limitent à un usage personnel/interne) ? Peut-on afficher le logo Keenable ? (voir [ui/keenable-ui.md](ui/keenable-ui.md))
-- [ ] Y a-t-il des « idées Keenable » pour le track principal, en plus de celles de CREEM ?
-- [ ] **Pour HINDSIGHT** : un client peut-il brancher **sa propre clé Keenable** (BYOK) sur notre bac à sable, pour rester dans les conditions d'utilisation ? Sinon, un accord est-il possible (on leur amène des fonds clients) ?
-- [ ] **Time Machine** : activation sur notre clé (le `request_id` du 403 est dans `doc-contexct-arctic`).
+- [ ] **Time Machine** enabled on our key (the `request_id` of the 403 is in `doc-contexct-arctic`). Exact parameters of `/v1/time-machine/search`?
+- [ ] **Index coverage** of 2024-2025 for financial news (`scripts/go-no-go.sh`, test 1): decides the benchmark periods.
+- [ ] **Terms of use**: the terms limit the API to personal / internal use and forbid repackaging outputs as an API for third parties. Can an external agent bring **its own Keenable key** (BYOK) to our sandbox? Otherwise, is an agreement possible (we bring them fund customers)? Can we show the Keenable logo? (see [ui/keenable-ui.md](ui/keenable-ui.md))
+- [ ] Are **tweets / X posts** in the index? Reddit, HN, Substack?
+- [ ] **Rate limits** of our keys during the hack (10 req/s per org?) and credits offered?
 
-## 4. Encore ouvertes — équipe / logistique
+## 4. Open — team
 
-- [x] **Choix du projet** : HINDSIGHT, backtest d'agents de prédiction avec diagnostic (décision des 3, voir [IDEA.md](IDEA.md)). ZERO × PROSPECTOR abandonné.
-- [ ] Qui prend M1 / M2 / M3 ? Qui va à quel workshop (CREEM 10:30, Keenable 11:30) ?
-- [ ] **Point de coupe 14:00** : v2 bat-elle v1 sur la période cachée ?
-- [ ] Source des **cours journaliers** pour l'univers d'actifs (gratuite, créditée).
-- [ ] Dates limites de connaissances réelles des modèles Verda (pour la prime de mémoire, en bonus).
-- [ ] Hébergement de la démo (Vercel ? VM boat ?) et URL publique pour les webhooks CREEM.
-- [ ] Format et règles du **challenge du train** (communiqués au top 40 seulement).
-- [ ] On vise un challenge annexe ? boat (Prospector sur VM) / Verda (LLM fast) — sans voler de temps au main track.
+- [x] **Project choice**: HINDSIGHT, a training ground for prediction agents (decision of all 3, see [IDEA.md](IDEA.md)). ZERO × PROSPECTOR dropped.
+- [ ] Who takes M1 / M2 / M3 (see [ARCHITECTURE.md §2](ARCHITECTURE.md))?
+- [ ] **Price data source** for the asset universe (free, credited).
+- [ ] Benchmark periods (after test 1).
+- [ ] **14:30 milestone**: does the autopilot's final version beat v1 on the hidden period?
+- [ ] Real knowledge cutoffs of the Verda models (bonus: memory premium).
+- [ ] Demo hosting (Vercel? boat VM?) and public URL for CREEM webhooks.

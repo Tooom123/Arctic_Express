@@ -1,7 +1,8 @@
 /**
- * Webhooks CREEM (owner : M3). En-tête creem-signature = HMAC-SHA256(hex) du CORPS BRUT.
- * Handler idempotent (rejoués jusqu'à 5 fois) : dédoublonner par id d'événement, répondre 200 vite.
- * Événements utiles : checkout.completed, subscription.paid, subscription.canceled, refund.created.
+ * CREEM webhooks (owner: M3). Header creem-signature = HMAC-SHA256 (hex) of the RAW body.
+ * Idempotent handler (events are retried up to 5 times): dedup by event id (table webhook_events), answer 200 fast.
+ * Events: checkout.completed (→ credit the pack to metadata.account_id), subscription.paid (→ monthly credits),
+ * subscription.canceled, refund.created.
  */
 import crypto from "node:crypto";
 
@@ -20,6 +21,6 @@ export interface CreemEvent {
 }
 
 export async function handleCreemEvent(_e: CreemEvent): Promise<void> {
-  // TODO(M3): checkout.completed → credit(wallet de metadata.account_id) ; si account = prospector → vie++
+  // TODO(M3): checkout.completed → credit(pack) with idempotency_key checkout_<checkoutId> (ARCHITECTURE §9.3)
   throw new Error("TODO(M3)");
 }

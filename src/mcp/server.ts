@@ -1,6 +1,7 @@
 /**
- * Serveur MCP (owner : M3) — mêmes routes que l'API HTTP, pour les agents payeurs.
- * Outils : trace_idea(idea), emerging_ideas(sector). Sans crédit → renvoyer le checkout_url (équivalent du 402).
+ * MCP server (owner: M3 transport and auth; tools implemented by M1 in src/sandbox). Streamable HTTP transport.
+ * Tools (ARCHITECTURE §11): list_benchmarks, get_balance, start_run, get_report, run_holdout, update_config,
+ * next_step, search, fetch, now, submit_decision, end_step. Out of credits → structured error with checkout_url.
  */
-// TODO(M3): @modelcontextprotocol/sdk McpServer + StdioServerTransport (et/ou HTTP streamable)
+// TODO(M3): @modelcontextprotocol/sdk McpServer + streamable HTTP transport
 export {};

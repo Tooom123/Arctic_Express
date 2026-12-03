@@ -1,52 +1,61 @@
 /**
- * Client Keenable (owner : M1). Utilisé par M1, M2 et Prospector — personne d'autre n'appelle l'API en direct.
- * Doit fournir : retries 429 (Retry-After) + 5xx backoff, limite KEENABLE_MAX_RPS, cache SQLite
- * par (endpoint, params), coût lu dans `usage`, DEMO_MODE cached/record.
- * Réf : docs/context/context.md §7.2, docs/context/was_price.md (pièges Time Machine).
- * Pièges : Fetch GET déprécié → POST ; as_of en RFC 3339 AVEC fuseau ; not_captured est facturé ;
- * Time Machine 403 "Feature not enabled" si non activé pour l'org.
+ * Keenable client (owner: M1). The ONLY place that calls the Keenable API.
+ * Must provide: retries on 429 (Retry-After) and 5xx (backoff), KEENABLE_MAX_RPS limit, SQLite cache keyed by
+ * (endpoint, params), cost read from `usage`, DEMO_MODE cached/record.
+ * Every function takes an optional `apiKey`: an external agent's own key (X-Keenable-Key, see ARCHITECTURE §4.3),
+ * never stored or logged. Default = KEENABLE_API_KEY (our demo agent, proof checks, benchmark building only).
+ * Ref: docs/context/context.md §7.2. Pitfalls: fetch via POST (GET is deprecated); as_of in RFC 3339 WITH timezone;
+ * not_captured is billed; Time Machine returns 403 "time_machine_not_enabled" until enabled for the org.
  */
-import type { Page } from "@/contracts/types";
-
-export interface SearchParams {
-  query: string;
-  mode?: "pro" | "realtime";
-  publishedAfter?: string;
-  publishedBefore?: string;
-  queryTime?: string;
-  maxResults?: number; // 1-50
-  site?: string;
-  excludeDomains?: string[];
-}
+import type { SandboxPage } from "@/contracts/types";
 
 export interface KeenableUsage {
   credits: number;
   usd: number;
 }
 
-export async function search(_p: SearchParams): Promise<{ results: Page[]; usage: KeenableUsage }> {
+export interface SearchParams {
+  query: string;
+  maxResults?: number; // 1-50 (the sandbox caps the agent at 10)
+  acquiredBefore?: string; // fallback mode: pages already captured at D
+  acquiredAfter?: string;
+  publishedBefore?: string;
+  publishedAfter?: string;
+  apiKey?: string;
+}
+
+/** POST /v1/search. Used in fallback mode and for benchmark building. */
+export async function search(_p: SearchParams): Promise<{ results: SandboxPage[]; usage: KeenableUsage }> {
   throw new Error("TODO(M1): POST /v1/search");
 }
 
-export async function fetchPages(
+/** POST /v1/fetch (≤ 20 urls). Live web: NEVER exposed to an agent under test (it would leak the future). */
+export async function fetchLive(
   _urls: string[],
-  _opts?: { links?: number; maxChars?: number; prompt?: string; live?: boolean },
-): Promise<{ pages: (Page & { content: string; links: string[] })[]; usage: KeenableUsage }> {
-  throw new Error("TODO(M1): POST /v1/fetch (≤20 urls)");
+  _opts?: { prompt?: string; apiKey?: string },
+): Promise<{ pages: SandboxPage[]; usage: KeenableUsage }> {
+  throw new Error("TODO(M1): POST /v1/fetch");
 }
 
+/** Time Machine search at date asOf. [TO VERIFY] exact parameter names in the Time Machine docs. */
+export async function timeMachineSearch(
+  _query: string,
+  _asOf: string,
+  _opts?: { maxResults?: number; apiKey?: string },
+): Promise<{ results: SandboxPage[]; usage: KeenableUsage }> {
+  throw new Error("TODO(M1): POST /v1/time-machine/search");
+}
+
+/** Time Machine fetch: the page as it was at asOf. status "not_captured" = no capture before asOf. */
 export async function timeMachineFetch(
   _urls: string[],
   _asOf: string,
-): Promise<{ results: { url: string; status: "ok" | "not_captured"; acquiredAt?: string }[]; usage: KeenableUsage }> {
+  _opts?: { apiKey?: string },
+): Promise<{ results: { url: string; status: "ok" | "not_captured"; page?: SandboxPage }[]; usage: KeenableUsage }> {
   throw new Error("TODO(M1): POST /v1/time-machine/fetch");
 }
 
+/** Time Machine versions of a URL (free). */
 export async function timeMachineVersions(_url: string, _from?: string): Promise<{ versions: string[] }> {
-  throw new Error("TODO(M1): POST /v1/time-machine/versions (gratuit)");
-}
-
-/** SELECT via MCP select.keenable.ai — 0,10 $ / requête réussie, secondes à minutes. */
-export async function select(_sql: string): Promise<{ rows: Record<string, unknown>[]; resultSetId: string; usage: KeenableUsage }> {
-  throw new Error("TODO(M2): SELECT via MCP");
+  throw new Error("TODO(M1): POST /v1/time-machine/versions");
 }

@@ -1,12 +1,12 @@
 /**
- * Client CREEM (owner : M3). TEST MODE par défaut (https://test-api.creem.io), en-tête x-api-key.
- * Montants produits/checkout : entiers en centimes. Montants Customer Credits : strings.
- * Réf : docs/context/context.md §7.1, docs/context/research/sponsor_feasibility.md §2.
- * Pièges : l'achat ne crédite PAS le wallet → c'est notre handler checkout.completed qui appelle credit ;
- * même idempotency_key + corps différent → 409.
+ * CREEM client (owner: M3). TEST MODE by default (https://test-api.creem.io), header x-api-key.
+ * Product/checkout amounts: integers in cents. Customer Credits amounts: strings.
+ * Ref: docs/context/context.md §7.1, docs/context/research/sponsor_feasibility.md §2.
+ * Pitfalls: a purchase does NOT credit the wallet → our checkout.completed handler calls credit;
+ * same idempotency_key + different body → 409; reverse cancels a whole transaction (partial refund = credit).
  */
 
-/** POST /v1/sandboxes sans clé (User-Agent explicite) → apiKey, storeId, claimToken, claimUrl, expiresAt. */
+/** POST /v1/sandboxes without a key (explicit User-Agent) → apiKey, storeId, claimUrl, expiresAt. */
 export async function createSandbox(): Promise<{ apiKey: string; storeId: string; claimUrl: string; expiresAt: string }> {
   throw new Error("TODO(M3)");
 }
@@ -32,14 +32,22 @@ export async function createCheckout(_p: {
 }
 
 // --- Customer Credits (wallets) ---
+export async function createCustomer(_p: { externalId: string; email?: string }): Promise<{ id: string }> {
+  throw new Error("TODO(M3)");
+}
 export async function createCreditsAccount(_customerId: string, _unitLabel: string): Promise<{ id: string }> {
   throw new Error("TODO(M3): POST /v1/customer-credits/accounts");
 }
-export async function credit(_accountId: string, _amount: string, _reference: string, _idempotencyKey: string): Promise<void> {
+export async function credit(_accountId: string, _amount: string, _reference: string, _idempotencyKey: string): Promise<{ transactionId: string }> {
   throw new Error("TODO(M3)");
 }
-/** 422 insufficient_balance → renvoyer { ok:false } (l'appelant répond 402 + checkout_url). */
-export async function debit(_accountId: string, _amount: string, _reference: string, _idempotencyKey: string): Promise<{ ok: boolean; remaining?: string }> {
+/** 422 insufficient_balance → { ok: false } (the caller answers 402 + checkout_url). */
+export async function debit(
+  _accountId: string,
+  _amount: string,
+  _reference: string,
+  _idempotencyKey: string,
+): Promise<{ ok: boolean; transactionId?: string; remaining?: string }> {
   throw new Error("TODO(M3)");
 }
 export async function reverse(_accountId: string, _transactionId: string): Promise<void> {
@@ -47,10 +55,4 @@ export async function reverse(_accountId: string, _transactionId: string): Promi
 }
 export async function balance(_accountId: string): Promise<string> {
   throw new Error("TODO(M3)");
-}
-export async function freeze(_accountId: string): Promise<void> {
-  throw new Error("TODO(M3): Prospector mort");
-}
-export async function unfreeze(_accountId: string): Promise<void> {
-  throw new Error("TODO(M3): Prospector ressuscité");
 }

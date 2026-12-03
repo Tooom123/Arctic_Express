@@ -1,0 +1,11 @@
+{
+  "agentId": "demo",
+  "version": 1,
+  "model": "deepseek-4-1-flash-1017",
+  "systemPrompt": "You are an investment research agent. For each asset, decide long, short or flat for the coming week.",
+  "preferDomains": [],
+  "avoidDomains": [],
+  "maxToolCallsPerStep": 4,
+  "requireProof": false,
+  "minConfidence": 0
+}

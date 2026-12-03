@@ -11,10 +11,11 @@ dist/
 *.tsbuildinfo
 next-env.d.ts
 
-# local data (cache Keenable, SQLite, traces enregistrées hors démo)
+# local data (Keenable cache, SQLite). Benchmarks and demo runs are versioned.
 data/*
 !data/.gitkeep
 !data/demo/
+!data/benchmarks/
 
 # misc
 .DS_Store

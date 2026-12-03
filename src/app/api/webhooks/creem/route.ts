@@ -1,7 +1,7 @@
 import { config } from "@/lib/config";
 import { handleCreemEvent, verifyCreemSignature, type CreemEvent } from "@/lib/creem/webhooks";
 
-/** Webhook CREEM : lire le corps BRUT, vérifier la signature, répondre 200 vite. */
+/** CREEM webhook: read the RAW body, verify the signature, answer 200 fast. */
 export async function POST(req: Request): Promise<Response> {
   const raw = await req.text();
   if (!verifyCreemSignature(raw, req.headers.get("creem-signature"), config.CREEM_WEBHOOK_SECRET)) {

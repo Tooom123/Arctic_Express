@@ -1,20 +1,22 @@
 {
-  "name": "arctic-express-zero",
+  "name": "arctic-express-hindsight",
   "version": "0.1.0",
   "private": true,
-  "description": "ZERO — the epidemiology of ideas (Keenable x CREEM). Arctic Express Hackathon 2026.",
+  "description": "HINDSIGHT — a training ground for prediction agents: backtest on the web as it was, catch look-ahead cheating, self-improve (Keenable x CREEM x Verda). Arctic Express Hackathon 2026.",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "trace": "tsx scripts/trace-cli.ts",
     "creem:bootstrap": "tsx scripts/creem-bootstrap.ts",
-    "prospector": "tsx src/agent/prospector/run.ts",
-    "mcp": "tsx src/mcp/server.ts"
+    "mcp": "tsx src/mcp/server.ts",
+    "bench": "tsx scripts/bench-cli.ts",
+    "autopilot": "tsx scripts/autopilot-cli.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

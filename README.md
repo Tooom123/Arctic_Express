@@ -1,29 +1,30 @@
 # HINDSIGHT — backtest your AI agent on the web as it was
 
-> Arctic Express Hackathon 2026 · main track **Keenable × CREEM**. 🚧 En construction (nom de travail).
+> Arctic Express Hackathon 2026 · main track **Keenable × CREEM**. 🚧 Under construction (working name).
 
-HINDSIGHT est une salle d'entraînement pour agents de prédiction. L'agent part dans le passé avec seulement le web de chaque jour (**Keenable Time Machine**). Il reçoit sa courbe d'argent brute et prouvée, ses tricheries avec le futur et quoi changer. Puis il peut se relancer et s'améliorer tout seul, en payant lui-même ses benchmarks en crédits **CREEM**. Plusieurs benchmarks : Markets, Mini, Prediction Markets, Startups, Trends. Les modèles tournent sur **Verda Inference**.
+HINDSIGHT is a training ground for prediction agents. The agent goes back in time with only the web of each day (**Keenable Time Machine**). It gets back its raw and proven money curves, every time it cheated with the future, and what to change. Then it can relaunch and improve itself on its own, paying for its own benchmark runs with **CREEM** credits. Several benchmarks: Markets, Mini, Prediction Markets, Startups, Trends. Models run on **Verda Inference**.
 
-## Démarrage
+## Getting started
 
 ```bash
-cp .env.example .env              # remplir les clés (voir commentaires)
+cp .env.example .env              # fill in the keys (see comments)
 npm install
-npm run creem:bootstrap           # sandbox + produits CREEM → valeurs à coller dans .env
+set -a; source .env; set +a; bash scripts/go-no-go.sh
+npm run creem:bootstrap           # CREEM sandbox + products → values to paste into .env
 npm run dev
 ```
 
 ## Documentation
 
-- [docs/IDEA.md](docs/IDEA.md) — le produit, la démo, les risques
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — archi, contrats entre modules, API, flux d'argent, planning
-- [docs/QUESTIONS.md](docs/QUESTIONS.md) — questions ouvertes pour les workshops
-- [docs/context/](docs/context/) — toute la recherche préparatoire
+- [docs/IDEA.md](docs/IDEA.md) — the product, the demo, the risks
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — technical spec: modules, contracts, algorithms, API, money flow, schedule
+- [docs/QUESTIONS.md](docs/QUESTIONS.md) — open questions for the sponsors
+- [docs/context/](docs/context/) — earlier research (in French)
 
 ## Credits
 
-- [Keenable](https://keenable.ai) — Search, Fetch, Time Machine, SELECT
+- [Keenable](https://keenable.ai) — Search, Fetch, Time Machine
 - [CREEM](https://creem.io) — merchant of record, sandbox, checkouts, Customer Credits, webhooks
 - [Verda](https://verda.com) — Verda Inference (DeepSeek V4.1 Flash, Kimi K3.1 Pro)
-- Source des cours journaliers — à préciser
+- Price data source — to be specified
 - Next.js, React, zod, better-sqlite3, d3, Model Context Protocol SDK

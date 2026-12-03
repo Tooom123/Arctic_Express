@@ -1,183 +1,267 @@
 /**
- * CONTRATS PARTAGÉS — la seule source de vérité entre M1 (moteur), M2 (analyse), M3 (produit/argent).
- * Règle d'équipe : un changement ici = accord des 3 + message Discord. Ajouter des champs optionnels
- * est toléré ; renommer/supprimer ne l'est pas sans accord.
- * Spécification : docs/ARCHITECTURE.md et docs/context/Ideas_Tom.md §1.6, §1.10, §★.3
+ * SHARED CONTRACTS — HINDSIGHT. Single source of truth between M1 (sandbox), M2 (benchmarks, score,
+ * diagnosis) and M3 (money, API, UI, autopilot). Spec: docs/ARCHITECTURE.md.
+ * Team rule: adding an optional field = OK; renaming or removing = agreement of all 3 + Discord message.
+ * Dates: ISO 8601. Simulated dates (`simDate`) are days "YYYY-MM-DD"; real time (`at`) is a full timestamp.
  */
 
-// ---------- Commun ----------
+// ---------- Common ----------
 
-/** Coût réel d'une opération, pour le panneau de marge et le métabolisme de Prospector. */
 export interface Cost {
-  keenableCredits: number; // champ `usage` Keenable (1 crédit = 0,004 USD)
-  keenableUsd: number;
-  llmUsd: number;
+  keenableUsd: number; // Keenable `usage` field (1 Keenable credit = 0.004 USD)
+  llmUsd: number; // tokens × Verda price (see lib/llm)
   totalUsd: number;
 }
 
-/** Étape streamée vers l'UI (SSE). Le log en direct est un atout démo. */
-export interface TraceStep {
-  traceId: string;
-  at: string; // ISO 8601
-  kind: "variants" | "window" | "candidates" | "proof" | "links" | "mutations" | "r0" | "done" | "error";
-  message: string; // lisible par un humain, affiché tel quel
-  data?: unknown;
+// ---------- Benchmark catalog (M2) ----------
+
+export type BenchmarkKind = "markets" | "trends" | "prediction" | "startups";
+
+/** `live` = playable today; `catalog` = shown in the catalog, data still to build. */
+export type BenchmarkStatus = "live" | "catalog";
+
+export interface Period {
+  from: string; // YYYY-MM-DD inclusive
+  to: string; // YYYY-MM-DD inclusive
 }
 
-export type OnStep = (step: TraceStep) => void;
+/** One item of the universe: a listed asset (markets), a term (trends), a question (prediction), a startup. */
+export interface Item {
+  id: string; // e.g. "NVDA", "term:vibe-coding"
+  label: string; // human-readable name
+  theme?: string; // e.g. "AI chips"
+}
 
-/** Typologie des communautés pour la carte d'épidémie. */
-export type Community =
-  | "personal_blog"
-  | "forum"
-  | "hn_reddit"
-  | "tech_media"
-  | "mainstream_media"
-  | "company"
-  | "academic"
-  | "other";
+export interface Benchmark {
+  id: string; // e.g. "markets", "mini", "trends"
+  name: string; // e.g. "Markets"
+  kind: BenchmarkKind;
+  status: BenchmarkStatus;
+  tier: "free" | "small" | "medium" | "pro";
+  description: string;
+  universe: Item[];
+  dev: Period; // period A: visible, replayable, used for diagnosis
+  holdout: Period; // period B: NEVER exposed to the agent outside run_holdout
+  stepDays: number; // simulation step in days (7 = weekly)
+  creditsPerStepItem: number; // price: credits per (simulated step × item)
+  startingCapitalUsd: number; // fictional capital for the curves (markets)
+}
 
-export interface Page {
+// ---------- Agent under test: editable configuration (autopilot) ----------
+
+/** The ONLY parameters an agent (or the autopilot) can change. Never executed code. */
+export interface AgentConfig {
+  agentId: string;
+  version: number; // incremented on every update_config
+  model: "deepseek-4-1-flash-1017" | "glm-5-4" | "kimi-k3-1-pro"; // allowed Verda models
+  systemPrompt: string;
+  preferDomains: string[];
+  avoidDomains: string[];
+  maxToolCallsPerStep: number; // research budget per simulated step (1-12)
+  requireProof: boolean; // if true, the agent must not submit a decision without proof
+  minConfidence: number; // 0..1; below this, the agent stays out (flat)
+}
+
+export type AgentConfigPatch = Partial<Omit<AgentConfig, "agentId" | "version">>;
+
+// ---------- Run (M2 orchestrates, M3 bills) ----------
+
+export type RunKind = "dev" | "holdout";
+export type RunStatus = "reserved" | "running" | "scoring" | "done" | "failed";
+
+export interface RunRequest {
+  benchmarkId: string;
+  kind: RunKind; // "holdout": once per config version (see ARCHITECTURE §6.3)
+  agent:
+    | { mode: "hosted"; agentId: string; configVersion?: number } // our demo agent or a no-code agent
+    | { mode: "external"; agentId: string; label?: string }; // customer agent, driven via next_step (MCP/HTTP)
+  idempotencyKey: string; // supplied by the caller; same key = same run, never charged twice
+}
+
+export interface Run {
+  id: string;
+  accountId: string;
+  request: RunRequest;
+  status: RunStatus;
+  period: Period; // dev or holdout depending on kind
+  steps: string[]; // simulated dates, in order
+  currentStep: number;
+  creditsReserved: number;
+  creditsCharged: number; // final after settle
+  attempt: number; // dev run number in this lineage (agentId × benchmark), for the penalty
+  createdAt: string;
+  finishedAt?: string;
+  error?: string;
+}
+
+// ---------- Sandbox (M1) ----------
+
+export type ToolName = "search" | "fetch" | "now" | "submit_decision";
+
+export interface SandboxPage {
   url: string;
-  domain: string;
   title: string;
   snippet: string;
-  publishedAt: string | null; // Keenable published_at
-  acquiredAt: string | null; // Keenable acquired_at
+  capturedAt: string | null; // Keenable capture (Time Machine) or acquired_at (fallback)
+  publishedAt: string | null; // indicative only, never proof of a date
+  content?: string; // present after fetch (page version on the simulated day)
 }
 
-// ---------- M1 — Moteur de trace ----------
-
-export interface TraceRequest {
-  idea: string;
-  months?: number; // défaut 24
-}
-
-export interface CurvePoint {
-  windowStart: string;
-  windowEnd: string;
-  domains: number; // domaines distincts OBSERVÉS (top-50 Keenable, c'est un indicateur, pas un total)
-  newDomains: string[];
-  byCommunity?: Partial<Record<Community, number>>; // rempli par M2
-}
-
-export interface PatientZero {
-  page: Page;
-  proof: "time_machine" | "unverified";
-  proofAsOf?: string; // as_of utilisé pour la preuve
-  excerpt: string;
-}
-
-export interface CitationEdge {
-  from: string; // url
-  to: string; // url (ou url hors index)
-  outOfIndex?: boolean; // « source citée hors index » (tweet, podcast…)
-}
-
-/** Sortie de M1, entrée de M2. */
-export interface TraceResult {
-  traceId: string;
-  idea: string;
-  variants: string[];
-  query: string;
-  curve: CurvePoint[];
-  pages: Page[];
-  patientZero: PatientZero | null;
-  citations: CitationEdge[];
+/** One log line: every tool call of the agent under test. */
+export interface ToolCall {
+  id: string;
+  runId: string;
+  simDate: string;
+  tool: ToolName;
+  args: Record<string, unknown>;
+  returnedUrls: string[]; // what the agent SAW (search) or READ (fetch)
+  blockedFuture: number; // results/pages dropped because captured after simDate, or not_captured at simDate
   cost: Cost;
-  createdAt: string;
-  cached: boolean;
+  at: string;
 }
 
-// ---------- M2 — Analyse ----------
-
-export interface GraphNode {
-  id: string; // domain
-  firstSeen: string;
-  community: Community;
-  pages: number;
+export interface Proof {
+  url: string;
+  quote: string; // exact excerpt quoted by the agent
 }
 
-export interface Mutation {
-  month: string; // YYYY-MM
-  definition: string;
-  pages: number;
+export type Side = "long" | "short" | "flat";
+
+export interface Decision {
+  id: string;
+  runId: string;
+  simDate: string;
+  itemId: string;
+  side: Side;
+  confidence: number; // 0..1
+  proofs: Proof[];
+  rationale: string;
+  at: string;
 }
 
-export interface R0 {
-  score: number; // 0-10, RESSEMBLANCE à une épidémie de référence, pas une prédiction
-  nearestReference: string; // ex. "vibe coding"
-  day: number; // « au même stade que <ref> au jour N »
-  features: CurveFeatures;
+export type ProofStatus =
+  | "ok"
+  | "captured_after_d" // page captured only after the simulated date
+  | "not_in_index" // URL not found at the simulated date (invented?)
+  | "not_supported" // the page does not say what the agent claims
+  | "entity_born_after_d"; // the rationale cites something first captured later
+
+export interface ProofCheck {
+  decisionId: string;
+  url: string;
+  status: ProofStatus;
+  detail?: string; // e.g. "first capture 2025-02-18"
 }
 
-export interface CurveFeatures {
-  logGrowth: number;
-  communityEntropy: number;
-  mainstreamWeek: number | null;
-  acceleration: number;
+// ---------- Score and report (M2) ----------
+
+export interface EquityPoint {
+  simDate: string;
+  rawUsd: number; // every decision
+  provenUsd: number; // decisions without a valid proof set to flat
 }
 
-export interface Analysis {
-  traceId: string;
-  graph: { nodes: GraphNode[]; edges: CitationEdge[] };
-  mutations: Mutation[];
-  r0: R0 | null;
-  cost: Cost;
+export interface Counters {
+  decisions: number; // non-flat decisions
+  hits: number;
+  provenDecisions: number; // at least one "ok" proof and no cheating proof
+  lookedIntoFuture: number; // sum of ToolCall.blockedFuture
+  cheated: number; // decisions with ≥1 captured_after_d or entity_born_after_d proof
+  memoryOnly: number; // non-flat decisions without any ok proof
+  invented: number; // not_in_index or not_supported proofs
 }
 
-export interface EmergingCandidate {
-  term: string;
-  r0: R0;
-  firstSeen: string;
-  curve: CurvePoint[];
-  sources: string[];
+export type DiagnosisKind =
+  | "memory_not_evidence"
+  | "never_searched"
+  | "seen_not_opened"
+  | "read_and_ignored"
+  | "bad_timing"; // optional (outside the minimal scope)
+
+export interface DiagnosisEntry {
+  decisionId: string;
+  itemId: string;
+  simDate: string;
+  kind: DiagnosisKind;
+  evidenceUrl?: string; // page from before simDate that pointed to the right side
+  evidenceCapturedAt?: string;
 }
 
-/** Rapport complet servi par l'API et vendu par Prospector. */
+export interface Recommendation {
+  title: string; // e.g. "Add official filings to sources"
+  why: string; // link with the diagnosis
+  patch: AgentConfigPatch; // applied as is by the autopilot
+  estimatedFlips: number; // losing decisions it could have flipped (estimate)
+}
+
 export interface Report {
-  trace: TraceResult;
-  analysis: Analysis;
+  runId: string;
+  benchmarkId: string;
+  kind: RunKind;
+  agentId: string;
+  configVersion?: number;
+  period: Period;
+  equity: EquityPoint[];
+  rawReturnPct: number;
+  provenReturnPct: number;
+  score: number; // 0..100, formula in ARCHITECTURE §7.2
+  attemptPenalty: number; // points removed (holdout only)
+  counters: Counters;
+  bySource: { domain: string; decisions: number; hitRate: number }[];
+  calibration: { bucket: string; predicted: number; actual: number; n: number }[];
+  diagnosis: DiagnosisEntry[]; // empty for a holdout run (nothing is learned from the hidden period)
+  recommendations: Recommendation[]; // max 3, empty for a holdout
+  cost: Cost;
+  creditsCharged: number;
+  certificate: Certificate;
 }
 
-// ---------- M3 — Argent (CREEM) ----------
+export interface Certificate {
+  runId: string;
+  summaryHash: string; // sha256 of the canonical JSON { runId, benchmarkId, kind, period, score, counters, rawReturnPct, provenReturnPct, creditsCharged }
+  signature: string; // HMAC-SHA256(summaryHash, RUN_SIGNING_SECRET), hex
+  issuedAt: string;
+}
+
+// ---------- Autopilot (M3) ----------
+
+export interface AutopilotIteration {
+  configVersion: number;
+  runId: string;
+  devScore: number;
+  provenReturnPct: number;
+  appliedRecommendation?: string; // title of the recommendation applied to produce the next version
+  creditsSpent: number;
+}
+
+export interface AutopilotSession {
+  id: string;
+  agentId: string;
+  benchmarkId: string;
+  status: "running" | "done" | "stopped_budget" | "stopped_no_gain" | "failed";
+  maxIterations: number;
+  maxCredits: number;
+  iterations: AutopilotIteration[];
+  baselineHoldout?: Report; // v1 on the hidden period (run at the end, like the final version)
+  finalHoldout?: Report; // best version on the hidden period
+}
+
+// ---------- Money (M3, CREEM) ----------
 
 export interface Account {
-  id: string; // notre id interne
+  id: string;
+  kind: "human" | "agent";
+  apiKeyHash: string; // sha256 of the hs_… key; the key is never stored in clear
   creemCustomerId?: string;
   creemCreditsAccountId?: string;
-  email?: string;
-  kind: "human" | "agent" | "prospector";
+  dailySpendCapCredits: number;
+  createdAt: string;
 }
 
-export interface ChargeResult {
-  ok: boolean;
-  remaining?: string; // les montants CREEM credits sont des strings
-  checkoutUrl?: string; // présent si solde insuffisant → l'API renvoie 402
-}
-
-/** Corps du 402 renvoyé aux humains comme aux agents. */
+/** 402 body, identical for humans and agents. */
 export interface PaymentRequired {
   error: "insufficient_credits";
+  needed: number;
+  balance: number;
   checkout_url: string;
-}
-
-// ---------- Prospector ----------
-
-export type ProspectorAction =
-  | { type: "explore"; sector: string }
-  | { type: "trace"; idea: string }
-  | { type: "publish_report"; idea: string; priceCents: number }
-  | { type: "reprice"; productId: string; priceCents: number }
-  | { type: "announce"; message: string }
-  | { type: "rest" };
-
-export interface ProspectorState {
-  lifeCents: number;
-  alive: boolean;
-  location: string;
-  bornAt: string;
-  products: { productId: string; idea: string; priceCents: number; sales: number }[];
-  journal: { at: string; thought: string; action?: ProspectorAction; deltaCents?: number }[];
-  ledger: { revenueCents: number; keenableCents: number; llmCents: number; existenceCents: number };
 }

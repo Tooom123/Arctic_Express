@@ -1,52 +1,51 @@
-# Keenable — UI réutilisable pour ZERO
+# Keenable — reusable UI for HINDSIGHT
 
-> Relevé du 3 décembre 2026 : keenable.ai, keenable.ai/select, keenable.ai/terms, docs.keenable.ai (search, glossaire, SELECT, Time Machine, citations), un rapport SELECT public et le HTML du site (Framer). Le design de Keenable sert d'**inspiration** : notre outil garde **sa propre identité**.
+> Survey of keenable.ai, keenable.ai/select, keenable.ai/terms, docs.keenable.ai (search, glossary, SELECT, Time Machine, citations), a public SELECT report and the site's HTML (Framer). Keenable's design is **inspiration** only: our tool keeps **its own identity**.
 
-## ⚠️ À lire d'abord : conditions d'utilisation (keenable.ai/terms, révisées le 3 octobre 2026)
+## ⚠️ Read first: terms of use (keenable.ai/terms, revised October 3, 2026)
 
-- **Logo et nom** : ce sont des marques déposées, **sans licence d'usage sans accord écrit préalable**. Pas de logo Keenable dans notre UI sans leur accord : **le demander au workshop de 11:30**. Une mention texte « Search by Keenable » dans les crédits reste raisonnable.
-- **Sorties de l'API** : licence pour un « usage interne ». Interdiction de **reconditionner les sorties en API (JSON, CSV, XML)** ou de les **diffuser telles quelles à des tiers**. Or notre API `/trace` et le MCP renvoient des résultats dérivés de Keenable à des agents tiers → **à clarifier au workshop**. Notre défense : on vend une **analyse** (courbe, patient zéro, R0), pas les résultats bruts.
-- **Usage commercial** : « personal use only » sauf autorisation. À confirmer pour la vente de rapports.
-- **Aucune obligation d'attribution** (pas de badge « Powered by » imposé). La doc recommande de **citer l'éditeur d'origine**, pas l'agrégateur.
-- Les rapports SELECT portent l'avertissement « Keenable does not review, verify, or endorse its contents » : à garder si on réutilise un rapport.
+- **Logo and name**: registered trademarks, **no license to use them without prior written consent**. No Keenable logo in our UI without their agreement. A text mention "Search by Keenable" in the credits remains reasonable.
+- **API outputs**: licensed for "internal use". **Repackaging outputs as an API (JSON, CSV, XML)** or **distributing them as is to third parties** is forbidden. Our sandbox returns search results and pages to agents under test → **external agents bring their own Keenable key** (ARCHITECTURE §4.3); our key only powers our demo agent, proof checks and benchmark building. To confirm with Keenable.
+- **Commercial use**: "personal use only" unless authorized. To confirm for a paid product.
+- **No attribution requirement** (no mandatory "Powered by" badge). The docs recommend citing the original publisher, not the aggregator.
+- SELECT reports carry the notice "Keenable does not review, verify, or endorse its contents": keep it if we reuse a report.
 
-## 1. Identité visuelle (relevée dans le HTML de keenable.ai)
+## 1. Visual identity (read from keenable.ai's HTML)
 
-| Couleur | Hex | Usage observé |
+| Color | Hex | Observed use |
 | --- | --- | --- |
-| Encre | `#2A2A2A` | Texte et logo (de loin la plus fréquente) |
-| Bleu Keenable | `#005CFF` | Accent principal, icône du logo |
-| Bleu foncé | `#0342B3` | Mot « Keenable » dans le pied des rapports |
-| Fond bleuté | `#EFF3FB` / `#F1F3F9` | Fonds de sections et de cartes |
-| Blanc | `#FFFFFF` | Fond |
-| Orange | `#FF7E38` (+ fond `#FFF2EB`) | Accent secondaire, badges |
-| Turquoise | `#72D3D6` | Illustrations / graphiques |
-| Vert | `#61CF71` | Illustrations / statuts |
-| Violet | `#B967E6` | Illustrations |
-| Crème | `#FFFDF7` | Badge « for free » |
-| Rouge | `#E5484D` | Erreur |
+| Ink | `#2A2A2A` | Text and logo (by far the most frequent) |
+| Keenable blue | `#005CFF` | Main accent, logo icon |
+| Dark blue | `#0342B3` | The word "Keenable" in report footers |
+| Bluish background | `#EFF3FB` / `#F1F3F9` | Section and card backgrounds |
+| White | `#FFFFFF` | Background |
+| Orange | `#FF7E38` (+ background `#FFF2EB`) | Secondary accent, badges |
+| Turquoise | `#72D3D6` | Illustrations / charts |
+| Green | `#61CF71` | Illustrations / status |
+| Purple | `#B967E6` | Illustrations |
+| Cream | `#FFFDF7` | "for free" badge |
+| Red | `#E5484D` | Error |
 
-- **Polices** : texte en **Inter**, titres en **Stack Sans Headline**, code et données en **Sometype Mono**.
-- **Arrondis** : 12 px (cartes), 24-32 px (gros blocs), 8 px (petits éléments).
-- **Style** : site Framer, fond clair, minimaliste, encre presque noire et bleu vif, illustrations colorées (turquoise, vert, violet, orange).
+- **Fonts**: body in **Inter**, headings in **Stack Sans Headline**, code and data in **Sometype Mono**.
+- **Radii**: 12 px (cards), 24-32 px (large blocks), 8 px (small elements).
+- **Style**: Framer site, light background, minimalist, near-black ink and bright blue, colorful illustrations (turquoise, green, purple, orange).
 
-## 2. UI Keenable qu'on peut réutiliser
+## 2. Keenable UI we can reuse
 
-| Brique | Ce que c'est | Usage pour ZERO | Limites |
+| Building block | What it is | Use in HINDSIGHT | Limits |
 | --- | --- | --- | --- |
-| **Rapports HTML SELECT** (`generate_html_report` via le MCP SELECT) | Page publique `https://select.keenable.ai/r/<slug>/<id>` : question « Asked: », résumé, visuel, tableau sourcé, méthode, boutons de partage X/LinkedIn/Reddit, pied « Made with Keenable SELECT » | Lien « Voir les sources (rapport Keenable) » pour les **mutations** d'une idée ; partage gratuit et sourcé | Plusieurs minutes de génération ; partir de result sets agrégés ; pas d'iframe documenté ; lien non répertorié, révocable (`revoke_html_report`) |
-| **Citations SDK** `to_context()` / `toContext()` + `cited()` | Bloc texte numéroté `[n] Titre (url) - published <date>` ; `cited()` donne les URLs dans le même ordre | Sources numérotées sous le patient zéro et dans les rapports vendus | Texte seulement, l'affichage est à faire nous-mêmes ; options `max_chars`, `max_snippet_chars`, `include_dates` |
-| **Résultats de recherche** | `title`, `url`, `snippet`, `published_at`, `acquired_at` (`description` est dépréciée et toujours vide) | Cartes de pages sur la carte d'épidémie | Afficher **`acquired_at`** (cf. [IDEA.md §7](../IDEA.md)) |
-| **Cards Keenable** (`cards.keenable.ai/w/…`) | Réponses générées par Keenable (prix, taux…), valables un jour | **À désactiver** (`disable_cards: true`) : on veut de vraies pages | — |
-| **Time Machine** | API seule, liste des versions d'une page | Construire **notre propre frise** des captures du patient zéro | Early Access, 403 si non activé |
-| Console, widget de recherche, badge | Non trouvés comme éléments embarquables | — | — |
+| **Citations SDK** `to_context()` / `toContext()` + `cited()` | Numbered text block `[n] Title (url) - published <date>`; `cited()` returns the URLs in the same order | Numbered sources under each decision in the report | Text only, rendering is ours; options `max_chars`, `max_snippet_chars`, `include_dates` |
+| **Search results** | `title`, `url`, `snippet`, `published_at`, `acquired_at` (`description` is deprecated and always empty) | Page cards in the live tool-call stream | Show the **capture date**, never `published_at` alone |
+| **Cards Keenable** (`cards.keenable.ai/w/…`) | Keenable-generated answers (prices, rates…), valid for one day | **Disable** (`disable_cards: true`): an agent under test must see real pages, and today's cards would leak the future | — |
+| **Time Machine** | API only, list of versions of a page | Our own **timeline** of the captures behind each proof | Early Access, 403 if not enabled |
+| **SELECT HTML reports** | Public page `https://select.keenable.ai/r/<slug>/<id>` with question, summary, sourced table, method | Not needed for the minimal scope | Several minutes to generate |
+| Console, search widget, badge | Not found as embeddable elements | — | — |
 
-## 3. Motifs du site à reprendre pour ZERO
+## 3. Site patterns to reuse in HINDSIGHT
 
-- **Structure d'un rapport SELECT** (question → résumé → visuel → tableau sourcé → méthode et limites → partage) → structure de notre **rapport « idée naissante »** vendu par Prospector.
-- **Chaque ligne a sa source** (`evidence := true` ajoute la citation exacte) → chaque nœud de la carte d'épidémie s'ouvre sur sa page source et sa date de capture.
-- **Citations numérotées** `[n]` + liste « Sources » → sous le patient zéro.
-- **Frise de versions** (Time Machine) → frise de la page du patient zéro : « vue par Keenable le 18/02/2025 ».
-- **Onglets de code** (TS, Python, Go, Rust, curl) → section « Pour les agents » de notre page (API + MCP).
+- **Every row has its source** (`evidence := true` adds the exact quote) → every decision in the report opens on its proof page and capture date.
+- **Numbered citations** `[n]` + "Sources" list → under each decision.
+- **Version timeline** (Time Machine) → "seen by Keenable on 2025-02-18" next to each proof, and the "FROM THE FUTURE" stamp when the first capture is after the simulated date.
+- **Code tabs** (TS, Python, Go, Rust, curl) → a "For agents" section on our home page (API + MCP).
 
-Sources : https://keenable.ai · https://keenable.ai/select · https://keenable.ai/terms · https://docs.keenable.ai/select.md · https://docs.keenable.ai/guides/ground-answers-with-citations.md · https://docs.keenable.ai/glossary.md · https://docs.keenable.ai/products/search.md · https://docs.keenable.ai/api-reference/time-machine.md · https://select.keenable.ai/r/frontier-ai-researcher-moves-since-2025/JTPBEMWoebfxxOGuWyaqQg
+Sources: https://keenable.ai · https://keenable.ai/select · https://keenable.ai/terms · https://docs.keenable.ai/select.md · https://docs.keenable.ai/guides/ground-answers-with-citations.md · https://docs.keenable.ai/glossary.md · https://docs.keenable.ai/products/search.md · https://docs.keenable.ai/api-reference/time-machine.md · https://select.keenable.ai/r/frontier-ai-researcher-moves-since-2025/JTPBEMWoebfxxOGuWyaqQg
