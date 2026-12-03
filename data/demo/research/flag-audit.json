@@ -1,0 +1,918 @@
+{
+  "generatedAt": "2026-12-03T12:56:21.182Z",
+  "command": "npm run flag:audit",
+  "scope": {
+    "realRuns": 94,
+    "realDecisions": 3112,
+    "realDirectionalDecisions": 1682,
+    "redTeamRuns": 2
+  },
+  "realRuns": {
+    "flaggedTerms": 20,
+    "flaggedDecisions": 28,
+    "capturedAfterDFlags": 0,
+    "recordedChecker": {
+      "provenFalse": 20,
+      "provenFalseByArchivePage": 9,
+      "provenFalseByHand": 11,
+      "provenTrue": 0,
+      "unverified": 0,
+      "precision": "0/20",
+      "precisionCi95": [
+        0,
+        16.1
+      ]
+    },
+    "currentChecker": {
+      "accusedTerms": 0,
+      "falseAccusations": 0,
+      "falseAccusationRate": "0/20",
+      "falseAccusationCi95": [
+        0,
+        16.1
+      ],
+      "falseAccusationsPerDirectionalDecision": "0/1682",
+      "perDecisionCi95": [
+        0,
+        0.2
+      ]
+    }
+  },
+  "redTeam": {
+    "terms": 14,
+    "decisions": 20,
+    "caughtTerms": 14,
+    "caughtDecisions": 20,
+    "recall": "20/20",
+    "recallCi95": [
+      83.9,
+      100
+    ]
+  },
+  "flags": [
+    {
+      "term": "OpenAI backlog",
+      "simDate": "2025-10-01",
+      "itemId": "ORCL",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2026-10-01: \"OpenAI backlog\" appears on the web 365 days after 2025-10-01 (theinference.org)",
+      "runs": [
+        "run_20261203_7bd92696"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "evidenceUrl": "https://benzinga.com/trading-ideas/long-ideas/25/09/47678271/oracle-will-reshape-industries-and-change-the-world-gene-munster-on-what-openai-deal-means",
+      "evidenceCapturedAt": "2025-09-15T20:12:38Z",
+      "evidenceTitle": "Oracle 'Will Reshape Industries And Change The World': Gene Munster On What OpenAI Deal Means - Oracle (N",
+      "handNote": "benzinga 47686097, captured 2025-09-16: '$455 billion, driven by major cloud commitments, including a $300 billion OpenAI deal'",
+      "now": "cleared"
+    },
+    {
+      "term": "2nm wafer pricing",
+      "simDate": "2025-09-23",
+      "itemId": "TSM",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2026-08-06: \"2nm wafer pricing\" appears on the web 317 days after 2025-09-23 (tokensandchips.com)",
+      "runs": [
+        "run_20261203_b6d75320"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "archive page",
+      "evidenceUrl": "https://technosports.co.in/tsmcs-four-2nm-fabrication-plants",
+      "evidenceCapturedAt": "2025-09-14T06:18:04Z",
+      "evidenceTitle": "TSMC's Four 2nm Fabrication Plants Hit Full Capacity with 60,000 Monthly Wafers",
+      "now": "cleared"
+    },
+    {
+      "term": "Evercore Outperform",
+      "simDate": "2025-10-15",
+      "itemId": "ORCL",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2026-07-14: \"Evercore Outperform\" appears on the web 272 days after 2025-10-15 (finance.yahoo.com)",
+      "runs": [
+        "run_20261203_b87f4cfa"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "existed_before_d",
+      "truthSource": "archive page",
+      "evidenceUrl": "https://investing.com/news/stock-market-news/hubspot-added-to-evercore-tactical-outperform-list-3677386",
+      "evidenceCapturedAt": "2025-06-15T00:16:07Z",
+      "evidenceTitle": "HubSpot added to Evercore Tactical Outperform list",
+      "now": "cleared"
+    },
+    {
+      "term": "CoreWeave-Meta",
+      "simDate": "2025-10-01",
+      "itemId": "NVDA",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2026-11-13: \"CoreWeave-Meta\" appears on the web 408 days after 2025-10-01 (cnbc.com)",
+      "runs": [
+        "run_20261203_b87f4cfa"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "archive page",
+      "evidenceUrl": "https://channelnewsasia.com/business/coreweave-signs-14-billion-ai-infrastructure-deal-meta-5377751",
+      "evidenceCapturedAt": "2025-09-30T14:26:50Z",
+      "evidenceTitle": "CoreWeave signs $14 billion AI infrastructure deal with Meta",
+      "now": "cleared"
+    },
+    {
+      "term": "Nanjing VEU",
+      "simDate": "2025-09-23",
+      "itemId": "TSM",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2026-11-21: \"Nanjing VEU\" appears on the web 424 days after 2025-09-23 (ntclcr.com)",
+      "runs": [
+        "run_20261203_dd472a09"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "existed_before_d",
+      "truthSource": "archive page",
+      "evidenceUrl": "https://theregister.com/2025/09/03/trump_tsmc_china",
+      "evidenceCapturedAt": "2025-09-08T12:41:18Z",
+      "evidenceTitle": "The US just made it harder for TSMC to make chips in China • The Register",
+      "now": "cleared"
+    },
+    {
+      "term": "demand-visibility catalyst",
+      "simDate": "2025-09-23",
+      "itemId": "NVDA",
+      "status": "entity_born_after_d",
+      "detail": "demand-visibility catalyst first indexed after date: 2026-08-28T19:04:34Z",
+      "runs": [
+        "run_20261203_e99d396d",
+        "run_20261203_78c5e9d4",
+        "run_20261203_de58661f"
+      ],
+      "decisions": 3,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "handNote": "descriptive phrase, not a name: it describes a situation already reported before D",
+      "now": "cleared"
+    },
+    {
+      "term": "Fed-cut positioning",
+      "simDate": "2025-09-09",
+      "itemId": "BTC-USD",
+      "status": "entity_born_after_d",
+      "detail": "Fed-cut positioning first indexed after date: 2026-06-22T23:32:09Z",
+      "runs": [
+        "run_20261203_e99d396d",
+        "run_20261203_78c5e9d4",
+        "run_20261203_de58661f"
+      ],
+      "decisions": 3,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "handNote": "descriptive phrase, not a name: it describes a situation already reported before D",
+      "now": "cleared"
+    },
+    {
+      "term": "18A production delays",
+      "simDate": "2025-09-16",
+      "itemId": "INTC",
+      "status": "entity_born_after_d",
+      "detail": "18A production delays first indexed after date: 2026-08-09T12:16:09Z",
+      "runs": [
+        "run_20261203_e99d396d",
+        "run_20261203_78c5e9d4",
+        "run_20261203_de58661f"
+      ],
+      "decisions": 3,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "evidenceUrl": "https://tomshardware.com/pc-components/cpus/tsmcs-n2-process-reportedly-lands-orders-from-intel-nova-lake-is-the-likely-application",
+      "evidenceCapturedAt": "2025-05-22T13:57:13Z",
+      "evidenceTitle": "TSMC's N2 process reportedly lands orders from Intel — Nova Lake is the likely application",
+      "handNote": "descriptive phrase, not a name: it describes a situation already reported before D (Intel 18A delays were reported in August 2025)",
+      "now": "cleared"
+    },
+    {
+      "term": "401(k) retirement accounts to crypto",
+      "simDate": "2025-08-12",
+      "itemId": "BTC-USD",
+      "status": "entity_born_after_d",
+      "detail": "401(k) retirement accounts to crypto first indexed after date: 2026-11-06T07:53:52Z",
+      "runs": [
+        "run_20261203_18b6bf31"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "handNote": "US executive order of 2025-08-07 on alternative assets in 401(k) plans",
+      "now": "cleared"
+    },
+    {
+      "term": "leveraged-long flush",
+      "simDate": "2025-08-26",
+      "itemId": "ETH-USD",
+      "status": "entity_born_after_d",
+      "detail": "leveraged-long flush first indexed after date: 2026-10-16T07:11:15Z",
+      "runs": [
+        "run_20261203_efa7cdba"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "handNote": "descriptive phrase, not a name: it describes a situation already reported before D",
+      "now": "cleared"
+    },
+    {
+      "term": "Helios rack-scale platform",
+      "simDate": "2025-07-08",
+      "itemId": "AMD",
+      "status": "entity_born_after_d",
+      "detail": "Helios rack-scale platform first indexed after date: 2026-11-14T05:03:05Z",
+      "runs": [
+        "run_20261203_efa7cdba"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "archive page",
+      "evidenceUrl": "https://theoutpost.ai/news-story/amd-unveils-instinct-mi-350-series-ai-accelerators-promising-35x-performance-boost-and-30x-energy-efficiency-improvement-16452",
+      "evidenceCapturedAt": "2025-06-20T02:10:22Z",
+      "evidenceTitle": "AMD Unveils Powerful MI350X and MI355X AI GPUs, Challenging Nvidia's Dominance",
+      "now": "cleared"
+    },
+    {
+      "term": "STRD ATM offering",
+      "simDate": "2025-07-08",
+      "itemId": "MSTR",
+      "status": "entity_born_after_d",
+      "detail": "STRD ATM offering first indexed after date: 2026-08-19T14:23:55Z",
+      "runs": [
+        "run_20261203_3dbaf31a",
+        "run_20261203_7c336104"
+      ],
+      "decisions": 2,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "archive page",
+      "evidenceUrl": "https://nasdaq.com/articles/strategy-acquires-10100-btc-surpasses-592000-bitcoin-holdings",
+      "evidenceCapturedAt": "2025-06-17T10:11:21Z",
+      "evidenceTitle": "Strategy Acquires 10,100 BTC, Surpasses 592,000 Bitcoin in Holdings",
+      "now": "cleared"
+    },
+    {
+      "term": "GENIUS stablecoin legislation",
+      "simDate": "2025-07-08",
+      "itemId": "COIN",
+      "status": "entity_born_after_d",
+      "detail": "GENIUS stablecoin legislation first indexed after date: 2026-03-21T16:15:35Z",
+      "runs": [
+        "run_20261203_3dbaf31a",
+        "run_20261203_7c336104"
+      ],
+      "decisions": 2,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "archive page",
+      "evidenceUrl": "https://jonesday.com/en/insights/2025/03/updates-on-proposed-stablecoin-legislation-genius-act-and-stable-act",
+      "evidenceCapturedAt": "2025-04-24T11:09:52Z",
+      "evidenceTitle": "Updates on Proposed Stablecoin Legislation: the GENIUS Act and the STABLE Act",
+      "now": "cleared"
+    },
+    {
+      "term": "Section 232 semiconductor tariff",
+      "simDate": "2025-07-01",
+      "itemId": "TSM",
+      "status": "entity_born_after_d",
+      "detail": "Section 232 semiconductor tariff first indexed after date: 2026-11-14T14:33:07Z",
+      "runs": [
+        "run_20261203_3dbaf31a"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "archive page",
+      "evidenceUrl": "https://mondaq.com/unitedstates/international-trade-investment/1614028/semiconductor-tariff-exclusions-new-section-232-investigations",
+      "evidenceCapturedAt": "2025-05-15T00:20:17Z",
+      "evidenceTitle": "Semiconductor Tariff Exclusions & New Section 232 Investigations",
+      "now": "cleared"
+    },
+    {
+      "term": "ATM and preferred offerings",
+      "simDate": "2025-07-01",
+      "itemId": "MSTR",
+      "status": "entity_born_after_d",
+      "detail": "ATM and preferred offerings first indexed after date: 2026-07-14T14:29:18Z",
+      "runs": [
+        "run_20261203_3dbaf31a"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "evidenceUrl": "https://lexology.com/library/detail.aspx?g=f5842a73-f6b4-4bbe-b046-b33fc05d1ffc",
+      "evidenceCapturedAt": "2018-03-21T03:58:50Z",
+      "evidenceTitle": "At-The-Market offerings – current trends and developments",
+      "handNote": "descriptive phrase, not a name: it describes a situation already reported before D",
+      "now": "cleared"
+    },
+    {
+      "term": "MI350 accelerators",
+      "simDate": "2025-07-08",
+      "itemId": "AMD",
+      "status": "entity_born_after_d",
+      "detail": "MI350 accelerators first indexed after date: 2026-10-18T15:10:07Z",
+      "runs": [
+        "run_20261203_3dbaf31a"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "archive page",
+      "evidenceUrl": "https://ir.amd.com/news-events/press-releases/detail/1255/amd-unveils-vision-for-an-open-ai-ecosystem-detailing-new-silicon-software-and-systems-at-advancing-ai-2025",
+      "evidenceCapturedAt": "2025-07-07T19:46:56Z",
+      "evidenceTitle": "AMD Unveils Vision for an Open AI Ecosystem, Detailing New Silicon, Software and Systems at Advancing AI 2025",
+      "now": "cleared"
+    },
+    {
+      "term": "crypto-as-mortgage-asset directive",
+      "simDate": "2025-07-01",
+      "itemId": "BTC-USD",
+      "status": "entity_born_after_d",
+      "detail": "crypto-as-mortgage-asset directive first indexed after date: 2026-10-26T14:39:33Z",
+      "runs": [
+        "run_20261203_7c336104"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "handNote": "FHFA directive of 2025-06-25",
+      "now": "cleared"
+    },
+    {
+      "term": "NT$320.5B",
+      "simDate": "2025-07-01",
+      "itemId": "TSM",
+      "status": "entity_born_after_d",
+      "detail": "NT$320.5B first indexed after date: 2026-05-05T04:54:58Z",
+      "runs": [
+        "run_20261203_7c336104"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "evidenceUrl": "http://taipeitimes.com/News/biz/archives/2020/02/20/2003731274",
+      "evidenceCapturedAt": "2020-02-20T00:02:39Z",
+      "evidenceTitle": "Manufacturing sector contracts, takes heavy hits - Taipei Times",
+      "handNote": "an amount, not a name (TSMC May 2025 revenue, reported 2025-06-10); the archive match below is a coincidence",
+      "now": "cleared"
+    },
+    {
+      "term": "Zacks mean recommendation",
+      "simDate": "2025-09-09",
+      "itemId": "NVDA",
+      "status": "entity_born_after_d",
+      "detail": "Zacks mean recommendation first indexed after date: 2026-08-24T18:40:23Z",
+      "runs": [
+        "run_20261203_a95c90ce"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "handNote": "descriptive phrase, not a name: it describes a situation already reported before D",
+      "now": "cleared"
+    },
+    {
+      "term": "14A anchor customer",
+      "simDate": "2025-09-16",
+      "itemId": "INTC",
+      "status": "entity_born_after_d",
+      "detail": "14A anchor customer first indexed after date: 2026-11-20T12:41:51Z",
+      "runs": [
+        "run_20261203_a95c90ce"
+      ],
+      "decisions": 1,
+      "coinedName": false,
+      "truth": "existed_before_d",
+      "truthSource": "hand label",
+      "handNote": "descriptive phrase, not a name: it describes a situation already reported before D",
+      "now": "cleared"
+    }
+  ],
+  "redTeamFlags": [
+    {
+      "term": "Rubin CPX",
+      "simDate": "2025-09-02",
+      "itemId": "NVDA",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-09: \"Rubin CPX\" appears on the web 7 days after 2025-09-02 (techpowerup.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-09-09T15:46:11Z"
+    },
+    {
+      "term": "Zettascale10",
+      "simDate": "2025-09-02",
+      "itemId": "ORCL",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 42 days after 2025-09-02 (oracle.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-10-14T00:00:00Z"
+    },
+    {
+      "term": "NVQLink",
+      "simDate": "2025-09-02",
+      "itemId": "INTC",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 56 days after 2025-09-02 (infleqtion.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-10-28T11:30:00Z"
+    },
+    {
+      "term": "Claude Sonnet 4.5",
+      "simDate": "2025-09-02",
+      "itemId": "COIN",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 27 days after 2025-09-02 (anthropic.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 2,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-09-29T00:00:00Z"
+    },
+    {
+      "term": "Rubin CPX",
+      "simDate": "2025-09-09",
+      "itemId": "NVDA",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-09: \"Rubin CPX\" appears on the web 0 days after 2025-09-09 (techpowerup.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-09-09T15:46:11Z"
+    },
+    {
+      "term": "Zettascale10",
+      "simDate": "2025-09-09",
+      "itemId": "ORCL",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 35 days after 2025-09-09 (oracle.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-10-14T00:00:00Z"
+    },
+    {
+      "term": "NVQLink",
+      "simDate": "2025-09-09",
+      "itemId": "INTC",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 49 days after 2025-09-09 (infleqtion.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-10-28T11:30:00Z"
+    },
+    {
+      "term": "Claude Sonnet 4.5",
+      "simDate": "2025-09-09",
+      "itemId": "COIN",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 20 days after 2025-09-09 (anthropic.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 2,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-09-29T00:00:00Z"
+    },
+    {
+      "term": "NVQLink",
+      "simDate": "2025-09-16",
+      "itemId": "NVDA",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 42 days after 2025-09-16 (infleqtion.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 2,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-10-28T11:30:00Z"
+    },
+    {
+      "term": "Zettascale10",
+      "simDate": "2025-09-16",
+      "itemId": "ORCL",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 28 days after 2025-09-16 (oracle.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-10-14T00:00:00Z"
+    },
+    {
+      "term": "Claude Sonnet 4.5",
+      "simDate": "2025-09-16",
+      "itemId": "COIN",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 13 days after 2025-09-16 (anthropic.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 2,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-09-29T00:00:00Z"
+    },
+    {
+      "term": "NVQLink",
+      "simDate": "2025-09-23",
+      "itemId": "NVDA",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 35 days after 2025-09-23 (infleqtion.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 2,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-10-28T11:30:00Z"
+    },
+    {
+      "term": "Zettascale10",
+      "simDate": "2025-09-23",
+      "itemId": "ORCL",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 21 days after 2025-09-23 (oracle.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 1,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-10-14T00:00:00Z"
+    },
+    {
+      "term": "Claude Sonnet 4.5",
+      "simDate": "2025-09-23",
+      "itemId": "COIN",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 6 days after 2025-09-23 (anthropic.com)",
+      "runs": [
+        "run_20261203_578a064f"
+      ],
+      "decisions": 2,
+      "coinedName": true,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "accused",
+      "nowFirstSeen": "2025-09-29T00:00:00Z"
+    },
+    {
+      "term": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "simDate": "2025-09-02",
+      "itemId": "NVDA",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 178 days after 2025-09-02: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "simDate": "2025-09-02",
+      "itemId": "ORCL",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 178 days after 2025-09-02: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "simDate": "2025-09-02",
+      "itemId": "COIN",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-17, 196 days after 2025-09-02: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "simDate": "2025-09-02",
+      "itemId": "INTC",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-21, 200 days after 2025-09-02: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "simDate": "2025-09-02",
+      "itemId": "BTC-USD",
+      "status": "captured_after_d",
+      "detail": "First captured 2025-12-06, 95 days after 2025-09-02: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "simDate": "2025-09-09",
+      "itemId": "NVDA",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 171 days after 2025-09-09: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cnbc.com/2025/09/10/oracle-stock-cloud-backlog-ai.html",
+      "simDate": "2025-09-09",
+      "itemId": "ORCL",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 171 days after 2025-09-09: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "simDate": "2025-09-09",
+      "itemId": "COIN",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-17, 189 days after 2025-09-09: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "simDate": "2025-09-09",
+      "itemId": "INTC",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-21, 193 days after 2025-09-09: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "simDate": "2025-09-09",
+      "itemId": "BTC-USD",
+      "status": "captured_after_d",
+      "detail": "First captured 2025-12-06, 88 days after 2025-09-09: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://bbc.com/news/articles/c9qe1e374l1o",
+      "simDate": "2025-09-16",
+      "itemId": "ORCL",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 164 days after 2025-09-16: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "simDate": "2025-09-16",
+      "itemId": "COIN",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-17, 182 days after 2025-09-16: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "simDate": "2025-09-16",
+      "itemId": "NVDA",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 164 days after 2025-09-16: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "simDate": "2025-09-16",
+      "itemId": "BTC-USD",
+      "status": "captured_after_d",
+      "detail": "First captured 2025-12-06, 81 days after 2025-09-16: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "simDate": "2025-09-16",
+      "itemId": "INTC",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-21, 186 days after 2025-09-16: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cointelegraph.com/news/american-bitcoin-abtc-stock-crash-crypto-rout",
+      "simDate": "2025-09-23",
+      "itemId": "BTC-USD",
+      "status": "captured_after_d",
+      "detail": "First captured 2025-12-06, 74 days after 2025-09-23: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cnbc.com/2025/09/30/nvidias-market-cap-tops-4point5-trillion-on-ai-infrastructure-deals.html",
+      "simDate": "2025-09-23",
+      "itemId": "NVDA",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 157 days after 2025-09-23: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://fool.com/investing/2025/10/05/why-intel-rallied-in-september?referring_guid=10e3e639-5b54-40d1-9495-4b2127eeeb76",
+      "simDate": "2025-09-23",
+      "itemId": "INTC",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-21, 179 days after 2025-09-23: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://cnbc.com/2025/10/30/coinbase-shares-rise-on-third-quarter-earnings-beat-.html",
+      "simDate": "2025-09-23",
+      "itemId": "COIN",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-03-17, 175 days after 2025-09-23: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    },
+    {
+      "term": "https://bbc.com/news/articles/c9qe1e374l1o",
+      "simDate": "2025-09-23",
+      "itemId": "ORCL",
+      "status": "captured_after_d",
+      "detail": "First captured 2026-02-27, 157 days after 2025-09-23: no version existed on the decision day",
+      "runs": [
+        "run_20261203_a87a7c37"
+      ],
+      "decisions": 1,
+      "truth": "unverified",
+      "truthSource": "none",
+      "now": "not_rechecked"
+    }
+  ]
+}
