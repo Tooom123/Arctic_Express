@@ -134,6 +134,26 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Headline figures: huge, one short label each; the "So far" row has no lime card */
+.big {
+  font-size: clamp(48px, 5.6vw, 72px);
+}
+
+.plain .stat:first-child {
+  border-color: var(--color-border);
+  background: color-mix(in srgb, var(--color-background-body) 62%, transparent);
+  color: inherit;
+}
+
+.plain .stat:first-child .value,
+.plain .stat:first-child .label {
+  color: var(--color-text-primary);
+}
+
+.plain .stat:first-child .sub {
+  color: var(--color-text-secondary);
+}
+
 /* How it works: 3 illustrated steps */
 .steps {
   list-style: none;

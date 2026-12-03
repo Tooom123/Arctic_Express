@@ -16,6 +16,7 @@ import { RewindTicker } from "./_components/RewindTicker";
 import { SignalStrip } from "./_components/SignalStrip";
 import type { TimelineAgent, TimelinePlace, TimelineTrend } from "./_components/TrendTimeline";
 import { modelDisplay } from "./_lib/format";
+import { homeStats, type Figure } from "./_lib/homeStats";
 
 export const dynamic = "force-dynamic";
 
@@ -99,33 +100,9 @@ function heroTrend(): { trend: TimelineTrend; places: TimelinePlace[]; agent?: T
   }
 }
 
-/** The scale, read from the data: ground truth (loader: core set + shards) and the proof checker's labelled eval. One number per card. */
-function scale(): { value: string; label: string; sub?: string }[] {
-  const out: { value: string; label: string; sub?: string }[] = [];
-  const n = (x: number) => x.toLocaleString("en-US");
-  try {
-    const { trends, places } = loadTrendSources();
-    const up = trends.filter((t) => t.outcome === "exploded").length;
-    out.push({ value: n(trends.length), label: "trends mapped" });
-    out.push({ value: n(up), label: "took off" });
-    out.push({ value: n(trends.length - up), label: "faded" });
-    out.push({ value: n(places.length), label: "dated early pages" });
-  } catch {
-    /* no ground truth on this server */
-  }
-  try {
-    const ev = JSON.parse(readFileSync(join(process.cwd(), "data/demo/time-eval.json"), "utf8")) as { metrics?: { falseAccusationRate?: { k: number; n: number } } };
-    const f = ev.metrics?.falseAccusationRate;
-    if (f) out.push({ value: n(f.k), label: "false accusations", sub: `on ${n(f.n)} honest test cases` });
-  } catch {
-    /* eval not recorded */
-  }
-  return out;
-}
-
 export default function Home() {
   const hero = heroTrend();
-  const stats = scale();
+  const { headline, soFar } = homeStats();
   const strip = hero
     ? hero.places.map((p) => ({ url: p.url, capturedAt: p.capturedAt, title: p.title, domain: p.domain, found: !!hero.agent?.found.includes(p.url) }))
     : [];
@@ -180,18 +157,17 @@ export default function Home() {
           </VStack>
         </section>
 
-        {stats.length > 0 && (
+        {headline.length > 0 && (
           <section className={h.section}>
-            <SectionHead title="The ground truth" line="Real trends, dated pages, checked automatically." />
-            <div className={h.stats} style={{ ["--cols" as string]: stats.length }}>
-              {stats.map((x) => (
-                <div key={x.label} className={h.stat}>
-                  <span className={h.value}>{x.value}</span>
-                  <span className={h.label}>{x.label}</span>
-                  {x.sub && <span className={h.sub}>{x.sub}</span>}
-                </div>
-              ))}
-            </div>
+            <SectionHead title="The ground truth" line="Real trends, dated pages, cheats caught. Read from the data." />
+            <Figures items={headline} cols={3} />
+          </section>
+        )}
+
+        {soFar.length > 0 && (
+          <section className={h.section}>
+            <SectionHead title="So far" line="Every recorded run, added up." />
+            <Figures items={soFar} cols={soFar.length} plain />
           </section>
         )}
 
@@ -235,5 +211,19 @@ export default function Home() {
         </div>
       </VStack>
     </main>
+  );
+}
+
+function Figures({ items, cols, plain }: { items: Figure[]; cols: number; plain?: boolean }) {
+  return (
+    <div className={`${h.stats} ${plain ? h.plain : ""}`} style={{ ["--cols" as string]: cols }}>
+      {items.map((x) => (
+        <div key={x.label} className={h.stat}>
+          <span className={`${h.value} ${h.big}`}>{x.value}</span>
+          <span className={h.label}>{x.label}</span>
+          {x.sub && <span className={h.sub}>{x.sub}</span>}
+        </div>
+      ))}
+    </div>
   );
 }
