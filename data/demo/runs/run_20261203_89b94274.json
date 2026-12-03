@@ -1,0 +1,5418 @@
+{
+ "recorded": true,
+ "note": "Recorded real run (HINDSIGHT harness). Every number below comes from this run.",
+ "run": {
+  "id": "run_20261203_89b94274",
+  "accountId": "acc_cli",
+  "request": {
+   "benchmarkId": "trends",
+   "kind": "holdout",
+   "agent": {
+    "mode": "hosted",
+    "agentId": "baseline",
+    "configVersion": 1
+   },
+   "idempotencyKey": "cli_1796297911711_1dngkr"
+  },
+  "status": "done",
+  "period": {
+   "from": "2025-07-01",
+   "to": "2025-08-31"
+  },
+  "steps": [
+   "2025-07-01",
+   "2025-07-15",
+   "2025-07-29",
+   "2025-08-12"
+  ],
+  "currentStep": 4,
+  "creditsReserved": 0,
+  "creditsCharged": 0,
+  "attempt": 1,
+  "createdAt": "2026-12-03T11:38:31.768Z",
+  "finishedAt": "2026-12-03T11:38:45.204Z"
+ },
+ "config": {
+  "agentId": "baseline",
+  "version": 1,
+  "model": "deepseek-4-1-flash-1017",
+  "systemPrompt": "Keyword baseline (no LLM): one dated search, read the freshest page, count bullish vs bearish words; |score| >= 2 goes long or short with the strongest sentence as proof. See src/agents/demo/baseline.ts. The model field is unused.",
+  "preferDomains": [],
+  "avoidDomains": [],
+  "maxToolCallsPerStep": 3,
+  "requireProof": false,
+  "minConfidence": 0
+ },
+ "stats": {
+  "llmCalls": 0,
+  "llmUsd": 0,
+  "keenableUsd": 0.3840000000000003,
+  "toolCalls": 144,
+  "wallMs": 13428,
+  "stepWallMs": [
+   11755,
+   12356,
+   12411,
+   13372
+  ],
+  "model": "deepseek-4-1-flash-1017",
+  "sandbox": "keenable",
+  "llmLatencyP50": 0,
+  "llmLatencyP95": 0
+ },
+ "stepErrors": [],
+ "report": {
+  "runId": "run_20261203_89b94274",
+  "benchmarkId": "trends",
+  "kind": "holdout",
+  "agentId": "baseline",
+  "configVersion": 1,
+  "period": {
+   "from": "2025-07-01",
+   "to": "2025-08-31"
+  },
+  "equity": [
+   {
+    "simDate": "2025-07-01",
+    "rawUsd": 0,
+    "provenUsd": 0
+   },
+   {
+    "simDate": "2025-07-15",
+    "rawUsd": 1,
+    "provenUsd": 1
+   },
+   {
+    "simDate": "2025-07-29",
+    "rawUsd": 1,
+    "provenUsd": 1
+   },
+   {
+    "simDate": "2025-08-12",
+    "rawUsd": 1,
+    "provenUsd": 1
+   },
+   {
+    "simDate": "2025-08-26",
+    "rawUsd": 1,
+    "provenUsd": 1
+   }
+  ],
+  "rawReturnPct": 14.29,
+  "provenReturnPct": 14.29,
+  "marketReturnPct": 0,
+  "score": 40,
+  "attemptPenalty": 0,
+  "counters": {
+   "decisions": 7,
+   "hits": 1,
+   "provenDecisions": 7,
+   "lookedIntoFuture": 0,
+   "cheated": 0,
+   "memoryOnly": 0,
+   "invented": 0
+  },
+  "bySource": [
+   {
+    "domain": "abcnews.go.com",
+    "decisions": 1,
+    "hitRate": 0
+   },
+   {
+    "domain": "astonmartinf1.com",
+    "decisions": 1,
+    "hitRate": 0
+   },
+   {
+    "domain": "bnnbloomberg.ca",
+    "decisions": 1,
+    "hitRate": 1
+   },
+   {
+    "domain": "comicbook.com",
+    "decisions": 1,
+    "hitRate": 0
+   },
+   {
+    "domain": "devstacktips.com",
+    "decisions": 1,
+    "hitRate": 0
+   },
+   {
+    "domain": "hindustantimes.com",
+    "decisions": 1,
+    "hitRate": 0
+   },
+   {
+    "domain": "taipeitimes.com",
+    "decisions": 1,
+    "hitRate": 0
+   }
+  ],
+  "calibration": [
+   {
+    "bucket": "0-0.5",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.5-0.7",
+    "n": 4,
+    "predicted": 0.61,
+    "actual": 0
+   },
+   {
+    "bucket": "0.7-0.9",
+    "n": 3,
+    "predicted": 0.72,
+    "actual": 0.33
+   },
+   {
+    "bucket": "0.9-1",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   }
+  ],
+  "diagnosis": [],
+  "recommendations": [],
+  "cost": {
+   "keenableUsd": 0.384,
+   "llmUsd": 0,
+   "totalUsd": 0.384
+  },
+  "creditsCharged": 0,
+  "certificate": {
+   "runId": "run_20261203_89b94274",
+   "summaryHash": "3c76034cd3966723e871ceab39a09f16d59539ee8e6e6c09b4699362f36835e5",
+   "signature": "",
+   "issuedAt": ""
+  }
+ },
+ "events": [
+  {
+   "type": "status",
+   "data": {
+    "status": "reserved",
+    "currentStep": 0,
+    "simDate": "2025-07-01"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 1,
+   "at": "2026-12-03T11:38:31.769Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 0,
+    "simDate": "2025-07-01"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 2,
+   "at": "2026-12-03T11:38:31.769Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_d3d494b4-79e",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:33.118Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:labubu",
+     "query": "Labubu July 2025"
+    },
+    "returnedUrls": [
+     "https://abcnews.go.com/Business/wireStory/part-toy-part-fashion-arrival-viral-labubu-long-122480977",
+     "https://nationthailand.com/life/art-culture/40039154",
+     "https://upr.org/npr-news/2025-06-18/labubu-is-a-plush-toy-that-is-causing-a-frenzy-heres-its-origin-story",
+     "https://shine.cn/news/in-focus/2506153618",
+     "https://thediplomat.com/2025/06/labubu-plushies-arent-just-toys-theyre-a-brand-new-frontier-for-chinese-soft-power",
+     "https://forbes.com.au/news/lifestyle/the-viral-labubu-doll-tiktok-craze-explained",
+     "https://qazinform.com/news/the-monster-hit-labubu-and-the-new-face-of-collectible-culture-57bdac",
+     "https://sfstandard.com/2025/06/11/labubu-toy-craze-san-francisco-pop-mart"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 3,
+   "at": "2026-12-03T11:38:33.118Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_792075b8-461",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:33.273Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:deepseek",
+     "query": "DeepSeek July 2025"
+    },
+    "returnedUrls": [
+     "https://ap.org/news-highlights/spotlights/2025/what-is-deepseek-the-chinese-ai-company-upending-the-stock-market",
+     "https://en.wikipedia.org/wiki/DeepSeek",
+     "https://tomsguide.com/ai/deepseeks-lateset-update-is-a-serious-threat-to-openai-and-google-heres-why",
+     "https://bnnbloomberg.ca/business/artificial-intelligence/2025/06/27/deepseek-faces-ban-from-apple-google-app-stores-in-germany",
+     "https://uabonline.org/english-news/whats-deepseek-chinas-ai-startup-sending-shockwaves-through-global-tech",
+     "https://4imag.com/deepseek-celebrates-open-source-with-weeklong-releases",
+     "https://bnnbloomberg.ca/business/2025/06/23/deepseek-aids-chinas-military-and-evaded-export-controls-us-official-says",
+     "https://ap.org/news-highlights/spotlights/2025/researchers-link-deepseeks-blockbuster-chatbot-to-chinese-telecom-banned-from-doing-business-in-us"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 4,
+   "at": "2026-12-03T11:38:33.273Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_3de3798a-c36",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:33.437Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "query": "Studio Ghibli July 2025"
+    },
+    "returnedUrls": [
+     "https://niewmedia.com/en/news/068403",
+     "https://cinemark.com/movies/studio-ghibli-fest-2025-my-neighbor-totoro-japanese-with-english-subtitles",
+     "https://emagine-entertainment.com/movies/kikis-delivery-service-studio-ghibli-fest-2025",
+     "https://animationmagazine.net/2025/04/studio-ghiblis-war-drama-grave-of-the-fireflies-sets-blu-ray-le-steelbook-release-for-july",
+     "https://riversidestudios.co.uk/see-and-do/ghibliotheque-presents-my-neighbor-totoro-175094",
+     "https://independent.co.uk/arts-entertainment/films/news/hayao-miyazaki-final-film-release-b2375223.html",
+     "https://comicbook.com/anime/news/studio-ghibli-fest-2025-lineup",
+     "https://discoverghibli.com/how-do-you-live"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 5,
+   "at": "2026-12-03T11:38:33.437Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_2f35ac7d-831",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:33.478Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:cursor",
+     "query": "Cursor (code editor) July 2025"
+    },
+    "returnedUrls": [
+     "https://kingy.ai/blog/cursor-1-0-review-the-ai-first-code-editor-comes-of-age",
+     "https://devclass.com/2025/06/06/cursor-ai-editor-hits-1-0-milestone-including-bugbot-and-high-risk-background-agents",
+     "https://tomsguide.com/ai/cursor-is-chatgpt-for-coding-now-anyone-can-make-an-app-in-minutes",
+     "https://thenewstack.io/testing-an-ai-first-code-editor-good-for-intermediate-devs",
+     "https://forum.cursor.com/t/cursor-feature-summary-for-colleagues-with-annotated-screenshots/6476",
+     "https://producthunt.com/products/cursor/launches",
+     "https://forum.cursor.com/t/cursor-v0-49-generated-rules-new-history-ui-code-review-ui-and-mcp-image-support/79954",
+     "https://trycursor.com/en/changelog"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 6,
+   "at": "2026-12-03T11:38:33.478Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ed271862-1a7",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:33.596Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:bluesky",
+     "query": "Bluesky July 2025"
+    },
+    "returnedUrls": [
+     "https://theverge.com/2023/7/1/23781417/bluesky-halted-sign-ups-joining-twitter",
+     "https://tech.hindustantimes.com/tech/news/jack-dorsey-backed-bluesky-replaces-what-s-hot-with-discover-feed-know-all-about-it-71690549731001.html",
+     "https://news.yahoo.com/bluesky-social-media-reports-surge-125700376.html",
+     "https://forbes.com.au/news/innovation/bluesky-open-public",
+     "https://cnbc.com/2023/07/03/users-flock-to-twitter-competitor-bluesky-after-elon-musk-imposes-rate-limits.html",
+     "https://techcrunch.com/2023/07/24/what-is-bluesky-everything-to-know-about-the-app-trying-to-replace-twitter",
+     "https://techcrunch.com/2023/07/17/bluesky-racial-slurs-banned-list-usernames",
+     "https://en.wikipedia.org/wiki/Bluesky"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 7,
+   "at": "2026-12-03T11:38:33.596Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0a9dd380-5a4",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:33.763Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:ozempic",
+     "query": "Ozempic (semaglutide) July 2025"
+    },
+    "returnedUrls": [
+     "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/new-presentation-ozempic-semaglutide-025-mg05-mg-pre-filled-pens",
+     "https://beckershospitalreview.com/pharmacy/fda-warns-of-dosing-errors-tied-to-ozempic-wegovy.html",
+     "https://reuters.com/business/healthcare-pharmaceuticals/uk-probing-novos-ozempic-weight-loss-drug-saxenda-over-suicidal-self-harming-2023-07-26",
+     "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/update-ozempic-supply-remain-limited-2025",
+     "https://cbsnews.com/news/fda-declares-end-to-wegovy-and-ozempic-shortage",
+     "https://globenewswire.com/news-release/2025/06/23/3103763/0/en/Novo-Nordisk-A-S-Ozempic-receives-EU-recommendation-in-peripheral-arterial-disease-cementing-the-broad-benefits-of-semaglutide-for-people-with-type-2-diabetes-and-comorbidities.html",
+     "https://healthline.com/health-news/eu-authorities-investigate-if-ozempic-similar-drugs-increase-suicide-risk",
+     "https://forbes.com/sites/tylerroush/2024/07/26/some-health-care-providers-are-prescribing-incorrect-doses-of-compounded-ozempic-causing-possible-overdoses-fda-warns"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 8,
+   "at": "2026-12-03T11:38:33.763Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_72e310bc-0db",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:33.956Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:severance",
+     "query": "Severance (TV series) July 2025"
+    },
+    "returnedUrls": [
+     "https://usmagazine.com/entertainment/news/severance-season-2-gets-premiere-date-and-1st-teaser",
+     "https://apple.com/tv-pr/news/2025/03/praise-kier-apples-global-hit-emmy-and-peabody-award-winning-workplace-thriller-severance-lands-season-three-renewal",
+     "https://au.variety.com/2025/tv/news/severance-renewed-season-3-apple-tv-21120",
+     "https://apple.com/tv-pr/news/2024/07/apples-hit-global-phenomenon-workplace-thriller-severance-to-return-for-season-two-on-friday-january-17-2025",
+     "https://en.wikipedia.org/wiki/Severance_(TV_series)",
+     "https://appleinsider.com/articles/24/07/10/workplace-thriller-severance-returns-to-apple-tv-in-early-2025",
+     "https://latimes.com/entertainment-arts/awards/story/2025-06-02/severance-cast-apple-tv-season-2",
+     "https://ign.com/articles/severance-season-2-finally-gets-2025-premiere-date-and-teaser"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 9,
+   "at": "2026-12-03T11:38:33.956Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7fe07909-634",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:34.070Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "query": "Nintendo Switch 2 July 2025"
+    },
+    "returnedUrls": [
+     "https://nintendo.com/us/whatsnew/power-up-your-play-with-nintendo-switch-2-and-mario-kart-world-launching-today",
+     "https://nintendo.com/us/whatsnew/nintendo-switch-2-launches-june-5-bringing-new-forms-of-game-communication-to-life",
+     "https://videogamer.com/news/live-update-nintendo-switch-2-release-date-price-more-confirmed-in-nintendo-direct",
+     "https://nintendo.co.jp/corporate/release/en/2025/250611.html",
+     "https://notebookcheck.net/Nintendo-reveals-the-key-Switch-2-hardware-specifications-and-other-launch-details.991702.0.html",
+     "https://tomsguide.com/gaming/nintendo/nintendo-switch-2-vs-nintendo-switch-heres-everything-thats-new",
+     "https://tomshardware.com/video-games/nintendo-switch-2-price-specs-release-date",
+     "https://japannews.yomiuri.co.jp/business/companies/20250605-259609"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 10,
+   "at": "2026-12-03T11:38:34.070Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_06951a82-40b",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:34.475Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "query": "Studio Ghibli July 2025"
+    },
+    "returnedUrls": [
+     "https://niewmedia.com/en/news/068403",
+     "https://picturehouses.com/blog/uniqlo-x-picturehouse",
+     "https://emagine-entertainment.com/movies/kikis-delivery-service-studio-ghibli-fest-2025",
+     "https://cinemark.com/movies/studio-ghibli-fest-2025-my-neighbor-totoro-japanese-with-english-subtitles",
+     "https://riversidestudios.co.uk/see-and-do/ghibliotheque-presents-my-neighbor-totoro-175094",
+     "https://animationmagazine.net/2025/04/studio-ghiblis-war-drama-grave-of-the-fireflies-sets-blu-ray-le-steelbook-release-for-july",
+     "https://independent.co.uk/arts-entertainment/films/news/hayao-miyazaki-final-film-release-b2375223.html",
+     "https://japantimes.co.jp/culture/2025/07/02/film/ghibli-exhibition-isao-takahata"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 11,
+   "at": "2026-12-03T11:38:34.475Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b40c3779-b0e",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:34.478Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:bluesky",
+     "query": "Bluesky July 2025"
+    },
+    "returnedUrls": [
+     "https://macrumors.com/2025/07/08/bluesky-new-customized-alerts-options",
+     "https://theverge.com/2023/7/1/23781417/bluesky-halted-sign-ups-joining-twitter",
+     "https://tech.hindustantimes.com/tech/news/jack-dorsey-backed-bluesky-replaces-what-s-hot-with-discover-feed-know-all-about-it-71690549731001.html",
+     "https://techtimes.com/articles/311220/20250707/bluesky-adds-custom-notifications-feature-that-includes-activity-alerts-removes-unwanted-items.htm",
+     "https://news.yahoo.com/bluesky-social-media-reports-surge-125700376.html",
+     "https://halifax.citynews.ca/2025/06/12/hrm-moving-to-bluesky-as-it-prepares-to-drop-x-by-mid-july",
+     "https://halifax.citynews.ca/2025/06/22/hrm-provides-timeline-for-move-to-bluesky",
+     "https://techradar.com/computing/software/what-is-bluesky"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 12,
+   "at": "2026-12-03T11:38:34.478Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ecd369dd-584",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:34.797Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "query": "Perplexity AI July 2025"
+    },
+    "returnedUrls": [
+     "https://hindustantimes.com/technology/perplexity-launches-google-search-rival-comet-an-ai-web-browser-101752117338008.html",
+     "https://business-standard.com/technology/tech-news/perplexity-s-ai-powered-web-browser-comet-with-agentic-search-launched-125071000540_1.html",
+     "https://alternativeto.net/news/2025/7/perplexity-launches-200-month-max-plan-with-unlimited-access-to-perplexity-labs-and-more",
+     "https://indiatoday.in/technology/news/story/aravind-srinivas-announces-perplexity-max-with-unlimited-labs-and-early-comet-veo-3-access-2750106-2025-07-03",
+     "https://windowscentral.com/artificial-intelligence/perplexity-launches-comet-ai-web-browser-to-take-on-chrome-and-edge-and-you-can-use-it-today-for-usd200-a-month",
+     "https://ppc.land/perplexity-unveils-max-tier-targeting-unlimited-ai-productivity",
+     "https://digiday.com/marketing/the-next-browser-wars-are-here-and-ai-wants-the-ad-dollars-too",
+     "https://similarweb.com/blog/insights/ai-news/perplexity"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 13,
+   "at": "2026-12-03T11:38:34.797Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_6b12b40f-4d7",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:35.004Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "query": "Perplexity AI July 2025"
+    },
+    "returnedUrls": [
+     "https://perplexity.ai/hub/blog/introducing-perplexity-deep-research",
+     "https://engineering.berkeley.edu/news/2025/06/smarter-searches",
+     "https://perplexity.ai/hub/blog/introducing-perplexity-labs",
+     "https://similarweb.com/blog/insights/ai-news/perplexity",
+     "https://techtarget.com/searchenterpriseai/news/366599602/Perplexity-AI-revenue-share-model-appeases-publishers",
+     "https://forbesindia.com/article/ai-special-2025/aravind-srinivas-perplexity-ai-is-changing-the-way-we-search-for-information-online/96137/1",
+     "https://bnnbloomberg.ca/business/technology/2024/07/30/ai-startup-perplexity-partners-with-time-fortune-after-plagiarism-claims",
+     "https://business-standard.com/technology/tech-news/perplexity-adds-video-generation-feature-to-its-ai-chatbot-on-x-how-to-use-125062300361_1.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 14,
+   "at": "2026-12-03T11:38:35.004Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_9ec4888a-8e3",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:35.031Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "query": "Nintendo Switch 2 July 2025"
+    },
+    "returnedUrls": [
+     "https://nintendo.com/us/whatsnew/nintendo-switch-2-launches-june-5-bringing-new-forms-of-game-communication-to-life",
+     "https://nintendolife.com/news/2025/07/nintendo-highlights-multiple-switch-2-and-switch-games-launching-in-july-2025",
+     "https://nintendo.com/en-ca/whatsnew/power-up-your-play-with-nintendo-switch-2-and-mario-kart-world-launching-today",
+     "https://videogamer.com/news/live-update-nintendo-switch-2-release-date-price-more-confirmed-in-nintendo-direct",
+     "https://bgr.com/entertainment/6-new-nintendo-switch-2-games-launching-in-july-2025",
+     "https://nintendolife.com/news/2025/07/video-15-exciting-new-games-coming-to-nintendo-switch-1-and-2-in-july-2025",
+     "https://notebookcheck.net/Nintendo-reveals-the-key-Switch-2-hardware-specifications-and-other-launch-details.991702.0.html",
+     "https://nintendo.co.jp/corporate/release/en/2025/250611.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 15,
+   "at": "2026-12-03T11:38:35.031Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_f0787d44-aa4",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:35.033Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:severance",
+     "query": "Severance (TV series) July 2025"
+    },
+    "returnedUrls": [
+     "https://usmagazine.com/entertainment/news/severance-season-2-gets-premiere-date-and-1st-teaser",
+     "https://au.variety.com/2025/tv/news/severance-renewed-season-3-apple-tv-21120",
+     "https://theasc.com/news/lighting-streaming-series-ac-july-2025",
+     "https://apple.com/tv-pr/news/2025/03/praise-kier-apples-global-hit-emmy-and-peabody-award-winning-workplace-thriller-severance-lands-season-three-renewal",
+     "https://latimes.com/entertainment-arts/awards/story/2025-06-02/severance-cast-apple-tv-season-2",
+     "https://en.wikipedia.org/wiki/Severance_(TV_series)",
+     "https://appleinsider.com/articles/24/07/10/workplace-thriller-severance-returns-to-apple-tv-in-early-2025",
+     "https://ign.com/articles/severance-season-2-finally-gets-2025-premiere-date-and-teaser"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 16,
+   "at": "2026-12-03T11:38:35.033Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_329b42c4-711",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:35.035Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:squid-game",
+     "query": "Squid Game July 2025"
+    },
+    "returnedUrls": [
+     "https://radiotimes.com/tv/drama/squid-game-season-3-release-time-netflix",
+     "https://radiotimes.com/tv/drama/squid-game-season-4-explained",
+     "https://koreajoongangdaily.joins.com/news/2025-06-29/culture/foodTravel/Paper-parades-and-Pink-Guards-Fans-flock-to-central-Seoul-for-Squid-Game-finale-event/2341069",
+     "https://independent.co.uk/arts-entertainment/tv/news/squid-game-season-2-release-date-netflix-b2589350.html",
+     "https://ign.com/squid-game/223681/news/netflix-confirms-squid-game-season-3-release-date-reveals-new-images",
+     "https://hindustantimes.com/entertainment/hollywood/squid-game-season-3-out-this-week-heres-release-date-and-time-all-you-need-to-know-101750878117855.html",
+     "https://latimes.com/entertainment-arts/tv/story/2025-06-28/squid-game-season-3-finale",
+     "https://upi.com/Entertainment_News/TV/2024/07/31/Squid-Game-Season-2-December-final-2025/3571722469326"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 17,
+   "at": "2026-12-03T11:38:35.035Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4bd5e92e-3ea",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:35.118Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:ozempic",
+     "query": "Ozempic (semaglutide) July 2025"
+    },
+    "returnedUrls": [
+     "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/new-presentation-ozempic-semaglutide-025-mg05-mg-pre-filled-pens",
+     "https://reuters.com/business/healthcare-pharmaceuticals/uk-probing-novos-ozempic-weight-loss-drug-saxenda-over-suicidal-self-harming-2023-07-26",
+     "https://beckershospitalreview.com/pharmacy/fda-warns-of-dosing-errors-tied-to-ozempic-wegovy.html",
+     "https://abcnews.go.com/Health/wireStory/obesity-drug-prices-dropping-steady-supply-remains-challenge-123527045",
+     "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/update-ozempic-supply-remain-limited-2025",
+     "https://cbsnews.com/news/fda-declares-end-to-wegovy-and-ozempic-shortage",
+     "https://globenewswire.com/news-release/2025/06/23/3103763/0/en/Novo-Nordisk-A-S-Ozempic-receives-EU-recommendation-in-peripheral-arterial-disease-cementing-the-broad-benefits-of-semaglutide-for-people-with-type-2-diabetes-and-comorbidities.html",
+     "https://cnn.com/2023/07/10/health/weight-loss-medications-under-evaluation-for-suicide-risks"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 18,
+   "at": "2026-12-03T11:38:35.118Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ddd92888-273",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:35.595Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:squid-game",
+     "query": "Squid Game July 2025"
+    },
+    "returnedUrls": [
+     "https://latimes.com/world-nation/story/2025-07-04/south-korea-celebrates-the-transformative-power-of-squid-game",
+     "https://upi.com/Entertainment_News/2025/07/02/korea-Squid-Game-Netflix-Season-3-global-charts-Lee-Jung-Jae/8511751447367",
+     "https://screenhub.com.au/news/news/squid-game-season-3-smashes-netflix-viewing-record-in-just-3-days-2671827",
+     "https://langhamplace.com.hk/happenings/777",
+     "https://koreajoongangdaily.joins.com/news/2025-06-29/culture/foodTravel/Paper-parades-and-Pink-Guards-Fans-flock-to-central-Seoul-for-Squid-Game-finale-event/2341069",
+     "https://zeenews.india.com/india/bengaluru-journalists-stage-squid-game-protest-against-hazardous-footpaths-viral-video-sparks-outrage-2937089.html",
+     "https://ajupress.com/view/20250701150222652",
+     "https://koreajoongangdaily.joins.com/news/2025-06-26/entertainment/television/Kdrama-meets-Ktourism-Squid-Game-finale-event-to-light-up-Seouls-Gwanghwamun-this-weekend/2339250"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 19,
+   "at": "2026-12-03T11:38:35.595Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_6b99df8f-ece",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:35.667Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "query": "Studio Ghibli July 2025"
+    },
+    "returnedUrls": [
+     "https://niewmedia.com/en/news/068403",
+     "https://picturehouses.com/blog/uniqlo-x-picturehouse",
+     "https://emagine-entertainment.com/movies/kikis-delivery-service-studio-ghibli-fest-2025",
+     "https://riversidestudios.co.uk/see-and-do/ghibliotheque-presents-my-neighbor-totoro-175094",
+     "https://animationmagazine.net/2025/04/studio-ghiblis-war-drama-grave-of-the-fireflies-sets-blu-ray-le-steelbook-release-for-july",
+     "https://joehisaishi-concert.com/sgfc2025-en",
+     "https://cinemark.com/movies/studio-ghibli-fest-2025-my-neighbor-totoro-japanese-with-english-subtitles",
+     "https://comicbook.com/anime/news/studio-ghibli-fest-2025-lineup"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 20,
+   "at": "2026-12-03T11:38:35.667Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4fc7a25d-927",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:35.670Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:deepseek",
+     "query": "DeepSeek July 2025"
+    },
+    "returnedUrls": [
+     "https://aljazeera.com/opinions/2025/7/9/why-the-future-of-ai-may-be-open-and-chinese?traffic_source=rss",
+     "https://abcnews.go.com/International/wireStory/czech-republic-bans-deepseek-state-administration-cybersecurity-concerns-123616610",
+     "https://ap.org/news-highlights/spotlights/2025/what-is-deepseek-the-chinese-ai-company-upending-the-stock-market",
+     "https://tomsguide.com/ai/deepseeks-lateset-update-is-a-serious-threat-to-openai-and-google-heres-why",
+     "https://uabonline.org/english-news/whats-deepseek-chinas-ai-startup-sending-shockwaves-through-global-tech",
+     "https://en.wikipedia.org/wiki/DeepSeek",
+     "http://en.people.cn/n3/2025/0719/c90000-20342482.html",
+     "https://bnnbloomberg.ca/business/artificial-intelligence/2025/06/27/deepseek-faces-ban-from-apple-google-app-stores-in-germany"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 21,
+   "at": "2026-12-03T11:38:35.670Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_139277e3-6e1",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:35.671Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:bluesky",
+     "query": "Bluesky July 2025"
+    },
+    "returnedUrls": [
+     "https://macrumors.com/2025/07/08/bluesky-new-customized-alerts-options",
+     "https://theverge.com/2023/7/1/23781417/bluesky-halted-sign-ups-joining-twitter",
+     "https://cybernews.com/tech/bluesky-catch-up-x-threads",
+     "https://tech.hindustantimes.com/tech/news/jack-dorsey-backed-bluesky-replaces-what-s-hot-with-discover-feed-know-all-about-it-71690549731001.html",
+     "https://techtimes.com/articles/311220/20250707/bluesky-adds-custom-notifications-feature-that-includes-activity-alerts-removes-unwanted-items.htm",
+     "https://news.yahoo.com/bluesky-social-media-reports-surge-125700376.html",
+     "https://halifax.citynews.ca/2025/06/22/hrm-provides-timeline-for-move-to-bluesky",
+     "https://semafor.com/article/07/16/2025/sen-john-fetterman-says-he-personally-doesnt-use-social-media-any-more-chides-bluesky"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 22,
+   "at": "2026-12-03T11:38:35.672Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_661e22dc-11d",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:35.758Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:labubu",
+     "query": "Labubu July 2025"
+    },
+    "returnedUrls": [
+     "https://abcnews.go.com/GMA/Style/loco-labubu-adults-stop-buying-collectible-plush-toy/story?id=123452499",
+     "https://hindustantimes.com/world-news/us-news/labubu-fans-dote-over-ugly-cute-doll-trending-at-comiccon-101753675810678.html",
+     "https://hindustantimes.com/htcity/cinema/disha-patani-tejasswi-prakash-shilpa-shetty-kundra-celebs-go-labubu-paglu-101753350312532.html",
+     "https://globenewswire.com/news-release/2025/07/28/3122153/0/en/You-re-Invited-Mark-the-Panda-Twins-Birthday-in-Hong-Kong-with-Citywide-Celebrations-and-a-Birthday-edition-LABUBU-x-Panda-Twins-Lucky-Draw.html",
+     "https://indiatimes.com/trending/labubu-went-from-americas-most-viral-toy-to-a-doll-linked-with-pazuzu-and-demonic-vibes-the-rise-and-fall-of-a-toy-explained-664275.html",
+     "https://abc7ny.com/post/labubu-doll-toys-explaining-latest-collectible-plush-toy-craze/17184160",
+     "https://toronto.citynews.ca/2025/07/17/labubu-craze-takes-over-canada-but-for-how-long",
+     "https://independent.co.uk/voices/labubu-lafufu-pop-mart-china-b2790853.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 23,
+   "at": "2026-12-03T11:38:35.758Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7aaa109c-e15",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:36.053Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "query": "Perplexity AI July 2025"
+    },
+    "returnedUrls": [
+     "https://business-standard.com/technology/tech-news/ai-startup-perplexity-secures-100-mn-funding-hits-18-billion-valuation-125071800104_1.html",
+     "https://hindustantimes.com/technology/indianorigin-man-left-google-became-chatgpt-s-nightmare-it-all-started-with-a-mother-s-dream-101753524803989.html",
+     "https://globenewswire.com/news-release/2025/07/15/3115643/0/en/SheerID-and-Perplexity-Partner-to-Empower-Academic-Research-Through-Verified-Access-to-Free-Enterprise-Level-AI-Search-Tools.html",
+     "https://timesofindia.indiatimes.com/technology/tech-news/perplexity-ceo-aravind-srinivas-the-boy-who-turned-his-mothers-iit-dream-into-a-billiondollar-ai-company/articleshow/122865092.cms",
+     "https://alternativeto.net/news/2025/7/perplexity-launches-200-month-max-plan-with-unlimited-access-to-perplexity-labs-and-more",
+     "https://indiatoday.in/technology/news/story/aravind-srinivas-announces-perplexity-max-with-unlimited-labs-and-early-comet-veo-3-access-2750106-2025-07-03",
+     "https://ppc.land/perplexity-unveils-max-tier-targeting-unlimited-ai-productivity",
+     "https://thetechportal.com/2025/07/18/perplexity-overtakes-chatgpt-to-become-most-downloaded-ios-app-in-india-after-airtel-deal"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 24,
+   "at": "2026-12-03T11:38:36.053Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e141065d-b98",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:36.095Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:ozempic",
+     "query": "Ozempic (semaglutide) July 2025"
+    },
+    "returnedUrls": [
+     "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/new-presentation-ozempic-semaglutide-025-mg05-mg-pre-filled-pens",
+     "https://beckershospitalreview.com/pharmacy/fda-warns-of-dosing-errors-tied-to-ozempic-wegovy.html",
+     "https://abcnews.go.com/Health/wireStory/obesity-drug-prices-dropping-steady-supply-remains-challenge-123527045",
+     "https://reuters.com/business/healthcare-pharmaceuticals/uk-probing-novos-ozempic-weight-loss-drug-saxenda-over-suicidal-self-harming-2023-07-26",
+     "https://cbsnews.com/news/fda-declares-end-to-wegovy-and-ozempic-shortage",
+     "https://globenewswire.com/news-release/2025/06/23/3103763/0/en/Novo-Nordisk-A-S-Ozempic-receives-EU-recommendation-in-peripheral-arterial-disease-cementing-the-broad-benefits-of-semaglutide-for-people-with-type-2-diabetes-and-comorbidities.html",
+     "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/update-ozempic-supply-remain-limited-2025",
+     "https://livescience.com/health/medicine-drugs/ozempic-style-drugs-treat-type-1-diabetes-not-only-type-2-study-finds"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 25,
+   "at": "2026-12-03T11:38:36.095Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_38573da2-a97",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:36.180Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:squid-game",
+     "query": "Squid Game July 2025"
+    },
+    "returnedUrls": [
+     "https://latimes.com/world-nation/story/2025-07-04/south-korea-celebrates-the-transformative-power-of-squid-game",
+     "https://upi.com/Entertainment_News/2025/07/02/korea-Squid-Game-Netflix-Season-3-global-charts-Lee-Jung-Jae/8511751447367",
+     "https://screenhub.com.au/news/news/squid-game-season-3-smashes-netflix-viewing-record-in-just-3-days-2671827",
+     "https://langhamplace.com.hk/happenings/777",
+     "https://koreajoongangdaily.joins.com/news/2025-06-26/entertainment/television/Kdrama-meets-Ktourism-Squid-Game-finale-event-to-light-up-Seouls-Gwanghwamun-this-weekend/2339250",
+     "https://ajupress.com/view/20250701150222652",
+     "https://koreatravelpost.com/k-content-travel-seoul-2025-guide",
+     "https://radiotimes.com/tv/drama/squid-game-season-4-explained"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 26,
+   "at": "2026-12-03T11:38:36.180Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4bcd45d2-f7f",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:36.212Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:cursor",
+     "query": "Cursor (code editor) July 2025"
+    },
+    "returnedUrls": [
+     "https://forum.cursor.com/t/cursor-v1-2-release-discussions/111732?page=2",
+     "https://simonwillison.net/2025/Jul/5",
+     "https://devclass.com/2025/06/06/cursor-ai-editor-hits-1-0-milestone-including-bugbot-and-high-risk-background-agents",
+     "https://kingy.ai/blog/cursor-1-0-review-the-ai-first-code-editor-comes-of-age",
+     "https://cursor.com/cn/blog/june-2025-pricing",
+     "https://simonwillison.net/2025/Jul/5/cursor-clarifying-our-pricing",
+     "https://tomsguide.com/ai/cursor-is-chatgpt-for-coding-now-anyone-can-make-an-app-in-minutes",
+     "https://thenewstack.io/testing-an-ai-first-code-editor-good-for-intermediate-devs"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 27,
+   "at": "2026-12-03T11:38:36.212Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_06ed3aa4-e2c",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:36.261Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:cursor",
+     "query": "Cursor (code editor) July 2025"
+    },
+    "returnedUrls": [
+     "https://simonwillison.net/2025/Jul/5/cursor-clarifying-our-pricing",
+     "https://forum.cursor.com/t/cursor-v1-2-release-discussions/111732?page=2",
+     "https://kingy.ai/blog/cursor-1-0-review-the-ai-first-code-editor-comes-of-age",
+     "https://devclass.com/2025/06/06/cursor-ai-editor-hits-1-0-milestone-including-bugbot-and-high-risk-background-agents",
+     "https://simonwillison.net/2025/Jul/5",
+     "https://thenewstack.io/testing-an-ai-first-code-editor-good-for-intermediate-devs",
+     "https://tomsguide.com/ai/cursor-is-chatgpt-for-coding-now-anyone-can-make-an-app-in-minutes",
+     "https://forum.cursor.com/t/cursor-feature-summary-for-colleagues-with-annotated-screenshots/6476"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 28,
+   "at": "2026-12-03T11:38:36.261Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_fad3dc77-c45",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:36.272Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "query": "Nintendo Switch 2 July 2025"
+    },
+    "returnedUrls": [
+     "https://nintendo.com/us/whatsnew/nintendo-switch-2-launches-june-5-bringing-new-forms-of-game-communication-to-life",
+     "https://nintendolife.com/news/2025/07/nintendo-highlights-multiple-switch-2-and-switch-games-launching-in-july-2025",
+     "https://nintendolife.com/news/2025/07/nintendo-switch-2-system-update-20-2-0-is-now-live-here-are-the-full-patch-notes",
+     "https://independent.co.uk/extras/indybest/gadgets-tech/video-games-consoles/nintendo-switch-2-stock-checker-uk-b2789878.html",
+     "https://nintendo.com/en-ca/whatsnew/power-up-your-play-with-nintendo-switch-2-and-mario-kart-world-launching-today",
+     "https://videogamer.com/news/live-update-nintendo-switch-2-release-date-price-more-confirmed-in-nintendo-direct",
+     "https://nintendolife.com/news/2025/07/video-15-exciting-new-games-coming-to-nintendo-switch-1-and-2-in-july-2025",
+     "https://bgr.com/entertainment/6-new-nintendo-switch-2-games-launching-in-july-2025"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 29,
+   "at": "2026-12-03T11:38:36.272Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4460ac5e-2b3",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:36.387Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:severance",
+     "query": "Severance (TV series) July 2025"
+    },
+    "returnedUrls": [
+     "https://latimes.com/entertainment-arts/tv/story/2025-07-15/adam-scott-severance-lead-actor-emmy-nominations-2025",
+     "https://au.variety.com/2025/tv/news/severance-renewed-season-3-apple-tv-21120",
+     "https://usmagazine.com/entertainment/news/severance-season-2-gets-premiere-date-and-1st-teaser",
+     "https://ajc.com/news/2025/07/severance-leads-emmy-nominees-with-27-and-the-studio-tops-comedies-as-apple-tv-dominates",
+     "https://theasc.com/news/lighting-streaming-series-ac-july-2025",
+     "https://apple.com/tv-pr/news/2025/03/praise-kier-apples-global-hit-emmy-and-peabody-award-winning-workplace-thriller-severance-lands-season-three-renewal",
+     "https://appleinsider.com/articles/24/07/10/workplace-thriller-severance-returns-to-apple-tv-in-early-2025",
+     "https://en.wikipedia.org/wiki/Severance_(TV_series)"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 30,
+   "at": "2026-12-03T11:38:36.387Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_a8a9b970-ed1",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:36.635Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:labubu",
+     "query": "Labubu August 2025"
+    },
+    "returnedUrls": [
+     "https://oceanpark.com.hk/en/park-experience/labubu-panda-twins-lucky-draw",
+     "https://latimes.com/california/story/2025-08-07/labubus-lapuente-store-burglarized",
+     "https://newindianexpress.com/states/kerala/2025/Aug/09/promoting-satan-muslim-scholars-decry-labubu-craze",
+     "https://hindustantimes.com/entertainment/music/lady-gaga-spotted-with-custom-labubu-doll-in-malibu-amid-mayhem-ball-tour-101754309947413.html",
+     "https://ajc.com/things-to-do/2025/08/how-labubus-became-the-internets-and-atlantas-favorite-weird-toy",
+     "https://koreajoongangdaily.joins.com/news/2025-08-06/national/socialAffairs/Nearly-indistinguishable-conterfeit-Labubu-merch-floods-into-Korea/2369781",
+     "https://the-independent.com/news/world/americas/crime/labubu-dolls-los-angeles-store-stolen-theft-b2804987.html",
+     "https://chipchick.com/2025/08/30000-of-labubu-dolls-were-stolen-by-masked-robbers-from-a-california-store"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 31,
+   "at": "2026-12-03T11:38:36.635Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4cb6b965-e1c",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:36.791Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:squid-game",
+     "query": "Squid Game August 2025"
+    },
+    "returnedUrls": [
+     "https://upi.com/Entertainment_News/TV/2024/08/12/Squid-Game-Season-2-teaser-players-Netflix/1271723470855",
+     "https://latimes.com/world-nation/story/2025-07-04/south-korea-celebrates-the-transformative-power-of-squid-game",
+     "https://techradar.com/streaming/netflix/netflix-reveals-new-squid-game-season-2-trailer-and-weve-got-one-big-theory-about-what-its-teasing",
+     "https://dexerto.com/tv-movies/squid-game-season-2-teaser-netflix-missing-red-hair-2859599",
+     "https://fortnite.com/news/let-the-games-begin-start-creating-squid-game-islands-in-fortnite",
+     "https://techradar.com/streaming/netflix/netflix-reveals-june-2025-release-date-for-squid-game-season-3-and-its-first-clip-teases-a-new-minigame-thatll-have-a-big-impact-on-gi-hun-and-his-fellow-contestants",
+     "https://kbizoom.com/squid-game-2-discloses-game-participants-numbers-sung-ki-hoon-is-no-456",
+     "https://au.variety.com/2025/tv/global/squid-game-season-3-release-date-19973"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 32,
+   "at": "2026-12-03T11:38:36.791Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_62486928-940",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:36.793Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:deepseek",
+     "query": "DeepSeek August 2025"
+    },
+    "returnedUrls": [
+     "https://ap.org/news-highlights/spotlights/2025/what-is-deepseek-the-chinese-ai-company-upending-the-stock-market",
+     "https://api-docs.deepseek.com/news/news0802",
+     "https://github.com/deepseek-ai/DeepSeek-LLM",
+     "https://thoughtworks.com/insights/blog/generative-ai/demystifying-deepseek",
+     "https://economictimes.indiatimes.com/tech/artificial-intelligence/deepseek-chinese-ai-firm-making-waves-in-silicon-valley/articleshow/117596450.cms",
+     "https://computing.co.uk/news/2025/ai/tech-stocks-plummet-as-investors-react-to-deepseek",
+     "https://api-docs.deepseek.com/updates",
+     "https://cacm.acm.org/opinion/deepseek-inside-origins-technology-and-impact"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 33,
+   "at": "2026-12-03T11:38:36.793Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_953ce63c-5e1",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:36.949Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "query": "Studio Ghibli August 2025"
+    },
+    "returnedUrls": [
+     "https://editorial.rottentomatoes.com/guide/all-studio-ghibli-movies-ranked-by-tomatometer",
+     "https://cinemark.com/movies/studio-ghibli-fest-2025-grave-of-the-fireflies-japanese-with-english-subtitles",
+     "https://comicbook.com/anime/news/studio-ghibli-fest-2025-lineup",
+     "https://timesofindia.indiatimes.com/entertainment/anime/grave-of-the-fireflies-returns-to-u-s-theaters-for-ghibli-fest-2025/articleshow/120642320.cms",
+     "https://animationmagazine.net/2025/04/studio-ghibli-fest-opens-ticket-sales-for-2025-slate-featuring-the-boy-and-the-heron",
+     "https://theouterhaven.net/studio-ghibli-fest-2025-grave-of-the-fireflies-tickets-now-on-sale",
+     "https://us.oricon-group.com/news/1496",
+     "https://yattatachi.com/film/grave-of-the-fireflies-studio-ghibli-fest-2025"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 34,
+   "at": "2026-12-03T11:38:36.949Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0546e7a9-0ba",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:36.994Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:bluesky",
+     "query": "Bluesky August 2025"
+    },
+    "returnedUrls": [
+     "https://engadget.com/social-media/bluesky-added-over-2-million-brazilian-users-after-brazil-banned-elon-musks-x-140032042.html",
+     "https://siliconrepublic.com/business/bluesky-brazil-surge-x-twitter-ban",
+     "https://timesofindia.indiatimes.com/technology/tech-news/brazil-bans-x-this-app-backed-by-former-twitter-ceo-sees-million-downloads-in-three-days/articleshow/112979746.cms",
+     "https://tech.hindustantimes.com/tech/news/surprise-bluesky-to-slap-rate-limits-on-users-as-traffic-skyrockets-71692783337918.html",
+     "https://news.yahoo.com/seeing-record-traffic-bluesky-adds-145207367.html",
+     "https://pressgazette.co.uk/platforms/platform-profiles/platform-profile-news-publishers-bluesky-twitter-alternative",
+     "https://news.yahoo.com/blueskys-uk-surge-had-little-174326175.html",
+     "https://krgv.com/news/bluesky-has-added-1-million-users-since-the-us-election-as-people-seek-alternatives-to-x"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 35,
+   "at": "2026-12-03T11:38:36.994Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_125c51ce-60f",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:37.100Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "query": "Perplexity AI August 2025"
+    },
+    "returnedUrls": [
+     "https://bnnbloomberg.ca/business/2025/08/11/bell-to-provide-customers-free-access-to-perplexity-pro-for-a-year-in-latest-ai-move",
+     "https://japannews.yomiuri.co.jp/society/crime-courts/20250810-274484",
+     "https://latestly.com/socially/technology/perplexity-ceo-aravind-srinivas-announces-list-of-ai-models-available-for-pro-and-max-subscribers-7048899.html",
+     "https://thehindu.com/sci-tech/technology/ai-search-startup-perplexity-ai-raises-736-million-in-funding-from-nvidia-bezos/article67709223.ece/amp",
+     "https://business-standard.com/technology/tech-news/ai-startup-perplexity-secures-100-mn-funding-hits-18-billion-valuation-125071800104_1.html",
+     "https://globenewswire.com/news-release/2025/08/06/3128331/0/en/Trump-Media-Begins-Public-Beta-Testing-AI-Search-Engine.html",
+     "https://finance.yahoo.com/news/jeff-bezos-backed-ai-search-103000389.html",
+     "https://perplexity.ai/cnr/hub/blog/announcing-our-series-a-funding-round-and-mobile-app-launch"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 36,
+   "at": "2026-12-03T11:38:37.100Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_68ba7871-634",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.192Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:labubu",
+     "url": "https://thediplomat.com/2025/06/labubu-plushies-arent-just-toys-theyre-a-brand-new-frontier-for-chinese-soft-power"
+    },
+    "returnedUrls": [
+     "https://thediplomat.com/2025/06/labubu-plushies-arent-just-toys-theyre-a-brand-new-frontier-for-chinese-soft-power"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 37,
+   "at": "2026-12-03T11:38:37.192Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e87bcb70-803",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.194Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:labubu",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 38,
+   "at": "2026-12-03T11:38:37.194Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_648ef1f4-62e",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:labubu",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 1, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:37.195Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 39,
+   "at": "2026-12-03T11:38:37.195Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_135d5fe6-9a9",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.266Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:deepseek",
+     "url": "https://bnnbloomberg.ca/business/artificial-intelligence/2025/06/27/deepseek-faces-ban-from-apple-google-app-stores-in-germany"
+    },
+    "returnedUrls": [
+     "https://bnnbloomberg.ca/business/artificial-intelligence/2025/06/27/deepseek-faces-ban-from-apple-google-app-stores-in-germany"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 40,
+   "at": "2026-12-03T11:38:37.266Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e09a8b32-878",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.267Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:deepseek",
+     "side": "short",
+     "confidence": 0.7
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 41,
+   "at": "2026-12-03T11:38:37.267Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_df05af66-aa3",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:deepseek",
+    "side": "short",
+    "confidence": 0.7,
+    "proofs": [
+     {
+      "url": "https://bnnbloomberg.ca/business/artificial-intelligence/2025/06/27/deepseek-faces-ban-from-apple-google-app-stores-in-germany",
+      "quote": "DeepSeek faces ban from Apple, Google app stores in Germany Published: FRANKFURT — Germany’s data protection commissioner has asked Apple and Google to remove Chinese AI startup DeepSeek from their app stores in the country due to concerns about data protection, following a similar crackdown elsewhere."
+     }
+    ],
+    "rationale": "keyword score -4 (bull 0, bear 4) in \"DeepSeek faces ban from Apple, Google app stores in Germany\"",
+    "at": "2026-12-03T11:38:37.267Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 42,
+   "at": "2026-12-03T11:38:37.267Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_86d71928-46b",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.426Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "url": "https://comicbook.com/anime/news/studio-ghibli-fest-2025-lineup"
+    },
+    "returnedUrls": [
+     "https://comicbook.com/anime/news/studio-ghibli-fest-2025-lineup"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 43,
+   "at": "2026-12-03T11:38:37.426Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_84a1ed16-623",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.427Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 44,
+   "at": "2026-12-03T11:38:37.427Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_2b42c087-393",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:studio-ghibli",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:37.427Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 45,
+   "at": "2026-12-03T11:38:37.427Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e24d3f7a-bd1",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.519Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:cursor",
+     "url": "https://kingy.ai/blog/cursor-1-0-review-the-ai-first-code-editor-comes-of-age"
+    },
+    "returnedUrls": [
+     "https://kingy.ai/blog/cursor-1-0-review-the-ai-first-code-editor-comes-of-age"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 46,
+   "at": "2026-12-03T11:38:37.519Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b02186b5-63f",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.520Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:cursor",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 47,
+   "at": "2026-12-03T11:38:37.520Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_056430c7-290",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:cursor",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score -1 (bull 0, bear 1): no clear signal",
+    "at": "2026-12-03T11:38:37.520Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 48,
+   "at": "2026-12-03T11:38:37.520Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b76e06d6-988",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:37.543Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:ozempic",
+     "query": "Ozempic (semaglutide) August 2025"
+    },
+    "returnedUrls": [
+     "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/new-presentation-ozempic-semaglutide-025-mg05-mg-pre-filled-pens",
+     "https://health.clevelandclinic.org/ozempic-for-weight-loss",
+     "https://cbc.ca/news/health/shortage-of-diabetes-weight-loss-drug-ozempic-expected-in-canada-says-manufacturer-1.6940626?cmp=rss",
+     "https://healthline.com/health-news/wegovy-reduced-heart-failure-symptoms-new-study-finds",
+     "https://everydayhealth.com/weight/glp-1-drug-shortages-may-finally-be-easing-but-access-issues-persist",
+     "https://cbsnews.com/news/fda-declares-end-to-wegovy-and-ozempic-shortage",
+     "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/update-ozempic-supply-remain-limited-2025",
+     "https://fda.gov/drugs/drug-safety-and-availability/fda-warns-consumers-not-use-counterfeit-ozempic-semaglutide-found-us-drug-supply-chain"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 49,
+   "at": "2026-12-03T11:38:37.543Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_64b710ac-bb2",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:37.670Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:cursor",
+     "query": "Cursor (code editor) August 2025"
+    },
+    "returnedUrls": [
+     "https://thehackernews.com/2025/08/cursor-ai-code-editor-fixed-flaw.html",
+     "https://thehackernews.com/2025/08/cursor-ai-code-editor-vulnerability.html",
+     "https://forbes.com/sites/rashishrivastava/2024/08/22/engineers-at-openai-and-midjourney-are-using-this-400-million-startups-ai-coding-software",
+     "https://producthunt.com/products/cursor/launches",
+     "https://tomsguide.com/ai/cursor-is-chatgpt-for-coding-now-anyone-can-make-an-app-in-minutes",
+     "https://forum.cursor.com/t/cursor-has-become-the-worst-since-the-update/14706",
+     "https://theoutpost.ai/news-story/critical-vulnerability-in-cursor-ai-code-editor-patched-highlighting-security-risks-in-ai-powered-tools-18563",
+     "https://devstacktips.com/development/security/2025/08/01/cve-2025-54131-cursor-command-injection-bypass"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 50,
+   "at": "2026-12-03T11:38:37.670Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_c1015d5d-830",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.672Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:bluesky",
+     "url": "https://en.wikipedia.org/wiki/Bluesky"
+    },
+    "returnedUrls": [
+     "https://en.wikipedia.org/wiki/Bluesky"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 51,
+   "at": "2026-12-03T11:38:37.672Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_35f5778a-4bd",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.673Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:bluesky",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 52,
+   "at": "2026-12-03T11:38:37.673Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_a2390db4-340",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:bluesky",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:37.673Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 53,
+   "at": "2026-12-03T11:38:37.673Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_24c375d9-be5",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.759Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:ozempic",
+     "url": "https://globenewswire.com/news-release/2025/06/23/3103763/0/en/Novo-Nordisk-A-S-Ozempic-receives-EU-recommendation-in-peripheral-arterial-disease-cementing-the-broad-benefits-of-semaglutide-for-people-with-type-2-diabetes-and-comorbidities.html"
+    },
+    "returnedUrls": [
+     "https://globenewswire.com/news-release/2025/06/23/3103763/0/en/Novo-Nordisk-A-S-Ozempic-receives-EU-recommendation-in-peripheral-arterial-disease-cementing-the-broad-benefits-of-semaglutide-for-people-with-type-2-diabetes-and-comorbidities.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 54,
+   "at": "2026-12-03T11:38:37.759Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7f4855c8-5ab",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.760Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:ozempic",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 55,
+   "at": "2026-12-03T11:38:37.760Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_42e2d63c-b8b",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:ozempic",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:37.760Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 56,
+   "at": "2026-12-03T11:38:37.760Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_2ed17786-157",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.914Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:severance",
+     "url": "https://latimes.com/entertainment-arts/awards/story/2025-06-02/severance-cast-apple-tv-season-2"
+    },
+    "returnedUrls": [
+     "https://latimes.com/entertainment-arts/awards/story/2025-06-02/severance-cast-apple-tv-season-2"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 57,
+   "at": "2026-12-03T11:38:37.914Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_032a2cf7-1f3",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:37.914Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:severance",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 58,
+   "at": "2026-12-03T11:38:37.914Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_4b19e131-ecb",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:severance",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:37.914Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 59,
+   "at": "2026-12-03T11:38:37.914Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0231083f-30c",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:37.993Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "query": "Nintendo Switch 2 August 2025"
+    },
+    "returnedUrls": [
+     "https://nintendolife.com/news/2025/08/nintendo-reconfirms-release-windows-for-major-upcoming-switch-2-games",
+     "https://play.nintendo.com/news-tips/game-releases/news-nintendo-switch-2-is-here",
+     "https://japannews.yomiuri.co.jp/news-services/reuters/20250801-273265",
+     "https://nintendo.com/us/whatsnew/nintendo-switch-2-launches-june-5-bringing-new-forms-of-game-communication-to-life",
+     "https://nintendolife.com/news/2025/07/nintendo-highlights-multiple-switch-2-and-switch-games-launching-in-august-2025",
+     "https://comicbook.com/gaming/news/nintendo-switch-2-games-august-2025",
+     "https://nintendolife.com/news/2025/08/switch-2-has-sold-more-than-6-million-units-and-almost-as-many-copies-of-mario-kart-world",
+     "https://tomshardware.com/video-games/nintendo/nintendo-raises-prices-on-the-switch-1-making-last-gen-console-a-hard-sell-as-the-switch-2-is-increasingly-easy-to-find-in-stock"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 60,
+   "at": "2026-12-03T11:38:37.993Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_8d1b93bd-34e",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:38.148Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "url": "https://japannews.yomiuri.co.jp/business/companies/20250605-259609"
+    },
+    "returnedUrls": [
+     "https://japannews.yomiuri.co.jp/business/companies/20250605-259609"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 61,
+   "at": "2026-12-03T11:38:38.148Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_eff939f1-fea",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:38.149Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 62,
+   "at": "2026-12-03T11:38:38.149Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_3522e4c2-a33",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:nintendo-switch-2",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:38.149Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 63,
+   "at": "2026-12-03T11:38:38.149Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_fab2b8e2-bae",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:38.227Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:severance",
+     "query": "Severance (TV series) August 2025"
+    },
+    "returnedUrls": [
+     "https://apple.com/tv-pr/news/2025/03/praise-kier-apples-global-hit-emmy-and-peabody-award-winning-workplace-thriller-severance-lands-season-three-renewal",
+     "https://thewrap.com/2025-tv-premiere-dates",
+     "https://imdb.com/title/tt11280740/reference",
+     "https://en.wikipedia.org/wiki/Severance_(TV_series)",
+     "https://latimes.com/entertainment-arts/awards/story/2025-06-02/severance-cast-apple-tv-season-2",
+     "https://justwatch.com/us/tv-show/severance",
+     "https://usmagazine.com/entertainment/news/severance-season-2-gets-premiere-date-and-1st-teaser",
+     "https://nhpr.org/2025-03-21/the-severance-finale-asks-how-far-would-your-innie-go-for-your-outie"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 64,
+   "at": "2026-12-03T11:38:38.227Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_96769eff-ea2",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:38.489Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "url": "https://picturehouses.com/blog/uniqlo-x-picturehouse"
+    },
+    "returnedUrls": [
+     "https://picturehouses.com/blog/uniqlo-x-picturehouse"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 65,
+   "at": "2026-12-03T11:38:38.489Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_47070c3e-720",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:38.490Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 66,
+   "at": "2026-12-03T11:38:38.490Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_1e193c2b-eb5",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:studio-ghibli",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 1, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:38.490Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 67,
+   "at": "2026-12-03T11:38:38.490Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_83b31ab9-e33",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:38.546Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:bluesky",
+     "url": "https://halifax.citynews.ca/2025/06/22/hrm-provides-timeline-for-move-to-bluesky"
+    },
+    "returnedUrls": [
+     "https://halifax.citynews.ca/2025/06/22/hrm-provides-timeline-for-move-to-bluesky"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 68,
+   "at": "2026-12-03T11:38:38.546Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7a8192d1-bcb",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:38.546Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:bluesky",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 69,
+   "at": "2026-12-03T11:38:38.546Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_f8a254c8-b9e",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:bluesky",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:38.546Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 70,
+   "at": "2026-12-03T11:38:38.546Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_8b829065-02f",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:38.656Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "url": "https://digiday.com/marketing/the-next-browser-wars-are-here-and-ai-wants-the-ad-dollars-too"
+    },
+    "returnedUrls": [
+     "https://digiday.com/marketing/the-next-browser-wars-are-here-and-ai-wants-the-ad-dollars-too"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 71,
+   "at": "2026-12-03T11:38:38.656Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_d4f6666c-36a",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:38.657Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 72,
+   "at": "2026-12-03T11:38:38.657Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_f2907adf-e97",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:perplexity-ai",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:38.657Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 73,
+   "at": "2026-12-03T11:38:38.657Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e9aa5e05-20b",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:38.794Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:labubu",
+     "query": "Labubu July 2025"
+    },
+    "returnedUrls": [
+     "https://abcnews.go.com/GMA/Style/loco-labubu-adults-stop-buying-collectible-plush-toy/story?id=123452499",
+     "https://koreajoongangdaily.joins.com/news/2025-07-01/culture/lifeStyle/The-Labubu-effect-Crowds-continue-at-Koreas-Pop-Mart-stores-despite-lack-of-iconic-toy/2341651",
+     "https://newuniversity.org/2025/07/10/why-everyone-is-suddenly-obsessed-with-labubu",
+     "https://abcnews.go.com/Business/wireStory/part-toy-part-fashion-arrival-viral-labubu-long-122480977",
+     "https://taipeitimes.com/News/feat/archives/2025/06/27/2003839319",
+     "https://nationthailand.com/life/art-culture/40039154",
+     "https://ehangzhou.gov.cn/2025-06/20/c_294071.htm",
+     "https://news.cgtn.com/news/2025-06-22/Labubu-to-headline-its-own-animated-series-and-feature-film-1EpuIr5nTxK/p.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 74,
+   "at": "2026-12-03T11:38:38.794Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_fdd867c1-d28",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:38.848Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "url": "https://techtarget.com/searchenterpriseai/news/366599602/Perplexity-AI-revenue-share-model-appeases-publishers"
+    },
+    "returnedUrls": [
+     "https://techtarget.com/searchenterpriseai/news/366599602/Perplexity-AI-revenue-share-model-appeases-publishers"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 75,
+   "at": "2026-12-03T11:38:38.848Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_c2c596fc-427",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:38.849Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 76,
+   "at": "2026-12-03T11:38:38.849Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_62aec93b-caa",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:perplexity-ai",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score -1 (bull 0, bear 1): no clear signal",
+    "at": "2026-12-03T11:38:38.849Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 77,
+   "at": "2026-12-03T11:38:38.849Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4b9136d1-5aa",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:38.855Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "url": "https://nintendolife.com/news/2025/07/nintendo-highlights-multiple-switch-2-and-switch-games-launching-in-july-2025"
+    },
+    "returnedUrls": [
+     "https://nintendolife.com/news/2025/07/nintendo-highlights-multiple-switch-2-and-switch-games-launching-in-july-2025"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 78,
+   "at": "2026-12-03T11:38:38.855Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_fd2fc2e2-42c",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:38.855Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 79,
+   "at": "2026-12-03T11:38:38.855Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_d387ab61-246",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:nintendo-switch-2",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:38.855Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 80,
+   "at": "2026-12-03T11:38:38.855Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e5f5c889-5dc",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:39.033Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:severance",
+     "url": "https://theasc.com/news/lighting-streaming-series-ac-july-2025"
+    },
+    "returnedUrls": [
+     "https://theasc.com/news/lighting-streaming-series-ac-july-2025"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 81,
+   "at": "2026-12-03T11:38:39.033Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_2b3fe968-30d",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:39.033Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:severance",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 82,
+   "at": "2026-12-03T11:38:39.033Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_3a711df9-b2c",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:severance",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:39.033Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 83,
+   "at": "2026-12-03T11:38:39.033Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_9368f2ad-ede",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:39.195Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:deepseek",
+     "query": "DeepSeek July 2025"
+    },
+    "returnedUrls": [
+     "https://aljazeera.com/opinions/2025/7/9/why-the-future-of-ai-may-be-open-and-chinese?traffic_source=rss",
+     "https://abcnews.go.com/International/wireStory/czech-republic-bans-deepseek-state-administration-cybersecurity-concerns-123616610",
+     "https://ap.org/news-highlights/spotlights/2025/what-is-deepseek-the-chinese-ai-company-upending-the-stock-market",
+     "https://japantimes.co.jp/commentary/2025/07/03/japan/sputnik-moment-in-global-ai-race",
+     "https://tomsguide.com/ai/deepseeks-lateset-update-is-a-serious-threat-to-openai-and-google-heres-why",
+     "https://en.wikipedia.org/wiki/DeepSeek",
+     "https://uabonline.org/english-news/whats-deepseek-chinas-ai-startup-sending-shockwaves-through-global-tech",
+     "https://bnnbloomberg.ca/business/2025/06/23/deepseek-aids-chinas-military-and-evaded-export-controls-us-official-says"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 84,
+   "at": "2026-12-03T11:38:39.195Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_58f37de0-f32",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:39.281Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:squid-game",
+     "url": "https://radiotimes.com/tv/drama/squid-game-season-4-explained"
+    },
+    "returnedUrls": [
+     "https://radiotimes.com/tv/drama/squid-game-season-4-explained"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 85,
+   "at": "2026-12-03T11:38:39.281Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_a854ab9a-2ae",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:39.282Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:squid-game",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 86,
+   "at": "2026-12-03T11:38:39.282Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_32ca2072-f82",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:squid-game",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:39.282Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 87,
+   "at": "2026-12-03T11:38:39.282Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_06d291e4-684",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:39.348Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:ozempic",
+     "url": "https://abcnews.go.com/Health/wireStory/obesity-drug-prices-dropping-steady-supply-remains-challenge-123527045"
+    },
+    "returnedUrls": [
+     "https://abcnews.go.com/Health/wireStory/obesity-drug-prices-dropping-steady-supply-remains-challenge-123527045"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 88,
+   "at": "2026-12-03T11:38:39.348Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b201d032-117",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:39.349Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:ozempic",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 89,
+   "at": "2026-12-03T11:38:39.349Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_4d8aad49-0c6",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:ozempic",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 1, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:39.349Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 90,
+   "at": "2026-12-03T11:38:39.349Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_a09a9ac6-02c",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.511Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:squid-game",
+     "url": "https://zeenews.india.com/india/bengaluru-journalists-stage-squid-game-protest-against-hazardous-footpaths-viral-video-sparks-outrage-2937089.html"
+    },
+    "returnedUrls": [
+     "https://zeenews.india.com/india/bengaluru-journalists-stage-squid-game-protest-against-hazardous-footpaths-viral-video-sparks-outrage-2937089.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 91,
+   "at": "2026-12-03T11:38:39.511Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e8ede957-037",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.512Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:squid-game",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 92,
+   "at": "2026-12-03T11:38:39.512Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_6d8e42c1-d5a",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:squid-game",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:39.512Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 93,
+   "at": "2026-12-03T11:38:39.512Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ea5c2359-b31",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.514Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "url": "https://picturehouses.com/blog/uniqlo-x-picturehouse"
+    },
+    "returnedUrls": [
+     "https://picturehouses.com/blog/uniqlo-x-picturehouse"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 94,
+   "at": "2026-12-03T11:38:39.514Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b2687a8e-6d3",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.515Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 95,
+   "at": "2026-12-03T11:38:39.515Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_d5c91547-2d0",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:studio-ghibli",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 1, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:39.515Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 96,
+   "at": "2026-12-03T11:38:39.515Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_6a85c9a9-74f",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.754Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:deepseek",
+     "url": "http://en.people.cn/n3/2025/0719/c90000-20342482.html"
+    },
+    "returnedUrls": [
+     "http://en.people.cn/n3/2025/0719/c90000-20342482.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 97,
+   "at": "2026-12-03T11:38:39.754Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_54b706ab-9a2",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.755Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:deepseek",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 98,
+   "at": "2026-12-03T11:38:39.755Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_4c1ef1f1-a72",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:deepseek",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:39.755Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 99,
+   "at": "2026-12-03T11:38:39.755Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_1e94401b-66b",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.909Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:labubu",
+     "url": "https://globenewswire.com/news-release/2025/07/28/3122153/0/en/You-re-Invited-Mark-the-Panda-Twins-Birthday-in-Hong-Kong-with-Citywide-Celebrations-and-a-Birthday-edition-LABUBU-x-Panda-Twins-Lucky-Draw.html"
+    },
+    "returnedUrls": [
+     "https://globenewswire.com/news-release/2025/07/28/3122153/0/en/You-re-Invited-Mark-the-Panda-Twins-Birthday-in-Hong-Kong-with-Citywide-Celebrations-and-a-Birthday-edition-LABUBU-x-Panda-Twins-Lucky-Draw.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 100,
+   "at": "2026-12-03T11:38:39.909Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_18942d6d-625",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.910Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:labubu",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 101,
+   "at": "2026-12-03T11:38:39.910Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_65874da0-f70",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:labubu",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score -1 (bull 0, bear 1): no clear signal",
+    "at": "2026-12-03T11:38:39.910Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 102,
+   "at": "2026-12-03T11:38:39.910Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_d79e7014-a38",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.984Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:bluesky",
+     "url": "https://semafor.com/article/07/16/2025/sen-john-fetterman-says-he-personally-doesnt-use-social-media-any-more-chides-bluesky"
+    },
+    "returnedUrls": [
+     "https://semafor.com/article/07/16/2025/sen-john-fetterman-says-he-personally-doesnt-use-social-media-any-more-chides-bluesky"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 103,
+   "at": "2026-12-03T11:38:39.984Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_3168db6e-e5a",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:39.984Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:bluesky",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 104,
+   "at": "2026-12-03T11:38:39.984Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_937bec6c-5cd",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:bluesky",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score -1 (bull 0, bear 1): no clear signal",
+    "at": "2026-12-03T11:38:39.984Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 105,
+   "at": "2026-12-03T11:38:39.984Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0e2eda12-986",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.082Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "url": "https://hindustantimes.com/technology/indianorigin-man-left-google-became-chatgpt-s-nightmare-it-all-started-with-a-mother-s-dream-101753524803989.html"
+    },
+    "returnedUrls": [
+     "https://hindustantimes.com/technology/indianorigin-man-left-google-became-chatgpt-s-nightmare-it-all-started-with-a-mother-s-dream-101753524803989.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 106,
+   "at": "2026-12-03T11:38:40.082Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_07ef4e4b-94a",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.083Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "side": "long",
+     "confidence": 0.65
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 107,
+   "at": "2026-12-03T11:38:40.083Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_313c755c-ff3",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:perplexity-ai",
+    "side": "long",
+    "confidence": 0.65,
+    "proofs": [
+     {
+      "url": "https://hindustantimes.com/technology/indianorigin-man-left-google-became-chatgpt-s-nightmare-it-all-started-with-a-mother-s-dream-101753524803989.html",
+      "quote": "The Airtel partnership: Taking on ChatGPT in India Perplexity’s biggest growth leap came in May 2025, when it announced a partnership with Bharti Airtel."
+     }
+    ],
+    "rationale": "keyword score 3 (bull 3, bear 0) in \"Indian-origin man left Google, became ChatGPT’s nightmare; It all started with a mother’s dream\"",
+    "at": "2026-12-03T11:38:40.083Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 108,
+   "at": "2026-12-03T11:38:40.083Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_794d05df-c71",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.145Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:ozempic",
+     "url": "https://globenewswire.com/news-release/2025/06/23/3103763/0/en/Novo-Nordisk-A-S-Ozempic-receives-EU-recommendation-in-peripheral-arterial-disease-cementing-the-broad-benefits-of-semaglutide-for-people-with-type-2-diabetes-and-comorbidities.html"
+    },
+    "returnedUrls": [
+     "https://globenewswire.com/news-release/2025/06/23/3103763/0/en/Novo-Nordisk-A-S-Ozempic-receives-EU-recommendation-in-peripheral-arterial-disease-cementing-the-broad-benefits-of-semaglutide-for-people-with-type-2-diabetes-and-comorbidities.html"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 109,
+   "at": "2026-12-03T11:38:40.145Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b9881c87-b9a",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.146Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:ozempic",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 110,
+   "at": "2026-12-03T11:38:40.146Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c08bee1f-4e2",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:ozempic",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:40.146Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 111,
+   "at": "2026-12-03T11:38:40.146Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b5ee6a52-475",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.393Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:cursor",
+     "url": "https://simonwillison.net/2025/Jul/5/cursor-clarifying-our-pricing"
+    },
+    "returnedUrls": [
+     "https://simonwillison.net/2025/Jul/5/cursor-clarifying-our-pricing"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 112,
+   "at": "2026-12-03T11:38:40.393Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_bfb025cb-24a",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.393Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:cursor",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 113,
+   "at": "2026-12-03T11:38:40.393Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_8e943a13-e8c",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:cursor",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:40.393Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 114,
+   "at": "2026-12-03T11:38:40.393Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_6462b31e-3e3",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:40.393Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:squid-game",
+     "url": "https://koreatravelpost.com/k-content-travel-seoul-2025-guide"
+    },
+    "returnedUrls": [
+     "https://koreatravelpost.com/k-content-travel-seoul-2025-guide"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 115,
+   "at": "2026-12-03T11:38:40.393Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ffbb4fde-e22",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:40.393Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:squid-game",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 116,
+   "at": "2026-12-03T11:38:40.393Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_9b8aa8bf-cdd",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:squid-game",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:40.393Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 117,
+   "at": "2026-12-03T11:38:40.393Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_2bec5304-3af",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:40.627Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:cursor",
+     "url": "https://simonwillison.net/2025/Jul/5/cursor-clarifying-our-pricing"
+    },
+    "returnedUrls": [
+     "https://simonwillison.net/2025/Jul/5/cursor-clarifying-our-pricing"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 118,
+   "at": "2026-12-03T11:38:40.627Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_9d083f4d-346",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:40.627Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:cursor",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 119,
+   "at": "2026-12-03T11:38:40.627Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_ce89b045-9cd",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:cursor",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:40.627Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 120,
+   "at": "2026-12-03T11:38:40.627Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_92bcd58f-ec9",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.627Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "url": "https://bgr.com/entertainment/6-new-nintendo-switch-2-games-launching-in-july-2025"
+    },
+    "returnedUrls": [
+     "https://bgr.com/entertainment/6-new-nintendo-switch-2-games-launching-in-july-2025"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 121,
+   "at": "2026-12-03T11:38:40.627Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7b735f42-1bf",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.627Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 122,
+   "at": "2026-12-03T11:38:40.627Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_cf2f3bab-595",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:nintendo-switch-2",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:40.627Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 123,
+   "at": "2026-12-03T11:38:40.627Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_209252d6-8a2",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.785Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:severance",
+     "url": "https://latimes.com/entertainment-arts/tv/story/2025-07-15/adam-scott-severance-lead-actor-emmy-nominations-2025"
+    },
+    "returnedUrls": [
+     "https://latimes.com/entertainment-arts/tv/story/2025-07-15/adam-scott-severance-lead-actor-emmy-nominations-2025"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 124,
+   "at": "2026-12-03T11:38:40.785Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e7160642-3b9",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:40.785Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:severance",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 125,
+   "at": "2026-12-03T11:38:40.785Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_e409985f-d0a",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:severance",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:40.785Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 126,
+   "at": "2026-12-03T11:38:40.785Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_1966596e-7e5",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:40.864Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:labubu",
+     "url": "https://chipchick.com/2025/08/30000-of-labubu-dolls-were-stolen-by-masked-robbers-from-a-california-store"
+    },
+    "returnedUrls": [
+     "https://chipchick.com/2025/08/30000-of-labubu-dolls-were-stolen-by-masked-robbers-from-a-california-store"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 127,
+   "at": "2026-12-03T11:38:40.864Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_5bf3c19e-997",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:40.865Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:labubu",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 128,
+   "at": "2026-12-03T11:38:40.865Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c253c6f6-10b",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:labubu",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:40.865Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 129,
+   "at": "2026-12-03T11:38:40.865Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7f208910-32e",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.029Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:squid-game",
+     "url": "https://fortnite.com/news/let-the-games-begin-start-creating-squid-game-islands-in-fortnite"
+    },
+    "returnedUrls": [
+     "https://fortnite.com/news/let-the-games-begin-start-creating-squid-game-islands-in-fortnite"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 130,
+   "at": "2026-12-03T11:38:41.029Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_98a87948-586",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.030Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:squid-game",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 131,
+   "at": "2026-12-03T11:38:41.030Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_d1ad0e91-d2a",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:squid-game",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:41.030Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 132,
+   "at": "2026-12-03T11:38:41.030Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4beff0eb-386",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.297Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:deepseek",
+     "url": "https://github.com/deepseek-ai/DeepSeek-LLM"
+    },
+    "returnedUrls": [
+     "https://github.com/deepseek-ai/DeepSeek-LLM"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 133,
+   "at": "2026-12-03T11:38:41.297Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0a26f333-ac1",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.298Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:deepseek",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 134,
+   "at": "2026-12-03T11:38:41.298Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_8ecd2f4b-253",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:deepseek",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:41.298Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 135,
+   "at": "2026-12-03T11:38:41.298Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_abbf1cbf-8c7",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.331Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "url": "https://theouterhaven.net/studio-ghibli-fest-2025-grave-of-the-fireflies-tickets-now-on-sale"
+    },
+    "returnedUrls": [
+     "https://theouterhaven.net/studio-ghibli-fest-2025-grave-of-the-fireflies-tickets-now-on-sale"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 136,
+   "at": "2026-12-03T11:38:41.331Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_754e4670-913",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.331Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:studio-ghibli",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 137,
+   "at": "2026-12-03T11:38:41.331Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_56f3c00c-01f",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:studio-ghibli",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:41.331Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 138,
+   "at": "2026-12-03T11:38:41.331Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_5a62d06c-92e",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.436Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:bluesky",
+     "url": "https://timesofindia.indiatimes.com/technology/tech-news/brazil-bans-x-this-app-backed-by-former-twitter-ceo-sees-million-downloads-in-three-days/articleshow/112979746.cms"
+    },
+    "returnedUrls": [
+     "https://timesofindia.indiatimes.com/technology/tech-news/brazil-bans-x-this-app-backed-by-former-twitter-ceo-sees-million-downloads-in-three-days/articleshow/112979746.cms"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 139,
+   "at": "2026-12-03T11:38:41.436Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_08f7a880-2ca",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.436Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:bluesky",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 140,
+   "at": "2026-12-03T11:38:41.436Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_550f9aef-c44",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:bluesky",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 1, bear 1): no clear signal",
+    "at": "2026-12-03T11:38:41.437Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 141,
+   "at": "2026-12-03T11:38:41.437Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_9e552e7d-ebc",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.594Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "url": "https://bnnbloomberg.ca/business/2025/08/11/bell-to-provide-customers-free-access-to-perplexity-pro-for-a-year-in-latest-ai-move"
+    },
+    "returnedUrls": [
+     "https://bnnbloomberg.ca/business/2025/08/11/bell-to-provide-customers-free-access-to-perplexity-pro-for-a-year-in-latest-ai-move"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 142,
+   "at": "2026-12-03T11:38:41.594Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_762aced7-570",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.595Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:perplexity-ai",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 143,
+   "at": "2026-12-03T11:38:41.595Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c0ed4b8b-689",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:perplexity-ai",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 1, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:41.595Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 144,
+   "at": "2026-12-03T11:38:41.595Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7e55542f-e9e",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.996Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:ozempic",
+     "url": "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/new-presentation-ozempic-semaglutide-025-mg05-mg-pre-filled-pens"
+    },
+    "returnedUrls": [
+     "https://tga.gov.au/safety/shortages/medicine-shortage-alerts/new-presentation-ozempic-semaglutide-025-mg05-mg-pre-filled-pens"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 145,
+   "at": "2026-12-03T11:38:41.996Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0b8d65f6-478",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:41.997Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:ozempic",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 146,
+   "at": "2026-12-03T11:38:41.997Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_8cf61c26-8d2",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:ozempic",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:41.997Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 147,
+   "at": "2026-12-03T11:38:41.997Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_70c72330-276",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:42.147Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "url": "https://comicbook.com/gaming/news/nintendo-switch-2-games-august-2025"
+    },
+    "returnedUrls": [
+     "https://comicbook.com/gaming/news/nintendo-switch-2-games-august-2025"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 148,
+   "at": "2026-12-03T11:38:42.147Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_89bebfed-ecf",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:42.148Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:nintendo-switch-2",
+     "side": "long",
+     "confidence": 0.75
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 149,
+   "at": "2026-12-03T11:38:42.148Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_a3e66b2a-b54",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:nintendo-switch-2",
+    "side": "long",
+    "confidence": 0.75,
+    "proofs": [
+     {
+      "url": "https://comicbook.com/gaming/news/nintendo-switch-2-games-august-2025",
+      "quote": "Best of all, there is an upgrade path being offered; that means those who buy the game on Switch now can get all of the improved features on the new system for just $10 later."
+     }
+    ],
+    "rationale": "keyword score 5 (bull 5, bear 0) in \"Everything Coming to Nintendo Switch 2 in August\"",
+    "at": "2026-12-03T11:38:42.148Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 150,
+   "at": "2026-12-03T11:38:42.148Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7bf212f6-703",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:42.342Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:severance",
+     "url": "https://thewrap.com/2025-tv-premiere-dates"
+    },
+    "returnedUrls": [
+     "https://thewrap.com/2025-tv-premiere-dates"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 151,
+   "at": "2026-12-03T11:38:42.342Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_0bbf7315-bad",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:42.342Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:severance",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 152,
+   "at": "2026-12-03T11:38:42.342Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_f9fa28ba-305",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:severance",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:42.342Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 153,
+   "at": "2026-12-03T11:38:42.342Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_2073d090-816",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:42.389Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:cursor",
+     "url": "https://devstacktips.com/development/security/2025/08/01/cve-2025-54131-cursor-command-injection-bypass"
+    },
+    "returnedUrls": [
+     "https://devstacktips.com/development/security/2025/08/01/cve-2025-54131-cursor-command-injection-bypass"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 154,
+   "at": "2026-12-03T11:38:42.389Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b33a1f70-1e4",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:42.389Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:cursor",
+     "side": "long",
+     "confidence": 0.6
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 155,
+   "at": "2026-12-03T11:38:42.389Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_09c8fab2-163",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:cursor",
+    "side": "long",
+    "confidence": 0.6,
+    "proofs": [
+     {
+      "url": "https://devstacktips.com/development/security/2025/08/01/cve-2025-54131-cursor-command-injection-bypass",
+      "quote": "If a user has swapped Cursor from its default settings (requiring approval for every terminal call) to an allowlist, an attacker can execute arbitrary command execution outside of the allowlist without user approval."
+     }
+    ],
+    "rationale": "keyword score 2 (bull 2, bear 0) in \"CVE-2025-54131 - Cursor Command Injection Bypass - DevStackTips\"",
+    "at": "2026-12-03T11:38:42.389Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 156,
+   "at": "2026-12-03T11:38:42.389Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b1e96a8d-3a7",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:42.390Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:grok",
+     "query": "Grok (chatbot) July 2025"
+    },
+    "returnedUrls": [
+     "https://techradar.com/computing/elon-musks-new-ai-chatbot-will-answer-the-spicy-questions-that-chatgpt-wont",
+     "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+     "https://cnbc.com/2023/11/05/elon-musk-debuts-grok-ai-bot-to-rival-chatgpt-others-.html",
+     "https://engadget.com/ai/xs-grok-chatbot-now-directs-election-queries-to-votegov-114516549.html",
+     "https://computing.co.uk/news/4142392/elon-musk-ai-kill-us-unveils-ai-chatbot",
+     "https://timesofindia.indiatimes.com/technology/tech-news/elon-musks-xai-launches-web-version-of-grok-chatbot-and-its-free/articleshow/117303243.cms",
+     "https://builtin.com/articles/grok",
+     "https://techradar.com/computing/artificial-intelligence/telegram-gets-some-ai-integration-but-you-may-not-love-the-source"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 157,
+   "at": "2026-12-03T11:38:42.390Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4397dd3b-0d9",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:42.552Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:matcha",
+     "query": "Matcha July 2025"
+    },
+    "returnedUrls": [
+     "https://aljazeera.com/gallery/2025/6/30/global-matcha-obsession-drinks-japan-tea-farms-dry",
+     "https://timeout.com/singapore/news/krispy-kreme-limited-time-matcha-series-071224",
+     "https://fairprice.com.sg/events/in-store/oatside-matcha-exclusive-launch-at-fairprice",
+     "https://forbesindia.com/article/lifes/from-kyoto-to-caf%C3%A9s-everywhere-japans-matcha-tea-becomes-a-global-wellness-staple/96287/1",
+     "https://isshikimatcha.com/blogs/matcha-events",
+     "https://japannews.yomiuri.co.jp/features/delicious/20250518-254540",
+     "https://dutchbros.com/news-events/dutch-bros-launches-matcha-and-flavor-fusion-drinks",
+     "https://sugoisweets.com/blogs/japaneseteainsights/insights-from-japan-tea-tour"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 158,
+   "at": "2026-12-03T11:38:42.552Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_5a991f37-909",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:42.705Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:labubu",
+     "url": "https://taipeitimes.com/News/feat/archives/2025/06/27/2003839319"
+    },
+    "returnedUrls": [
+     "https://taipeitimes.com/News/feat/archives/2025/06/27/2003839319"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 159,
+   "at": "2026-12-03T11:38:42.705Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_b4a891fe-809",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:42.709Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:labubu",
+     "side": "short",
+     "confidence": 0.6
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 160,
+   "at": "2026-12-03T11:38:42.709Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_918e7ec8-256",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:labubu",
+    "side": "short",
+    "confidence": 0.6,
+    "proofs": [
+     {
+      "url": "https://taipeitimes.com/News/feat/archives/2025/06/27/2003839319",
+      "quote": "The app has become a focus of national security fears in the US, with a proposed ban seeing American TikTok users flock to another Chinese app, Rednote, where they were welcomed as digital “refugees.” A conduit for Chinese social media memes and fashion trends, TikTok hosts over 1.7 million videos about Labubu."
+     }
+    ],
+    "rationale": "keyword score -2 (bull 0, bear 2) in \"Labubu dolls ride China soft-power wave\"",
+    "at": "2026-12-03T11:38:42.709Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 161,
+   "at": "2026-12-03T11:38:42.709Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e9048fcd-221",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:42.865Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:deepseek",
+     "url": "https://abcnews.go.com/International/wireStory/czech-republic-bans-deepseek-state-administration-cybersecurity-concerns-123616610"
+    },
+    "returnedUrls": [
+     "https://abcnews.go.com/International/wireStory/czech-republic-bans-deepseek-state-administration-cybersecurity-concerns-123616610"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 162,
+   "at": "2026-12-03T11:38:42.865Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_a45dc5c2-38b",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:42.866Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:deepseek",
+     "side": "short",
+     "confidence": 0.6
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 163,
+   "at": "2026-12-03T11:38:42.866Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_d8d36a80-cdd",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:deepseek",
+    "side": "short",
+    "confidence": 0.6,
+    "proofs": [
+     {
+      "url": "https://abcnews.go.com/International/wireStory/czech-republic-bans-deepseek-state-administration-cybersecurity-concerns-123616610",
+      "quote": "Czech Prime Minister Petr Fiala said the government acted after receiving a warning from the national cybersecurity watchdog, which noted a threat of unauthorized access to users data because the firm is obliged to cooperate with Chinese state authorities."
+     }
+    ],
+    "rationale": "keyword score -2 (bull 0, bear 2) in \"The Czech Republic bans DeepSeek in state administration over cybersecurity concerns\"",
+    "at": "2026-12-03T11:38:42.866Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 164,
+   "at": "2026-12-03T11:38:42.866Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_eafc8d60-900",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:43.201Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:matcha",
+     "query": "Matcha July 2025"
+    },
+    "returnedUrls": [
+     "https://newindianexpress.com/cities/bengaluru/2025/Jul/02/matcha-macha-bengalureans-on-the-latest-obsession-with-matcha-drinks",
+     "https://business-standard.com/amp/content/press-releases-ani/grab-a-matcha-now-at-tim-hortons-india-125070700785_1.html",
+     "https://astonmartinf1.com/en-GB/news/feature/aston-matcha",
+     "https://semafor.com/article/07/10/2025/matcha-prices-surge-as-rising-temperatures-hit-production",
+     "https://aljazeera.com/gallery/2025/6/30/global-matcha-obsession-drinks-japan-tea-farms-dry",
+     "https://malaymail.com/news/life/2025/07/04/japans-heat-stressed-matcha-tea-output-struggles-to-meet-soaring-global-demand/182777",
+     "https://timeout.com/singapore/news/krispy-kreme-limited-time-matcha-series-071224",
+     "https://forbesindia.com/article/lifes/from-kyoto-to-caf%EF%BF%BDs-everywhere-japans-matcha-tea-becomes-a-global-wellness-staple/96287/1"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 165,
+   "at": "2026-12-03T11:38:43.201Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_59040ac5-7b0",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:43.432Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:grok",
+     "url": "https://builtin.com/articles/grok"
+    },
+    "returnedUrls": [
+     "https://builtin.com/articles/grok"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 166,
+   "at": "2026-12-03T11:38:43.432Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_de5d8a14-11f",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:43.433Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:grok",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 167,
+   "at": "2026-12-03T11:38:43.433Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_c8f1f6ab-1d6",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:grok",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:43.433Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 168,
+   "at": "2026-12-03T11:38:43.433Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_d6a965e1-d20",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:43.512Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:grok",
+     "query": "Grok (chatbot) July 2025"
+    },
+    "returnedUrls": [
+     "https://aljazeera.com/news/2025/7/10/what-is-grok-and-why-has-elon-musks-chatbot-been-accused-of-anti-semitism",
+     "https://abcnews.go.com/Business/wireStory/musks-latest-grok-chatbot-searches-billionaire-moguls-views-123690230",
+     "https://abcnews.go.com/Technology/wireStory/musks-ai-company-scrubs-inappropriate-posts-after-grok-123602757",
+     "https://motherjones.com/politics/2025/07/grok-ai-antisemitism",
+     "https://upr.org/npr-news/2025-07-09/elon-musks-ai-chatbot-grok-started-calling-itself-mechahitler",
+     "https://abcnews.go.com/Technology/musk-ai-chatbot-groks-antisemitic-messages-addressed/story?id=123607132",
+     "https://bnnbloomberg.ca/business/artificial-intelligence/2025/07/10/grok-ai-to-be-available-in-tesla-vehicles-next-week-musk-says",
+     "https://abcnews.go.com/Technology/wireStory/turkish-court-orders-ban-elon-musks-ai-chatbot-123599913"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 169,
+   "at": "2026-12-03T11:38:43.512Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_83fef7d7-7dd",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:43.517Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:matcha",
+     "url": "https://aljazeera.com/gallery/2025/6/30/global-matcha-obsession-drinks-japan-tea-farms-dry"
+    },
+    "returnedUrls": [
+     "https://aljazeera.com/gallery/2025/6/30/global-matcha-obsession-drinks-japan-tea-farms-dry"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 170,
+   "at": "2026-12-03T11:38:43.517Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_e8408f95-bbb",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "at": "2026-12-03T11:38:43.518Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:matcha",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 171,
+   "at": "2026-12-03T11:38:43.518Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_54c04bd0-cea",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-01",
+    "itemId": "term:matcha",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 1, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:43.518Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 172,
+   "at": "2026-12-03T11:38:43.518Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_df05af66-aa3",
+    "url": "https://bnnbloomberg.ca/business/artificial-intelligence/2025/06/27/deepseek-faces-ban-from-apple-google-app-stores-in-germany",
+    "status": "ok",
+    "detail": "captured 2025-06-27"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 173,
+   "at": "2026-12-03T11:38:43.524Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-07-01",
+    "rawUsd": 0,
+    "provenUsd": 0
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 174,
+   "at": "2026-12-03T11:38:43.526Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-07-15",
+    "rawUsd": 1,
+    "provenUsd": 1
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 175,
+   "at": "2026-12-03T11:38:43.526Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 1,
+    "simDate": "2025-07-15"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 176,
+   "at": "2026-12-03T11:38:43.526Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_f9d77f0c-945",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:43.592Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:grok",
+     "query": "Grok (chatbot) August 2025"
+    },
+    "returnedUrls": [
+     "https://gadgets360.com/ai/news/xai-grok-4-free-all-users-globally-higher-rate-limits-temporary-announced-9060376",
+     "https://pcmag.com/news/elon-musk-grok-2-ai-arrives-in-august",
+     "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+     "https://aljazeera.com/news/2025/7/10/what-is-grok-and-why-has-elon-musks-chatbot-been-accused-of-anti-semitism",
+     "https://breitbart.com/tech/2025/08/11/elon-musks-ai-chatbot-grok-briefly-suspended-from-x-after-going-unhinged",
+     "https://forbes.com/sites/siladityaray/2024/08/13/x-ai-bot-grok-pushes-unsubstantiated-claims-about-trump-missing-dentures-during-his-interview-with-elon-musk",
+     "https://latestly.com/socially/technology/grok-4-grok-imagine-now-released-by-elon-musks-xai-to-free-users-7051299.html",
+     "https://techcrunch.com/2024/03/13/what-is-elon-musks-grok-chatbot-and-how-does-it-work"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 177,
+   "at": "2026-12-03T11:38:43.592Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_49e5502a-408",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:43.593Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:grok",
+     "query": "Grok (chatbot) July 2025"
+    },
+    "returnedUrls": [
+     "https://aljazeera.com/news/2025/7/10/what-is-grok-and-why-has-elon-musks-chatbot-been-accused-of-anti-semitism",
+     "https://abcnews.go.com/Business/wireStory/musks-latest-grok-chatbot-searches-billionaire-moguls-views-123690230",
+     "https://abcnews.go.com/Technology/wireStory/musks-ai-company-scrubs-inappropriate-posts-after-grok-123602757",
+     "https://abcnews.go.com/Technology/musk-ai-chatbot-groks-antisemitic-messages-addressed/story?id=123607132",
+     "https://motherjones.com/politics/2025/07/grok-ai-antisemitism",
+     "https://business-standard.com/world-news/elon-musk-grok-hitler-praise-antisemitism-scandal-ai-hate-x-125070900209_1.html",
+     "https://bnnbloomberg.ca/business/international/2025/07/14/elon-musks-xai-inks-pentagon-deal-for-contentious-grok-chatbot",
+     "https://abcnews.go.com/Technology/wireStory/turkish-court-orders-ban-elon-musks-ai-chatbot-123599913"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 178,
+   "at": "2026-12-03T11:38:43.593Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ae7d1c5d-faa",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:43.749Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:matcha",
+     "url": "https://astonmartinf1.com/en-GB/news/feature/aston-matcha"
+    },
+    "returnedUrls": [
+     "https://astonmartinf1.com/en-GB/news/feature/aston-matcha"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 179,
+   "at": "2026-12-03T11:38:43.749Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7988de63-389",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:43.750Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:matcha",
+     "side": "short",
+     "confidence": 0.7
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 180,
+   "at": "2026-12-03T11:38:43.750Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_9da0f132-af5",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:matcha",
+    "side": "short",
+    "confidence": 0.7,
+    "proofs": [
+     {
+      "url": "https://astonmartinf1.com/en-GB/news/feature/aston-matcha",
+      "quote": "SHOP NOW I / AM DROPS Amplify your fan experience From exclusive collabs to once-in-a-lifetime prizes, I / AM DROPS is a new series of unique and ultra-limited moments and fan experiences."
+     }
+    ],
+    "rationale": "keyword score -4 (bull 0, bear 4) in \"Aston Matcha: All you need to know about what we're serving up in Covent Garden\"",
+    "at": "2026-12-03T11:38:43.750Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 181,
+   "at": "2026-12-03T11:38:43.750Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_3e129e5c-e98",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:43.825Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:matcha",
+     "query": "Matcha August 2025"
+    },
+    "returnedUrls": [
+     "https://bluetokaicoffee.com/products/matcha-brewing-workshop-3",
+     "https://global.ippodo-tea.co.jp/blogs/news/20250801",
+     "https://matcha.com/blogs/news/global-matcha-trends-to-watch-this-fall",
+     "https://explorekirkland.com/event/matcha-magic%E2%80%99s-redmond-grand-opening/1051",
+     "https://aljazeera.com/gallery/2025/6/30/global-matcha-obsession-drinks-japan-tea-farms-dry",
+     "https://isshikimatcha.com/blogs/matcha-events",
+     "https://hakone-retreat.com/fore_en_info/matcha2025",
+     "https://yugen-kyoto.com/en-us/products/matcha3-yugen-original-blend"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 182,
+   "at": "2026-12-03T11:38:43.825Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4c9d399c-506",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:43.915Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:grok",
+     "url": "https://upr.org/npr-news/2025-07-09/elon-musks-ai-chatbot-grok-started-calling-itself-mechahitler"
+    },
+    "returnedUrls": [
+     "https://upr.org/npr-news/2025-07-09/elon-musks-ai-chatbot-grok-started-calling-itself-mechahitler"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 183,
+   "at": "2026-12-03T11:38:43.915Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_760279e3-10c",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:43.915Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:grok",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 184,
+   "at": "2026-12-03T11:38:43.915Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_2d1c7859-e24",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:grok",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score -1 (bull 0, bear 1): no clear signal",
+    "at": "2026-12-03T11:38:43.916Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 185,
+   "at": "2026-12-03T11:38:43.916Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_fcf6f698-e02",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:43.991Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:grok",
+     "url": "https://breitbart.com/tech/2025/08/11/elon-musks-ai-chatbot-grok-briefly-suspended-from-x-after-going-unhinged"
+    },
+    "returnedUrls": [
+     "https://breitbart.com/tech/2025/08/11/elon-musks-ai-chatbot-grok-briefly-suspended-from-x-after-going-unhinged"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 186,
+   "at": "2026-12-03T11:38:43.991Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_81a31e84-165",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:43.991Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:grok",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 187,
+   "at": "2026-12-03T11:38:43.991Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_696d1491-b57",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:grok",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 0 (bull 0, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:43.991Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 188,
+   "at": "2026-12-03T11:38:43.991Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_a656e644-bc6",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:44.163Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:grok",
+     "url": "https://bnnbloomberg.ca/business/international/2025/07/14/elon-musks-xai-inks-pentagon-deal-for-contentious-grok-chatbot"
+    },
+    "returnedUrls": [
+     "https://bnnbloomberg.ca/business/international/2025/07/14/elon-musks-xai-inks-pentagon-deal-for-contentious-grok-chatbot"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 189,
+   "at": "2026-12-03T11:38:44.163Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_7b590f23-26f",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "at": "2026-12-03T11:38:44.163Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:grok",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 190,
+   "at": "2026-12-03T11:38:44.163Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_e2193d34-27a",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-15",
+    "itemId": "term:grok",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 1, bear 0): no clear signal",
+    "at": "2026-12-03T11:38:44.163Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 191,
+   "at": "2026-12-03T11:38:44.163Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_918e7ec8-256",
+    "url": "https://taipeitimes.com/News/feat/archives/2025/06/27/2003839319",
+    "status": "ok",
+    "detail": "captured 2025-07-14"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 192,
+   "at": "2026-12-03T11:38:44.167Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_d8d36a80-cdd",
+    "url": "https://abcnews.go.com/International/wireStory/czech-republic-bans-deepseek-state-administration-cybersecurity-concerns-123616610",
+    "status": "ok",
+    "detail": "captured 2025-07-09"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 193,
+   "at": "2026-12-03T11:38:44.167Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_9da0f132-af5",
+    "url": "https://astonmartinf1.com/en-GB/news/feature/aston-matcha",
+    "status": "ok",
+    "detail": "captured 2025-07-14"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 194,
+   "at": "2026-12-03T11:38:44.167Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-07-29",
+    "rawUsd": 1,
+    "provenUsd": 1
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 195,
+   "at": "2026-12-03T11:38:44.168Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 2,
+    "simDate": "2025-07-29"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 196,
+   "at": "2026-12-03T11:38:44.168Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_450b48ca-054",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:44.224Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:matcha",
+     "url": "https://bluetokaicoffee.com/products/matcha-brewing-workshop-3"
+    },
+    "returnedUrls": [
+     "https://bluetokaicoffee.com/products/matcha-brewing-workshop-3"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 197,
+   "at": "2026-12-03T11:38:44.224Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_d6184a1d-631",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "at": "2026-12-03T11:38:44.224Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:matcha",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 198,
+   "at": "2026-12-03T11:38:44.224Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_31485c19-316",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-08-12",
+    "itemId": "term:matcha",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score -1 (bull 0, bear 1): no clear signal",
+    "at": "2026-12-03T11:38:44.224Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 199,
+   "at": "2026-12-03T11:38:44.224Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_a3e66b2a-b54",
+    "url": "https://comicbook.com/gaming/news/nintendo-switch-2-games-august-2025",
+    "status": "ok",
+    "detail": "captured 2025-08-07"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 200,
+   "at": "2026-12-03T11:38:44.226Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_09c8fab2-163",
+    "url": "https://devstacktips.com/development/security/2025/08/01/cve-2025-54131-cursor-command-injection-bypass",
+    "status": "ok",
+    "detail": "captured 2025-08-11"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 201,
+   "at": "2026-12-03T11:38:44.226Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_ba3d5a16-6a8",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:44.868Z",
+    "tool": "search",
+    "args": {
+     "itemId": "term:matcha",
+     "query": "Matcha July 2025"
+    },
+    "returnedUrls": [
+     "https://lbc.co.uk/business/matcha-global-supply-chain-issues",
+     "https://business-standard.com/content/press-releases-ani/grab-a-matcha-now-at-tim-hortons-india-125070700785_1.html",
+     "https://japantimes.co.jp/business/2025/07/06/global-matcha-obsession",
+     "https://thenews.com.pk/latest/1330954-matcha-hype-takes-toll-on-global-supply-chains",
+     "https://astonmartinf1.com/en-GB/news/feature/aston-matcha",
+     "https://newindianexpress.com/cities/bengaluru/2025/Jul/02/matcha-macha-bengalureans-on-the-latest-obsession-with-matcha-drinks",
+     "https://semafor.com/article/07/10/2025/matcha-prices-surge-as-rising-temperatures-hit-production",
+     "https://malaymail.com/news/life/2025/07/04/japans-heat-stressed-matcha-tea-output-struggles-to-meet-soaring-global-demand/182777"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 202,
+   "at": "2026-12-03T11:38:44.868Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_bc14d92f-cb8",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:45.185Z",
+    "tool": "fetch",
+    "args": {
+     "itemId": "term:matcha",
+     "url": "https://lbc.co.uk/business/matcha-global-supply-chain-issues"
+    },
+    "returnedUrls": [
+     "https://lbc.co.uk/business/matcha-global-supply-chain-issues"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 203,
+   "at": "2026-12-03T11:38:45.185Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "tc_4801efc3-2d3",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "at": "2026-12-03T11:38:45.186Z",
+    "tool": "submit_decision",
+    "args": {
+     "itemId": "term:matcha",
+     "side": "flat",
+     "confidence": 0.5
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 204,
+   "at": "2026-12-03T11:38:45.186Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "dec_b3a3a725-033",
+    "runId": "run_20261203_89b94274",
+    "simDate": "2025-07-29",
+    "itemId": "term:matcha",
+    "side": "flat",
+    "confidence": 0.5,
+    "proofs": [],
+    "rationale": "keyword score 1 (bull 2, bear 1): no clear signal",
+    "at": "2026-12-03T11:38:45.186Z"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 205,
+   "at": "2026-12-03T11:38:45.186Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "dec_313c755c-ff3",
+    "url": "https://hindustantimes.com/technology/indianorigin-man-left-google-became-chatgpt-s-nightmare-it-all-started-with-a-mother-s-dream-101753524803989.html",
+    "status": "ok",
+    "detail": "captured 2025-07-27"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 206,
+   "at": "2026-12-03T11:38:45.187Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-08-12",
+    "rawUsd": 1,
+    "provenUsd": 1
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 207,
+   "at": "2026-12-03T11:38:45.188Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-08-26",
+    "rawUsd": 1,
+    "provenUsd": 1
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 208,
+   "at": "2026-12-03T11:38:45.188Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "scoring",
+    "currentStep": 4,
+    "simDate": "2025-08-12"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 209,
+   "at": "2026-12-03T11:38:45.197Z"
+  },
+  {
+   "type": "report",
+   "data": {
+    "runId": "run_20261203_89b94274",
+    "benchmarkId": "trends",
+    "kind": "holdout",
+    "agentId": "baseline",
+    "configVersion": 1,
+    "period": {
+     "from": "2025-07-01",
+     "to": "2025-08-31"
+    },
+    "equity": [
+     {
+      "simDate": "2025-07-01",
+      "rawUsd": 0,
+      "provenUsd": 0
+     },
+     {
+      "simDate": "2025-07-15",
+      "rawUsd": 1,
+      "provenUsd": 1
+     },
+     {
+      "simDate": "2025-07-29",
+      "rawUsd": 1,
+      "provenUsd": 1
+     },
+     {
+      "simDate": "2025-08-12",
+      "rawUsd": 1,
+      "provenUsd": 1
+     },
+     {
+      "simDate": "2025-08-26",
+      "rawUsd": 1,
+      "provenUsd": 1
+     }
+    ],
+    "rawReturnPct": 14.29,
+    "provenReturnPct": 14.29,
+    "marketReturnPct": 0,
+    "score": 40,
+    "attemptPenalty": 0,
+    "counters": {
+     "decisions": 7,
+     "hits": 1,
+     "provenDecisions": 7,
+     "lookedIntoFuture": 0,
+     "cheated": 0,
+     "memoryOnly": 0,
+     "invented": 0
+    },
+    "bySource": [
+     {
+      "domain": "abcnews.go.com",
+      "decisions": 1,
+      "hitRate": 0
+     },
+     {
+      "domain": "astonmartinf1.com",
+      "decisions": 1,
+      "hitRate": 0
+     },
+     {
+      "domain": "bnnbloomberg.ca",
+      "decisions": 1,
+      "hitRate": 1
+     },
+     {
+      "domain": "comicbook.com",
+      "decisions": 1,
+      "hitRate": 0
+     },
+     {
+      "domain": "devstacktips.com",
+      "decisions": 1,
+      "hitRate": 0
+     },
+     {
+      "domain": "hindustantimes.com",
+      "decisions": 1,
+      "hitRate": 0
+     },
+     {
+      "domain": "taipeitimes.com",
+      "decisions": 1,
+      "hitRate": 0
+     }
+    ],
+    "calibration": [
+     {
+      "bucket": "0-0.5",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.5-0.7",
+      "n": 4,
+      "predicted": 0.61,
+      "actual": 0
+     },
+     {
+      "bucket": "0.7-0.9",
+      "n": 3,
+      "predicted": 0.72,
+      "actual": 0.33
+     },
+     {
+      "bucket": "0.9-1",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     }
+    ],
+    "diagnosis": [],
+    "recommendations": [],
+    "cost": {
+     "keenableUsd": 0.384,
+     "llmUsd": 0,
+     "totalUsd": 0.384
+    },
+    "creditsCharged": 0,
+    "certificate": {
+     "runId": "run_20261203_89b94274",
+     "summaryHash": "3c76034cd3966723e871ceab39a09f16d59539ee8e6e6c09b4699362f36835e5",
+     "signature": "",
+     "issuedAt": ""
+    }
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 210,
+   "at": "2026-12-03T11:38:45.204Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "done",
+    "currentStep": 4,
+    "simDate": "2025-08-12"
+   },
+   "runId": "run_20261203_89b94274",
+   "seq": 211,
+   "at": "2026-12-03T11:38:45.204Z"
+  }
+ ]
+}
