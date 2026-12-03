@@ -1,0 +1,94 @@
+/* Improvement chart (owner: SHOW). */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.stage {
+  padding: 28px;
+}
+
+.panel {
+  padding: 24px 24px 16px;
+}
+
+.tick {
+  font-size: 12px;
+  fill: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.run {
+  fill: var(--color-text-primary);
+  opacity: 0.22;
+}
+
+.bar line {
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+}
+
+.mean {
+  fill: var(--color-text-primary);
+}
+
+.ho {
+  fill: var(--lime-3);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+}
+
+.val {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.version {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--color-text-primary);
+}
+
+.change {
+  font-size: 13px;
+  fill: var(--color-text-secondary);
+}
+
+.meta {
+  font-size: 11px;
+  fill: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  display: flex;
+  padding-left: 5.6%;
+  padding-right: 1.6%;
+}
+
+.linkCell {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.linkCell a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sig {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 24px;
+  max-width: 880px;
+}
