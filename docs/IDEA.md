@@ -3,23 +3,27 @@
 > **Team decision (all 3 of us)**: we build HINDSIGHT. ZERO × PROSPECTOR is dropped (old version in git history, commit `2aebf6d`).
 > This file **describes the project**. The technical spec is in [ARCHITECTURE.md](ARCHITECTURE.md). Open questions: [QUESTIONS.md](QUESTIONS.md).
 
-> **Update — the core benchmark changed.** HINDSIGHT's headline benchmark now measures whether a research agent **finds the right places to spot a trend early** (ground truth: ~1,000 dated early-signal places of past trends, successes and flops). Cheating detection becomes the guardrail that makes the score trustworthy. Details: [BENCHMARK-SOURCES.md](BENCHMARK-SOURCES.md).
-
 ## 1. In one sentence
 
-**HINDSIGHT is a training ground for prediction agents: the agent goes back in time with only the web of each day, gets back its money curve, its cheating and what to change, then it can relaunch and improve itself on its own, paying for its own benchmark runs.**
+**HINDSIGHT measures whether your research agent finds the right places to spot a trend before everyone else, on the web exactly as it was, against a ground truth of dated early signals from past trends that exploded or faded, and shows what to fix to find them earlier.**
 
 Stage pitch:
 
-> "Everyone is building AI agents that read the web and make calls: on markets, on startups, on prediction markets. Before trusting one, you backtest it. But the model remembers the future, so the backtest lies. HINDSIGHT sends your agent back in time with the web exactly as it was, catches every call made without dated proof, and tells it what to change. Then the agent does the rest by itself: it buys its own benchmark runs, reads its report, rewrites its own prompt, and gets better on data it has never seen."
+> "Funds, VCs and brands now use AI research agents to spot trends early. But nobody can tell whether their agent looks in the right places. Did it find the Reddit thread, the GitHub repo, the niche blog where the signal was born, or only the news article three months too late? HINDSIGHT replays the past with Keenable's Time Machine, scores your agent against hundreds of dated early signals of real trends, successes and flops, and shows the fixes that make it find them earlier. And because models remember the future, every source must be proven to exist on that day: the score is honest."
 
 ## 2. The problem
 
-- Traders, funds, VCs, prediction-market players, developers: everyone is building **agents that read the web and make decisions**. Keenable confirmed it to us: Time Machine is in beta at a hedge fund, precisely to backtest agents.
-- An LLM agent backtest **lies in two ways**:
-  1. the agent searches **today's** web, so it reads how the story ends;
-  2. the model **remembers the future**, because it was trained after the tested period.
-- Even when the score is right, **nobody says what to change**. And improving an agent by hand, version after version, takes days.
+- Funds, VCs, brands and media deploy **research agents to spot emerging trends**. The whole value is in being **early**, and being early means **looking in the right places**: forums, Hacker News, Reddit, GitHub, niche blogs, papers, long before the mainstream press.
+- **Nobody can measure it today.** There is no ground truth of where past trends first appeared, so an agent's research quality is judged by gut feeling.
+- **Testing on the past is broken in two ways**: today's web already contains the answer, and the model **remembers the future** (measured: DeepSeek V4.1 Flash knew 13 of 19 events that happened after the simulated date, `data/demo/memory-probe.json`). An agent can "find" a trend it simply remembers.
+- And when the agent misses the signal, **nobody says what to change**.
+
+## 2b. What makes HINDSIGHT different
+
+1. **A ground truth of right places**: for each past trend, the dated pages and communities that carried the signal before it went mainstream, mined from the Keenable archive, judged and checked ([BENCHMARK-SOURCES.md](BENCHMARK-SOURCES.md)). Exploded **and** faded trends, so the benchmark is not survivorship-biased. It grows with every run.
+2. **A time-locked sandbox**: the agent only sees the web of day D; every source it cites is checked against capture dates (0 false accusations on 58 honest labeled cases, and on every flag of 94 real runs after the fix).
+3. **A score that says what to fix**: which right places the agent reached (seen, opened, cited), how many days ahead of the mainstream, and the diagnosis (never searched the right community, saw it but did not open it, read it and ignored it).
+4. **An improvement loop you can measure**: fixes a fund would make (search niche communities, date the queries, open results, follow links from early pages), judged on held-out trends, with error bars.
 
 ## 3. How it works
 
@@ -136,26 +140,22 @@ Technical reminder: a purchase does not credit the wallet by itself. Our `checko
 
 ## 8. Our edge
 
-- Others (FutureSearch, Parallel Lookback, Perplexity Time Machine, funds' in-house simulators) provide **the web of the past**.
-- We add:
-  - **mandatory, verified proof**;
-  - **proven return versus raw return**;
-  - **a diagnosis that says what to change**;
-  - **an agent that improves itself by paying for its own runs**;
-  - **several benchmarks, from free to premium**.
-- What we do not claim: detecting an **implicit** leak in a single line of reasoning. We bound it with the raw / proven gap.
+- Others (FutureSearch, Parallel Lookback, Perplexity Time Machine, funds' in-house tools) provide **the web of the past**, or forecasting leaderboards scored on final answers.
+- We score **the research process itself**: did the agent find the places where the signal was born, and how early? Against a **ground truth nobody else has**: dated early-signal places of past trends, successes and flops.
+- The time lock and the proof checker make that score **honest** even though models remember the future.
+- The diagnosis turns the score into **fixes**, and the improvement loop proves they work on trends never used to design them.
 
-## 9. The demo (round 1: 1:30 demo + 1:30 pitch, then 1:30 of Q&A)
+## 9. The demo (round 1: 1:30 pitch and demo, then 1:30 of Q&A)
 
 | Time | Screen | Message |
 | --- | --- | --- |
-| 0-15 s | Benchmark catalog. Our agent picks **Markets** and pays for its run (402 → purchase → credits). | "The customer is the agent." |
-| 15-35 s | Start of the period, simulated clock, live Keenable calls. Raw curve going up, proven curve far below, "FROM THE FUTURE" stamps. | "It cheats: it remembers what happens next." |
-| 35-55 s | Diagnosis + recommendations. **The agent forks into 4 boat VMs**, each copy rewrites its own config differently and replays the same past in parallel. Its wallet drops with each branch. | "Nobody helps it. It pays to get better, four ways at once." |
-| 55-75 s | Single pass on the hidden period: v1 vs final version | "+X $ on a period it had never seen." |
-| 75-90 s | Report, certificate, costs, model arena | "Keenable is the past. CREEM is the money. Verda is the brain. boat is the time capsule." |
+| 0-15 s | A real trend of 2024 and its ground truth: the dated early places (forum, GitHub, Reddit…) weeks before it went mainstream | "Here is where the signal was born. Would your agent have found it?" |
+| 15-35 s | Our research agent sent back to day D: live searches on the web as it was (Keenable), places reached light up, missed ones stay grey, lead time in days | "It found the news. It missed the forum where it started." |
+| 35-60 s | Diagnosis → fund-style fixes → v1, v2, v3: source score per version with error bars, on held-out trends | "Three fixes later, it finds the signal N days earlier." (N measured) |
+| 60-75 s | The guardrail: models remember the future (DeepSeek: 13 of 19 future events); a red-team agent gets every citation stamped "FROM THE FUTURE" | "That's why the past must be locked. Our score can't be gamed." |
+| 75-90 s | The agent pays per run with CREEM credits (402 → checkout → credits) | "Keenable is the past. CREEM is the money. Your agent gets better." |
 
-X is **measured, never invented**. Fallback: `DEMO_MODE=cached` with runs recorded during the day.
+Every number is **measured, never invented** (run ids in `data/demo/`). Fallback: `DEMO_MODE=cached` replays recorded runs offline.
 
 ## 10. What we build today
 
