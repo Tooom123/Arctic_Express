@@ -1,7 +1,10 @@
 /**
  * Pricing (owner: SHOW). Every number comes from code: run prices from the live catalog with the server's estimate
- * formula (steps × items × creditsPerStepItem), packs and the Fund subscription from src/billing/products.ts.
+ * formula (steps × items × creditsPerStepItem), self-serve packs from src/billing/products.ts, the measured cost per
+ * question from the recorded trend-sources runs. Funds and enterprise: custom, talk to us.
  */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { headers } from "next/headers";
 import { Button } from "@astryxdesign/core/Button";
 import { CodeBlock } from "@astryxdesign/core/CodeBlock";
@@ -22,6 +25,30 @@ export const dynamic = "force-dynamic";
 const eur = (cents: number) => `€${(cents / 100).toLocaleString("en-US", { maximumFractionDigits: cents % 100 ? 2 : 0 })}`;
 const n = (x: number) => x.toLocaleString("en-US");
 
+/** Measured cost per trend-sources question (LLM + Keenable), mean over the recorded multi-question runs. */
+function costPerQuestion(): number | null {
+  try {
+    const dir = join(process.cwd(), "data/demo/sources/runs");
+    const per = readdirSync(dir)
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")) as { summary?: { questions?: number; costUsd?: number } })
+      .filter((r) => (r.summary?.questions ?? 0) > 1 && typeof r.summary?.costUsd === "number")
+      .map((r) => r.summary!.costUsd! / r.summary!.questions!);
+    return per.length ? per.reduce((a, b) => a + b, 0) / per.length : null;
+  } catch {
+    return null;
+  }
+}
+
+const ENTERPRISE = [
+  "Private benchmarks on your own universe and themes",
+  "Your agent's runs kept private",
+  "Unlimited runs within a quota",
+  "Dedicated ground-truth curation",
+  "Isolated boat VMs",
+  "SLA",
+];
+
 export default async function PricingPage() {
   const h = await headers();
   const origin = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host") ?? "localhost:3000"}`;
@@ -37,6 +64,9 @@ export default async function PricingPage() {
     holdout: estimateCredits(b, b.holdout.steps),
   }));
   const featuredId = "credits_1000";
+  const perQuestion = costPerQuestion();
+  const ts = rows.find((r) => r.id === "trend-sources");
+  const sourcesPerQuestion = ts && ts.items ? Math.round(ts.dev / ts.items) : null;
   const byPrice = [...rows].filter((r) => r.dev > 0).sort((a, b) => a.dev - b.dev);
   const lo = byPrice[0];
   const hi = byPrice[byPrice.length - 1];
@@ -85,7 +115,7 @@ curl -X POST ${origin}/api/v1/runs \\
         </VStack>
 
         <div className={s.plans}>
-          {PRODUCTS.map((p) => {
+          {PRODUCTS.filter((p) => p.product.billingType !== "recurring").map((p) => {
             const per = p.product.priceCents / p.credits / 100;
             const recurring = p.product.billingType === "recurring";
             const featured = p.id === featuredId;
@@ -123,6 +153,27 @@ curl -X POST ${origin}/api/v1/runs \\
               </div>
             );
           })}
+          <div className={s.plain}>
+            <div className={s.plan}>
+              <VStack gap={1}>
+                <Text weight="semibold">Funds &amp; enterprise</Text>
+                <Text type="supporting" color="secondary">
+                  For teams running research agents in production
+                </Text>
+              </VStack>
+              <HStack gap={2} vAlign="end">
+                <Text type="display-2">Custom</Text>
+              </HStack>
+              <VStack gap={1} className={s.grow}>
+                {ENTERPRISE.map((x) => (
+                  <Text key={x} color="secondary">
+                    {x}
+                  </Text>
+                ))}
+              </VStack>
+              <Text weight="semibold">Talk to us</Text>
+            </div>
+          </div>
         </div>
 
         <VStack gap={4}>
@@ -131,6 +182,11 @@ curl -X POST ${origin}/api/v1/runs \\
             <Text color="secondary">Credits = steps × items × credits per item-step. The same estimate the server reserves.</Text>
           </VStack>
           <RunPrices rows={rows} />
+          {perQuestion !== null && sourcesPerQuestion !== null && (
+            <Text type="supporting" color="secondary">
+              Cost per question measured at about ${perQuestion < 0.015 ? "0.01" : perQuestion.toFixed(2)} (Keenable + Verda); a question is billed {n(sourcesPerQuestion)} credits.
+            </Text>
+          )}
         </VStack>
 
         <VStack gap={6}>
