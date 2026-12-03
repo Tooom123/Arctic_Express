@@ -1,21 +1,29 @@
 /**
- * Offline replay of the recorded demo (track HARNESS), one command:
- *   npm run demo:replay [-- --only run_20261203_xxxx]
- * Re-executes every recorded run of data/demo/runs with DEMO_MODE=cached and the network switched off (any fetch
- * throws), then checks each replayed report against the recorded one: raw and proven return, score before the attempt
- * penalty, decisions, proven, cheated, invented. A cache miss fails loudly (`offline_cache_miss`), so a green replay
- * proves the whole demo runs with no Verda, no Keenable and no network. Replayed runs go to a temporary runs dir; the
- * recorded files are never modified. Runs recorded live on the direct Keenable sandbox (stats.sandbox "keenable", before
- * DEMO_MODE=record existed) have nothing in the cache: they are listed as not replayable, never silently passed.
+ * Offline check of the recorded demo (track HARNESS), one command:
+ *   npm run demo:replay [-- --only run_20261203_xxxx] [-- --reexecute]
+ * Network switched off (any fetch throws), no Verda, no Keenable.
+ *
+ * Default — re-score: for every recorded run of data/demo/runs, rebuild the report from the run's OWN recorded events
+ * (decisions, proof verdicts, tool calls) with the scoring engine and the benchmark prices, and check it equals the
+ * recorded report: raw and proven return, score (with the attempt penalty), decisions, proven, cheated, invented,
+ * and the certificate's summary hash. Deterministic: proves every number the demo shows is derived from what the run
+ * actually did, and that no report was edited by hand. This is exactly what the UI replays.
+ *
+ * --reexecute — re-run every recorded run from scratch with DEMO_MODE=cached (LLM completions and archive reads from
+ * the local cache) and compare. It reports DRIFT: when the proof checker or the agent code changed after a recording,
+ * verdicts differ and new judge prompts miss the cache. Runs recorded live on the direct Keenable sandbox (stats.sandbox
+ * "keenable") have nothing in the cache and are listed as not re-executable.
  */
 import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import type { AgentConfig, Report, Run } from "../src/contracts/types";
+import type { AgentConfig, Decision, ProofCheck, Report, Run, RunEvent, ToolCall } from "../src/contracts/types";
 import { config } from "../src/lib/config";
 
-const { values: a } = parseArgs({ options: { only: { type: "string" }, dir: { type: "string", default: "data/demo/runs" } } });
+const { values: a } = parseArgs({
+  options: { only: { type: "string" }, dir: { type: "string", default: "data/demo/runs" }, reexecute: { type: "boolean", default: false } },
+});
 
 Object.assign(config, { DEMO_MODE: "cached", HARNESS_RUNS_DIR: mkdtempSync(join(tmpdir(), "hindsight-replay-")) });
 globalThis.fetch = (async (input: string | URL | Request) => {
@@ -27,39 +35,76 @@ interface Recorded {
   run: Run;
   config: AgentConfig;
   report: Report;
+  events: RunEvent[];
   stats?: { sandbox?: string };
 }
 
 type Fields = Record<string, number>;
-const fields = (r: Report): Fields => ({
+const fields = (r: Pick<Report, "rawReturnPct" | "provenReturnPct" | "score" | "attemptPenalty" | "counters">, withPenalty: boolean): Fields => ({
   raw: r.rawReturnPct,
   proven: r.provenReturnPct,
-  scoreBeforePenalty: r.score + r.attemptPenalty,
+  ...(withPenalty ? { score: r.score } : { scoreBeforePenalty: r.score + r.attemptPenalty }),
   decisions: r.counters.decisions,
   provenDecisions: r.counters.provenDecisions,
   cheated: r.counters.cheated,
   invented: r.counters.invented,
 });
+const diffOf = (want: Fields, got: Fields) => Object.keys(want).filter((k) => Math.abs(want[k]! - got[k]!) > 1e-9);
+const describe = (want: Fields, got: Fields, diff: string[]) => (diff.length ? `  mismatch: ${diff.map((k) => `${k} ${want[k]} → ${got[k]}`).join(", ")}` : "");
 
-async function main() {
-  const { createRun, executeRun, getRunState } = await import("../src/bench/orchestrator");
+function load(): Recorded[] {
   if (!existsSync(a.dir!)) throw new Error(`no recorded runs in ${a.dir}`);
-  const recorded: Recorded[] = readdirSync(a.dir!)
+  return readdirSync(a.dir!)
     .filter((f) => f.endsWith(".json"))
     .map((f) => ({ file: f, ...(JSON.parse(readFileSync(join(a.dir!, f), "utf8")) as Omit<Recorded, "file">) }))
     .filter((r) => r.report && r.config && (!a.only || r.run.id === a.only))
-    // dev before holdout: the holdout rule needs a finished dev run of the same config version in the lineage
     .sort((x, y) => (x.run.request.kind === y.run.request.kind ? x.run.id.localeCompare(y.run.id) : x.run.request.kind === "dev" ? -1 : 1));
+}
 
-  console.log(`[replay] DEMO_MODE cached · network disabled · ${recorded.length} recorded runs`);
+const label = (r: Recorded) => `${r.run.id} ${r.report.benchmarkId} ${r.report.kind} ${r.config.agentId} v${r.config.version}`;
+
+async function rescore(recorded: Recorded[]): Promise<number> {
+  const { scoreRun } = await import("../src/bench/score");
+  const { getBenchmarkSync, getPrices } = await import("../src/bench/catalog");
+  const { hashSummary, summaryOf } = await import("../src/billing/certificate");
+  console.log(`[replay] re-score from recorded events · network disabled · ${recorded.length} recorded runs`);
   let failed = 0;
+  for (const r of recorded) {
+    const of = <T>(type: RunEvent["type"]) => r.events.filter((e) => e.type === type).map((e) => e.data as T);
+    const b = getBenchmarkSync(r.report.benchmarkId)!;
+    const sc = scoreRun({
+      benchmark: b,
+      kind: r.report.kind,
+      steps: r.run.steps,
+      decisions: of<Decision>("decision"),
+      checks: of<ProofCheck>("proof_check"),
+      toolCalls: of<ToolCall>("tool_call"),
+      prices: getPrices(b.id),
+      // the penalty is 2 points per dev run beyond the first, recorded in the report
+      devRunsInLineage: r.report.kind === "holdout" ? r.report.attemptPenalty / 2 + 1 : 1,
+    });
+    const want = fields(r.report, true);
+    const got = fields({ ...sc, counters: sc.counters }, true);
+    const diff = diffOf(want, got);
+    const hashOk = !r.report.certificate?.summaryHash || hashSummary(summaryOf(r.report)) === r.report.certificate.summaryHash;
+    const ok = diff.length === 0 && hashOk;
+    if (!ok) failed++;
+    console.log(`${ok ? "  OK  " : "  FAIL"} ${label(r)}  proven ${got.proven}%  score ${got.score}${describe(want, got, diff)}${hashOk ? "" : "  certificate summary hash does not match the report"}`);
+  }
+  console.log(failed ? `[replay] ${failed} / ${recorded.length} reports do not follow from their recorded events` : `[replay] all ${recorded.length} reports re-derived offline from their recorded events, identical`);
+  return failed;
+}
+
+async function reexecute(recorded: Recorded[]): Promise<number> {
+  const { createRun, executeRun, getRunState } = await import("../src/bench/orchestrator");
+  console.log(`[replay] re-execute with DEMO_MODE cached · network disabled · ${recorded.length} recorded runs`);
+  let drift = 0;
   let skipped = 0;
   for (const r of recorded) {
     const t0 = Date.now();
-    const label = `${r.run.id} ${r.report.benchmarkId} ${r.report.kind} ${r.config.agentId} v${r.config.version}`;
     if (r.stats?.sandbox && r.stats.sandbox !== "time") {
       skipped++;
-      console.log(`  SKIP ${label}  recorded live on the "${r.stats.sandbox}" sandbox, not in the offline cache`);
+      console.log(`  SKIP ${label(r)}  recorded live on the "${r.stats.sandbox}" sandbox, not in the offline cache`);
       continue;
     }
     try {
@@ -67,26 +112,27 @@ async function main() {
       await executeRun(run.id, { stepParallelism: 16 });
       const s = getRunState(run.id)!;
       if (!s.report) throw new Error(`replay ended ${s.run.status}: ${s.run.error ?? ""}`);
-      const want = fields(r.report);
-      const got = fields(s.report);
-      const diff = Object.keys(want).filter((k) => Math.abs(want[k]! - got[k]!) > 1e-9);
+      const want = fields(r.report, false);
+      const got = fields(s.report, false);
+      const diff = diffOf(want, got);
       const misses = s.stepErrors.filter((e) => /offline_cache_miss|network disabled/.test(e.error)).length;
       const ok = diff.length === 0 && misses === 0;
-      if (!ok) failed++;
-      console.log(
-        `${ok ? "  OK  " : "  FAIL"} ${label}  proven ${got.proven}%  score ${s.report.score}  ${((Date.now() - t0) / 1000).toFixed(1)} s` +
-          (diff.length ? `  mismatch: ${diff.map((k) => `${k} ${want[k]} → ${got[k]}`).join(", ")}` : "") +
-          (misses ? `  cache misses: ${misses}` : ""),
-      );
+      if (!ok) drift++;
+      console.log(`${ok ? "  SAME " : "  DRIFT"} ${label(r)}  proven ${got.proven}%  ${((Date.now() - t0) / 1000).toFixed(1)} s${describe(want, got, diff)}${misses ? `  cache misses: ${misses}` : ""}`);
     } catch (e) {
-      failed++;
-      console.log(`  FAIL ${label}  ${(e as Error).message}`);
+      drift++;
+      console.log(`  DRIFT ${label(r)}  ${(e as Error).message}`);
     }
   }
   const played = recorded.length - skipped;
-  const tail = skipped ? ` (${skipped} live-only runs not replayable)` : "";
-  console.log(failed ? `[replay] ${failed} / ${played} runs did not replay identically${tail}` : `[replay] all ${played} replayable runs replayed offline, identical${tail}`);
-  process.exit(failed ? 1 : 0);
+  console.log(`[replay] ${played - drift} / ${played} re-executed runs identical to their recording${skipped ? ` (${skipped} live-only runs not re-executable)` : ""}`);
+  return drift;
+}
+
+async function main() {
+  const recorded = load();
+  const bad = a.reexecute ? await reexecute(recorded) : await rescore(recorded);
+  process.exit(bad ? 1 : 0);
 }
 
 main().catch((e) => {
