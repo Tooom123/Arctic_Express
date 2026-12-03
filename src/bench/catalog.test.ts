@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { getBenchmarkSync, listBenchmarks, getPrices, estimateCredits } from "./catalog";
+import { getBenchmarkSync, listPublicBenchmarks, getPrices, estimateCredits } from "./catalog";
 import { stepDates } from "./dates";
 import { reportSchema, runEventSchema } from "./schemas";
 
 describe("catalog", () => {
   it("loads and validates every benchmark; the public listing hides the holdout", async () => {
-    const list = await listBenchmarks();
+    const list = await listPublicBenchmarks();
     const ids = list.map((b) => b.id);
     expect(ids).toEqual(expect.arrayContaining(["mini", "markets", "markets-pro", "prediction-markets", "startups"]));
     expect(list[0]!.status).toBe("live");

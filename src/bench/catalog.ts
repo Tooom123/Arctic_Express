@@ -79,8 +79,15 @@ export function toPublic(b: Benchmark): PublicBenchmark {
   };
 }
 
-/** Public listing: live first, then catalog. Holdout dates are hidden. */
-export async function listBenchmarks(): Promise<PublicBenchmark[]> {
+/** INTERNAL listing (full objects, holdout included): for the orchestrator and billing. Live first. */
+export async function listBenchmarks(): Promise<Benchmark[]> {
+  return [...catalog().values()]
+    .map((l) => l.benchmark)
+    .sort((a, b) => (a.status === b.status ? 0 : a.status === "live" ? -1 : 1));
+}
+
+/** PUBLIC listing for GET /api/v1/benchmarks, MCP list_benchmarks and the UI: holdout dates are hidden. */
+export async function listPublicBenchmarks(): Promise<PublicBenchmark[]> {
   return [...catalog().values()]
     .map((l) => toPublic(l.benchmark))
     .sort((a, b) => (a.status === b.status ? 0 : a.status === "live" ? -1 : 1));
