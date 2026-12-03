@@ -241,7 +241,7 @@ Examples from the memory probe: at 2025-03-01, deepseek-4-1-flash already knew "
 - **Recommendations** (`src/bench/recommend.ts`): each validated alone, `estimatedFlips` counted from the diagnosis, short prompts appended, domains merged, the LLM is told what the benchmark predicts (kind, step length); rule-based fallback from the diagnosis.
 
 ### For the other tracks
-- **HARNESS / SHOW, arena "remembers the future" column**: `memoryLeakByModel()` from `src/bench/memory-probe.ts` returns `{ [model]: { leakRate, n, ci95 } }` from the recorded file. Add an optional `memoryLeak` to `ArenaRow` in `rankArena`; the arena API passes it through. Tooltip: "share of events after D the model answered correctly with no tools; archive-verified; Wilson 95% CI".
+- **Arena "Remembers the future" column: built** (`7fa28a6`, additive edit to `src/bench/arena.ts`; HARNESS please review). `ArenaRow.memoryLeak` (optional) is filled from `data/demo/memory-probe.json` and shown in `arenaMarkdown` as "68% [46–85] n=19". The arena API passes it through. SHOW: render `memoryLeak` with the tooltip "share of events after D answered correctly with no tools; archive-verified; Wilson 95% CI".
 - **HARNESS**: markets dev v1 had 62 step errors, all Verda 429 "tenant rpm"; trends dev v1 had 17 step timeouts (120 s), concentrated on matcha (8) and grok (6).
 - **SHOW**: replay `data/demo/redteam/*.json` for the red "FROM THE FUTURE" stamps (both stamp kinds).
 
