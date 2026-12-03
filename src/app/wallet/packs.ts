@@ -11,7 +11,7 @@ export interface Pack {
 }
 
 export const PACKS: Pack[] = [
-  { id: "credits_100", name: "100 credits", price: "€10", cadence: "one-time", note: "About three Mini runs. Good for a first test." },
+  { id: "credits_100", name: "100 credits", price: "€10", cadence: "one-time", note: "Enough for a first test on Mini or the quick Trend sources run." },
   {
     id: "credits_1000",
     name: "1,000 credits",

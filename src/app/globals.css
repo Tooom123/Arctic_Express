@@ -444,3 +444,30 @@ a:has(.logo-mark):hover .logo-mark {
   border-color: #111;
   color: #111;
 }
+
+/* ---------- Wallet, first visit: one-click packs ---------- */
+.buy-packs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .buy-packs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.buy-pack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+.buy-pack-featured {
+  border: 1.5px solid var(--color-text-primary);
+}

@@ -1,7 +1,7 @@
 "use client";
 /**
  * Wallet (owner: SHOW; ARCHITECTURE §12). A small state machine:
- *   checking → no key → connect
+ *   checking → no key → buy first (packs; one click creates a test account, then opens CREEM) or connect
  *            → key valid → connected (balance, packs, CREEM ledger)
  *            → key refused (401/403) → connect, with an inline error
  *            → network / 5xx → connected shell with a notice and Retry
@@ -51,6 +51,9 @@ interface Ledger {
 
 type BalanceLive = Balance & { accountId?: string; unit?: string };
 
+/** Set before leaving for CREEM with a freshly created account, so the key is shown once on return. */
+const NEW_KEY_FLAG = "hindsight_show_new_key";
+
 export function WalletView() {
   const [status, setStatus] = useState<Status>("checking");
   const [keyError, setKeyError] = useState<string | null>(null);
@@ -60,11 +63,14 @@ export function WalletView() {
   const [newKey, setNewKey] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [haveKey, setHaveKey] = useState(false);
+  const [added, setAdded] = useState<number | null>(null);
+  const [polling, setPolling] = useState(false);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (): Promise<number | null> => {
     if (!getApiKey()) {
       setStatus("connect");
-      return;
+      return null;
     }
     const [b, e] = await Promise.all([getBalance(), getWalletEntries()]);
     if (b.ok && typeof b.data?.balance === "number") {
@@ -72,22 +78,24 @@ export function WalletView() {
       setEntries(e.ok ? (e.data as Ledger[]) : null);
       setKeyError(null);
       setStatus("connected");
-      return;
+      return b.data.balance;
     }
     if (b.status === 401 || b.status === 403) {
       setApiKey(null);
       setKeyError(`Key refused (HTTP ${b.status}).`);
       setStatus("connect");
-      return;
+      return null;
     }
     setOfflineReason(b.status ? `HTTP ${b.status}` : "network error");
     setStatus("offline");
+    return null;
   }, []);
 
-  // Return from CREEM checkout (?checkout=success): notice, one tx log entry, reload after 3 s.
+  // Return from CREEM checkout (?checkout=success): notice, one tx log entry, then poll the balance every 2 s
+  // (up to 30 s) until the webhook has credited it, and say how many credits landed.
   const handledReturn = useRef(false);
   useEffect(() => {
-    void load();
+    const first = load();
     const url = new URL(window.location.href);
     if (handledReturn.current) return;
     if (url.searchParams.get("checkout") === "success" || url.searchParams.has("checkout_id")) {
@@ -97,8 +105,35 @@ export function WalletView() {
       url.searchParams.delete("checkout");
       url.searchParams.delete("checkout_id");
       window.history.replaceState(null, "", url.pathname + (url.search || ""));
-      const t = setTimeout(() => void load(), 3000);
-      return () => clearTimeout(t);
+      try {
+        if (window.sessionStorage.getItem(NEW_KEY_FLAG)) {
+          window.sessionStorage.removeItem(NEW_KEY_FLAG);
+          setNewKey(getApiKey());
+        }
+      } catch {
+        /* storage unavailable */
+      }
+      let stopped = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      setPolling(true);
+      void first.then((start) => {
+        let tries = 0;
+        const poll = async () => {
+          if (stopped) return;
+          const now = await load();
+          if (start !== null && now !== null && now > start) {
+            setPolling(false);
+            return setAdded(now - start);
+          }
+          if (++tries < 15) timer = setTimeout(poll, 2000);
+          else setPolling(false);
+        };
+        timer = setTimeout(poll, 2000);
+      });
+      return () => {
+        stopped = true;
+        if (timer) clearTimeout(timer);
+      };
     }
   }, [load]);
 
@@ -117,8 +152,9 @@ export function WalletView() {
     setStatus("connect");
   };
 
-  const created = (apiKey: string, agentId: string) => {
+  const created = (apiKey: string, agentId: string, why?: string) => {
     setApiKey(apiKey);
+    if (why) setCheckoutError(why);
     if (agentId) setAgentId(agentId);
     setNewKey(apiKey);
     setStatus("checking");
@@ -143,7 +179,12 @@ export function WalletView() {
   };
 
   if (status === "checking") return <Checking />;
-  if (status === "connect") return <Connect error={keyError} onConnect={connect} onCreated={created} />;
+  if (status === "connect")
+    return haveKey || keyError ? (
+      <Connect error={keyError} onConnect={connect} onCreated={created} onBack={() => setHaveKey(false)} />
+    ) : (
+      <BuyFirst onHaveKey={() => setHaveKey(true)} onCreated={created} />
+    );
 
   const live = status === "connected" ? balance : null;
 
@@ -161,7 +202,13 @@ export function WalletView() {
 
         {success && (
           <HStack gap={3} vAlign="center" role="status">
-            <Text weight="semibold">Payment received. Credits land when CREEM confirms.</Text>
+            <Text weight="semibold">
+              {added !== null
+                ? `Payment confirmed: +${int(added)} credits.`
+                : polling
+                  ? "Payment received. Waiting for CREEM to confirm…"
+                  : "Payment received. Credits land when CREEM confirms."}
+            </Text>
             <Button size="sm" variant="ghost" label="Dismiss" onClick={() => setSuccess(false)} />
           </HStack>
         )}
@@ -274,10 +321,12 @@ function Connect({
   error,
   onConnect,
   onCreated,
+  onBack,
 }: {
   error: string | null;
   onConnect: (key: string) => void;
   onCreated: (apiKey: string, agentId: string) => void;
+  onBack: () => void;
 }) {
   const [key, setKey] = useState("");
   const [creating, setCreating] = useState(false);
@@ -339,6 +388,7 @@ function Connect({
           </form>
           <VStack gap={2}>
             <Button variant="ghost" label="Create a test account" onClick={create} isLoading={creating} />
+            <Button variant="ghost" label="Back to credit packs" onClick={onBack} />
             {createError && (
               <Text type="supporting" role="alert">
                 {createError}
@@ -346,6 +396,96 @@ function Connect({
             )}
           </VStack>
         </VStack>
+      </VStack>
+    </main>
+  );
+}
+
+/** First visit, no key: the packs, one click each. Creates a test account (key kept in this browser), then opens CREEM. */
+function BuyFirst({
+  onHaveKey,
+  onCreated,
+}: {
+  onHaveKey: () => void;
+  onCreated: (apiKey: string, agentId: string, why?: string) => void;
+}) {
+  const [busy, setBusy] = useState<PackId | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const packs = PACKS.filter((p) => p.cadence === "one-time");
+
+  const buy = async (pack: PackId) => {
+    setBusy(pack);
+    setError(null);
+    const a = await apiFetch<{ accountId: string; apiKey: string; agentId: string; balance: number }>("/api/v1/accounts", {
+      method: "POST",
+      body: JSON.stringify({ kind: "human" }),
+    });
+    if (!a.ok || !a.data?.apiKey) {
+      setBusy(null);
+      setError(
+        a.status === 429
+          ? "Too many test accounts from this network. Try later."
+          : `Could not create an account (${a.status ? `HTTP ${a.status}` : "network error"}).`,
+      );
+      return;
+    }
+    setApiKey(a.data.apiKey);
+    if (a.data.agentId) setAgentId(a.data.agentId);
+    const r = await createCheckout(pack);
+    if (r.ok && r.data?.checkout_url) {
+      try {
+        window.sessionStorage.setItem(NEW_KEY_FLAG, "1");
+      } catch {
+        /* storage unavailable */
+      }
+      appendTx({ kind: "checkout_opened", url: r.data.checkout_url, note: pack });
+      window.location.href = r.data.checkout_url;
+      return;
+    }
+    // The account exists: land in the wallet with its key shown once, and say why checkout did not open.
+    setBusy(null);
+    onCreated(a.data.apiKey, a.data.agentId, `Account created, but checkout did not open (${r.status ? `HTTP ${r.status}` : "network error"}).`);
+  };
+
+  return (
+    <main className="shell">
+      <PageHeader
+        page="Wallet"
+        title="Buy credits"
+        subtitle="Pick a pack: we open a test account in this browser and take you to the CREEM checkout."
+      />
+      <VStack gap={6}>
+        <div className="buy-packs">
+          {packs.map((p) => (
+            <div key={p.id} className={p.featured ? "buy-pack buy-pack-featured" : "buy-pack"}>
+              <VStack gap={2}>
+                <Text weight="semibold">{p.name}</Text>
+                <Text type="display-2" hasTabularNumbers>
+                  {p.price}
+                </Text>
+                <Text color="secondary">{p.note}</Text>
+              </VStack>
+              <Button
+                variant={p.featured ? "primary" : "secondary"}
+                label="Buy credits"
+                isLoading={busy === p.id}
+                isDisabled={busy !== null && busy !== p.id}
+                onClick={() => void buy(p.id)}
+              />
+            </div>
+          ))}
+        </div>
+        <Text type="supporting" color="secondary">
+          CREEM test mode, no real charge. Test card <span className="num">4111 1111 1111 1111</span>, any future date, any CVC.
+        </Text>
+        {error && (
+          <Text type="supporting" role="alert">
+            {error}
+          </Text>
+        )}
+        <div>
+          <Button variant="ghost" label="I already have a key" onClick={onHaveKey} />
+        </div>
       </VStack>
     </main>
   );
