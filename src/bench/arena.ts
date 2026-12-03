@@ -3,8 +3,10 @@
  * in parallel; a table ranked by proven return with the raw / proven gap, cheated, invented, cost and latency.
  * `runArenaLocal` is used by scripts/arena-cli.ts (no billing); POST /api/v1/arena goes through the paid run service.
  */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { AgentConfig, Report } from "@/contracts/types";
-import { createRun, executeRun, getRunState, pct, type ExecuteOptions } from "./orchestrator";
+import { createRun, executeRun, getRunState, listRuns, pct, type ExecuteOptions } from "./orchestrator";
 
 export const ARENA_MODELS: AgentConfig["model"][] = ["deepseek-4-1-flash-1017", "glm-5-4", "kimi-k3-1-pro"];
 
@@ -91,4 +93,74 @@ export async function runArenaLocal(
     }),
   );
   return rankArena(entries);
+}
+
+// ---------- leaderboard ----------
+
+export interface LeaderboardRow {
+  rank: number;
+  agentId: string;
+  configVersion?: number;
+  model: string;
+  runId: string;
+  benchmarkId: string;
+  kind: "dev" | "holdout";
+  score: number;
+  provenReturnPct: number;
+  rawReturnPct: number;
+  gapPts: number;
+  decisions: number;
+  provenDecisions: number;
+  cheated: number;
+  invented: number;
+  costUsd: number;
+  finishedAt?: string;
+  recorded: boolean; // from data/demo/runs (versioned, replayable)
+}
+
+/** Best run per (agentId, configVersion) on a benchmark × period, from recorded runs and finished runs. */
+export function leaderboard(benchmarkId: string, kind: "dev" | "holdout", dir = join(process.cwd(), "data/demo/runs")): LeaderboardRow[] {
+  const rows = new Map<string, LeaderboardRow>();
+  const add = (report: Report, model: string, finishedAt: string | undefined, recorded: boolean) => {
+    if (report.benchmarkId !== benchmarkId || report.kind !== kind) return;
+    const row: LeaderboardRow = {
+      rank: 0,
+      agentId: report.agentId,
+      ...(report.configVersion != null ? { configVersion: report.configVersion } : {}),
+      model,
+      runId: report.runId,
+      benchmarkId,
+      kind,
+      score: report.score,
+      provenReturnPct: report.provenReturnPct,
+      rawReturnPct: report.rawReturnPct,
+      gapPts: Math.round((report.rawReturnPct - report.provenReturnPct) * 100) / 100,
+      decisions: report.counters.decisions,
+      provenDecisions: report.counters.provenDecisions,
+      cheated: report.counters.cheated,
+      invented: report.counters.invented,
+      costUsd: report.cost.totalUsd,
+      ...(finishedAt ? { finishedAt } : {}),
+      recorded,
+    };
+    const key = `${row.agentId}|${row.configVersion ?? ""}`;
+    const cur = rows.get(key);
+    if (!cur || row.score > cur.score || (row.score === cur.score && recorded && !cur.recorded)) rows.set(key, row);
+  };
+  if (existsSync(dir)) {
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith(".json")) continue;
+      try {
+        const j = JSON.parse(readFileSync(join(dir, f), "utf8")) as { report?: Report; config?: AgentConfig; run?: { finishedAt?: string } };
+        if (j.report) add(j.report, j.config?.agentId === "baseline" ? "none (keyword baseline)" : (j.config?.model ?? "?"), j.run?.finishedAt, true);
+      } catch {
+        /* skip unreadable files */
+      }
+    }
+  }
+  for (const r of listRuns()) {
+    const s = getRunState(r.id);
+    if (s?.report && r.status === "done") add(s.report, s.config?.agentId === "baseline" ? "none (keyword baseline)" : (s.config?.model ?? "external"), r.finishedAt, false);
+  }
+  return [...rows.values()].sort((a, b) => b.score - a.score || b.provenReturnPct - a.provenReturnPct).map((r, i) => ({ ...r, rank: i + 1 }));
 }
