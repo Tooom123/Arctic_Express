@@ -1,27 +1,24 @@
 /**
- * The benchmarks explained in plain words (owner: SHOW), server component: per card what it tests, who it is for,
+ * The benchmarks as cards (owner: SHOW), server component: per card the name, what it tests in one line,
  * the price and a CTA. Trend Sources first (full-width flagship), then the live catalog benchmarks with their price per run (same formula as the server:
  * estimateCredits = steps x items x creditsPerStepItem) and a link to their best recorded honest run.
  */
 import type { Benchmark } from "@/contracts/types";
 import { Button } from "@astryxdesign/core/Button";
-import { Heading } from "@astryxdesign/core/Heading";
-import { Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
 import { listRecorded } from "@/api/recorded";
 import { estimateCredits } from "@/bench/catalog";
 import { loadTrendSources } from "@/bench/trend-sources-data";
 import trendSourcesBenchmark from "../../../data/benchmarks/trend-sources/benchmark.json";
 import { PRODUCTS } from "@/billing/products";
-import { SAMPLE_BENCHMARKS, AUDIENCE } from "../_fixtures/benchmarks";
+import { SAMPLE_BENCHMARKS } from "../_fixtures/benchmarks";
 import { isRedTeam } from "../_lib/format";
-import s from "./Benchmarks.module.css";
+import h from "../home.module.css";
+import { SectionHead } from "./home/Blocks";
 
 interface CardData {
   id: string;
   name: string;
   tests: string;
-  audience: string;
   price: string;
   href: string | null;
   cta: string;
@@ -31,10 +28,10 @@ const n = (v: number) => v.toLocaleString("en-US");
 
 /** What each benchmark tests, in one plain line; also the display order of the catalog cards. */
 const TESTS: Record<string, string> = {
-  markets: "Can your agent make good weekly calls on 10 AI-related stocks, with dated proof?",
-  mini: "A 1-month quick version of Markets.",
+  markets: "Weekly calls on 10 AI stocks, with dated proof.",
+  mini: "Markets, in one month.",
   trends: "Will a topic blow up in the next 2 weeks?",
-  year: "The Mini assets over a full year of weekly calls.",
+  year: "Mini's assets over a full year.",
 };
 const ORDER = Object.keys(TESTS);
 
@@ -55,28 +52,13 @@ function trendSourcesCard(perCredit: number | null): CardData | null {
       id: "trend-sources",
       name: "Trend Sources",
       tests: "Does your agent find where a trend started, before it goes mainstream?",
-      audience: "Funds, VCs, brands, research-agent builders",
-      price: `${n(credits)} credits per run of ${n(b.universe.length)} questions${perCredit ? ` (about €${Math.round(credits * perCredit)})` : ""}`,
+      price: `${n(credits)} credits · ${n(b.universe.length)} questions${perCredit ? ` · about €${Math.round(credits * perCredit)}` : ""}`,
       href: "/sources/demo",
       cta: "Watch a run",
     };
   } catch {
     return null;
   }
-}
-
-/** Section header shared by every home section: one title level, one subtitle style, centered. */
-export function SectionHead({ title, subtitle }: { title: string; subtitle: string }) {
-  return (
-    <div className={s.sectionHead}>
-      <Heading level={2} textWrap="balance" style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
-        {title}
-      </Heading>
-      <Text type="large" color="secondary" textWrap="balance">
-        {subtitle}
-      </Text>
-    </div>
-  );
 }
 
 export function Benchmarks() {
@@ -102,8 +84,7 @@ export function Benchmarks() {
       id: b.id,
       name: b.name,
       tests: TESTS[b.id] ?? b.description,
-      audience: AUDIENCE[b.kind],
-      price: `${n(credits)} credits per run${perCredit ? ` (about €${(credits * perCredit).toFixed(credits * perCredit < 10 ? 2 : 0)})` : ""}`,
+      price: `${n(credits)} credits per run${perCredit ? ` · about €${(credits * perCredit).toFixed(credits * perCredit < 10 ? 2 : 0)}` : ""}`,
       href: best ? `/runs/${best.runId}` : null,
       cta: "See the best run",
     };
@@ -112,48 +93,33 @@ export function Benchmarks() {
   const flagship = trendSourcesCard(perCredit);
 
   return (
-    <section className={s.section}>
-      <SectionHead title="Benchmarks" subtitle="Each one asks your agent a question about the past, on the web as it was that day." />
+    <section className={`aura ${h.section} ${h.tinted}`}>
+      <SectionHead title="Benchmarks" line="Questions about the past, on the web as it was." />
 
       {flagship && <Card c={flagship} flagship />}
 
-      <div className={s.grid}>
+      <div className={h.cards}>
         {cards.map((c) => (
           <Card key={c.id} c={c} />
         ))}
       </div>
 
-      {next.length > 0 && (
-        <div className={s.next}>
-          <Text type="supporting" color="secondary">
-            Coming next: {next.map((b) => b.name).join(", ")}
-          </Text>
-        </div>
-      )}
+      {next.length > 0 && <p className={h.next}>Coming next: {next.map((b) => b.name).join(", ")}</p>}
     </section>
   );
 }
 
 function Card({ c, flagship = false }: { c: CardData; flagship?: boolean }) {
   return (
-    <article className={flagship ? `${s.card} ${s.flagship}` : s.card}>
-      {flagship && <span className={s.tag}>Flagship</span>}
-      <Heading level={3} type={flagship ? "display-3" : undefined}>
-        {c.name}
-      </Heading>
-      <dl className={s.dl}>
-        <div>
-          <dt>What it tests</dt>
-          <dd className={s.tests}>{c.tests}</dd>
-        </div>
-        <div>
-          <dt>Who it&apos;s for</dt>
-          <dd>{c.audience}</dd>
-        </div>
-      </dl>
-      <div className={s.foot}>
-        <span className={s.num}>{c.price}</span>
-        {c.href && <Button variant={flagship ? "primary" : "secondary"} size="sm" label={c.cta} href={c.href} />}
+    <article className={`glass ${h.card}${flagship ? ` ${h.flagship}` : ""}`}>
+      <div className={h.cardBody}>
+        {flagship && <span className={h.tag}>Flagship</span>}
+        <h3 className={h.cardName}>{c.name}</h3>
+        <p className={h.cardTests}>{c.tests}</p>
+      </div>
+      <div className={h.cardFoot}>
+        <span className={h.price}>{c.price}</span>
+        {c.href && <Button variant={flagship ? "primary" : "secondary"} size={flagship ? "md" : "sm"} label={c.cta} href={c.href} />}
       </div>
     </article>
   );

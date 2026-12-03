@@ -5,7 +5,9 @@ import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { loadTrendSources } from "@/bench/trend-sources-data";
-import { Benchmarks, SectionHead } from "./_components/Benchmarks";
+import { Benchmarks } from "./_components/Benchmarks";
+import { PixelIcon, SectionHead, type IconName } from "./_components/home/Blocks";
+import { ShaderBackground } from "./_components/ShaderBackground";
 import h from "./home.module.css";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,19 +19,19 @@ import { modelDisplay } from "./_lib/format";
 
 export const dynamic = "force-dynamic";
 
-const STEPS = [
-  ["We mapped where past trends started", "The dated pages that carried each trend early."],
-  ["Your agent searches the web as it was", "Only pages that existed on that day."],
-  ["You get a score and the fixes", "What it found, what it missed, and why."],
-] as const;
+const STEPS: [IconName, string, string][] = [
+  ["calendar", "Map the start", "Dated pages where each trend began."],
+  ["rewind", "Rewind the web", "Your agent sees only what existed then."],
+  ["score", "Score and fix", "What it found, what it missed, and why."],
+];
 
-const AUDIENCE = [
-  ["Funds", "See a theme before the market does."],
-  ["VCs", "Scout forums and repos, not only the press."],
-  ["Brands", "Spot the next wave months ahead."],
-  ["Agent builders", "Prove your agent finds early sources."],
-  ["AI labs", "Evaluate and train research agents."],
-] as const;
+const AUDIENCE: [IconName, string, string][] = [
+  ["funds", "Funds", "See a theme before the market."],
+  ["scout", "VCs", "Scout forums and repos early."],
+  ["wave", "Brands", "Spot the next wave ahead."],
+  ["agent", "Agent builders", "Prove your agent finds sources."],
+  ["lab", "AI labs", "Evaluate and train research agents."],
+];
 
 type RunQuestion = { trendId: string; d: string; cited?: string[]; opened?: string[]; toolCalls?: { tool: string; args?: { url?: string } }[] };
 type RunFile = { runId: string; version: number; lineage?: string; model?: string; questions: RunQuestion[] };
@@ -132,6 +134,7 @@ export default function Home() {
   const hits = strip.filter((p) => p.found).length;
   return (
     <main className="shell">
+      <ShaderBackground />
       <VStack gap={10} style={{ rowGap: 112 }}>
         <section className="aura" style={{ padding: "88px 56px 56px" }}>
           <VStack gap={10} style={{ rowGap: 64 }}>
@@ -179,7 +182,7 @@ export default function Home() {
 
         {stats.length > 0 && (
           <section className={h.section}>
-            <SectionHead title="The ground truth" subtitle="A time-locked web, an automatic reward against ground truth, and protection against reward hacking." />
+            <SectionHead title="The ground truth" line="Real trends, dated pages, checked automatically." />
             <div className={h.stats} style={{ ["--cols" as string]: stats.length }}>
               {stats.map((x) => (
                 <div key={x.label} className={h.stat}>
@@ -192,24 +195,30 @@ export default function Home() {
           </section>
         )}
 
-        <section className={h.section}>
-          <SectionHead title="How it works" subtitle="Three steps, on the web exactly as it was on the day." />
-          <div className={h.steps}>
-            {STEPS.map(([title, line], i) => (
-              <div key={title} className={h.item}>
-                <span className={h.index}>{String(i + 1).padStart(2, "0")}</span>
+        <section className={`${h.section} ${h.band}`}>
+          <SectionHead title="How it works" line="On the web exactly as it was that day." />
+          <ol className={h.steps}>
+            {STEPS.map(([icon, title, line], i) => (
+              <li key={title} className={h.step}>
+                <div className={h.stepTop}>
+                  <PixelIcon name={icon} />
+                  <span className={h.index}>{String(i + 1).padStart(2, "0")}</span>
+                </div>
                 <span className={h.itemTitle}>{title}</span>
                 <span className={h.itemLine}>{line}</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         <section className={h.section}>
-          <SectionHead title="Who it is for" subtitle="Anyone who needs to know whether a research agent sees things early." />
+          <SectionHead title="Who it is for" />
           <div className={h.audience}>
-            {AUDIENCE.map(([who, line]) => (
-              <div key={who} className={h.item}>
+            {AUDIENCE.map(([icon, who, line]) => (
+              <div key={who} className={h.tile}>
+                <span className={h.iconBox}>
+                  <PixelIcon name={icon} />
+                </span>
                 <span className={h.itemTitle}>{who}</span>
                 <span className={h.itemLine}>{line}</span>
               </div>
