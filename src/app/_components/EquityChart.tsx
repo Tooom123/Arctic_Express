@@ -108,9 +108,17 @@ export function EquityChart({
 
   // end labels, pushed apart when they would overlap
   const ends: { y: number; text: string; cls: string; fill: string }[] = [];
+  let neverProven = false;
   if (last) {
     const same = Math.abs(yOf(last.rawUsd) - yOf(last.provenUsd)) < 2;
-    ends.push({ y: yOf(last.provenUsd), text: `${same ? "Raw = proven" : "Proven"} ${fmtAxis(last.provenUsd, money, true)}`, cls: "end-label", fill: "var(--color-text-primary)" });
+    // no proven call at all: the proven money never left cash, say so instead of letting a flat line look broken
+    neverProven = !same && equity.length > 1 && equity.every((p) => p.provenUsd === equity[0].provenUsd);
+    ends.push({
+      y: yOf(last.provenUsd),
+      text: `${same ? "Raw = proven" : "Proven"} ${fmtAxis(last.provenUsd, money, true)}`,
+      cls: "end-label",
+      fill: "var(--color-text-primary)",
+    });
     if (!same) ends.push({ y: yOf(last.rawUsd), text: `Raw ${fmtAxis(last.rawUsd, money, true)}`, cls: "end-label", fill: "var(--color-text-secondary)" });
     if (typeof last.marketUsd === "number") ends.push({ y: yOf(last.marketUsd), text: `Market ${fmtAxis(last.marketUsd, money, true)}`, cls: "end-label", fill: "var(--color-text-secondary)" });
     ends.sort((a, b) => a.y - b.y);
@@ -157,6 +165,11 @@ export function EquityChart({
               {gapLabel}
             </text>
           </g>
+        )}
+        {neverProven && last && (
+          <text x={pad.l + 4} y={yOf(last.provenUsd) + 20} fill="var(--color-text-primary)" fontSize="13">
+            {money ? "Not one call had a proof from that day, so the proven money never left cash" : "Not one call had a proof from that day"}
+          </text>
         )}
         {ends.map((e) => (
           <text key={e.text} className={e.cls} x={lastX + 14} y={e.y + 4} fill={e.fill}>
