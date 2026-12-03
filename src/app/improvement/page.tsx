@@ -6,6 +6,7 @@
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
+import { loadTrendSources } from "@/bench/trend-sources-data";
 import { loadImprovement, type BeforeAfter, type Headline, type ScaleHeadline, type Version } from "./data";
 import css from "./Improvement.module.css";
 
@@ -28,6 +29,15 @@ export default function ImprovementPage() {
     );
   }
   const { versions, headline, single, beforeAfter, scale } = data;
+  // trends the scale evaluation covers: every trend of the dataset not used to design the fixes (read from the loader)
+  const pending = (() => {
+    try {
+      const total = loadTrendSources().trends.length;
+      return data.designTrends ? total - data.designTrends : null;
+    } catch {
+      return null;
+    }
+  })();
   const hoTrends = versions.find((v) => v.ho?.trends != null)?.ho?.trends ?? null;
   return (
     <main className="shell">
@@ -41,7 +51,17 @@ export default function ImprovementPage() {
             {headline ? <DesignLine h={headline} /> : null}
           </>
         ) : headline ? (
-          <Hero h={headline} />
+          <>
+            <h1 className={css.hero}>
+              Evaluation on every trend never used to design the fixes: <span className={css.heroNum}>in progress</span>
+            </h1>
+            {pending ? (
+              <p className={css.heroSub}>
+                Up to {pending.toLocaleString("en-US")} trends of the dataset, v1 vs v{headline.best}, paired per trend. The headline switches to it when it lands.
+              </p>
+            ) : null}
+            <DesignLine h={headline} />
+          </>
         ) : (
           <Heading level={1}>Source score per agent version</Heading>
         )}
@@ -110,8 +130,9 @@ function ScaleHero({ sc }: { sc: ScaleHeadline }) {
 function DesignLine({ h }: { h: Headline }) {
   return (
     <p className={css.heroSub}>
-      On the {h.trends ?? ""} design trends: {signed(h.delta)} points (v{h.best} {f1(h.bestStats.mean)} vs v{h.base} {f1(h.baseStats.mean)}, {runs(h.bestStats.n)} each) · {pStr(h.p)},{" "}
+      {h.split === "heldout" ? `Held-out set (${h.trends ?? ""} trends):` : `Design set (${h.trends ?? ""} trends):`} {signed(h.delta)} points (v{h.best} {f1(h.bestStats.mean)} vs v{h.base} {f1(h.baseStats.mean)}, {runs(h.bestStats.n)} each) · {pStr(h.p)},{" "}
       {h.test}
+      {h.p < 0.05 ? " · significant at 5%" : " · not significant at 5%"}
     </p>
   );
 }
