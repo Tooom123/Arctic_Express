@@ -47,6 +47,7 @@ const schema = z.object({
   // HARNESS: orchestrator
   STEP_TIMEOUT_MS: int(120000),
   ITEM_CONCURRENCY: int(10),
+  STEP_PARALLELISM: int(4),
   SANDBOX: z.enum(["auto", "time", "keenable", "fake"]).default("auto"),
   HARNESS_RUNS_DIR: z.string().default("./data/runs"),
   VERDA_CLIENT_SECRET: z.string().default(""),

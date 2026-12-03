@@ -351,7 +351,11 @@ function emitEquityInOrder(s: RunState, b: Benchmark) {
   const already = emittedEquity.get(s.run.id) ?? 0;
   for (let i = already; i < res.equity.length; i++) emit(s.run.id, { type: "equity", data: res.equity[i]! });
   emittedEquity.set(s.run.id, res.equity.length);
+  const advanced = k > s.run.currentStep;
   s.run = { ...s.run, currentStep: k };
+  // the simulated clock moves in date order, even when several steps run at once
+  if (advanced && k < s.run.steps.length && s.run.status === "running")
+    emit(s.run.id, { type: "status", data: { status: "running", currentStep: k, simDate: s.run.steps[k]! } });
 }
 
 function scoreInput(s: RunState, b: Benchmark, steps: string[]) {
@@ -434,9 +438,8 @@ async function executeRunInner(runId: string, opts: ExecuteOptions): Promise<Rep
     setStatus(s, "running");
     const pending = s.run.steps.filter((d) => !s.stepsDone.includes(d));
     if (s.stepsDone.length) emitEquityInOrder(s, b);
-    const par = Math.max(1, opts.stepParallelism ?? 1);
+    const par = Math.max(1, opts.stepParallelism ?? config.STEP_PARALLELISM);
     await mapLimit(pending, par, async (simDate) => {
-      if (par === 1) emit(runId, { type: "status", data: { status: "running", currentStep: s.run.steps.indexOf(simDate), simDate } });
       try {
         await runHostedStep(s, b, cfg, sandbox, simDate, opts);
       } catch (e) {
