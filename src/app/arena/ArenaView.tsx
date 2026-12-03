@@ -186,7 +186,7 @@ export function ArenaView() {
                 },
                 {
                   key: "cheated",
-                  header: "From the future",
+                  header: "Cheated",
                   width: pixel(140),
                   align: "end",
                   renderCell: (r) => (
