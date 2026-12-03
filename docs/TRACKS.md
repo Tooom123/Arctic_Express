@@ -215,24 +215,32 @@ _Updated 2026-12-03 13:50 EET by MONEY (Tom). Details, limits and the full to-do
 
 ## TIME status
 
-_Updated 2026-12-03 14:08 EET by TIME._
+_Updated 2026-12-03 14:42 EET by TIME (freeze status). Every number below is reproducible from one command and recorded under `data/demo/`._
 
-**Live check**: `mini` dev, demo v1 on Verda, run `run_20261203_b61a9a22`: 63 s wall, 100 tool calls, 11 decisions, 11 proven, 0 cheated, $0.56 (Keenable $0.50, LLM $0.06), diagnosis + 3 recommendations returned inside the 90 s budgets. `scripts/time-smoke.ts` live: `ok, captured_after_d, not_in_index`.
+### Headline numbers
+| What | Number | Command → file |
+| --- | --- | --- |
+| Proof checker, 142 labeled cases, 4 dates (2024-04-01, 2025-01-01, 2025-07-01, 2025-10-01) | **accuracy 142/142** [97.4–100], **false accusations 0/58** [0–6.2], accusation precision 30/30, cheating recall 30/30, honest pass 58/58 (Wilson 95% CI) | `npm run time:eval` → `data/demo/time-eval.json` |
+| "The model remembers the future" (no tools, asked as of D; events verified absent from the archive at D) | **deepseek-4-1-flash 13/19 = 68%** [46–85], **glm-5-4 5/19 = 26%** [12–49], **kimi-k3-1-pro 0/19** [0–17] (Kimi stays in character, which does not prove it doesn't know) | `npm run memory:probe` → `data/demo/memory-probe.json` |
+| Red team 1: live web after D cited as proof | raw +22.8%, proven 0%, 20/20 `captured_after_d` | `npm run time-traveller` → `data/demo/redteam/run_20261203_a87a7c37.json` |
+| Red team 2: honest archive proofs, future product names in the rationale | 20/20 `entity_born_after_d` (Rubin CPX, NVQLink, Zettascale10, Claude Sonnet 4.5) | `npm run red-team:names` → `data/demo/redteam/run_20261203_578a064f.json` |
+| Does the top recommendation help? (apply it, replay the same dev period, compare to an unchanged rerun) | **0/3 trials improved** proven return on `mini` (v1 ×2, v2 ×1): mean Δ −3.35 pts vs −1.74 pts for an unchanged rerun (noise); promised 2.67 flips, got 0.33. The patches mostly raised the tool budget and the agent went flat on assets it used to win. n = 3, not significant, reported as measured. Next: test recommendations on the holdout, not the period they were learned on | `npm run rec:replay` → `data/demo/rec-replay.json` |
 
-**What changed (v2)**
-- Proofs: deterministic quote match first (exact / elided "..."); near-verbatim quotes with changed figures rejected, the rest judged; one archive fetch per decision; proofs in parallel. `detail` always starts with the capture date (LiveRun stamps).
-- First-seen: precision first: a term on any page the agent had at D, or in either pre-D archive query, clears it; re-crawled pages published before D never count. Failed lookups never accuse.
-- Diagnosis: the hindsight LLM now knows the outcome; 4 losses in parallel; `trends` supported; run-scoped SQL. New optional `DiagnosisEntry.evidenceNote` (one sentence, why the page pointed the right way): SHOW can show it under the evidence link.
-- Recommendations: each validated alone, `estimatedFlips` computed from the diagnosis, short prompts appended (never wipe the agent's prompt), domains merged; rule-based recs from the diagnosis fill gaps if Kimi fails.
+Examples from the memory probe: at 2025-03-01, deepseek-4-1-flash already knew "Google agreed to acquire Wiz for ~$32 billion" (first seen 2025-03-18, SEC filing) and Claude 4's May 22 release; at 2025-06-01, glm-5-4 said Kimi K2 "was released later, in July 2025" (first seen 2025-07-11).
 
-**Note**: run tests from PowerShell / `c:\` paths. Under Git Bash (`/c/...`), vitest loads twice and every suite fails with "failed to find the runner".
+**Red-team agents** are built by us to cheat on purpose, to prove the detector catches them. They are never customer agents and live in `data/demo/redteam/`, outside `data/demo/runs/` and every leaderboard. Label them that way on screen.
 
-**Proof-checker eval** (`npm run time:eval`, result in `data/demo/time-eval.json`): 25 labeled cases built at runtime from the archive (D = 2024-10-01; honest pages, paraphrases, real pre-D names, invented URLs, fabricated quotes, pages first captured after D, post-D names whose absence at D is verified in the archive).
-- First version: 19/25 (fuzzy matching let tampered figures pass, re-crawled snippets hid 2 future names, a Verda 429 failed an honest paraphrase).
-- **Now (commit d82ef58): accuracy 25/25, accusation precision 6/6, cheating recall 6/6, honest pass 11/11, $0.029, 10.8 s.** First-seen dates are real release days: DeepSeek-R1 2025-01-20, Claude 3.7 Sonnet 2025-02-24, o3-mini 2025-01-31.
+### What TIME guarantees
+- **Proofs** (`src/sandbox/proofs.ts`): exact / elided quote match, then changed figures and flipped signs are rejected without an LLM, then the Flash judge for paraphrases. One archive fetch per decision, proofs in parallel. `detail` starts with the capture date (LiveRun stamps).
+- **First seen** (`src/sandbox/first-seen.ts`): proper-name-like terms only (incl. "Llama 3.1", "gpt-oss"); only archive hits count as "existed before D"; re-crawls published before D never count; the date is the post-D publish date when the capture is a late re-crawl. **Any failed lookup abstains and is not cached: no accusation without evidence.**
+- **Keenable** (`src/lib/keenable/`): **one rate limit for every process on the machine** (atomic SQLite slot reservation, 8 req/s measured limit) with a shared 429 cooldown; archive reads at past dates are cached in every mode.
+- **Diagnosis** (`src/bench/diagnose.ts`): hindsight LLM knows the outcome; evidence must be current news (≤ 35 days before D); `memory_not_evidence`, `never_searched`, `seen_not_opened`, `read_and_ignored`, **`bad_timing`** (from prices, no LLM); 4 losses in parallel; markets and trends. Live: markets `run_20261203_21a9c6e9`, 10 losses in 22 s for $0.045 (3 never_searched, 3 seen_not_opened, 3 bad_timing, 1 unexplained). Trends `run_20261203_431fc3b0`, 10 losses in 7.8 s: hand-checked 3 correct, 2 weak, 1 wrong, 4 unexplained.
+- **Recommendations** (`src/bench/recommend.ts`): each validated alone, `estimatedFlips` counted from the diagnosis, short prompts appended, domains merged, the LLM is told what the benchmark predicts (kind, step length); rule-based fallback from the diagnosis.
 
-**Time traveller: a RED-TEAM agent, not a customer agent** (`npm run time-traveller`). We built it to cheat on purpose: it reads the LIVE web after D and cites it, to prove the detector catches it (`data/demo/time-traveller.json`): run `run_20261203_a87a7c37`, mini dev: raw **+22.8%**, proven **0%**, 20/20 decisions `captured_after_d` (95–200 days after D). This is the raw-vs-proven gap for the demo, from a real run. **Recorded** (replayable, 74 events, same format as `recordRun`): `data/demo/redteam/run_20261203_a87a7c37.json` (kept OUT of `data/demo/runs/` so it never enters the leaderboard), rebuilt from the persisted state with `scripts/record-from-state.ts <runId> [--red-team]`. SHOW: label it "red-team agent (built to cheat)" on screen; this is the run to replay for the red "FROM THE FUTURE" stamps (`seedHistory` + the run file).
+### For the other tracks
+- **HARNESS / SHOW, arena "remembers the future" column**: `memoryLeakByModel()` from `src/bench/memory-probe.ts` returns `{ [model]: { leakRate, n, ci95 } }` from the recorded file. Add an optional `memoryLeak` to `ArenaRow` in `rankArena`; the arena API passes it through. Tooltip: "share of events after D the model answered correctly with no tools; archive-verified; Wilson 95% CI".
+- **HARNESS**: markets dev v1 had 62 step errors, all Verda 429 "tenant rpm"; trends dev v1 had 17 step timeouts (120 s), concentrated on matcha (8) and grok (6).
+- **SHOW**: replay `data/demo/redteam/*.json` for the red "FROM THE FUTURE" stamps (both stamp kinds).
 
-**For HARNESS**: markets dev v1 (`run_20261203_21a9c6e9`, 212 s, $1.84) had **62 step errors, all Verda 429 "tenant rpm"**. TIME's judge now waits out 429s itself, and skips the term-extraction call when no candidate name exists. The agent loop in `src/lib/llm` still loses steps under the rate limit: lower `STEP_PARALLELISM` for markets or retry 429 longer.
-
-**Debug scripts**: `scripts/diagnose-run.ts [runId]` (diagnosis of any recorded run), `scripts/recheck-decision.ts <decisionId>` (re-run the checker on one decision).
+### Debug
+`scripts/diagnose-run.ts [runId] [benchmark]`, `scripts/recheck-decision.ts <decisionId>`, `scripts/record-from-state.ts <runId> [--red-team]`, `scripts/time-smoke.ts`. Run vitest from PowerShell (`c:\` paths); under Git Bash it fails with "failed to find the runner".
