@@ -104,3 +104,13 @@ describe("isImmutable", () => {
     expect(isImmutable("fetch", {})).toBe(false);
   });
 });
+
+describe("fetchLive", () => {
+  it("accepts a live /fetch answer without a usage field", async () => {
+    const { fetchLive } = await import("./client");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ results: [{ url: "https://a.com/", title: "A", content: "body" }] }), { status: 200 })));
+    const r = await fetchLive(["https://a.com/"]);
+    expect(r.pages[0]!.content).toBe("body");
+    expect(r.usage.usd).toBe(0);
+  });
+});

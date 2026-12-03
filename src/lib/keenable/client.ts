@@ -104,7 +104,9 @@ async function request(path: string, body: object, apiKey?: string) {
         .transform((u) => u.cost.amount),
     ]),
   });
-  const usd = paid ? usageSchema.parse(data).usage : 0;
+  // live /fetch answers carry no `usage`: cost unknown is recorded as 0 (never an invented number)
+  const parsedUsage = paid ? usageSchema.safeParse(data) : undefined;
+  const usd = parsedUsage?.success ? parsedUsage.data.usage : 0;
   recordCost("keenableUsd", usd);
   return { data, usage: { usd, credits: usd / 0.004 } };
 }
