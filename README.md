@@ -2,7 +2,7 @@
 
 > Arctic Express Hackathon 2026 · main track **Keenable × CREEM**. 🚧 Under construction (working name).
 
-HINDSIGHT is a training ground for prediction agents. The agent goes back in time with only the web of each day (**Keenable Time Machine**). It gets back its raw and proven money curves, every time it cheated with the future, and what to change. Then it can relaunch and improve itself on its own, paying for its own benchmark runs with **CREEM** credits. Several benchmarks: Markets, Mini, Prediction Markets, Startups, Trends. Models run on **Verda Inference**.
+HINDSIGHT is a training ground for prediction agents. The agent goes back in time with only the web of each day (**Keenable Time Machine**). It gets back its raw and proven money curves, every time it cheated with the future, and what to change. Then it can relaunch and improve itself on its own, paying for its own benchmark runs with **CREEM** credits. Several benchmarks: Markets, Mini, Prediction Markets, Startups, Trends. Models run on **Verda Inference**. Each run can execute in an isolated **boat** VM that only sees the web of day D, and forks to try several fixes in parallel.
 
 ## Getting started
 
@@ -25,6 +25,7 @@ npm run dev
 
 - [Keenable](https://keenable.ai) — Search, Fetch, Time Machine
 - [CREEM](https://creem.io) — merchant of record, sandbox, checkouts, Customer Credits, webhooks
-- [Verda](https://verda.com) — Verda Inference (DeepSeek V4.1 Flash, Kimi K3.1 Pro)
+- [Verda](https://verda.com) — Verda Inference (DeepSeek V4.1 Flash, GLM 5.4, Kimi K3.1 Pro): agents under test, judges, diagnosis, model arena
+- [boat](https://boat.dev) — isolated VMs per run (time capsules), forks for parallel self-improvement, hosting
 - Price data source — to be specified
 - Next.js, React, zod, better-sqlite3, d3, Model Context Protocol SDK

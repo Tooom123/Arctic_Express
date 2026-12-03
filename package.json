@@ -16,7 +16,9 @@
     "creem:bootstrap": "tsx scripts/creem-bootstrap.ts",
     "mcp": "tsx src/mcp/server.ts",
     "bench": "tsx scripts/bench-cli.ts",
-    "autopilot": "tsx scripts/autopilot-cli.ts"
+    "autopilot": "tsx scripts/autopilot-cli.ts",
+    "worker": "tsx scripts/worker.ts",
+    "boat:bench": "tsx scripts/boat-bench.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

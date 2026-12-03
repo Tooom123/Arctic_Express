@@ -241,6 +241,7 @@ export interface AutopilotSession {
   status: "running" | "done" | "stopped_budget" | "stopped_no_gain" | "failed";
   maxIterations: number;
   maxCredits: number;
+  parallelBranches?: number; // > 1 = each iteration forks N branches (boat VMs or local), ARCHITECTURE §16
   iterations: AutopilotIteration[];
   baselineHoldout?: Report; // v1 on the hidden period (run at the end, like the final version)
   finalHoldout?: Report; // best version on the hidden period

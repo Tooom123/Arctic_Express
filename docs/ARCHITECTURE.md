@@ -27,6 +27,7 @@
 
         src/agents/demo (M1): our agent, tool loop on Verda
         src/agents/autopilot (M3): the agent that buys its runs, reads its report, edits its config
+        src/exec (M4): where a run executes — local (in-process) or boat (isolated VM, forks)
 ```
 
 ## 2. Modules and owners
@@ -46,6 +47,8 @@
 | `src/lib/creem/` | CREEM client, webhooks | M3 |
 | `src/agents/autopilot/` | Self-improvement loop (an API client like any other) | M3 |
 | `src/app/`, `src/mcp/` | UI, API routes, MCP server (tools provided by M1) | M3 |
+| `src/exec/` | `Executor` interface: `local` (default) and `boat` (VM per run, egress lockdown, forks) — §16 | M4 |
+| `infra/boat/` | VM image setup (Node, repo, worker, firewall) and snapshot script | M4 |
 
 **Dependency rule**: `sandbox` and `bench` know nothing about CREEM. Only `billing` and the API routes charge money.
 
@@ -287,6 +290,8 @@ POST /api/v1/agents/:agentId/config            AgentConfigPatch → AgentConfig 
 POST /api/v1/autopilot                         { agentId, benchmarkId, maxIterations?, maxCredits? } → 202 { sessionId }
 GET  /api/v1/autopilot/:id                     → AutopilotSession (+ SSE /stream)
 GET  /api/v1/certificates/:runId               → { valid, summary }
+POST /api/v1/arena                             { benchmarkId, configVersion, models } → 202 { runIds }   (§16.4)
+GET  /api/health                               → 200 (used by the boat isolation test)
 POST /api/webhooks/creem                       → 200 (HMAC, idempotent)
 ```
 
@@ -329,7 +334,7 @@ Our own identity: no Keenable logo without written consent, a text mention in th
 | 13:30 → 14:30 | Proofs (§4.4); `first-seen` | Diagnosis (3 categories); recommendations | Autopilot; Autopilot screen; certificate |
 | **14:30** | **Milestone: autopilot on `markets`, holdout v1 vs final** (otherwise show the loop honestly) | | |
 | 14:30 → 15:00 | `record` runs | `trends` if everything is green | Report; catalog; wallet |
-| **15:00** | **Feature freeze** | | |
+| **15:00** | **Feature freeze** (M4 boat layer: keep only if stable, see §16.6) | | |
 | 15:00 → 18:00 | YouTube video, README + Credits, Verda Discord summary, rehearsals, **submit before 18:00** | | |
 
 ## 15. Getting started
@@ -343,3 +348,54 @@ npm run dev                 # UI + API
 npm run bench -- --benchmark mini --config v1     # one run from the command line
 npm run autopilot -- --benchmark markets          # the self-improvement loop
 ```
+
+## 16. Ambitious layer: boat time capsules, parallel forks, Verda model arena (M4)
+
+> Built **after the 13:30 milestone**, behind `EXECUTOR=local|boat`. If anything breaks, `local` keeps the demo alive. Cut at 15:00.
+
+### 16.1 Why boat (a real job, not decoration)
+
+1. **Isolation = anti-cheating guarantee.** A run executes in its own boat VM. Outbound traffic is restricted to our sandbox API (the web of day D) and Verda Inference. The agent physically cannot reach today's web, even with a bug or a jailbreak.
+2. **Fork = parallel self-improvement.** After a dev run, the worker VM is **forked N times**. Each fork applies a different recommendation and replays the same past. The autopilot keeps the best branch. Same credits logic: each branch is a paid run.
+3. **Snapshot = exact replay.** Snapshot the worker at the start of a period; every replay starts from the same state.
+4. **Hosting**: the Next.js app runs on a boat VM with a public address, which gives CREEM a webhook URL.
+
+### 16.2 Executor interface (`src/exec/index.ts`)
+
+```ts
+interface Executor {
+  startRun(runId: string): Promise<{ handle: string }>;          // local: in-process; boat: VM from base snapshot
+  forkRun(handle: string, n: number): Promise<{ handles: string[] }>; // boat: fork; local: N in-process runs
+  stop(handle: string): Promise<void>;
+}
+```
+
+- `local`: calls `bench/orchestrator.executeRun` in-process (default, always works).
+- `boat`: starts a VM from `BOAT_BASE_SNAPSHOT_ID`, passes `runId` and a short-lived run token, the VM's worker runs `npm run worker -- --run <id>` which drives the steps against **our API** (pull mode, §6.2). Results stream back through the API, so the UI does not change.
+- At most `BOAT_MAX_PARALLEL_VMS` VMs at once. VMs are stopped at the end of a run (cost and the trial-tier limit).
+
+### 16.3 VM image (`infra/boat/`)
+
+- Ubuntu + Node 22 + the repo at a pinned commit + `npm ci`.
+- Firewall (nftables) allowing outbound only to `APP_URL` and `VERDA_BASE_URL` hosts, plus DNS. Everything else dropped. **[TO VERIFY]** whether boat offers egress rules natively; if not, the image enforces them and the worker runs as a non-root user.
+- Snapshot saved as `BOAT_BASE_SNAPSHOT_ID`.
+
+### 16.4 Verda model arena
+
+- `POST /api/v1/arena` `{ benchmarkId, configVersion, models: [...] }` → one run per Verda model (`deepseek-4-1-flash-1017`, `glm-5-4`, `kimi-k3-1-pro`), in parallel (boat forks or local).
+- Output: a table ranked by proven return, with raw / proven gap, `cheated` and `invented` per model. This is the Verda Discord post.
+
+### 16.5 Numbers for the side challenges (`scripts/boat-bench.ts`)
+
+- **Baseline vs boat**: wall time of 4 autopilot branches sequential (local) vs parallel (4 forked VMs).
+- **Isolation proof**: from inside a VM, `curl https://www.google.com` fails, `curl $APP_URL/api/health` succeeds.
+- Replayable: one command, prints a table. Required by the boat challenge (judged by Kirill before 18:15).
+- Verda: `docs/VERDA.md` (products used, why, process) + the arena table, posted on their Discord.
+
+### 16.6 Schedule (M4)
+
+| Slot | Task |
+| --- | --- |
+| 13:30 → 14:15 | boat API/SDK, base image + firewall, snapshot; isolation test |
+| 14:15 → 14:45 | `boat` executor (start, fork, stop) wired to the worker; arena endpoint |
+| 14:45 → 15:00 | `boat-bench.ts` numbers; switch the demo to `EXECUTOR=boat` only if it is stable |

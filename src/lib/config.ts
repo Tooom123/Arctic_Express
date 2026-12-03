@@ -43,8 +43,14 @@ const schema = z.object({
   AUTOPILOT_MAX_ITERATIONS: int(4),
   AUTOPILOT_MAX_CREDITS: int(300),
 
-  ANTHROPIC_API_KEY: z.string().default(""),
+  EXECUTOR: z.enum(["local", "boat"]).default("local"),
   BOAT_API_KEY: z.string().default(""),
+  BOAT_BASE_URL: z.string().default(""),
+  BOAT_BASE_SNAPSHOT_ID: z.string().default(""),
+  BOAT_MAX_PARALLEL_VMS: int(4),
+  WORKER_TOKEN_SECRET: z.string().default(""),
+
+  ANTHROPIC_API_KEY: z.string().default(""),
 });
 
 export type Config = z.infer<typeof schema>;

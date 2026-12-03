@@ -72,7 +72,7 @@ This is the part the CREEM team liked most. The agent no longer waits for a huma
    - the proof rule.
 
    Each version is recorded.
-5. It **relaunches** on the same past (`replay`, fast thanks to the cache), and repeats while it keeps improving and its budget allows.
+5. It **relaunches** on the same past (`replay`, fast thanks to the cache), and repeats while it keeps improving and its budget allows. In the ambitious version, it **forks into several boat VMs**: each copy tries a different recommendation on the same past, in parallel, and the best branch wins.
 6. At the end, **a single pass on the hidden period** tells whether the improvement is real. Only that result is shown.
 
 Guardrails, enforced in code, outside the LLM:
@@ -125,9 +125,12 @@ Technical reminder: a purchase does not credit the wallet by itself. Our `checko
 
 ## 7. Why each sponsor is essential
 
+> "Keenable is the past. CREEM is the money. Verda is the brain. boat is the time capsule."
+
 - **Keenable**: the web frozen at a date (Time Machine), capture dates to catch what was born after D, and contagion curves for the Trends benchmark. It is the product they already sell to hedge funds: we turn it into a ready-to-use platform, open to other audiences.
 - **CREEM**: an agent that buys its own benchmark runs to improve itself. Credits, metering, refunds, several products and subscriptions.
-- **Verda**: our demo agent, the no-code mode, proof checking and diagnosis run on **Verda Inference** (`deepseek-4-1-flash-1017` for volume, `kimi-k3-1-pro` for diagnosis). To be documented, with a summary on their Discord.
+- **Verda**: our demo agent, the no-code mode, proof checking and diagnosis run on **Verda Inference** (`deepseek-4-1-flash-1017` for volume, `kimi-k3-1-pro` for diagnosis). To be documented, with a summary on their Discord. Bonus: a **model arena**, the same agent on the three Verda models side by side, ranked by how much each one cheats.
+- **boat**: **the time capsule**. Each run executes in an isolated VM whose only window to the outside is our sandbox API (the web of day D) and Verda. The agent physically cannot reach today's web. boat's **fork** lets the agent try several fixes in parallel from the same point in the past. It also hosts the app (public URL for CREEM webhooks).
 
 ## 8. Our edge
 
@@ -146,9 +149,9 @@ Technical reminder: a purchase does not credit the wallet by itself. Our `checko
 | --- | --- | --- |
 | 0-15 s | Benchmark catalog. Our agent picks **Markets** and pays for its run (402 → purchase → credits). | "The customer is the agent." |
 | 15-35 s | Start of the period, simulated clock, live Keenable calls. Raw curve going up, proven curve far below, "FROM THE FUTURE" stamps. | "It cheats: it remembers what happens next." |
-| 35-55 s | Diagnosis + recommendations. **The agent rewrites its own prompt** and relaunches, two or three times. Its wallet drops with each attempt. | "Nobody helps it. It pays to get better." |
+| 35-55 s | Diagnosis + recommendations. **The agent forks into 4 boat VMs**, each copy rewrites its own config differently and replays the same past in parallel. Its wallet drops with each branch. | "Nobody helps it. It pays to get better, four ways at once." |
 | 55-75 s | Single pass on the hidden period: v1 vs final version | "+X $ on a period it had never seen." |
-| 75-90 s | Report, certificate, costs | "Keenable for the past, CREEM to pay, Verda to think." |
+| 75-90 s | Report, certificate, costs, model arena | "Keenable is the past. CREEM is the money. Verda is the brain. boat is the time capsule." |
 
 X is **measured, never invented**. Fallback: `DEMO_MODE=cached` with runs recorded during the day.
 
@@ -159,6 +162,7 @@ One engine, but not five full benchmarks in one day:
   - **Markets** (10 assets, 3 months + hidden period) and its **Mini** version;
   - **self-improvement** of our agent;
   - **CREEM** end to end;
+- **ambitious layer, after the core works** (switchable, never blocking): runs in isolated **boat** VMs, **parallel forks** for self-improvement, **model arena** on Verda;
 - **if time allows**: **Trends**, which only needs Keenable as a data source;
 - **in the catalog, shown as next steps**: Prediction Markets and Startups, data still to build;
 - **out of scope**:
@@ -173,7 +177,8 @@ Checkpoints are in [ARCHITECTURE.md §14](ARCHITECTURE.md).
 | --- | --- |
 | Time Machine access lost | **Enabled and tested on our key.** Fallback kept in code: `search` with `acquired_before = D`, titles and snippets only. |
 | **Keenable terms of use** (internal use only, no redistribution of raw outputs) | External agents bring **their own Keenable key**; our key only powers our demo agent. Confirm with Keenable. |
-| Scope too big | §10: one full benchmark, the others in the catalog |
+| Scope too big | §10: one full benchmark, the others in the catalog; boat layer behind a switch (`EXECUTOR=local` keeps working) |
+| boat limits (trial tier: 2 active VMs; outbound filtering unknown) | Redeem the ARCTIC code; enforce outbound filtering inside our VM image if boat cannot |
 | The agent "improves" by fitting the past | Hidden period never visible, attempts counted and penalized |
 | Self-improvement gains nothing on the hidden period | Show it honestly: the guardrail worked |
 | The raw / proven gap does not capture all cheating | Presented as a bound, not an exact measure |

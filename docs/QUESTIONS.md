@@ -42,4 +42,13 @@
 - [x] Benchmark periods: default dev 2025-07-01 → 2025-09-30, holdout 2025-10-01 → 2025-11-30 (M2 may adjust).
 - [ ] **14:30 milestone**: does the autopilot's final version beat v1 on the hidden period?
 - [ ] Real knowledge cutoffs of the Verda models (bonus: memory premium).
-- [ ] Demo hosting (Vercel? boat VM?) and public URL for CREEM webhooks.
+- [ ] Demo hosting: boat VM with a public address (§16.1) — public URL for CREEM webhooks.
+- [ ] Who takes **M4** (boat + Verda arena), after the 13:30 milestone?
+- [ ] **Redeem the boat ARCTIC code** (Billing → Redeem): the trial tier caps us at 2 active VMs.
+
+## 5. Open — boat
+
+- [ ] Exact REST base URL, TypeScript SDK, auth header.
+- [ ] Can a VM's **outbound traffic be restricted** natively? Otherwise we enforce it with nftables in our image.
+- [ ] Fork and snapshot speed (seconds?), max parallel VMs after redeeming the code.
+- [ ] Public address for a VM (IPv6 only? HTTPS?) — needed for CREEM webhooks.
