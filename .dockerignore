@@ -1,0 +1,15 @@
+# never in the image: secrets, local state, build output, VCS
+.env
+.env.*
+!.env.example
+node_modules
+.next
+.git
+.sources-runs
+data/*
+!data/benchmarks
+!data/demo
+*.log
+*.tsbuildinfo
+AGENTS.md
+.vercel
