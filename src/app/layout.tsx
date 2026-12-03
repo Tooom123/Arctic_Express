@@ -1,8 +1,14 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { DemoBar } from "./_components/DemoBar";
 import { Nav } from "./_components/Nav";
 import { Providers } from "./providers";
+
+// Geist for headings and figures, Inter for body text, Geist Mono for code and data (globals.css maps them onto Astryx tokens)
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Hindsight — Backtesting for AI agents.",
@@ -14,7 +20,7 @@ const THEME_SCRIPT = `try{var q=new URLSearchParams(location.search).get("theme"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${geist.variable} ${inter.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
