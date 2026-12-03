@@ -1,6 +1,6 @@
 "use client";
 /**
- * Year time-lapse of a trend-sources run (owner: SHOW). The clock walks 2024 month by month; each trend appears at the
+ * Time-lapse of a trend-sources run (owner: SHOW). The clock walks the run's span (months for one year, quarters for several); each trend appears at the
  * day its question was asked (D) and its right places (ground truth, dated before D) light up by what the agent did:
  * cited, opened, same site only, or missed. All numbers come from the recorded run file (see ../load.ts).
  */
@@ -15,17 +15,46 @@ import { modelDisplay } from "../../_lib/format";
 import type { CompareOption, PlaceState, SourcesView, ViewRow } from "../load";
 import css from "./YearLapse.module.css";
 
-const YEAR = 2024;
-const YEAR_START = Date.UTC(YEAR, 0, 1);
-const YEAR_DAYS = 366; // 2024 is a leap year
 const DURATION_MS = 25_000;
-const REVEAL_DAYS = 12; // clock days a question takes to light up after it starts
 const DAY = 86_400_000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-const dayOf = (iso: string) => (Date.parse(`${iso.slice(0, 10)}T00:00:00Z`) - YEAR_START) / DAY;
-const fmtDay = (c: number) => {
-  const d = new Date(YEAR_START + Math.min(YEAR_DAYS - 1, Math.max(0, Math.floor(c))) * DAY);
+/** The clock's span, from the run's question dates: one year in 12 month columns, several years in quarter columns. */
+interface Col {
+  label: string;
+  long: string;
+  start: number; // days from span start
+  end: number;
+}
+interface Span {
+  start: number;
+  days: number;
+  cols: Col[];
+  title: string;
+  reveal: number; // clock days a question takes to light up after it starts
+}
+function spanOf(rows: ViewRow[]): Span {
+  const years = rows.map((r) => Number(r.d.slice(0, 4))).filter((y) => Number.isFinite(y) && y > 1990);
+  const y0 = years.length ? Math.min(...years) : 2024;
+  const y1 = years.length ? Math.max(...years) : 2024;
+  const start = Date.UTC(y0, 0, 1);
+  const days = (Date.UTC(y1 + 1, 0, 1) - start) / DAY;
+  const off = (t: number) => (t - start) / DAY;
+  const cols: Col[] = [];
+  if (y0 === y1) for (let m = 0; m < 12; m++) cols.push({ label: MONTHS[m]!, long: `${MONTHS_LONG[m]} ${y0}`, start: off(Date.UTC(y0, m, 1)), end: off(Date.UTC(y0, m + 1, 1)) });
+  else
+    for (let y = y0; y <= y1; y++)
+      for (let q = 0; q < 4; q++) cols.push({ label: `Q${q + 1} ’${String(y).slice(2)}`, long: `Q${q + 1} ${y}`, start: off(Date.UTC(y, q * 3, 1)), end: off(Date.UTC(y, q * 3 + 3, 1)) });
+  return { start, days, cols, title: y0 === y1 ? String(y0) : `${y0}–${y1}`, reveal: 12 * (days / 366) };
+}
+const colOf = (sp: Span, d: number) => {
+  const i = sp.cols.findIndex((c) => d < c.end);
+  return i < 0 ? sp.cols.length - 1 : i;
+};
+const dayOf = (sp: Span, iso: string) => (Date.parse(`${iso.slice(0, 10)}T00:00:00Z`) - sp.start) / DAY;
+const fmtDay = (sp: Span, c: number) => {
+  const d = new Date(sp.start + Math.min(sp.days - 1, Math.max(0, Math.floor(c))) * DAY);
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 };
 const fmtDate = (iso: string, withDay = true) => {
@@ -48,7 +77,9 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
   // v1 against the best version on the same trends: switching swaps the run, the clock keeps going
   const [pick, setPick] = useState(() => String(Math.max(0, options?.findIndex((o) => o.view.runId === initial.runId) ?? 0)));
   const view = options?.[Number(pick)]?.view ?? initial;
-  const [clock, setClock] = useState(YEAR_DAYS);
+  const span = useMemo(() => spanOf(initial.rows), [initial.rows]);
+  const END = span.days;
+  const [clock, setClock] = useState(END);
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
 
@@ -69,13 +100,13 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
       const now = performance.now();
       const dt = now - last;
       last = now;
-      setClock((c) => Math.min(YEAR_DAYS, c + (dt / DURATION_MS) * YEAR_DAYS));
+      setClock((c) => Math.min(END, c + (dt / DURATION_MS) * END));
     }, 33);
     return () => window.clearInterval(id);
-  }, [playing]);
+  }, [playing, END]);
   useEffect(() => {
-    if (playing && clock >= YEAR_DAYS) setPlaying(false);
-  }, [playing, clock]);
+    if (playing && clock >= END) setPlaying(false);
+  }, [playing, clock, END]);
 
   const replay = useCallback(() => {
     setSelected(null);
@@ -83,17 +114,17 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
     setPlaying(true);
   }, []);
   const toggle = useCallback(() => {
-    if (clock >= YEAR_DAYS) replay();
+    if (clock >= END) replay();
     else {
       setSelected(null);
       setPlaying((p) => !p);
     }
-  }, [clock, replay]);
+  }, [clock, replay, END]);
 
-  const timed = useMemo(() => schedule(view.rows), [view.rows]);
+  const timed = useMemo(() => schedule(view.rows, span), [view.rows, span]);
   const s = view.summary;
-  const ended = clock >= YEAR_DAYS;
-  const phaseOf = (t: Timed) => (ended ? 1 : (clock - t.start) / REVEAL_DAYS);
+  const ended = clock >= END;
+  const phaseOf = (t: Timed) => (ended ? 1 : (clock - t.start) / span.reveal);
   const done = timed.filter((t) => phaseOf(t) >= 1).length;
   const active = timed.filter((t) => {
     const p = phaseOf(t);
@@ -101,7 +132,7 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
   });
   const live = active.at(-1);
   const liveQuery = live && live.row.queries.length ? live.row.queries[Math.min(live.row.queries.length - 1, Math.floor(phaseOf(live) * live.row.queries.length))] : null;
-  const clockMonth = new Date(YEAR_START + Math.min(YEAR_DAYS - 1, Math.floor(clock)) * DAY).getUTCMonth();
+  const clockMonth = colOf(span, Math.min(END - 1, Math.floor(clock)));
   const monthsWith = [...new Set(timed.map((t) => t.month))].sort((a, b) => a - b);
   const autoMonth = ended ? (monthsWith.at(-1) ?? 0) : ([...monthsWith].reverse().find((m) => m <= clockMonth) ?? monthsWith[0] ?? 0);
   const focus = selected ?? autoMonth;
@@ -117,7 +148,7 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
     <main className={`shell ${css.page}`}>
       <PageHeader page="Run" title={
           <>
-            <span className="nowrap">Our agent in {YEAR},</span>{" "}
+            <span className="nowrap">Our agent in {span.title},</span>{" "}
             <span className="nowrap">
               finding where {trendCount} trend{trendCount === 1 ? "" : "s"} began
             </span>
@@ -129,11 +160,11 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
         <Stat label="Valid sources" value={String(valid)} unit={`of ${cited} cited`} />
       </dl>
 
-      <section className={`aura ${css.stage}`} aria-label="2024 time-lapse">
+      <section className={`aura ${css.stage}`} aria-label={`${span.title} time-lapse`}>
         <div className={`glass ${css.panel}`}>
           <div className={css.clockRow}>
             <div className={css.clock}>
-              <span className={`num ${css.clockDate}`}>{fmtDay(ended ? YEAR_DAYS - 1 : clock)}</span>
+              <span className={`num ${css.clockDate}`}>{fmtDay(span, ended ? END - 1 : clock)}</span>
               <span className={css.live} aria-live="off">
                 {liveQuery ? (
                   <>
@@ -160,17 +191,17 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
             </HStack>
           </div>
 
-          <MonthGrid timed={timed} clock={clock} phaseOf={phaseOf} focus={focus} onFocus={setSelected} />
+          <MonthGrid span={span} timed={timed} clock={clock} phaseOf={phaseOf} focus={focus} onFocus={setSelected} />
           <div className={css.scrub}>
             <Slider
-              label="Date in 2024"
+              label={`Date in ${span.title}`}
               isLabelHidden
               valueDisplay="none"
               min={0}
-              max={YEAR_DAYS}
+              max={END}
               step={1}
               value={Math.round(clock)}
-              formatValue={(v) => fmtDay(v)}
+              formatValue={(v) => fmtDay(span, v)}
               onChange={(v: number) => {
                 setPlaying(false);
                 setSelected(null);
@@ -183,7 +214,7 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
           <div className={css.focus}>
             <div className={css.focusHead}>
               <Text weight="semibold">
-                {MONTHS_LONG[focus]} {YEAR} · {focusRows.length} question{focusRows.length === 1 ? "" : "s"}
+                {span.cols[focus]?.long} · {focusRows.length} question{focusRows.length === 1 ? "" : "s"}
               </Text>
               <Legend />
             </div>
@@ -212,7 +243,7 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
           {s.invented != null ? ` (${s.invented} in this run)` : ""}.
         </Text>
         <Text color="secondary">
-          Month grid: one chip per question, in the month it was asked; the bar and number are its source score. Click a month to see its questions.
+          Grid: one chip per question, in the month (or quarter) it was asked; the bar and number are its source score. Click a column to see its questions.
         </Text>
         <Text color="secondary">
           Each row is one trend; every mark on its line is an early page that discussed it, placed by date. Besides cited, opened and missed, a half-filled dot means the agent only reached another page of the same site; the
@@ -229,8 +260,6 @@ export function YearLapse({ view: initial, options, totalTrends }: { view: Sourc
   );
 }
 
-const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
 interface Timed {
   row: ViewRow;
   month: number;
@@ -238,37 +267,37 @@ interface Timed {
 }
 
 /** Questions of the same month are staggered a little so they do not all light up on the same frame. */
-function schedule(rows: ViewRow[]): Timed[] {
+function schedule(rows: ViewRow[], sp: Span): Timed[] {
   const byMonth = new Map<number, ViewRow[]>();
   for (const r of rows) {
-    const d = Math.max(0, dayOf(r.d));
-    const m = d >= YEAR_DAYS ? 11 : new Date(YEAR_START + Math.floor(d) * DAY).getUTCMonth();
+    const m = colOf(sp, Math.max(0, dayOf(sp, r.d)));
     byMonth.set(m, [...(byMonth.get(m) ?? []), r]);
   }
   const out: Timed[] = [];
+  const k = sp.days / 366;
   for (const [month, rs] of byMonth) {
-    const step = Math.min(2, 16 / rs.length);
-    rs.forEach((row, i) => out.push({ row, month, start: Math.max(0, dayOf(row.d)) + i * step }));
+    const step = Math.min(2 * k, (16 * k) / rs.length);
+    rs.forEach((row, i) => out.push({ row, month, start: Math.max(0, dayOf(sp, row.d)) + i * step }));
   }
   return out.sort((a, b) => a.start - b.start);
 }
 
-/** x position (0..1) of a clock day on the 12 equal month columns. */
-function monthX(c: number): number {
-  if (c >= YEAR_DAYS) return 1;
-  const d = new Date(YEAR_START + Math.max(0, c) * DAY);
-  const m = d.getUTCMonth();
-  const days = new Date(Date.UTC(YEAR, m + 1, 0)).getUTCDate();
-  const into = (c - (Date.UTC(YEAR, m, 1) - YEAR_START) / DAY) / days;
-  return (m + Math.min(1, Math.max(0, into))) / 12;
+/** x position (0..1) of a clock day on the equal-width columns. */
+function monthX(sp: Span, c: number): number {
+  if (c >= sp.days) return 1;
+  const m = colOf(sp, Math.max(0, c));
+  const col = sp.cols[m]!;
+  const into = (c - col.start) / (col.end - col.start);
+  return (m + Math.min(1, Math.max(0, into))) / sp.cols.length;
 }
 
-function MonthGrid({ timed, clock, phaseOf, focus, onFocus }: { timed: Timed[]; clock: number; phaseOf: (t: Timed) => number; focus: number; onFocus: (m: number) => void }) {
+function MonthGrid({ span, timed, clock, phaseOf, focus, onFocus }: { span: Span; timed: Timed[]; clock: number; phaseOf: (t: Timed) => number; focus: number; onFocus: (m: number) => void }) {
   return (
-    <div className={css.grid}>
-      {MONTHS.map((name, m) => {
+    <div className={css.grid} style={{ gridTemplateColumns: `repeat(${span.cols.length}, minmax(0, 1fr))` }}>
+      {span.cols.map((c, m) => {
+        const name = c.label;
         const items = timed.filter((t) => t.month === m);
-        const monthStart = (Date.UTC(YEAR, m, 1) - YEAR_START) / DAY;
+        const monthStart = c.start;
         return (
           <div key={name} className={`${css.col} ${focus === m ? css.colFocus : ""} ${clock >= monthStart ? css.colPast : ""}`}>
             <button type="button" className={css.colHead} onClick={() => onFocus(m)} aria-pressed={focus === m} disabled={!items.length}>
@@ -291,7 +320,7 @@ function MonthGrid({ timed, clock, phaseOf, focus, onFocus }: { timed: Timed[]; 
           </div>
         );
       })}
-      <span className={css.playhead} style={{ left: `${monthX(clock) * 100}%` }} aria-hidden />
+      <span className={css.playhead} style={{ left: `${monthX(span, clock) * 100}%` }} aria-hidden />
     </div>
   );
 }

@@ -101,14 +101,14 @@ function readRun(file: string): RawRun | null {
 }
 
 /** Every recorded run, light (no ground truth): for the demo pick and links. */
-export function listRuns(): { runId: string; year: boolean; questions: number; lineage: string | null; startedAt: string }[] {
+export function listRuns(): { runId: string; year: boolean; questions: number; lineage: string | null; startedAt: string; version: number | null }[] {
   return [YEAR_DIR, RUNS_DIR].flatMap((dir) =>
     existsSync(dir)
       ? readdirSync(dir)
           .filter((f) => f.endsWith(".json"))
           .map((f) => {
             const r = readRun(join(dir, f));
-            return r ? { runId: r.runId ?? f.replace(/\.json$/, ""), year: dir === YEAR_DIR, questions: r.questions!.length, lineage: r.lineage ?? null, startedAt: r.startedAt ?? "" } : null;
+            return r ? { runId: r.runId ?? f.replace(/\.json$/, ""), year: dir === YEAR_DIR, questions: r.questions!.length, lineage: r.lineage ?? null, startedAt: r.startedAt ?? "", version: typeof r.version === "number" ? r.version : null } : null;
           })
           .filter((x): x is NonNullable<typeof x> => x != null)
       : [],
@@ -193,6 +193,11 @@ export function demoRunId(): string | null {
   const year = runs.filter((r) => r.year).sort((a, b) => b.startedAt.localeCompare(a.startedAt))[0];
   if (year) return year.runId;
   const best = [...loadVersions()].sort((a, b) => b.mean - a.mean)[0];
+  // the largest main-lineage run of the best version (e.g. the scale run on every unseen trend), when bigger than its design run
+  const biggest = best
+    ? runs.filter((r) => r.version === best.version && r.lineage === "sources").sort((a, b) => b.questions - a.questions || b.startedAt.localeCompare(a.startedAt))[0]
+    : undefined;
+  if (biggest) return biggest.runId;
   if (best?.mainRunId) return best.mainRunId;
   return [...runs].sort((a, b) => b.questions - a.questions || Number(b.lineage === "sources") - Number(a.lineage === "sources") || b.startedAt.localeCompare(a.startedAt))[0]!.runId;
 }
