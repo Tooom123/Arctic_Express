@@ -2,7 +2,7 @@
   "name": "arctic-express-hindsight",
   "version": "0.1.0",
   "private": true,
-  "description": "HINDSIGHT — a training ground for prediction agents: backtest on the web as it was, catch look-ahead cheating, self-improve (Keenable x CREEM x Verda). Arctic Express Hackathon 2026.",
+  "description": "HINDSIGHT \u2014 a training ground for prediction agents: backtest on the web as it was, catch look-ahead cheating, self-improve (Keenable x CREEM x Verda). Arctic Express Hackathon 2026.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -13,12 +13,13 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "creem:bootstrap": "tsx scripts/creem-bootstrap.ts",
+    "creem:bootstrap": "tsx --env-file-if-exists=.env scripts/creem-bootstrap.ts",
     "mcp": "tsx src/mcp/server.ts",
     "bench": "tsx scripts/bench-cli.ts",
-    "autopilot": "tsx scripts/autopilot-cli.ts",
+    "autopilot": "tsx --env-file-if-exists=.env scripts/autopilot-cli.ts",
     "worker": "tsx scripts/worker.ts",
-    "boat:bench": "tsx scripts/boat-bench.ts"
+    "boat:bench": "tsx scripts/boat-bench.ts",
+    "creem:smoke": "tsx --env-file-if-exists=.env scripts/creem-smoke.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
