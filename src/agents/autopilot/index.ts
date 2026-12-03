@@ -38,6 +38,21 @@ function save(accountId: string, s: AutopilotSession) {
   publishAutopilotEvent(s.id, { type: "session", data: s });
 }
 
+/** At server start: sessions still "running" belonged to the previous process (their loop is gone). */
+export function failOrphanSessions(): number {
+  const db = ensureTable();
+  const rows = db.prepare(`SELECT id, account_id, session FROM autopilot_sessions`).all() as { id: string; account_id: string; session: string }[];
+  let n = 0;
+  for (const r of rows) {
+    const s = JSON.parse(r.session) as AutopilotSession;
+    if (s.status !== "running") continue;
+    s.status = "failed";
+    db.prepare(`UPDATE autopilot_sessions SET session = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(s), nowIso(), r.id);
+    n++;
+  }
+  return n;
+}
+
 export function getSession(id: string): { session: AutopilotSession; accountId: string } | null {
   const r = ensureTable().prepare(`SELECT session, account_id FROM autopilot_sessions WHERE id = ?`).get(id) as { session: string; account_id: string } | undefined;
   return r ? { session: JSON.parse(r.session), accountId: r.account_id } : null;
@@ -111,8 +126,10 @@ async function runLoop(o: AutopilotOptions, s: AutopilotSession) {
     save(o.accountId, s);
 
     for (let i = 1; i < s.maxIterations; i++) {
-      if (spent() >= s.maxCredits) return finish("stopped_budget", `credit budget reached (${spent()}/${s.maxCredits})`);
       const recos = (lastReport?.recommendations ?? []).filter((r) => !tried.has(r.title)).slice(0, branches);
+      // Budget: a dev run costs what the last one cost; never start runs the budget cannot cover.
+      const perRun = Math.max(1, s.iterations[s.iterations.length - 1]?.creditsSpent ?? 1);
+      if (spent() + perRun * Math.max(1, recos.length) > s.maxCredits) return finish("stopped_budget", `credit budget reached (${spent()}/${s.maxCredits} spent, next iteration ≈ ${perRun * Math.max(1, recos.length)})`);
       if (recos.length === 0) return finish("done", "no untried recommendation left");
       recos.forEach((r) => tried.add(r.title));
 

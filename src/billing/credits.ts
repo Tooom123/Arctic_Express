@@ -45,7 +45,7 @@ export async function checkoutFor(a: Account, pack: PackDef): Promise<string> {
     productId,
     requestId,
     metadata: { account_id: a.id, pack: pack.id },
-    successUrl: `${config.APP_URL.replace(/\/$/, "")}/wallet?paid=1`,
+    successUrl: `${config.APP_URL.replace(/\/$/, "")}/wallet?checkout=success`,
     customer: a.creemCustomerId ? { id: a.creemCustomerId } : undefined,
   });
   billingDb()

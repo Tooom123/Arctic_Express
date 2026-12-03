@@ -3,7 +3,8 @@
  *   agent account → 402 with a CREEM checkout → payment → webhook credits the wallet → the run starts →
  *   credits reserved, then settled (unused part refunded) → signed certificate verified.
  *
- *   npm run money:e2e -- [--url http://localhost:3000] [--benchmark markets] [--simulate]
+ *   npm run money:e2e -- [--url http://localhost:3000] [--benchmark markets] [--agent baseline] [--simulate]
+ *   (default agent "baseline": the keyword agent without LLM, real Keenable Time Machine searches, cheap and fast)
  *
  * Payment, two ways:
  *   default     open the printed checkout URL, pay with the CREEM test card 4111 1111 1111 1111; CREEM calls the
@@ -44,7 +45,7 @@ async function main() {
   // The costliest live benchmark, so the welcome credits are not enough.
   const list = (await api<{ id: string; status: string }[]>("GET", "/benchmarks")).data.filter((b) => b.status === "live");
   const benchmarkId = opt("benchmark") ?? (list.find((b) => b.id === "markets") ?? list[0])?.id ?? fail("no live benchmark");
-  const runReq = { benchmarkId, kind: "dev", agent: { mode: "hosted", agentId: "demo" }, idempotencyKey: `e2e_${Date.now()}` };
+  const runReq = { benchmarkId, kind: "dev", agent: { mode: "hosted", agentId: opt("agent", "baseline")! }, idempotencyKey: `e2e_${Date.now()}` };
 
   step(2, `start a dev run on "${benchmarkId}" → expect 402`);
   const r1 = await api<{ needed: number; balance: number; checkout_url: string; error: string }>("POST", "/runs", runReq);
