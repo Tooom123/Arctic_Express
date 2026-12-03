@@ -168,7 +168,8 @@ export function inlineToolCalls(content: string): NonNullable<ChatMessage["tool_
     const name = o && typeof o.name === "string" ? o.name : null;
     if (!name) continue;
     const args = o!.arguments ?? o!.parameters ?? {};
-    out.push({ id: `inline_${randomUUID().slice(0, 8)}`, type: "function", function: { name, arguments: typeof args === "string" ? args : JSON.stringify(args) } });
+    // deterministic id: a replay from the DEMO_MODE cache must rebuild the exact same conversation
+    out.push({ id: `inline_${out.length}`, type: "function", function: { name, arguments: typeof args === "string" ? args : JSON.stringify(args) } });
   }
   return out;
 }

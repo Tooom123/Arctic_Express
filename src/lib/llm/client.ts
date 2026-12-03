@@ -10,8 +10,11 @@
  *
  * LLM_PROVIDER=local points the same client at any OpenAI-compatible local server (Ollama) for offline pipeline
  * tests ONLY: its cost is 0 and its runs are labeled with the local model name. Demo numbers come from Verda.
+ * DEMO_MODE=record stores every completion in the SQLite cache (lib/cache, key = sha256 of the request body);
+ * DEMO_MODE=cached replays them (a miss is an error): a recorded run replays on stage even if Verda is down.
  * Tests can swap the transport with `setTransport()`.
  */
+import { createHash } from "node:crypto";
 import type { AgentConfig } from "@/contracts/types";
 import { config } from "@/lib/config";
 
@@ -43,6 +46,7 @@ export interface ChatResult {
   attempts?: number;
   model?: string; // the model that actually answered (local model name when LLM_PROVIDER=local)
   finishReason?: string;
+  fromCache?: boolean; // replayed from the DEMO_MODE cache (cost = the recorded cost of the original call)
 }
 
 export interface ChatParams {
@@ -205,7 +209,20 @@ export async function chat(p: ChatParams): Promise<ChatResult> {
   for (let attempt = 1; attempt <= retries + 1; attempt++) {
     const t0 = Date.now();
     try {
-      const raw = await limiter.run(() => transport(body, { timeoutMs, signal: p.signal }));
+      let fromCache = false;
+      const call = () => limiter.run(() => transport(body, { timeoutMs, signal: p.signal }));
+      let raw: RawCompletion;
+      if (config.DEMO_MODE === "live" || transport !== httpTransport) raw = await call();
+      else {
+        const { cached } = await import("@/lib/cache");
+        const key = `llm:${createHash("sha256").update(JSON.stringify(body)).digest("hex")}`;
+        let fresh = false;
+        raw = await cached(key, async () => {
+          fresh = true;
+          return call();
+        });
+        fromCache = !fresh;
+      }
       const choice = raw.choices?.[0];
       if (!choice?.message) throw new LlmError("empty completion (no choices)", 502, true);
       const usage: Usage = {
@@ -225,6 +242,7 @@ export async function chat(p: ChatParams): Promise<ChatResult> {
         attempts: attempt,
         model: String(model),
         finishReason: choice.finish_reason,
+        ...(fromCache ? { fromCache } : {}),
       };
     } catch (e) {
       lastErr = e;
