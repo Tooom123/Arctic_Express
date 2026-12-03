@@ -114,6 +114,7 @@ export const certificateSchema = z.object({
   summaryHash: z.string(),
   signature: z.string(),
   issuedAt: ts,
+  unsigned: z.string().optional(),
 }) satisfies z.ZodType<Certificate>;
 
 export const reportSchema = z.object({

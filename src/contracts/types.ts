@@ -222,8 +222,9 @@ export interface Report {
 export interface Certificate {
   runId: string;
   summaryHash: string; // sha256 of the canonical JSON { runId, benchmarkId, kind, period, score, counters, rawReturnPct, provenReturnPct, creditsCharged }
-  signature: string; // HMAC-SHA256(summaryHash, RUN_SIGNING_SECRET), hex
+  signature: string; // HMAC-SHA256(summaryHash, RUN_SIGNING_SECRET), hex; "" when unsigned
   issuedAt: string;
+  unsigned?: string; // why the report could not be signed (e.g. RUN_SIGNING_SECRET is not set); the result is kept
 }
 
 // ---------- Autopilot (MONEY) ----------

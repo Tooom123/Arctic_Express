@@ -58,6 +58,18 @@ export function signReport(r: Omit<Report, "certificate">): Certificate {
   return cert;
 }
 
+/**
+ * Signs if it can; otherwise returns an explicitly unsigned certificate with the reason. A missing RUN_SIGNING_SECRET
+ * must never block or lose a finished run (it used to leave runs in "scoring").
+ */
+export function certify(r: Omit<Report, "certificate">): Certificate {
+  try {
+    return signReport(r);
+  } catch (e) {
+    return { runId: r.runId, summaryHash: hashSummary(summaryOf(r)), signature: "", issuedAt: nowIso(), unsigned: (e as Error).message };
+  }
+}
+
 /** Verifies a stored certificate: the hash matches the summary and the signature matches the hash. */
 export function verifyCertificate(runId: string): { valid: boolean; summary?: CertSummary; certificate?: Certificate } {
   const row = billingDb().prepare(`SELECT * FROM billing_certificates WHERE run_id = ?`).get(runId) as

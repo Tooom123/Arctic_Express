@@ -14,6 +14,8 @@ npm run creem:bootstrap           # CREEM sandbox + products → values to paste
 npm run dev
 ```
 
+Every machine (teammates, the demo laptop) needs `RUN_SIGNING_SECRET` in `.env` (`openssl rand -hex 32`). Without it runs still finish, but their reports are explicitly unsigned (`certificate.unsigned`) and `GET /api/v1/certificates/:runId` answers `valid: false`.
+
 ## Run a benchmark (harness)
 
 ```bash

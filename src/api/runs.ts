@@ -17,7 +17,7 @@ import * as catalog from "@/bench/catalog";
 import * as orchestrator from "@/bench/orchestrator";
 import { stepDates as harnessStepDates } from "@/bench/dates";
 import { getAccount } from "@/billing/accounts";
-import { signReport } from "@/billing/certificate";
+import { certify } from "@/billing/certificate";
 import { estimateCredits, existingRun, getBalance, reserve, settle, type ReserveResult } from "@/billing/credits";
 import { billingDb, nowIso } from "@/billing/store";
 import { getConfig } from "@/agents/autopilot/configs";
@@ -347,13 +347,9 @@ async function finalize(runId: string, b: Benchmark, report: Report | undefined)
     if (report) {
       const { certificate: _c, ...body } = report;
       const unsigned = { ...body, creditsCharged: s.charged };
-      let certificate = report.certificate;
-      try {
-        certificate = signReport(unsigned);
-      } catch (e) {
-        // e.g. RUN_SIGNING_SECRET missing: keep the result (unsigned), never lose a paid run's report.
-        console.error("[runs] cannot sign", runId, (e as Error).message);
-      }
+      // signed, or explicitly unsigned with the reason (e.g. RUN_SIGNING_SECRET missing): never lose a paid run's report
+      const certificate = certify(unsigned);
+      if (certificate.unsigned) console.error("[runs] report not signed", runId, certificate.unsigned);
       const final: Report = { ...unsigned, certificate };
       saveRun(run, { report: final });
       publishRunEvent(runId, { type: "report", data: final });
