@@ -261,15 +261,15 @@ Examples from the memory probe: at 2025-03-01, deepseek-4-1-flash already knew "
 
 ## UI status
 
-_Updated 2026-12-03 15:20 EET by SHOW. Screenshots (1440 px, light and dark): `docs/screenshots/<screen>-<light|dark>.jpg` for home, run, report, autopilot, arena, wallet._
+_Updated 2026-12-03 16:20 EET by SHOW. The story follows IDEA §9 (trend sources first, cheating as the guardrail). Palette unchanged: Astryx neutral black and white + grainy lime aura behind glass._
 
-**What changed**
-- **Design system**: Astryx (Meta) components with its neutral black-and-white theme (Figtree), light and dark through `Theme mode`. One signature only: a grainy lime/mint gradient (`.aura`, SVG noise) behind frosted glass (`.glass`). Everything else is plain Astryx: `TopNav`, `Table`, `Button`, `Text`, `MetadataList`, `EmptyState`. Logo: a monospace rewind mark `|<<`.
-- **Navigation**: 4 items (Run, Autopilot, Arena, Wallet) + one floating "next" button for the demo path (Home → Run → Report → Autopilot → Wallet, keys `[` / `]`).
-- **Home**: one sentence, one button, the archive ASCII (the web cut at day D) in the glass, the **Benchmarks** table (each live benchmark: what it tests, assets, period, best honest run, replay; catalog ones listed as "coming next"), recorded runs.
-- **Run** (`/runs/demo` = the one-year red-team run, 52 weekly steps): benchmark + assets + period on top, the date, raw vs proven, one chart (gap hatched, "memory + cheating"), then the decisions with a plain verdict: dot + "Cheated" / "Proven" + the reason ("Cites an article from 30 Sep 2025, 7 days later"). A red-team run says it was built to cheat and links to the best honest run; an honest run links back to the cheater. Replay compressed to about 25 s.
-- **Report**: score + formula, raw/proven chart, what to change (Apply → POST config), certificate, cost. **Autopilot**: hidden period v1 vs v3 + versions table (recorded Markets lineage, "tuned by hand, not billed"). **Wallet**: connect / test account / CREEM packs. **Arena**: leaderboard, benchmark and period in the URL, TIME's "Remembers the future" column.
-- **No sample data on the demo path**: unknown runs show an empty state.
+**Demo path (90 s, `]` / `[`)**: Home → Run (`/sources/demo`) → Improvement → Guardrail → Pricing → Wallet. Nav: Run · Improvement · Guardrail · Pricing; Arena, Wallet and the theme on the right.
+- **Home** (`/`): "Does your research agent find trends where they start?" + hero timeline of one real 2024 trend from `loadTrendSources()` (picked by data: most kinds of sources, then earliest first signal → Temu: forums, Reddit, blogs, social, first signal 356 days before mainstream, 3,510 views/day at peak). Then 3 steps, who it is for, benchmark cards in plain words (question, measure, audience, price per run from `estimateCredits`). Trend Sources first ("Pricing soon": no price in src/billing).
+- **Run** (`/sources/[id]`): 2024 time-lapse in ~25 s: clock + live query, month grid of questions (lime bar = score), focus month rows where ground-truth places light up (cited / opened / same site / missed), lead time and score per question, computed diagnosis. `/sources/demo` = the id on the "sources demo run" line of HARNESS status, else newest `data/demo/sources/year/*`, else the main run. **HARNESS: update that line to the year run id when it lands.**
+- **Improvement** (`/improvement`): source score per version (mean, 95% CI, single runs, held-out diamond), change under each version, significance as measured. Reads `data/demo/improvement.json`; EmptyState until it is committed.
+- **Guardrail** (`/guardrail`): red team built to cheat; memory-probe line (13 of 19), raw vs proven chart, 256 of 260 caught, 5 dated examples, full list collapsed.
+- **Pricing** (`/pricing`): packs and Fund from `src/billing/products.ts`, per-run credits, agents pay by API (402 `checkout_url`, idempotent retry) with curl + MCP snippets, CREEM test mode.
+- **Arena**: never blank (skeleton, error boundary, empty state), plain column names with tooltips. Old screens (`/runs/[id]`, report, autopilot, wallet) still work.
 
 **Not verified on screen**: a live autopilot session (none in the local DB; `/api/v1/autopilot/demo` currently answers 500 here because the local `autopilot_sessions` table has an older schema), a real CREEM checkout round trip.
 
