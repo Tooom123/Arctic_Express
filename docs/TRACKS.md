@@ -166,8 +166,8 @@ _Updated 2026-12-03 14:40 EET by HARNESS. Every number below is read from a reco
 - tsc clean, 148 tests pass.
 
 **Measured limits**
-- A full markets run with an LLM takes 4.5–7.5 min (v1 dev 306 s, v3 dev 449 s; 400–650 LLM calls). The bound is the 100 requests / minute quota, not latency. Without an LLM it takes 40 s. The 3-minute target therefore holds only without an LLM (ARCHITECTURE §6.4; question to Verda in QUESTIONS §6).
-- Cost per markets run: $0.94–2.44 (Keenable is about 85% of it).
+- A full markets dev run with an LLM takes 5.1–7.5 min (v1 306 s, v3 449 s; 392–579 LLM calls). The bound is the 100 requests / minute quota, not latency. Without an LLM it takes 40 s. The 3-minute target therefore holds only without an LLM (ARCHITECTURE §6.4; question to Verda in QUESTIONS §6).
+- Cost per markets run: $0.94–2.44, of which Keenable is 86–91%.
 
 **Not done (by decision)**: Verda arena run, boat bench with an LLM (main track only); memory probe (owned by TIME). The baseline runs were recorded live on the direct Keenable sandbox, so they re-score offline but cannot be re-executed from the cache.
 

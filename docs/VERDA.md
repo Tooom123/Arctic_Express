@@ -41,7 +41,7 @@ The same agent config, on the three Verda models, in parallel, on the same past 
 ### What we learned about Verda Inference (measured)
 
 - **`glm-5-4` and `kimi-k3-1-pro` are reasoning models**: they return `reasoning_content` and count it against `max_tokens`. With `max_tokens: 20` both answered `content: ""`, `finish_reason: "length"`, `reasoning_tokens: 20`. Our client adds 4,096 tokens of headroom for them (`REASONING_MODELS` in `src/lib/llm/client.ts`).
-- **Quota: 100 requests and 3M tokens per minute per tenant** (`x-ratelimit-limit-requests`, `x-ratelimit-limit-tokens`, `x-ratelimit-reset-requests`). Beyond it: `429 rate limit exceeded: tenant rpm`. The client keeps a sliding-window gate at 90 requests / minute (`LLM_MAX_RPM`) and pauses every caller for the server's reset hint on a 429. Requests, not tokens, are the binding limit for agents: a markets run is 400–500 short calls.
+- **Quota: 100 requests and 3M tokens per minute per tenant** (`x-ratelimit-limit-requests`, `x-ratelimit-limit-tokens`, `x-ratelimit-reset-requests`). Beyond it: `429 rate limit exceeded: tenant rpm`. The client keeps a sliding-window gate at 90 requests / minute (`LLM_MAX_RPM`) and pauses every caller for the server's reset hint on a 429. Requests, not tokens, are the binding limit for agents: a markets dev run made 392–579 short calls.
 - The `x-maas-admission: payg` header is returned on every call.
 
 ## Process (reproduce)
