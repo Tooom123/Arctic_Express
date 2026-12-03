@@ -337,3 +337,40 @@ export function loadSourcesView(runId: string): SourcesView | null {
     diagnosis,
   };
 }
+
+/** One version ranked on the arena's Trend Sources board. Every number comes from improvement.json or run files. */
+export interface BoardRow {
+  version: number;
+  change: string;
+  n: number;
+  mean: number;
+  ci95: number | null;
+  weightedRecall: number | null;
+  precision: number | null;
+  leadDays: number | null; // mean over the runs of each run's median lead time
+  costUsdPerRun: number | null;
+  runId: string | null;
+}
+
+export function sourcesBoard(): BoardRow[] {
+  const leadOf = (runId: string): number | null => {
+    const f = runFile(runId);
+    const r = f ? readRun(f) : null;
+    return num(r?.summary?.leadDaysMedian);
+  };
+  return loadVersions().map((v) => {
+    const leads = v.runIds.map(leadOf).filter((x): x is number => x != null);
+    return {
+      version: v.version,
+      change: v.change,
+      n: v.n,
+      mean: v.mean,
+      ci95: v.ci95,
+      weightedRecall: v.weightedRecall,
+      precision: v.precision,
+      leadDays: leads.length ? Math.round(leads.reduce((s, x) => s + x, 0) / leads.length) : null,
+      costUsdPerRun: v.costUsdPerRun,
+      runId: v.mainRunId,
+    };
+  });
+}

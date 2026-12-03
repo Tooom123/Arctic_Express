@@ -2,9 +2,11 @@ import { Suspense } from "react";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { VStack } from "@astryxdesign/core/VStack";
+import { sourcesBoard } from "../sources/load";
 import { ArenaView } from "./ArenaView";
 
 export const metadata = { title: "Arena — HINDSIGHT" };
+export const dynamic = "force-dynamic";
 
 /** Shown while the client view loads (never a blank page). */
 function Loading() {
@@ -23,9 +25,15 @@ function Loading() {
 }
 
 export default function ArenaPage() {
+  let sources: ReturnType<typeof sourcesBoard> = [];
+  try {
+    sources = sourcesBoard();
+  } catch {
+    sources = [];
+  }
   return (
     <Suspense fallback={<Loading />}>
-      <ArenaView />
+      <ArenaView sources={sources} />
     </Suspense>
   );
 }

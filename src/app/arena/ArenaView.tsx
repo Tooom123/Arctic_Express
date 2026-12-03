@@ -16,6 +16,8 @@ import { Table, pixel, proportional } from "@astryxdesign/core/Table";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { apiFetch } from "../_lib/api";
+import type { BoardRow } from "../sources/load";
+import { TrendSourcesBoard } from "./TrendSourcesBoard";
 import { agentDisplay, int, modelDisplay, pct, usd } from "../_lib/format";
 
 type Row = {
@@ -45,6 +47,7 @@ interface Board {
 }
 
 const BENCHES = [
+  { id: "trend-sources", label: "Trend Sources" },
   { id: "markets", label: "Markets" },
   { id: "mini", label: "Mini" },
   { id: "trends", label: "Trends" },
@@ -67,16 +70,18 @@ function Head({ label, tip }: { label: string; tip: string }) {
 
 type State = { status: "loading" } | { status: "ok"; board: Board } | { status: "error"; reason: string };
 
-export function ArenaView() {
+export function ArenaView({ sources = [] }: { sources?: BoardRow[] }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const b = BENCHES.some((x) => x.id === params.get("b")) ? (params.get("b") as string) : "markets";
+  const b = BENCHES.some((x) => x.id === params.get("b")) ? (params.get("b") as string) : "trend-sources";
+  const isSources = b === "trend-sources";
   const k = params.get("k") === "holdout" ? "holdout" : "dev";
   const [state, setState] = useState<State>({ status: "loading" });
   const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
+    if (isSources) return;
     let live = true;
     setState({ status: "loading" });
     apiFetch<Board>(`/api/v1/arena/leaderboard?benchmarkId=${b}&kind=${k}`).then((r) => {
@@ -87,7 +92,7 @@ export function ArenaView() {
     return () => {
       live = false;
     };
-  }, [b, k, nonce]);
+  }, [b, k, nonce, isSources]);
 
   const set = (key: "b" | "k", value: string) => {
     const q = new URLSearchParams(params.toString());
@@ -107,7 +112,9 @@ export function ArenaView() {
             </Text>
             <Heading level={1}>Arena</Heading>
             <Text color="secondary">
-              {k === "holdout"
+              {isSources
+                ? "Each version of the research agent, ranked by how well it found the places a trend was discussed before it broke."
+                : k === "holdout"
                 ? "Unseen period: months never shown to the agent while it was tuned. The honest test."
                 : "Practice period: the months agents are tuned on."}
             </Text>
@@ -118,15 +125,19 @@ export function ArenaView() {
                 <SegmentedControlItem key={x.id} value={x.id} label={x.label} />
               ))}
             </SegmentedControl>
-            <SegmentedControl label="Period" value={k} onChange={(v) => set("k", v)}>
-              {PERIODS.map((x) => (
-                <SegmentedControlItem key={x.id} value={x.id} label={x.label} />
-              ))}
-            </SegmentedControl>
+            {isSources ? null : (
+              <SegmentedControl label="Period" value={k} onChange={(v) => set("k", v)}>
+                {PERIODS.map((x) => (
+                  <SegmentedControlItem key={x.id} value={x.id} label={x.label} />
+                ))}
+              </SegmentedControl>
+            )}
           </HStack>
         </HStack>
 
-        {state.status === "loading" && (
+        {isSources && <TrendSourcesBoard rows={sources} />}
+
+        {!isSources && state.status === "loading" && (
           <VStack gap={3} aria-busy="true">
             {Array.from({ length: 6 }, (_, i) => (
               <Skeleton key={i} height={40} index={i} />
@@ -134,7 +145,7 @@ export function ArenaView() {
           </VStack>
         )}
 
-        {state.status === "error" && (
+        {!isSources && state.status === "error" && (
           <EmptyState
             title="Leaderboard did not load"
             description={state.reason}
@@ -142,7 +153,7 @@ export function ArenaView() {
           />
         )}
 
-        {state.status === "ok" && (
+        {!isSources && state.status === "ok" && (
           <VStack gap={3}>
             <Table<Row>
               data={rows}
