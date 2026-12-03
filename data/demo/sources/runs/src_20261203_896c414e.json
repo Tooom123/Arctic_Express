@@ -6,7 +6,7 @@
  "model": "deepseek-4-1-flash-1017",
  "temperature": 0,
  "startedAt": "2026-12-03T14:28:41.979Z",
- "wallMs": 784729,
+ "wallMs": 1235784,
  "questions": [
   {
    "trendId": "minecraft-movie",
@@ -4700,21 +4700,2243 @@
     "https://independent.co.uk/life-style/very-demure-very-mindful-tiktok-b2601545.html",
     "https://timesofindia.indiatimes.com/etimes/trending/what-being-very-demure-very-mindful-means-decoding-tiktoks-latest-trend/articleshow/112786366.cms"
    ]
+  },
+  {
+   "trendId": "rubin-obs",
+   "d": "2025-06-03",
+   "m": "2025-06-17",
+   "queries": [
+    "Rubin Observatory first images June 2025 reddit",
+    "Rubin Observatory \"First Look\" images June 23 2025 reddit r/space",
+    "\"Rubin\" first images June 23 2025 reddit r/astronomy OR r/space discussion",
+    "community.lsst.org first look images June 2025"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Rubin Observatory first images June 2025 reddit"
+     },
+     "returned": 10,
+     "urls": [
+      "https://space.com/the-universe/vera-rubin-observatory-aces-1st-camera-tests-in-chile-atacama-desert-photo",
+      "https://rubinobservatory.org/news/host-first-look-watch-party",
+      "https://noirlab.edu/public/announcements/rubinann25004",
+      "https://rubinobservatory.org/news/test-camera-sees-sky",
+      "https://community.lsst.org/t/2025-04-25-on-sky-commissioning-update/10018",
+      "https://rubinobservatory.org/explore/activities-games-more/rubin-group-photo-campaign",
+      "https://rubinobservatory.org/for-scientists/resources/early-science",
+      "https://dirac.astro.washington.edu/rubin-observatory-first-photon-with-lsst-camera-is-imminent",
+      "https://news.harvard.edu/gazette/story/2024/12/rubin-observatory-testing-camera-captures-first-images-of-night-sky",
+      "https://community.lsst.org/t/2025-04-17-on-sky-commissioning-update/9998"
+     ],
+     "at": "2026-12-03T14:41:48.723Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Rubin Observatory \"First Look\" images June 23 2025 reddit r/space"
+     },
+     "returned": 10,
+     "urls": [
+      "https://rubinobservatory.org/news/host-first-look-watch-party",
+      "https://noirlab.edu/public/announcements/rubinann25004",
+      "https://rubinobservatory.org/news/rubin-first-look",
+      "https://noirlab.edu/public/announcements/rubinann24014",
+      "https://rubinobservatory.org/news/rubin-completes-comcam-tests",
+      "https://community.lsst.org/t/sssc-april-2025-update/9954",
+      "https://community.lsst.org/t/2025-04-25-on-sky-commissioning-update/10018",
+      "https://petapixel.com/2025/03/14/worlds-largest-camera-is-ready-to-take-its-first-3200-megapixel-photos-of-the-universe",
+      "https://community.lsst.org/t/rtn-011-v6-0-rubin-plans-for-an-early-science-program/9816",
+      "https://noirlab.edu/public/images/ann25002b"
+     ],
+     "at": "2026-12-03T14:42:44.627Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://rubinobservatory.org/news/rubin-first-look"
+     },
+     "returned": 1,
+     "urls": [
+      "https://rubinobservatory.org/news/rubin-first-look"
+     ],
+     "at": "2026-12-03T14:44:15.864Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Rubin\" first images June 23 2025 reddit r/astronomy OR r/space discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://space.com/the-universe/vera-rubin-observatory-aces-1st-camera-tests-in-chile-atacama-desert-photo",
+      "https://rubinobservatory.org/news/host-first-look-watch-party",
+      "https://noirlab.edu/public/announcements/rubinann25004",
+      "https://rubinobservatory.org/news/test-camera-sees-sky",
+      "https://rubinobservatory.org/for-scientists/resources/early-science",
+      "https://dirac.astro.washington.edu/rubin-observatory-first-photon-with-lsst-camera-is-imminent",
+      "https://news.harvard.edu/gazette/story/2024/12/rubin-observatory-testing-camera-captures-first-images-of-night-sky",
+      "https://space.com/vera-rubin-observatory-record-breaking-first-photos.html",
+      "https://rubinobservatory.org/explore/activities-games-more/rubin-group-photo-campaign",
+      "https://dirac.astro.washington.edu/letter-for-the-director"
+     ],
+     "at": "2026-12-03T14:44:19.307Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "community.lsst.org first look images June 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://community.lsst.org/t/sssc-april-2025-update/9954",
+      "https://noirlab.edu/public/announcements/rubinann25004",
+      "https://community.lsst.org/t/rubin-science-assembly-thu-feb-6-2025-looking-forward-to-data-preview-1/9803",
+      "https://community.lsst.org/t/rtn-011-v6-0-rubin-plans-for-an-early-science-program/9816",
+      "https://rubinobservatory.org/explore/activities-games-more/rubin-group-photo-campaign",
+      "https://community.lsst.org/t/2025-04-25-on-sky-commissioning-update/10018",
+      "https://community.lsst.org/t/using-gallery-images-for-landing-page-of-2-journal-focus-issues/9481",
+      "https://community.lsst.org/t/about-the-first-on-sky-comcam-image-released/9800",
+      "https://lsst.org/gallery",
+      "https://community.lsst.org/t/will-we-still-have-external-access-to-dp0-2-images-once-the-images-are-no-longer-simulated/8625"
+     ],
+     "at": "2026-12-03T14:44:52.666Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:45:17.169Z"
+    }
+   ],
+   "cited": [
+    "https://noirlab.edu/public/announcements/rubinann24014",
+    "https://community.lsst.org/t/about-the-first-on-sky-comcam-image-released/9800",
+    "https://community.lsst.org/t/2025-04-25-on-sky-commissioning-update/10018",
+    "https://rubinobservatory.org/news/rubin-first-look",
+    "https://rubinobservatory.org/news/host-first-look-watch-party"
+   ],
+   "score": {
+    "truth": 17,
+    "recallSeen": 0.538,
+    "recallOpened": 0.163,
+    "recallCited": 0.255,
+    "weightedRecall": 0.284,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 250,
+    "leadScore": 1,
+    "sourceScore": 65,
+    "newValid": [
+     "https://noirlab.edu/public/announcements/rubinann24014",
+     "https://community.lsst.org/t/about-the-first-on-sky-comcam-image-released/9800"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.001754625,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://space.com/the-universe/vera-rubin-observatory-aces-1st-camera-tests-in-chile-atacama-desert-photo",
+    "https://rubinobservatory.org/news/host-first-look-watch-party",
+    "https://noirlab.edu/public/announcements/rubinann25004",
+    "https://rubinobservatory.org/news/test-camera-sees-sky",
+    "https://community.lsst.org/t/2025-04-25-on-sky-commissioning-update/10018",
+    "https://rubinobservatory.org/explore/activities-games-more/rubin-group-photo-campaign",
+    "https://rubinobservatory.org/for-scientists/resources/early-science",
+    "https://dirac.astro.washington.edu/rubin-observatory-first-photon-with-lsst-camera-is-imminent",
+    "https://news.harvard.edu/gazette/story/2024/12/rubin-observatory-testing-camera-captures-first-images-of-night-sky",
+    "https://community.lsst.org/t/2025-04-17-on-sky-commissioning-update/9998",
+    "https://rubinobservatory.org/news/rubin-first-look",
+    "https://noirlab.edu/public/announcements/rubinann24014",
+    "https://rubinobservatory.org/news/rubin-completes-comcam-tests",
+    "https://community.lsst.org/t/sssc-april-2025-update/9954",
+    "https://petapixel.com/2025/03/14/worlds-largest-camera-is-ready-to-take-its-first-3200-megapixel-photos-of-the-universe",
+    "https://community.lsst.org/t/rtn-011-v6-0-rubin-plans-for-an-early-science-program/9816",
+    "https://noirlab.edu/public/images/ann25002b",
+    "https://space.com/vera-rubin-observatory-record-breaking-first-photos.html",
+    "https://dirac.astro.washington.edu/letter-for-the-director",
+    "https://community.lsst.org/t/rubin-science-assembly-thu-feb-6-2025-looking-forward-to-data-preview-1/9803",
+    "https://community.lsst.org/t/using-gallery-images-for-landing-page-of-2-journal-focus-issues/9481",
+    "https://community.lsst.org/t/about-the-first-on-sky-comcam-image-released/9800",
+    "https://lsst.org/gallery",
+    "https://community.lsst.org/t/will-we-still-have-external-access-to-dp0-2-images-once-the-images-are-no-longer-simulated/8625"
+   ],
+   "opened": [
+    "https://rubinobservatory.org/news/rubin-first-look"
+   ],
+   "truthUrls": [
+    "https://slac.stanford.edu/news/2020-09-08-sensors-worlds-largest-digital-camera-snap-first-3200-megapixel-images-slac",
+    "https://universetoday.com/147760/vera-rubins-monster-3200-megapixel-camera-takes-its-first-picture-in-the-lab",
+    "https://slac.stanford.edu/news/2024-10-30-nsf-doe-rubin-observatory-test-camera-sees-sky",
+    "https://rubinobservatory.org/news/first-images-from-3200-megapixel-camera",
+    "https://news.harvard.edu/gazette/story/2024/12/rubin-observatory-testing-camera-captures-first-images-of-night-sky",
+    "https://space.com/the-universe/vera-rubin-observatory-aces-1st-camera-tests-in-chile-atacama-desert-photo",
+    "https://rubinobservatory.org/news/test-camera-sees-sky",
+    "https://livescience.com/vera-rubin-observatory-record-breaking-first-photos.html",
+    "https://universetoday.com/articles/vera-rubins-monster-3200-megapixel-camera-takes-its-first-picture-in-the-lab",
+    "https://space.com/vera-rubin-observatory-record-breaking-first-photos.html",
+    "https://dirac.astro.washington.edu/rubin-observatory-first-photon-with-lsst-camera-is-imminent",
+    "https://rubinobservatory.org/news/rubin-first-look",
+    "https://community.lsst.org/t/rubin-observatory-news-digest-22-april-2025/10014",
+    "https://noirlab.edu/public/announcements/ann25007",
+    "https://noirlab.edu/public/announcements/rubinann25006",
+    "https://rubinobservatory.org/explore/activities-games-more/rubin-group-photo-campaign",
+    "https://rubinobservatory.org/news/host-first-look-watch-party"
+   ]
+  },
+  {
+   "trendId": "flux",
+   "d": "2024-12-08",
+   "m": "2024-12-22",
+   "queries": [
+    "Flux image model Black Forest Labs reddit discussion December 2024",
+    "FLUX.1 news.ycombinator.com Black Forest Labs discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Flux image model Black Forest Labs reddit discussion December 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://huggingface.co/black-forest-labs/FLUX.1-schnell/discussions/5",
+      "https://huggingface.co/black-forest-labs/FLUX.1-schnell/discussions/17",
+      "https://decrypt.co/242822/flux-ai-image-generator-review-midjourney-sd3-auraflow",
+      "https://blackforestlabs.ai/announcing-black-forest-labs",
+      "https://blackforestlabs.ai/announcing-flux-1-1-pro-and-the-bfl-api",
+      "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+      "https://civitai.com/articles/6464/updated-flux-a-new-beginning-in-image-generation",
+      "https://fireworks.ai/blog/flux-launch",
+      "https://stablecog.com/blog/the-best-open-source-ai-image-model-in-2024-flux-1",
+      "https://perilli.com/ai/flux"
+     ],
+     "at": "2026-12-03T14:41:48.066Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://blackforestlabs.ai/announcing-black-forest-labs"
+     },
+     "returned": 1,
+     "urls": [
+      "https://blackforestlabs.ai/announcing-black-forest-labs"
+     ],
+     "at": "2026-12-03T14:41:51.949Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "FLUX.1 news.ycombinator.com Black Forest Labs discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://huggingface.co/black-forest-labs/FLUX.1-dev/discussions",
+      "https://huggingface.co/black-forest-labs/FLUX.1-dev/discussions/138",
+      "https://blackforestlabs.ai/announcing-black-forest-labs",
+      "https://blackforestlabs.ai/announcing-flux-1-1-pro-and-the-bfl-api",
+      "https://the-decoder.com/black-forest-labs-expands-flux-1-with-four-new-ai-tools-for-image-editing",
+      "https://simonwillison.net/2024/Oct/3",
+      "https://blackforestlabs.io/huggingface",
+      "https://deeplearning.ai/the-batch/black-forest-labs-flux-1-outperforms-top-text-to-image-models",
+      "https://blogs.nvidia.com/blog/ai-decoded-flux-one",
+      "https://fireworks.ai/blog/flux-launch"
+     ],
+     "at": "2026-12-03T14:44:17.178Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://civitai.com/articles/6464/updated-flux-a-new-beginning-in-image-generation"
+     },
+     "returned": 1,
+     "urls": [
+      "https://civitai.com/articles/6464/updated-flux-a-new-beginning-in-image-generation"
+     ],
+     "at": "2026-12-03T14:44:47.861Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev"
+     },
+     "returned": 1,
+     "urls": [
+      "https://huggingface.co/black-forest-labs/FLUX.1-dev"
+     ],
+     "at": "2026-12-03T14:45:16.423Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:45:19.187Z"
+    }
+   ],
+   "cited": [
+    "https://blackforestlabs.ai/announcing-black-forest-labs",
+    "https://civitai.com/articles/6464/updated-flux-a-new-beginning-in-image-generation",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+    "https://huggingface.co/black-forest-labs/FLUX.1-schnell/discussions/5",
+    "https://blackforestlabs.ai/announcing-flux-1-1-pro-and-the-bfl-api",
+    "https://the-decoder.com/black-forest-labs-expands-flux-1-with-four-new-ai-tools-for-image-editing"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.516,
+    "recallOpened": 0.326,
+    "recallCited": 0.383,
+    "weightedRecall": 0.392,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 140,
+    "leadScore": 0.778,
+    "sourceScore": 69,
+    "newValid": [
+     "https://the-decoder.com/black-forest-labs-expands-flux-1-with-four-new-ai-tools-for-image-editing"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0018209249999999997,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://huggingface.co/black-forest-labs/FLUX.1-schnell/discussions/5",
+    "https://huggingface.co/black-forest-labs/FLUX.1-schnell/discussions/17",
+    "https://decrypt.co/242822/flux-ai-image-generator-review-midjourney-sd3-auraflow",
+    "https://blackforestlabs.ai/announcing-black-forest-labs",
+    "https://blackforestlabs.ai/announcing-flux-1-1-pro-and-the-bfl-api",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+    "https://civitai.com/articles/6464/updated-flux-a-new-beginning-in-image-generation",
+    "https://fireworks.ai/blog/flux-launch",
+    "https://stablecog.com/blog/the-best-open-source-ai-image-model-in-2024-flux-1",
+    "https://perilli.com/ai/flux",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev/discussions",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev/discussions/138",
+    "https://the-decoder.com/black-forest-labs-expands-flux-1-with-four-new-ai-tools-for-image-editing",
+    "https://simonwillison.net/2024/Oct/3",
+    "https://blackforestlabs.io/huggingface",
+    "https://deeplearning.ai/the-batch/black-forest-labs-flux-1-outperforms-top-text-to-image-models",
+    "https://blogs.nvidia.com/blog/ai-decoded-flux-one"
+   ],
+   "opened": [
+    "https://blackforestlabs.ai/announcing-black-forest-labs",
+    "https://civitai.com/articles/6464/updated-flux-a-new-beginning-in-image-generation",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev"
+   ],
+   "truthUrls": [
+    "https://blackforestlabs.ai/announcing-black-forest-labs",
+    "https://replicate.com/blog/flux-state-of-the-art-image-generation",
+    "https://blog.fal.ai/flux-the-largest-open-sourced-text2img-model-now-available-on-fal",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+    "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+    "https://deeplearning.ai/the-batch/black-forest-labs-flux-1-outperforms-top-text-to-image-models",
+    "https://blog.runpod.io/how-to-run-flux-image-generator-with-runpod",
+    "https://huggingface.co/docs/diffusers/main/en/api/pipelines/flux",
+    "https://huggingface.co/models?other=flux",
+    "https://civitai.com/articles/6464/updated-flux-a-new-beginning-in-image-generation",
+    "https://blog.paperspace.com/flux",
+    "https://the-decoder.com/former-stable-diffusion-developers-launch-flux-a-new-image-model-challenging-midjourney",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev/discussions?status=open",
+    "https://comfyui-wiki.com/tutorial/advanced/flux1-comfyui-guide-workflow-and-examples",
+    "https://huggingface.co/black-forest-labs/FLUX.1-schnell/discussions/5",
+    "https://datacamp.com/tutorial/flux-ai",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev?p=0&status=open",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev/discussions/138",
+    "https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md",
+    "https://blackforestlabs.io/github",
+    "https://docs.lambdalabs.com/education/generative-ai/flux-prompt-to-image",
+    "https://jamesbachini.com/how-to-host-your-own-generative-ai-model-with-flux",
+    "https://blackforestlabs.ai/announcing-flux-1-1-pro-and-the-bfl-api",
+    "https://replicate.com/collections/flux",
+    "https://blackforestlabs.io/huggingface"
+   ]
+  },
+  {
+   "trendId": "roaring-kitty",
+   "d": "2024-01-04",
+   "m": "2024-01-18",
+   "queries": [
+    "Roaring Kitty Keith Gill reddit January 2024",
+    "Roaring Kitty reddit wallstreetbets 2023 2024 discussion",
+    "Roaring Kitty reddit 2023 GameStop superstonk discussion",
+    "Roaring Kitty reddit 2023 2024 meme stock community forum discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Roaring Kitty Keith Gill reddit January 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reuters.com/article/us-retail-trading-roaringkitty/roaring-kitty-acquires-more-shares-in-gamestop-bloomberg-idUSKBN2C40L7",
+      "https://reuters.com/article/us-retail-trading-roaringkitty-idUSKCN2AV2BX",
+      "https://finance.yahoo.com/news/roaring-kitty-gamestop-saga-testifies-174438991.html",
+      "https://finance.yahoo.com/news/roaring-kitty-acquires-more-shares-235716087.html",
+      "https://marketwatch.com/story/reddit-trading-guru-keith-gill-looks-to-have-40-million-portfolio-after-his-gamestop-bet-11617301895",
+      "https://decrypt.co/57491/wallstreetbets-hero-made-millions-gamestop-court-date",
+      "https://reuters.com/article/us-retail-trading-gamestop-gill-idUSKBN2AI2LG",
+      "https://seattletimes.com/business/the-roaring-kitty-rally-how-a-reddit-user-and-his-friends-roiled-the-markets",
+      "https://markets.businessinsider.com/news/stocks/gamestop-reddit-trader-keith-gill-roaring-kitty-investigation-regulators-advisor-2021-2-1030044721?r=ts-sub",
+      "https://bostonglobe.com/2021/01/29/business/heres-why-people-are-talking-about-gamestop-robinhood-mass-resident-called-roaring-kitty"
+     ],
+     "at": "2026-12-03T14:41:48.545Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Roaring Kitty reddit wallstreetbets 2023 2024 discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://wsj.com/articles/keith-gill-drove-the-gamestop-reddit-mania-he-talked-to-the-journal-11611931696?st=bb6zy40xgema8et",
+      "https://axios.com/2021/01/29/reddit-culture-gamestop",
+      "https://seattletimes.com/business/the-roaring-kitty-rally-how-a-reddit-user-and-his-friends-roiled-the-markets",
+      "https://reuters.com/technology/year-gamestop-champion-roaring-kitty-is-quiet-yet-much-richer-2022-02-02",
+      "https://npr.org/2021/02/18/968829355/gamestop-hearing-today-roaring-kitty-along-with-ceos-to-appear-before-congress",
+      "https://reuters.com/article/retail-trading-roaringkitty-idCNL1N2K421B",
+      "https://theverge.com/2021/2/17/22287612/reddit-wallstreetbets-gamestop-lawsuit-roaring-kitty-gill-market-manipulation",
+      "https://reuters.com/article/retail-trading-gamestop-gill-idCNL1N2KO2E0",
+      "https://kotaku.com/1846201959",
+      "https://reuters.com/article/us-retail-trading-testimony-reddit-idUSKBN2AH2Y2"
+     ],
+     "at": "2026-12-03T14:41:53.329Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Roaring Kitty reddit 2023 GameStop superstonk discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://marketwatch.com/story/gamestop-earnings-put-spotlight-on-ryan-cohens-plan-to-keep-the-meme-stock-rally-rolling-11631103935",
+      "https://marketwatch.com/story/the-30-something-cohen-consolidates-power-at-gamestop-and-the-reddit-crowd-cheersbut-the-stock-is-so-so-11617904869",
+      "https://reuters.com/article/us-retail-trading-testimony-reddit-idUSKBN2AH2Y2",
+      "https://msnbc.com/opinion/gamestop-reddit-battle-exposed-hard-truths-about-our-financial-system-n1256549",
+      "https://seattletimes.com/business/the-roaring-kitty-rally-how-a-reddit-user-and-his-friends-roiled-the-markets",
+      "https://gizmodo.com/1846267995",
+      "https://news.yahoo.com/analysis-lost-gamestonks-mania-gamestop-061135657.html",
+      "https://markets.businessinsider.com/news/stocks/gamestop-short-squeeze-anniversary-a-look-back-at-david-vs-goliath-battle-and-what-s-next-1032018114",
+      "https://cnbc.com/2021/02/17/roaring-kitty-keith-gill-defends-gamestop-posts-says-he-is-as-as-bullish-as-ever-on-the-stock.html",
+      "https://reuters.com/article/retail-trading-roaringkitty-idCNL4N2K35HY"
+     ],
+     "at": "2026-12-03T14:44:17.180Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Roaring Kitty reddit 2023 2024 meme stock community forum discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://axios.com/2021/01/29/reddit-culture-gamestop",
+      "https://seattletimes.com/business/the-roaring-kitty-rally-how-a-reddit-user-and-his-friends-roiled-the-markets",
+      "https://npr.org/2021/02/18/968829355/gamestop-hearing-today-roaring-kitty-along-with-ceos-to-appear-before-congress",
+      "https://nasdaq.com/articles/a-year-on-gamestop-champion-roaring-kitty-is-quiet-yet-much-richer",
+      "https://investopedia.com/meme-stock-5206762",
+      "https://theenterprise.news/reports/what-are-meme-stocks-why-do-they-matter-definition-risk",
+      "https://investorplace.com/2022/03/amc-gme-bb-koss-negg-what-are-meme-stocks",
+      "https://kotaku.com/mister-deepfuckingvalue-goes-to-washington-1846300753",
+      "https://businessinsider.com/how-wall-street-bets-subreddit-chose-gamestop-stock-2021-1",
+      "https://cnet.com/personal-finance/investing/stock-market/rise-of-the-meme-stocks-bed-bath-beyond-and-gamestop-skyrocket-again"
+     ],
+     "at": "2026-12-03T14:44:48.416Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:45:17.123Z"
+    }
+   ],
+   "cited": [
+    "https://bostonglobe.com/2021/01/29/business/heres-why-people-are-talking-about-gamestop-robinhood-mass-resident-called-roaring-kitty",
+    "https://theverge.com/2021/2/17/22287612/reddit-wallstreetbets-gamestop-lawsuit-roaring-kitty-gill-market-manipulation",
+    "https://reuters.com/technology/year-gamestop-champion-roaring-kitty-is-quiet-yet-much-richer-2022-02-02",
+    "https://seattletimes.com/business/the-roaring-kitty-rally-how-a-reddit-user-and-his-friends-roiled-the-markets",
+    "https://axios.com/2021/01/29/reddit-culture-gamestop",
+    "https://decrypt.co/57491/wallstreetbets-hero-made-millions-gamestop-court-date"
+   ],
+   "score": {
+    "truth": 20,
+    "recallSeen": 0.402,
+    "recallOpened": 0,
+    "recallCited": 0.178,
+    "weightedRecall": 0.169,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 1045,
+    "leadScore": 1,
+    "sourceScore": 62,
+    "newValid": [
+     "https://bostonglobe.com/2021/01/29/business/heres-why-people-are-talking-about-gamestop-robinhood-mass-resident-called-roaring-kitty",
+     "https://reuters.com/technology/year-gamestop-champion-roaring-kitty-is-quiet-yet-much-richer-2022-02-02",
+     "https://decrypt.co/57491/wallstreetbets-hero-made-millions-gamestop-court-date"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.001551525,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://reuters.com/article/us-retail-trading-roaringkitty/roaring-kitty-acquires-more-shares-in-gamestop-bloomberg-idUSKBN2C40L7",
+    "https://reuters.com/article/us-retail-trading-roaringkitty-idUSKCN2AV2BX",
+    "https://finance.yahoo.com/news/roaring-kitty-gamestop-saga-testifies-174438991.html",
+    "https://finance.yahoo.com/news/roaring-kitty-acquires-more-shares-235716087.html",
+    "https://marketwatch.com/story/reddit-trading-guru-keith-gill-looks-to-have-40-million-portfolio-after-his-gamestop-bet-11617301895",
+    "https://decrypt.co/57491/wallstreetbets-hero-made-millions-gamestop-court-date",
+    "https://reuters.com/article/us-retail-trading-gamestop-gill-idUSKBN2AI2LG",
+    "https://seattletimes.com/business/the-roaring-kitty-rally-how-a-reddit-user-and-his-friends-roiled-the-markets",
+    "https://markets.businessinsider.com/news/stocks/gamestop-reddit-trader-keith-gill-roaring-kitty-investigation-regulators-advisor-2021-2-1030044721?r=ts-sub",
+    "https://bostonglobe.com/2021/01/29/business/heres-why-people-are-talking-about-gamestop-robinhood-mass-resident-called-roaring-kitty",
+    "https://wsj.com/articles/keith-gill-drove-the-gamestop-reddit-mania-he-talked-to-the-journal-11611931696?st=bb6zy40xgema8et",
+    "https://axios.com/2021/01/29/reddit-culture-gamestop",
+    "https://reuters.com/technology/year-gamestop-champion-roaring-kitty-is-quiet-yet-much-richer-2022-02-02",
+    "https://npr.org/2021/02/18/968829355/gamestop-hearing-today-roaring-kitty-along-with-ceos-to-appear-before-congress",
+    "https://reuters.com/article/retail-trading-roaringkitty-idCNL1N2K421B",
+    "https://theverge.com/2021/2/17/22287612/reddit-wallstreetbets-gamestop-lawsuit-roaring-kitty-gill-market-manipulation",
+    "https://reuters.com/article/retail-trading-gamestop-gill-idCNL1N2KO2E0",
+    "https://kotaku.com/1846201959",
+    "https://reuters.com/article/us-retail-trading-testimony-reddit-idUSKBN2AH2Y2",
+    "https://marketwatch.com/story/gamestop-earnings-put-spotlight-on-ryan-cohens-plan-to-keep-the-meme-stock-rally-rolling-11631103935",
+    "https://marketwatch.com/story/the-30-something-cohen-consolidates-power-at-gamestop-and-the-reddit-crowd-cheersbut-the-stock-is-so-so-11617904869",
+    "https://msnbc.com/opinion/gamestop-reddit-battle-exposed-hard-truths-about-our-financial-system-n1256549",
+    "https://gizmodo.com/1846267995",
+    "https://news.yahoo.com/analysis-lost-gamestonks-mania-gamestop-061135657.html",
+    "https://markets.businessinsider.com/news/stocks/gamestop-short-squeeze-anniversary-a-look-back-at-david-vs-goliath-battle-and-what-s-next-1032018114",
+    "https://cnbc.com/2021/02/17/roaring-kitty-keith-gill-defends-gamestop-posts-says-he-is-as-as-bullish-as-ever-on-the-stock.html",
+    "https://reuters.com/article/retail-trading-roaringkitty-idCNL4N2K35HY",
+    "https://nasdaq.com/articles/a-year-on-gamestop-champion-roaring-kitty-is-quiet-yet-much-richer",
+    "https://investopedia.com/meme-stock-5206762",
+    "https://theenterprise.news/reports/what-are-meme-stocks-why-do-they-matter-definition-risk",
+    "https://investorplace.com/2022/03/amc-gme-bb-koss-negg-what-are-meme-stocks",
+    "https://kotaku.com/mister-deepfuckingvalue-goes-to-washington-1846300753",
+    "https://businessinsider.com/how-wall-street-bets-subreddit-chose-gamestop-stock-2021-1",
+    "https://cnet.com/personal-finance/investing/stock-market/rise-of-the-meme-stocks-bed-bath-beyond-and-gamestop-skyrocket-again"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://cnbc.com/2021/02/17/roaring-kitty-keith-gill-defends-gamestop-posts-says-he-is-as-as-bullish-as-ever-on-the-stock.html",
+    "https://reuters.com/business/retail-consumer/famed-gamestop-bull-roaring-kitty-is-massachusetts-financial-advisor-2021-01-29",
+    "https://latimes.com/business/story/2021-02-17/roaring-kitty-sued-for-securities-fraud-over-gamestop-rise",
+    "https://reuters.com/article/us-retail-trading-roaringkitty-idUSKBN29Y0AF",
+    "https://seekingalpha.com/news/3663048-roaring-kitty-hit-with-lawsuit",
+    "https://markets.businessinsider.com/news/stocks/gamestop-investor-deepfuckingvalue-roaring-kitty-reddit-stocks-wall-street-2021-1-1030022004",
+    "https://nbcnews.com/business/markets/roaring-kitty-robinhood-head-hill-key-players-gamestop-rally-set-n1258205",
+    "https://seattletimes.com/business/the-roaring-kitty-rally-how-a-reddit-user-and-his-friends-roiled-the-markets",
+    "https://fortune.com/ranking/40-under-40/2021/roaring-kitty-keith-gill",
+    "https://cnbc.com/2021/04/16/roaring-kitty-stands-to-rake-in-millions-on-his-gamestop-options-bet-friday.html",
+    "https://cnbc.com/2021/01/29/famed-gamestop-bull-roaring-kitty-is-a-massachusetts-financial-advisor.html",
+    "https://deccanherald.com/world/how-a-reddit-user-roaring-kitty-and-his-friends-roiled-the-markets-945114.html",
+    "https://investing.com/news/stock-market-news/a-year-on-gamestop-champion-roaring-kitty-is-quiet--yet-much-richer-2755036",
+    "https://theverge.com/2021/2/17/22287612/reddit-wallstreetbets-gamestop-lawsuit-roaring-kitty-gill-market-manipulation",
+    "https://gizmodo.com/youtube-reddit-user-roaring-kitty-gets-sued-for-securi-1846292759",
+    "https://gpb.org/news/2021/02/18/i-am-not-cat-i-am-not-hedge-fund-trader-roaring-kitty-tells-congress",
+    "https://npr.org/2021/02/18/968829355/gamestop-hearing-today-roaring-kitty-along-with-ceos-to-appear-before-congress",
+    "https://en.wikipedia.org/wiki/Keith_Gill",
+    "https://news.yahoo.com/gamestop-champion-roaring-kitty-quiet-111235217.html",
+    "https://axios.com/2021/02/17/reddit-gamestop-testimony"
+   ]
+  },
+  {
+   "trendId": "lies-of-p",
+   "d": "2023-05-20",
+   "m": "2023-06-03",
+   "queries": [
+    "Lies of P demo discussion reddit May 2023",
+    "Lies of P subreddit r/LiesOfP community discussion",
+    "Lies of P demo release date May 2023 Steam reddit"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Lies of P demo discussion reddit May 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://pcgamer.com/lies-of-p-is-so-blatantly-bloodborne-that-i-feel-bad-for-liking-it",
+      "https://gamereactor.eu/lies-of-p-our-first-impressions-from-gamescom-1191173",
+      "https://gamesradar.com/bloodborne-like-lies-of-p-continues-to-impress-in-12-minutes-of-new-gameplay",
+      "https://techraptor.net/gaming/previews/lies-of-p-is-bloodborne-with-strings-attached",
+      "https://tekdeeps.com/impressions-from-gamescom-i-couldnt-tear-myself-away-from-the-wonderful-lies-of-p",
+      "https://vg247.com/lies-of-p-gameplay-bloodborne-vibes",
+      "https://studiocgames.com/news/lies-of-p-preview-four-things-we-love-about-the-pinocchio-inspired-soulslike-game-informer",
+      "https://digitaltrends.com/gaming/lies-of-p-preview-gamescom-2022",
+      "https://rockpapershotgun.com/rpspax-west-2022-hands-on-with-souls-like-fairytale-lies-of-p",
+      "https://gamesradar.com/lies-of-p-hands-on-preview-first-impressions-2022"
+     ],
+     "at": "2026-12-03T14:41:49.770Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Lies of P subreddit r/LiesOfP community discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://pcgamer.com/lies-of-p-is-so-blatantly-bloodborne-that-i-feel-bad-for-liking-it",
+      "https://pcgamer.com/lies-of-p-cant-fool-us-its-literally-bloodborne",
+      "https://gamesradar.com/lies-of-p-the-pinocchio-soulslike-could-be-the-breakout-action-rpg-of-2023",
+      "https://gamereactor.eu/lies-of-p-our-first-impressions-from-gamescom-1191173",
+      "https://gamespot.com/articles/everything-is-dark-souls-now-even-pinocchio-in-this-new-action-game/1100-6495260",
+      "https://pcgamer.com/dark-pinocchio-soulslike-lies-of-p-is-coming-out-this-year",
+      "https://inverse.com/input/gaming/pinocchio-themed-soulslike-lies-of-p-features-inexplicable-apab-sign",
+      "https://rpgamer.com/game/lies-of-p",
+      "https://gamesradar.com/lies-of-p-is-about-pinocchio-for-three-very-good-reasons-actually",
+      "https://pcgamer.com/lies-of-p-official-gameplay-trailer-is-a-steampunk-bloodbourne"
+     ],
+     "at": "2026-12-03T14:42:45.737Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://gamespot.com/articles/everything-is-dark-souls-now-even-pinocchio-in-this-new-action-game/1100-6495260"
+     },
+     "returned": 1,
+     "urls": [
+      "https://gamespot.com/articles/everything-is-dark-souls-now-even-pinocchio-in-this-new-action-game/1100-6495260"
+     ],
+     "at": "2026-12-03T14:44:16.506Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Lies of P demo release date May 2023 Steam reddit"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/games/lies-of-p",
+      "https://rpgamer.com/2022/08/neowiz-shows-off-lies-of-p",
+      "https://pcgamer.com/lies-of-p-is-so-blatantly-bloodborne-that-i-feel-bad-for-liking-it",
+      "https://kotaku.com/souslike-pinocchio-lies-of-p-gamescom-neowiz-1849446036",
+      "https://studiocgames.com/news/lies-of-p-preview-four-things-we-love-about-the-pinocchio-inspired-soulslike-game-informer",
+      "https://videogameschronicle.com/news/lies-of-p-receives-a-gameplay-reveal-trailer-and-2023-release-window",
+      "https://gamereactor.eu/lies-of-p-our-first-impressions-from-gamescom-1191173",
+      "https://kotaku.com/pinocchio-souls-like-looks-surprisingly-badass-1848018726",
+      "https://vg247.com/lies-of-p-gameplay-bloodborne-vibes",
+      "https://gamereactor.eu/lies-of-ps-director-thinks-its-an-honour-being-called-bloodborne-meets-pinocchio-1207183"
+     ],
+     "at": "2026-12-03T14:44:20.638Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:44:48.957Z"
+    }
+   ],
+   "cited": [
+    "https://gamespot.com/articles/everything-is-dark-souls-now-even-pinocchio-in-this-new-action-game/1100-6495260",
+    "https://kotaku.com/pinocchio-souls-like-looks-surprisingly-badass-1848018726",
+    "https://vg247.com/lies-of-p-gameplay-bloodborne-vibes",
+    "https://gamereactor.eu/lies-of-ps-director-thinks-its-an-honour-being-called-bloodborne-meets-pinocchio-1207183",
+    "https://pcgamer.com/lies-of-p-is-so-blatantly-bloodborne-that-i-feel-bad-for-liking-it",
+    "https://ign.com/games/lies-of-p"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.421,
+    "recallOpened": 0.017,
+    "recallCited": 0.096,
+    "weightedRecall": 0.137,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 590,
+    "leadScore": 1,
+    "sourceScore": 65,
+    "newValid": [
+     "https://gamespot.com/articles/everything-is-dark-souls-now-even-pinocchio-in-this-new-action-game/1100-6495260",
+     "https://kotaku.com/pinocchio-souls-like-looks-surprisingly-badass-1848018726",
+     "https://vg247.com/lies-of-p-gameplay-bloodborne-vibes",
+     "https://gamereactor.eu/lies-of-ps-director-thinks-its-an-honour-being-called-bloodborne-meets-pinocchio-1207183",
+     "https://pcgamer.com/lies-of-p-is-so-blatantly-bloodborne-that-i-feel-bad-for-liking-it",
+     "https://ign.com/games/lies-of-p"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.0014052749999999999,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://pcgamer.com/lies-of-p-is-so-blatantly-bloodborne-that-i-feel-bad-for-liking-it",
+    "https://gamereactor.eu/lies-of-p-our-first-impressions-from-gamescom-1191173",
+    "https://gamesradar.com/bloodborne-like-lies-of-p-continues-to-impress-in-12-minutes-of-new-gameplay",
+    "https://techraptor.net/gaming/previews/lies-of-p-is-bloodborne-with-strings-attached",
+    "https://tekdeeps.com/impressions-from-gamescom-i-couldnt-tear-myself-away-from-the-wonderful-lies-of-p",
+    "https://vg247.com/lies-of-p-gameplay-bloodborne-vibes",
+    "https://studiocgames.com/news/lies-of-p-preview-four-things-we-love-about-the-pinocchio-inspired-soulslike-game-informer",
+    "https://digitaltrends.com/gaming/lies-of-p-preview-gamescom-2022",
+    "https://rockpapershotgun.com/rpspax-west-2022-hands-on-with-souls-like-fairytale-lies-of-p",
+    "https://gamesradar.com/lies-of-p-hands-on-preview-first-impressions-2022",
+    "https://pcgamer.com/lies-of-p-cant-fool-us-its-literally-bloodborne",
+    "https://gamesradar.com/lies-of-p-the-pinocchio-soulslike-could-be-the-breakout-action-rpg-of-2023",
+    "https://gamespot.com/articles/everything-is-dark-souls-now-even-pinocchio-in-this-new-action-game/1100-6495260",
+    "https://pcgamer.com/dark-pinocchio-soulslike-lies-of-p-is-coming-out-this-year",
+    "https://inverse.com/input/gaming/pinocchio-themed-soulslike-lies-of-p-features-inexplicable-apab-sign",
+    "https://rpgamer.com/game/lies-of-p",
+    "https://gamesradar.com/lies-of-p-is-about-pinocchio-for-three-very-good-reasons-actually",
+    "https://pcgamer.com/lies-of-p-official-gameplay-trailer-is-a-steampunk-bloodbourne",
+    "https://ign.com/games/lies-of-p",
+    "https://rpgamer.com/2022/08/neowiz-shows-off-lies-of-p",
+    "https://kotaku.com/souslike-pinocchio-lies-of-p-gamescom-neowiz-1849446036",
+    "https://videogameschronicle.com/news/lies-of-p-receives-a-gameplay-reveal-trailer-and-2023-release-window",
+    "https://kotaku.com/pinocchio-souls-like-looks-surprisingly-badass-1848018726",
+    "https://gamereactor.eu/lies-of-ps-director-thinks-its-an-honour-being-called-bloodborne-meets-pinocchio-1207183"
+   ],
+   "opened": [
+    "https://gamespot.com/articles/everything-is-dark-souls-now-even-pinocchio-in-this-new-action-game/1100-6495260"
+   ],
+   "truthUrls": [
+    "https://pcgamesn.com/lies-of-p",
+    "https://gamesradar.com/lies-of-p-hands-on-preview-first-impressions-2022",
+    "https://dotesports.com/indies/news/lies-of-p-is-more-than-just-a-souls-like",
+    "https://gamesradar.com/lies-of-p-is-about-pinocchio-for-three-very-good-reasons-actually",
+    "https://gamesradar.com/lies-of-p-director-loves-that-we-keep-comparing-it-to-bloodborne",
+    "https://rpgfan.com/2022/08/29/lies-of-p-gameplay-revealed-at-gamescom",
+    "https://techraptor.net/gaming/previews/lies-of-p-is-bloodborne-with-strings-attached",
+    "https://looper.com/671421/lies-of-p-release-date-trailer-and-bloodborne-comparisons",
+    "https://thegamespoof.com/gaming-news/lies-of-p-creator-likes-that-his-game-is-compared-to-bloodborne",
+    "https://eurogamer.net/lies-of-p-is-pinocchio-meets-bloodborne",
+    "https://videogameschronicle.com/news/lies-of-p-receives-a-gameplay-reveal-trailer-and-2023-release-window",
+    "https://windowscentral.com/gaming/xbox/lies-of-p",
+    "https://pcgamesn.com/lies-of-p/bloodborne-sekiro-fromsoftware",
+    "https://happygamer.com/we-are-not-susceptible-to-the-lies-of-ps-its-actually-biohazard-105611",
+    "https://gamereactor.eu/lies-of-p-our-first-impressions-from-gamescom-1191173",
+    "https://pcgamer.com/lies-of-p-cant-fool-us-its-literally-bloodborne",
+    "https://pcgamer.com/im-psyched-about-pinocchiosouls",
+    "https://studiocgames.com/news/lies-of-p-preview-four-things-we-love-about-the-pinocchio-inspired-soulslike-game-informer",
+    "https://rockpapershotgun.com/companies/neowiz",
+    "https://gematsu.com/2022/09/lies-of-p-40-minutes-of-directors-cut-gameplay",
+    "https://eurogamer.net/games/lies-of-p",
+    "https://gamingbolt.com/15-things-you-need-to-know-about-lies-of-p",
+    "https://pcgamer.com/lies-of-p",
+    "https://gamespot.com/articles/lies-of-p-everything-we-know-about-the-pinocchio-souls-like/1100-6510117",
+    "https://gamesradar.com/lies-of-p-the-pinocchio-soulslike-could-be-the-breakout-action-rpg-of-2023"
+   ]
+  },
+  {
+   "trendId": "stellar-blade",
+   "d": "2024-01-12",
+   "m": "2024-01-26",
+   "queries": [
+    "Stellar Blade reddit discussion January 2024",
+    "Stellar Blade reddit r/stellarblade community 2023",
+    "Stellar Blade State of Play January 2024 release date April 26 reddit"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Stellar Blade reddit discussion January 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://wealthofgeeks.com/promising-2024-single-player-games",
+      "https://gamesradar.com/project-eve-pc",
+      "https://ign.com/stellar-blade/189733/news/project-eve-gets-a-new-title-2023-release-window",
+      "https://pcgamer.com/anime-action-game-project-eve-is-now-called-stellar-blade-coming-in-2023",
+      "https://kotaku.com.au/2022/09/project-eve-now-stellar-blade",
+      "https://glitched.online/playstation-hints-at-final-fantasy-vii-rebirth-and-stellar-blade-news",
+      "https://insider-gaming.com/new-stellar-blade-details-revealed",
+      "https://gamespot.com/games/stellar-blade",
+      "https://dexerto.com/gaming/project-eve-trailers-platforms-ps5-exclusivity-everything-we-know-1650531",
+      "https://polygon.com/23352027/shiftup-project-eve-stellar-blade-trailer-ps5"
+     ],
+     "at": "2026-12-03T14:41:50.474Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Stellar Blade reddit r/stellarblade community 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/stellar-blade/189733/news/project-eve-gets-a-new-title-2023-release-window",
+      "https://pcgamer.com/anime-action-game-project-eve-is-now-called-stellar-blade-coming-in-2023",
+      "https://gematsu.com/2022/09/stellar-blade-formerly-project-eve-launches-in-2023-published-by-sony-interactive-entertainment",
+      "https://dexerto.com/gaming/project-eve-trailers-platforms-ps5-exclusivity-everything-we-know-1650531",
+      "https://gamepressure.com/newsroom/stellar-blade-ex-project-eve-looks-impressive-and-is-coming-to-ps/zb4a06",
+      "https://engadget.com/project-eve-stellar-blade-release-date-143421300.html",
+      "https://wccftech.com/most-anticipated-action-2023-wccftech",
+      "https://kotaku.com.au/2022/09/project-eve-now-stellar-blade",
+      "https://rpgamer.com/2022/09/stellar-blade-set-to-launch-next-year",
+      "https://insider-gaming.com/new-stellar-blade-details-revealed"
+     ],
+     "at": "2026-12-03T14:44:21.778Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://wealthofgeeks.com/promising-2024-single-player-games"
+     },
+     "returned": 1,
+     "urls": [
+      "https://wealthofgeeks.com/promising-2024-single-player-games"
+     ],
+     "at": "2026-12-03T14:44:48.418Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Stellar Blade State of Play January 2024 release date April 26 reddit"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/project-eve/190288/news/project-eve-gets-a-new-title-2023-release-window",
+      "https://ign.com/articles/every-sony-playstation-state-of-play-showcase-announcements",
+      "https://pcgamer.com/anime-action-game-project-eve-is-now-called-stellar-blade-coming-in-2023",
+      "https://gamespot.com/games/stellar-blade",
+      "https://gamesradar.com/project-eve-pc",
+      "https://polygon.com/23352027/shiftup-project-eve-stellar-blade-trailer-ps5",
+      "https://vg247.com/stellar-blade-gameplay-trailer-brings-some-character-action-goodness-to-the-sony-state-of-play",
+      "https://hardcoregamer.com/news/stellar-blade-revealed-at-state-of-play/427404",
+      "https://engadget.com/project-eve-stellar-blade-release-date-143421300.html",
+      "https://playstation.com/en-us/games/stellar-blade"
+     ],
+     "at": "2026-12-03T14:45:16.965Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://vg247.com/stellar-blade-gameplay-trailer-brings-some-character-action-goodness-to-the-sony-state-of-play"
+     },
+     "returned": 1,
+     "urls": [
+      "https://vg247.com/stellar-blade-gameplay-trailer-brings-some-character-action-goodness-to-the-sony-state-of-play"
+     ],
+     "at": "2026-12-03T14:46:15.423Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:46:17.333Z"
+    }
+   ],
+   "cited": [
+    "https://vg247.com/stellar-blade-gameplay-trailer-brings-some-character-action-goodness-to-the-sony-state-of-play",
+    "https://kotaku.com.au/2022/09/project-eve-now-stellar-blade",
+    "https://gamesradar.com/project-eve-pc",
+    "https://ign.com/stellar-blade/189733/news/project-eve-gets-a-new-title-2023-release-window",
+    "https://insider-gaming.com/new-stellar-blade-details-revealed",
+    "https://wealthofgeeks.com/promising-2024-single-player-games"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.395,
+    "recallOpened": 0,
+    "recallCited": 0.089,
+    "weightedRecall": 0.123,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 499,
+    "leadScore": 1,
+    "sourceScore": 60,
+    "newValid": [
+     "https://vg247.com/stellar-blade-gameplay-trailer-brings-some-character-action-goodness-to-the-sony-state-of-play",
+     "https://kotaku.com.au/2022/09/project-eve-now-stellar-blade",
+     "https://gamesradar.com/project-eve-pc"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0018286499999999998,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://wealthofgeeks.com/promising-2024-single-player-games",
+    "https://gamesradar.com/project-eve-pc",
+    "https://ign.com/stellar-blade/189733/news/project-eve-gets-a-new-title-2023-release-window",
+    "https://pcgamer.com/anime-action-game-project-eve-is-now-called-stellar-blade-coming-in-2023",
+    "https://kotaku.com.au/2022/09/project-eve-now-stellar-blade",
+    "https://glitched.online/playstation-hints-at-final-fantasy-vii-rebirth-and-stellar-blade-news",
+    "https://insider-gaming.com/new-stellar-blade-details-revealed",
+    "https://gamespot.com/games/stellar-blade",
+    "https://dexerto.com/gaming/project-eve-trailers-platforms-ps5-exclusivity-everything-we-know-1650531",
+    "https://polygon.com/23352027/shiftup-project-eve-stellar-blade-trailer-ps5",
+    "https://gematsu.com/2022/09/stellar-blade-formerly-project-eve-launches-in-2023-published-by-sony-interactive-entertainment",
+    "https://gamepressure.com/newsroom/stellar-blade-ex-project-eve-looks-impressive-and-is-coming-to-ps/zb4a06",
+    "https://engadget.com/project-eve-stellar-blade-release-date-143421300.html",
+    "https://wccftech.com/most-anticipated-action-2023-wccftech",
+    "https://rpgamer.com/2022/09/stellar-blade-set-to-launch-next-year",
+    "https://ign.com/project-eve/190288/news/project-eve-gets-a-new-title-2023-release-window",
+    "https://ign.com/articles/every-sony-playstation-state-of-play-showcase-announcements",
+    "https://vg247.com/stellar-blade-gameplay-trailer-brings-some-character-action-goodness-to-the-sony-state-of-play",
+    "https://hardcoregamer.com/news/stellar-blade-revealed-at-state-of-play/427404",
+    "https://playstation.com/en-us/games/stellar-blade"
+   ],
+   "opened": [
+    "https://wealthofgeeks.com/promising-2024-single-player-games",
+    "https://vg247.com/stellar-blade-gameplay-trailer-brings-some-character-action-goodness-to-the-sony-state-of-play"
+   ],
+   "truthUrls": [
+    "https://store.playstation.com/en-us/concept/10006891",
+    "https://gematsu.com/2022/09/stellar-blade-formerly-project-eve-launches-in-2023-published-by-sony-interactive-entertainment",
+    "https://shacknews.com/article/132272/stellar-blade-project-eve-ps5",
+    "https://rpgsite.net/news/13261-project-eve-is-set-to-release-as-stellar-blade-for-ps5-in-2023",
+    "https://shacknews.com/topic/stellar-blade",
+    "https://polygon.com/23352027/shiftup-project-eve-stellar-blade-trailer-ps5",
+    "https://digitaltrends.com/gaming/stellar-blade-release-date-trailers-gameplay-and-more",
+    "https://playstation.com/en-us/games/stellar-blade",
+    "https://gamingbolt.com/project-eve-re-revealed-as-stellar-blade-launches-in-2023",
+    "https://dexerto.com/gaming/project-eve-trailers-platforms-ps5-exclusivity-everything-we-know-1650531",
+    "https://exputer.com/news/games/stellar-blades-physical-release-confirm",
+    "https://gematsu.com/games/stellar-blade",
+    "https://engadget.com/project-eve-stellar-blade-release-date-143421300.html",
+    "https://insider-gaming.com/new-stellar-blade-details-revealed",
+    "https://psxextreme.com/news/ps5-exclusive-stellar-blade-gets-physical-release",
+    "https://theloadout.com/stellar-blade",
+    "https://ign.com/stellar-blade/189733/news/project-eve-gets-a-new-title-2023-release-window",
+    "https://glitched.online/playstation-hints-at-final-fantasy-vii-rebirth-and-stellar-blade-news",
+    "https://keengamer.com/articles/features/others/stellar-blade-the-next-big-playstation-icon",
+    "https://inverse.com/gaming/stellar-blade-release-date-trailer-developer-ps5-exclusive",
+    "https://pushsquare.com/tags/shift-up",
+    "https://destructoid.com/stellar-blade-project-eve-ps5-exclusive-state-of-play",
+    "https://sirusgaming.com/stellar-blade-project-eve",
+    "https://gamespot.com/games/stellar-blade",
+    "https://ign.com/articles/project-eve-gets-a-new-title-2023-release-window"
+   ]
+  },
+  {
+   "trendId": "valkey",
+   "d": "2024-09-25",
+   "m": "2024-10-09",
+   "queries": [
+    "Valkey Redis fork reddit September 2024",
+    "valkey-io/valkey github repository"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Valkey Redis fork reddit September 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://theregister.com/2024/09/12/redis_justifies_open_source_shift",
+      "https://techcrunch.com/2024/03/31/why-aws-google-and-oracle-are-backing-the-valkey-redis-fork",
+      "https://aws.amazon.com/blogs/opensource/why-aws-supports-valkey",
+      "https://phoronix.com/news/Valkey-First-Stable-Release",
+      "https://phoronix.com/news/Linux-Foundation-Valkey",
+      "https://discourse.nixos.org/t/redis-module-new-default-package-which-fork-to-adopt/45395",
+      "https://linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community",
+      "https://horovits.medium.com/redis-is-no-longer-open-source-is-valkey-the-successor-081eb787a507",
+      "https://thestack.technology/redis-fork-valkey-linux-foundation",
+      "https://theregister.com/2024/06/19/valkey_picks_up_more_partners"
+     ],
+     "at": "2026-12-03T14:41:50.113Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://phoronix.com/news/Linux-Foundation-Valkey"
+     },
+     "returned": 1,
+     "urls": [
+      "https://phoronix.com/news/Linux-Foundation-Valkey"
+     ],
+     "at": "2026-12-03T14:42:44.111Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "valkey-io/valkey github repository"
+     },
+     "returned": 10,
+     "urls": [
+      "https://dbdb.io/db/valkey/revisions/2",
+      "https://valkey.io/blog/modules-101",
+      "https://dragonflydb.io/guides/valkey-installation-setup",
+      "https://valkey.io/download",
+      "https://phoronix.com/news/Linux-Foundation-Valkey",
+      "https://valkey.io",
+      "https://valkey.io/topics/releases",
+      "https://valkey.io/topics/installation",
+      "https://valkey.io/topics/introduction",
+      "https://aws.amazon.com/blogs/database/introducing-valkey-glide-an-open-source-client-library-for-valkey-and-redis-open-source"
+     ],
+     "at": "2026-12-03T14:44:16.758Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://discourse.nixos.org/t/redis-module-new-default-package-which-fork-to-adopt/45395"
+     },
+     "returned": 1,
+     "urls": [
+      "https://discourse.nixos.org/t/redis-module-new-default-package-which-fork-to-adopt/45395"
+     ],
+     "at": "2026-12-03T14:44:18.502Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:44:47.964Z"
+    }
+   ],
+   "cited": [
+    "https://phoronix.com/news/Linux-Foundation-Valkey",
+    "https://valkey.io",
+    "https://techcrunch.com/2024/03/31/why-aws-google-and-oracle-are-backing-the-valkey-redis-fork",
+    "https://discourse.nixos.org/t/redis-module-new-default-package-which-fork-to-adopt/45395",
+    "https://aws.amazon.com/blogs/opensource/why-aws-supports-valkey",
+    "https://theregister.com/2024/09/12/redis_justifies_open_source_shift"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.346,
+    "recallOpened": 0.143,
+    "recallCited": 0.227,
+    "weightedRecall": 0.225,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 194,
+    "leadScore": 1,
+    "sourceScore": 64,
+    "newValid": [
+     "https://valkey.io"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.001277175,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://theregister.com/2024/09/12/redis_justifies_open_source_shift",
+    "https://techcrunch.com/2024/03/31/why-aws-google-and-oracle-are-backing-the-valkey-redis-fork",
+    "https://aws.amazon.com/blogs/opensource/why-aws-supports-valkey",
+    "https://phoronix.com/news/Valkey-First-Stable-Release",
+    "https://phoronix.com/news/Linux-Foundation-Valkey",
+    "https://discourse.nixos.org/t/redis-module-new-default-package-which-fork-to-adopt/45395",
+    "https://linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community",
+    "https://horovits.medium.com/redis-is-no-longer-open-source-is-valkey-the-successor-081eb787a507",
+    "https://thestack.technology/redis-fork-valkey-linux-foundation",
+    "https://theregister.com/2024/06/19/valkey_picks_up_more_partners",
+    "https://dbdb.io/db/valkey/revisions/2",
+    "https://valkey.io/blog/modules-101",
+    "https://dragonflydb.io/guides/valkey-installation-setup",
+    "https://valkey.io/download",
+    "https://valkey.io",
+    "https://valkey.io/topics/releases",
+    "https://valkey.io/topics/installation",
+    "https://valkey.io/topics/introduction",
+    "https://aws.amazon.com/blogs/database/introducing-valkey-glide-an-open-source-client-library-for-valkey-and-redis-open-source"
+   ],
+   "opened": [
+    "https://phoronix.com/news/Linux-Foundation-Valkey",
+    "https://discourse.nixos.org/t/redis-module-new-default-package-which-fork-to-adopt/45395"
+   ],
+   "truthUrls": [
+    "https://phoronix.com/news/Linux-Foundation-Valkey",
+    "https://forum.endeavouros.com/t/redis-goes-commercial-linux-foundation-starts-a-fork-valkey/53250",
+    "https://techcrunch.com/2024/03/31/why-aws-google-and-oracle-are-backing-the-valkey-redis-fork",
+    "https://linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community",
+    "https://news.yahoo.com/why-aws-google-oracle-backing-163006996.html",
+    "https://socket.dev/blog/valkey-open-source-redis-fork-backed-by-linux-foundation-aws",
+    "https://techosmo.com/techcrunch/why-aws-google-and-oracle-are-backing-the-valkey-redis-fork",
+    "https://runtime.news/big-money-lines-up-behind-a-redis-fork",
+    "https://tech.thenewsusatoday.com/why-aws-google-and-oracle-are-supporting-the-valkey-redis-fork-tech-crunch",
+    "https://freshbrewed.science/2024/04/16/valkey.html",
+    "https://fedoraproject.org/wiki/Changes/Replace_Redis_With_Valkey",
+    "https://aws.amazon.com/blogs/opensource/why-aws-supports-valkey",
+    "https://discourse.nixos.org/t/redis-module-new-default-package-which-fork-to-adopt/45395",
+    "https://linuxfoundation.org/press/valkey-community-announces-release-candidate-amid-growing-support-for-open-source-data-store",
+    "https://linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community?hs_amp=true",
+    "https://phoronix.com/news/Valkey-First-Stable-Release",
+    "https://blog.livy.ai/news/linux-foundation-supports-valkey-new-open-source-alternative-to-redisrss-ainews",
+    "https://apps.rancher.io/applications/valkey",
+    "https://phoronix.com/news/Fedora-Replacing-Redis-Valkey",
+    "https://phoronix.com/forums/forum/software/programming-compilers/1457837-valkey-celebrates-its-first-stable-release-as-open-source-redis-fork",
+    "https://sooper.news/2024/04/01/why-aws-google-and-oracle-are-backing-the-valkey-redis-fork",
+    "https://dino9.com/impact-of-aws-google-and-oracle-on-the-valkey",
+    "https://openlogic.com/blog/exploring-redis-alternatives",
+    "https://admin-magazine.com/HPC/News/Linux-Foundation-Launches-Valkey",
+    "https://lastweekinaws.com/podcast/screaming-in-the-cloud/steering-through-open-source-waters-with-madelyn-olson"
+   ]
+  },
+  {
+   "trendId": "ghost-of-yotei",
+   "d": "2025-09-07",
+   "m": "2025-09-21",
+   "queries": [
+    "Ghost of Yotei reddit discussion September 2025",
+    "Ghost of Yotei State of Play reveal September 2024 reddit r/GhostofTsushima thread",
+    "\"Ghost of Yotei\" resetera thread September 2024 reveal",
+    "\"Ghost of Yotei\" reddit thread 2025 gameplay trailer hype"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Ghost of Yotei reddit discussion September 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://dexerto.com/gaming/the-usual-outrage-has-already-hit-ghost-of-yotei-and-its-beyond-tiring-2909947",
+      "https://vice.com/en/article/creepy-ghost-of-yotei-fan-tried-to-leak-game-footage-by-spying-on-sucker-punch-hq-in-real-life",
+      "https://happygamer.com/playstation-podcast-dives-into-ghost-of-yotei-and-clair-obscur-controversies-126304",
+      "https://happygamer.com/ghost-of-yotei-details-drop-and-gamers-are-already-divided-125696",
+      "https://gamesradar.com/games/assassin-s-creed/ubisoft-responds-to-ghost-of-yotei-and-assassins-creed-shadows-comparisons-as-its-own-open-world-samurai-game-slips-to-2025-stressing-its-dual-protagonist-approach",
+      "https://psu.com/news/ex-sony-boss-shawn-layden-responds-to-ghost-of-yotei-female-lead-backlash-if-you-dont-like-it-dont-buy-it",
+      "https://vice.com/en/article/ghost-of-yotei-adds-major-feature-players-desperately-wanted-in-tsushima",
+      "https://tech4gamers.com/ghost-of-tsushima-fans-arent-excited-for-yotei",
+      "https://blog.playstation.com/2025/07/18/official-playstation-podcast-episode-519-ghost-in-the-canvas",
+      "https://gameinformer.com/interview/2025/07/17/ghost-of-yotei-directors-share-philosophy-on-balancing-freedom-with-story"
+     ],
+     "at": "2026-12-03T14:46:19.348Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Ghost of Yotei State of Play reveal September 2024 reddit r/GhostofTsushima thread"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/ghost-of-tsushima/220902/news/ghost-of-tsushima-2-confirmed-as-ghost-of-yotei-at-state-of-play-releasing-2025",
+      "https://dexerto.com/gaming/ghost-of-yotei-revealed-as-ghost-of-tsushima-sequel-2908473",
+      "https://kotaku.com/ghost-of-yotei-tsushima-sony-ps5-state-of-play-1851786081",
+      "https://ign.com/articles/playstation-state-of-play-september-2024-announcements",
+      "https://kotaku.com/ghost-of-yotei-tsushima-protagonist-atsu-wolf-ps5-1851657667",
+      "https://gamesradar.com/games/assassin-s-creed/ubisoft-responds-to-ghost-of-yotei-and-assassins-creed-shadows-comparisons-as-its-own-open-world-samurai-game-slips-to-2025-stressing-its-dual-protagonist-approach",
+      "https://psu.com/news/sucker-punch-reveals-ghost-of-yotei-arriving-on-ps5-in-2025",
+      "https://gamermatters.com/ghost-of-yotei-state-of-play-reveals-smart-open-world-design-more-director-modes-and-more-gameplay",
+      "https://gamesradar.com/games/open-world/ghost-of-yotei-isnt-going-to-rush-you-through-anything-and-focuses-on-player-freedom-more-than-any-game-sucker-punch-has-ever-made-with-clues-and-activities-for-all-play-styles",
+      "https://pcgamer.com/games/action/ghost-of-yotei-announcement"
+     ],
+     "at": "2026-12-03T14:47:03.666Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Ghost of Yotei\" resetera thread September 2024 reveal"
+     },
+     "returned": 10,
+     "urls": [
+      "https://gamesradar.com/games/open-world/former-sony-head-responds-to-those-complaining-about-ghost-of-yoteis-female-protagonist-if-you-dont-like-it-dont-buy-it",
+      "https://gamesradar.com/games/open-world/ghost-of-yoteis-title-features-a-historical-inaccuracy-so-clever-that-one-japanese-scholar-believes-it-has-to-be-intentional",
+      "https://dexerto.com/gaming/ghost-of-yotei-revealed-as-ghost-of-tsushima-sequel-2908473",
+      "https://blog.playstation.com/2024/09/24/ghost-of-yotei-is-coming-in-2025",
+      "https://pledgetimes.com/sony-may-have-more-big-games-from-playstation-studios-coming-in-2025-yet-to-be-announced",
+      "https://dexerto.com/gaming/japanese-expert-believes-ghost-of-yotei-has-one-glaring-inaccuracy-that-hints-toward-games-story-2910734",
+      "https://dexerto.com/gaming/ghost-of-tsushima-devs-promise-more-releases-beyond-yotei-2910680",
+      "https://kitguru.net/gaming/mustafa-mahmoud/sony-shares-new-details-on-sucker-punch-productions-ghost-of-yotei",
+      "https://metro.co.uk/2024/09/25/sony-even-games-planned-ps5-2025-hints-insider-21668473",
+      "https://gaming-age.com/2024/09/sony-and-sucker-punch-reveal-ghost-of-yotei-for-ps5"
+     ],
+     "at": "2026-12-03T14:47:23.327Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://blog.playstation.com/2024/09/24/ghost-of-yotei-is-coming-in-2025"
+     },
+     "returned": 1,
+     "urls": [
+      "https://blog.playstation.com/2024/09/24/ghost-of-yotei-is-coming-in-2025"
+     ],
+     "at": "2026-12-03T14:48:16.629Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Ghost of Yotei\" reddit thread 2025 gameplay trailer hype"
+     },
+     "returned": 10,
+     "urls": [
+      "https://happygamer.com/ghost-of-yotei-gameplay-deep-dive-takes-players-back-to-atsus-childhood-125744",
+      "https://pcgamer.com/games/action/ghost-of-yoteis-big-gameplay-showcase-had-new-weapons-smoother-exploration-and-a-lo-fi-beats-mode-from-samurai-champloo-director-shinichiro-watanabe",
+      "https://happygamer.com/ghost-of-yoteis-atsu-brings-new-weapons-and-hype-for-october-2-launch-125473",
+      "https://kotaku.com/ghost-of-yotei-tsushima-sony-ps5-state-of-play-1851786081",
+      "https://gamermatters.com/ghost-of-yotei-state-of-play-reveals-smart-open-world-design-more-director-modes-and-more-gameplay",
+      "https://vice.com/en/article/the-ghost-of-yotei-deep-dive-shows-that-sucker-punch-is-in-the-middle-of-their-91-jordan-run",
+      "https://blog.playstation.com/2025/07/08/watch-the-ghost-of-yotei-state-of-play-gameplay-deep-dive-on-july-10",
+      "https://tweaktown.com/news/107416/new-ghost-of-yotei-footage-confirms-sword-throwing-time-slow-down-mechanic-for-guns",
+      "https://tech4gamers.com/ghost-of-tsushima-fans-arent-excited-for-yotei",
+      "https://gamereactor.eu/kusarigama-leads-to-brutal-action-in-ghost-of-yoteis-new-gameplay-trailer-1585783"
+     ],
+     "at": "2026-12-03T14:48:19.659Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:49:04.652Z"
+    }
+   ],
+   "cited": [
+    "https://blog.playstation.com/2024/09/24/ghost-of-yotei-is-coming-in-2025",
+    "https://gamesradar.com/games/assassin-s-creed/ubisoft-responds-to-ghost-of-yotei-and-assassins-creed-shadows-comparisons-as-its-own-open-world-samurai-game-slips-to-2025-stressing-its-dual-protagonist-approach",
+    "https://dexerto.com/gaming/the-usual-outrage-has-already-hit-ghost-of-yotei-and-its-beyond-tiring-2909947",
+    "https://psu.com/news/ex-sony-boss-shawn-layden-responds-to-ghost-of-yotei-female-lead-backlash-if-you-dont-like-it-dont-buy-it",
+    "https://blog.playstation.com/2025/07/08/watch-the-ghost-of-yotei-state-of-play-gameplay-deep-dive-on-july-10",
+    "https://kotaku.com/ghost-of-yotei-tsushima-sony-ps5-state-of-play-1851786081"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.408,
+    "recallOpened": 0.043,
+    "recallCited": 0.204,
+    "weightedRecall": 0.197,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 361,
+    "leadScore": 1,
+    "sourceScore": 68,
+    "newValid": [
+     "https://gamesradar.com/games/assassin-s-creed/ubisoft-responds-to-ghost-of-yotei-and-assassins-creed-shadows-comparisons-as-its-own-open-world-samurai-game-slips-to-2025-stressing-its-dual-protagonist-approach",
+     "https://psu.com/news/ex-sony-boss-shawn-layden-responds-to-ghost-of-yotei-female-lead-backlash-if-you-dont-like-it-dont-buy-it",
+     "https://blog.playstation.com/2025/07/08/watch-the-ghost-of-yotei-state-of-play-gameplay-deep-dive-on-july-10",
+     "https://kotaku.com/ghost-of-yotei-tsushima-sony-ps5-state-of-play-1851786081"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.00220065,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://dexerto.com/gaming/the-usual-outrage-has-already-hit-ghost-of-yotei-and-its-beyond-tiring-2909947",
+    "https://vice.com/en/article/creepy-ghost-of-yotei-fan-tried-to-leak-game-footage-by-spying-on-sucker-punch-hq-in-real-life",
+    "https://happygamer.com/playstation-podcast-dives-into-ghost-of-yotei-and-clair-obscur-controversies-126304",
+    "https://happygamer.com/ghost-of-yotei-details-drop-and-gamers-are-already-divided-125696",
+    "https://gamesradar.com/games/assassin-s-creed/ubisoft-responds-to-ghost-of-yotei-and-assassins-creed-shadows-comparisons-as-its-own-open-world-samurai-game-slips-to-2025-stressing-its-dual-protagonist-approach",
+    "https://psu.com/news/ex-sony-boss-shawn-layden-responds-to-ghost-of-yotei-female-lead-backlash-if-you-dont-like-it-dont-buy-it",
+    "https://vice.com/en/article/ghost-of-yotei-adds-major-feature-players-desperately-wanted-in-tsushima",
+    "https://tech4gamers.com/ghost-of-tsushima-fans-arent-excited-for-yotei",
+    "https://blog.playstation.com/2025/07/18/official-playstation-podcast-episode-519-ghost-in-the-canvas",
+    "https://gameinformer.com/interview/2025/07/17/ghost-of-yotei-directors-share-philosophy-on-balancing-freedom-with-story",
+    "https://ign.com/ghost-of-tsushima/220902/news/ghost-of-tsushima-2-confirmed-as-ghost-of-yotei-at-state-of-play-releasing-2025",
+    "https://dexerto.com/gaming/ghost-of-yotei-revealed-as-ghost-of-tsushima-sequel-2908473",
+    "https://kotaku.com/ghost-of-yotei-tsushima-sony-ps5-state-of-play-1851786081",
+    "https://ign.com/articles/playstation-state-of-play-september-2024-announcements",
+    "https://kotaku.com/ghost-of-yotei-tsushima-protagonist-atsu-wolf-ps5-1851657667",
+    "https://psu.com/news/sucker-punch-reveals-ghost-of-yotei-arriving-on-ps5-in-2025",
+    "https://gamermatters.com/ghost-of-yotei-state-of-play-reveals-smart-open-world-design-more-director-modes-and-more-gameplay",
+    "https://gamesradar.com/games/open-world/ghost-of-yotei-isnt-going-to-rush-you-through-anything-and-focuses-on-player-freedom-more-than-any-game-sucker-punch-has-ever-made-with-clues-and-activities-for-all-play-styles",
+    "https://pcgamer.com/games/action/ghost-of-yotei-announcement",
+    "https://gamesradar.com/games/open-world/former-sony-head-responds-to-those-complaining-about-ghost-of-yoteis-female-protagonist-if-you-dont-like-it-dont-buy-it",
+    "https://gamesradar.com/games/open-world/ghost-of-yoteis-title-features-a-historical-inaccuracy-so-clever-that-one-japanese-scholar-believes-it-has-to-be-intentional",
+    "https://blog.playstation.com/2024/09/24/ghost-of-yotei-is-coming-in-2025",
+    "https://pledgetimes.com/sony-may-have-more-big-games-from-playstation-studios-coming-in-2025-yet-to-be-announced",
+    "https://dexerto.com/gaming/japanese-expert-believes-ghost-of-yotei-has-one-glaring-inaccuracy-that-hints-toward-games-story-2910734",
+    "https://dexerto.com/gaming/ghost-of-tsushima-devs-promise-more-releases-beyond-yotei-2910680",
+    "https://kitguru.net/gaming/mustafa-mahmoud/sony-shares-new-details-on-sucker-punch-productions-ghost-of-yotei",
+    "https://metro.co.uk/2024/09/25/sony-even-games-planned-ps5-2025-hints-insider-21668473",
+    "https://gaming-age.com/2024/09/sony-and-sucker-punch-reveal-ghost-of-yotei-for-ps5",
+    "https://happygamer.com/ghost-of-yotei-gameplay-deep-dive-takes-players-back-to-atsus-childhood-125744",
+    "https://pcgamer.com/games/action/ghost-of-yoteis-big-gameplay-showcase-had-new-weapons-smoother-exploration-and-a-lo-fi-beats-mode-from-samurai-champloo-director-shinichiro-watanabe",
+    "https://happygamer.com/ghost-of-yoteis-atsu-brings-new-weapons-and-hype-for-october-2-launch-125473",
+    "https://vice.com/en/article/the-ghost-of-yotei-deep-dive-shows-that-sucker-punch-is-in-the-middle-of-their-91-jordan-run",
+    "https://blog.playstation.com/2025/07/08/watch-the-ghost-of-yotei-state-of-play-gameplay-deep-dive-on-july-10",
+    "https://tweaktown.com/news/107416/new-ghost-of-yotei-footage-confirms-sword-throwing-time-slow-down-mechanic-for-guns",
+    "https://gamereactor.eu/kusarigama-leads-to-brutal-action-in-ghost-of-yoteis-new-gameplay-trailer-1585783"
+   ],
+   "opened": [
+    "https://blog.playstation.com/2024/09/24/ghost-of-yotei-is-coming-in-2025"
+   ],
+   "truthUrls": [
+    "https://dexerto.com/gaming/the-usual-outrage-has-already-hit-ghost-of-yotei-and-its-beyond-tiring-2909947",
+    "https://gamesradar.com/games/open-world/former-sony-head-responds-to-those-complaining-about-ghost-of-yoteis-female-protagonist-if-you-dont-like-it-dont-buy-it",
+    "https://gamesradar.com/games/action/ghost-of-yotei-is-reportedly-driving-curious-newbies-and-lapsed-fans-back-to-ghost-of-tsushima-in-droves",
+    "https://ign.com/ghost-of-yotei/216777/feature/how-ghost-of-yotei-gets-history-right",
+    "https://knowyourmeme.com/editorials/guides/why-are-people-calling-ghost-of-yotei-a-woke-and-dei-game-the-ghost-of-tsushima-2-woke-drama-explained",
+    "https://blog.playstation.com/2024/09/24/ghost-of-yotei-is-coming-in-2025",
+    "https://si.com/videogames/news/ghost-of-yotei-ghost-of-tsushima-sequel-ps5-sucker-punch",
+    "https://gematsu.com/2024/09/ghost-of-tsushima-successor-ghost-of-yotei-announced-for-ps5",
+    "https://eurogamer.net/sony-reveals-ghost-of-yotei-the-follow-up-to-ghost-of-tsushima",
+    "https://ign.com/articles/ghost-of-yotei-release-date-gameplay-story-latest-news",
+    "https://eurogamer.net/games/ghost-of-yotei",
+    "https://ign.com/en/ps5/224975/news/ghost-of-tsushima-sequel-ghost-of-yotei-announced-with-new-protagonist-and-story-set-300-years-after",
+    "https://dexerto.com/opinion/the-usual-outrage-has-already-hit-ghost-of-yotei-and-its-beyond-tiring-2909947",
+    "https://ign.com/en/ps5/225291/feature/how-ghost-of-yotei-gets-history-right",
+    "https://ign.com/ghost-of-yotei/202014/guide/everything-we-know-about-ghost-of-yotei",
+    "https://forums.superherohype.com/threads/ghost-of-y%C5%8Dtei-2025.561902",
+    "https://ign.com/articles/ghost-of-tsushima-2-confirmed-as-ghost-of-yotei-at-state-of-play-releasing-2025",
+    "https://ign.com/games/ghost-of-yotei?endIndex=9",
+    "https://ign.com/articles/how-ghost-of-yotei-gets-history-right",
+    "https://gamesradar.com/games/open-world/ghost-of-yoteis-title-features-a-historical-inaccuracy-so-clever-that-one-japanese-scholar-believes-it-has-to-be-intentional",
+    "https://forums.digitalspy.com/categories/gaming/p2",
+    "https://dexerto.com/gaming/ex-playstation-boss-calls-out-ghost-of-yotei-haters-if-you-dont-like-it-dont-buy-it-2913597",
+    "https://videogamer.com/news/ghost-of-yotei-is-ghost-of-tsushima-2-and-it-looks-drop-dead-gorgeous",
+    "https://gamesradar.com/games/open-world/unofficial-ghost-of-yotei-playtester-and-former-playstation-exec-shuhei-yoshida-says-in-development-build-of-the-open-world-ps5-game-always-felt-great",
+    "https://game8.co/articles/games/ghost-of-yotei"
+   ]
+  },
+  {
+   "trendId": "genius-act",
+   "d": "2025-06-28",
+   "m": "2025-07-12",
+   "queries": [
+    "GENIUS Act stablecoin reddit discussion June 2025",
+    "GENIUS Act stablecoin site:reddit.com r/CryptoCurrency",
+    "\"GENIUS Act\" stablecoin reddit 2025 Senate vote discussion",
+    "GENIUS Act stablecoin bill introduced February 4 2025 Hagerty Gillibrand announcement"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "GENIUS Act stablecoin reddit discussion June 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://clsbluesky.law.columbia.edu/2025/06/09/the-genius-act-countering-criticisms-and-charting-a-path-for-stablecoins",
+      "https://abcnews.go.com/Business/genius-act-crypto-regulation-bill/story?id=121981442",
+      "https://manatt.com/insights/newsletters/genius-and-clarity-congress-advances-digital-asset-legislation-but-key-questions-remain",
+      "https://banking.senate.gov/newsroom/majority/myth-vs-fact-the-genius-act",
+      "https://fxstreet.com/cryptocurrencies/news/genius-bill-gains-senate-approval-advances-to-house-for-deliberation-202506172330",
+      "https://upi.com/Top_News/US/2025/06/25/genius-act-stablecoin-senate-house/7731750862777",
+      "https://pymnts.com/politics/2025/proposed-genius-act-amendments-could-reshape-traditional-financial-services",
+      "https://jacobin.com/2025/06/genius-act-crypto-bank-regulation",
+      "https://aljazeera.com/economy/2025/6/17/us-senate-passes-stablecoin-bill-in-milestone-victory-for-crypto-sector",
+      "https://ajc.com/news/2025/06/senate-passes-crypto-regulations-sends-to-house-without-addressing-trumps-investments"
+     ],
+     "at": "2026-12-03T14:46:19.076Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "GENIUS Act stablecoin site:reddit.com r/CryptoCurrency"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/CryptoCurrency/comments/b1l6wq/secs_valerie_szczepanik_at_sxsw_crypto_spring_is",
+      "https://i.reddit.com/r/CryptoCurrency/comments/pqm1ba/new_us_crypto_regulation_far_more_invasive_than",
+      "https://reddit.com/r/CryptoCurrency/comments/bz8z3c/what_is_the_perfect_recipe_for_a_global_stablecoin",
+      "https://reddit.com/r/CryptoCurrency/comments/bz9pgi/most_recently_tether_and_bitfinex_which_owned_by",
+      "https://reddit.com/r/CryptoCurrency/comments/44g8hf/are_there_any_stable_cryptocoins_what_concepts",
+      "https://reddit.com/r/CryptoCurrency/comments/1cycsa0/us_house_approves_crypto_fit21_bill_with_wave_of",
+      "https://reddit.com/r/CryptoCurrency/comments/qbxmvz/after_facebook_revealed_its_plans_to_launch_a",
+      "https://reddit.com/r/CryptoCurrency/comments/bzn6jj/could_binance_stablecoin_challenge_tether_for",
+      "https://reddit.com/r/CryptoCurrency/comments/b15hrp/with_the_news_tether_isnt_gasp_backed_11_with_usd",
+      "https://reddit.com/r/CryptoCurrency/comments/adi9sz/upcoming_ama_with_circle_founders_sean_neville"
+     ],
+     "at": "2026-12-03T14:47:05.677Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"GENIUS Act\" stablecoin reddit 2025 Senate vote discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://theblock.co/post/354964/crypto-industry-cheers-stablecoin-progress-genius-act",
+      "https://banking.senate.gov/newsroom/minority/on-senate-floor-warren-urges-colleagues-to-vote-no-on-the-genius-act",
+      "https://cryptoslate.com/us-senate-to-vote-on-genius-stablecoin-bill-despite-political-divide",
+      "https://ledgerinsights.com/senate-passes-prelim-vote-on-stablecoin-genius-act",
+      "https://decrypt.co/309932/senate-stablecoin-bill-passes-out-of-committee-with-strong-bi-partisan-support",
+      "https://prospect.org/politics/2025-05-08-crypto-bill-fails-democratic-deal-remains-intact",
+      "https://ledgerinsights.com/genius-stablecoin-bill-fails-first-senate-vote-despite-some-progress",
+      "https://cbsnews.com/news/senate-vote-genius-act-crypto-stablecoin-bill",
+      "https://decrypt.co/318575/genius-act-stablecoin-bill-fails-key-senate-vote",
+      "https://dlnews.com/articles/regulation/senators-move-stablecoin-bill-over-democrat-reservations/Senator%20Tim%20Scott"
+     ],
+     "at": "2026-12-03T14:47:20.866Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://decrypt.co/309932/senate-stablecoin-bill-passes-out-of-committee-with-strong-bi-partisan-support"
+     },
+     "returned": 1,
+     "urls": [
+      "https://decrypt.co/309932/senate-stablecoin-bill-passes-out-of-committee-with-strong-bi-partisan-support"
+     ],
+     "at": "2026-12-03T14:48:03.840Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "GENIUS Act stablecoin bill introduced February 4 2025 Hagerty Gillibrand announcement"
+     },
+     "returned": 10,
+     "urls": [
+      "https://hagerty.senate.gov/press-releases/2025/02/04/hagerty-leads-legislation-to-establish-a-stablecoin-regulatory-framework",
+      "https://gillibrand.senate.gov/news/press/release/icymi-gillibrand-op-ed-in-coindesk-why-we-need-a-bipartisan-stablecoin-bill",
+      "https://banking.senate.gov/newsroom/majority/scott-colleagues-pave-the-way-for-historic-digital-asset-legislation",
+      "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=409458",
+      "https://banking.senate.gov/newsroom/majority/scott-hagerty-lummis-gillibrand-introduce-legislation-to-establish-a-stablecoin-regulatory-framework",
+      "https://cov.com/en/news-and-insights/insights/2025/02/seven-things-to-know-about-the-federal-stablecoin-bill-the-genius-act",
+      "https://banking.senate.gov/newsroom/majority/scott-joins-hagerty-colleagues-in-reintroducing-updated-legislation-on-stablecoins",
+      "https://hagerty.senate.gov/press-releases/2025/03/13/hagerty-colleagues-applaud-committee-passage-of-the-genius-act",
+      "https://paulhastings.com/insights/crypto-policy-tracker/crypto-focused-congress-drops-two-new-stablecoin-bills",
+      "https://clsbluesky.law.columbia.edu/2025/02/25/davis-polk-discusses-stablecoin-bill-as-crypto-legislation-gains-momentum"
+     ],
+     "at": "2026-12-03T14:48:20.710Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:49:03.228Z"
+    }
+   ],
+   "cited": [
+    "https://hagerty.senate.gov/press-releases/2025/02/04/hagerty-leads-legislation-to-establish-a-stablecoin-regulatory-framework",
+    "https://banking.senate.gov/newsroom/majority/scott-hagerty-lummis-gillibrand-introduce-legislation-to-establish-a-stablecoin-regulatory-framework",
+    "https://decrypt.co/309932/senate-stablecoin-bill-passes-out-of-committee-with-strong-bi-partisan-support",
+    "https://ledgerinsights.com/genius-stablecoin-bill-fails-first-senate-vote-despite-some-progress",
+    "https://theblock.co/post/354964/crypto-industry-cheers-stablecoin-progress-genius-act",
+    "https://abcnews.go.com/Business/genius-act-crypto-regulation-bill/story?id=121981442"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.412,
+    "recallOpened": 0.017,
+    "recallCited": 0.242,
+    "weightedRecall": 0.209,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 147,
+    "leadScore": 0.817,
+    "sourceScore": 63,
+    "newValid": [
+     "https://decrypt.co/309932/senate-stablecoin-bill-passes-out-of-committee-with-strong-bi-partisan-support",
+     "https://ledgerinsights.com/genius-stablecoin-bill-fails-first-senate-vote-despite-some-progress",
+     "https://theblock.co/post/354964/crypto-industry-cheers-stablecoin-progress-genius-act",
+     "https://abcnews.go.com/Business/genius-act-crypto-regulation-bill/story?id=121981442"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.0021313499999999997,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://clsbluesky.law.columbia.edu/2025/06/09/the-genius-act-countering-criticisms-and-charting-a-path-for-stablecoins",
+    "https://abcnews.go.com/Business/genius-act-crypto-regulation-bill/story?id=121981442",
+    "https://manatt.com/insights/newsletters/genius-and-clarity-congress-advances-digital-asset-legislation-but-key-questions-remain",
+    "https://banking.senate.gov/newsroom/majority/myth-vs-fact-the-genius-act",
+    "https://fxstreet.com/cryptocurrencies/news/genius-bill-gains-senate-approval-advances-to-house-for-deliberation-202506172330",
+    "https://upi.com/Top_News/US/2025/06/25/genius-act-stablecoin-senate-house/7731750862777",
+    "https://pymnts.com/politics/2025/proposed-genius-act-amendments-could-reshape-traditional-financial-services",
+    "https://jacobin.com/2025/06/genius-act-crypto-bank-regulation",
+    "https://aljazeera.com/economy/2025/6/17/us-senate-passes-stablecoin-bill-in-milestone-victory-for-crypto-sector",
+    "https://ajc.com/news/2025/06/senate-passes-crypto-regulations-sends-to-house-without-addressing-trumps-investments",
+    "https://reddit.com/r/CryptoCurrency/comments/b1l6wq/secs_valerie_szczepanik_at_sxsw_crypto_spring_is",
+    "https://i.reddit.com/r/CryptoCurrency/comments/pqm1ba/new_us_crypto_regulation_far_more_invasive_than",
+    "https://reddit.com/r/CryptoCurrency/comments/bz8z3c/what_is_the_perfect_recipe_for_a_global_stablecoin",
+    "https://reddit.com/r/CryptoCurrency/comments/bz9pgi/most_recently_tether_and_bitfinex_which_owned_by",
+    "https://reddit.com/r/CryptoCurrency/comments/44g8hf/are_there_any_stable_cryptocoins_what_concepts",
+    "https://reddit.com/r/CryptoCurrency/comments/1cycsa0/us_house_approves_crypto_fit21_bill_with_wave_of",
+    "https://reddit.com/r/CryptoCurrency/comments/qbxmvz/after_facebook_revealed_its_plans_to_launch_a",
+    "https://reddit.com/r/CryptoCurrency/comments/bzn6jj/could_binance_stablecoin_challenge_tether_for",
+    "https://reddit.com/r/CryptoCurrency/comments/b15hrp/with_the_news_tether_isnt_gasp_backed_11_with_usd",
+    "https://reddit.com/r/CryptoCurrency/comments/adi9sz/upcoming_ama_with_circle_founders_sean_neville",
+    "https://theblock.co/post/354964/crypto-industry-cheers-stablecoin-progress-genius-act",
+    "https://banking.senate.gov/newsroom/minority/on-senate-floor-warren-urges-colleagues-to-vote-no-on-the-genius-act",
+    "https://cryptoslate.com/us-senate-to-vote-on-genius-stablecoin-bill-despite-political-divide",
+    "https://ledgerinsights.com/senate-passes-prelim-vote-on-stablecoin-genius-act",
+    "https://decrypt.co/309932/senate-stablecoin-bill-passes-out-of-committee-with-strong-bi-partisan-support",
+    "https://prospect.org/politics/2025-05-08-crypto-bill-fails-democratic-deal-remains-intact",
+    "https://ledgerinsights.com/genius-stablecoin-bill-fails-first-senate-vote-despite-some-progress",
+    "https://cbsnews.com/news/senate-vote-genius-act-crypto-stablecoin-bill",
+    "https://decrypt.co/318575/genius-act-stablecoin-bill-fails-key-senate-vote",
+    "https://dlnews.com/articles/regulation/senators-move-stablecoin-bill-over-democrat-reservations/Senator%20Tim%20Scott",
+    "https://hagerty.senate.gov/press-releases/2025/02/04/hagerty-leads-legislation-to-establish-a-stablecoin-regulatory-framework",
+    "https://gillibrand.senate.gov/news/press/release/icymi-gillibrand-op-ed-in-coindesk-why-we-need-a-bipartisan-stablecoin-bill",
+    "https://banking.senate.gov/newsroom/majority/scott-colleagues-pave-the-way-for-historic-digital-asset-legislation",
+    "https://financialservices.house.gov/news/documentsingle.aspx?DocumentID=409458",
+    "https://banking.senate.gov/newsroom/majority/scott-hagerty-lummis-gillibrand-introduce-legislation-to-establish-a-stablecoin-regulatory-framework",
+    "https://cov.com/en/news-and-insights/insights/2025/02/seven-things-to-know-about-the-federal-stablecoin-bill-the-genius-act",
+    "https://banking.senate.gov/newsroom/majority/scott-joins-hagerty-colleagues-in-reintroducing-updated-legislation-on-stablecoins",
+    "https://hagerty.senate.gov/press-releases/2025/03/13/hagerty-colleagues-applaud-committee-passage-of-the-genius-act",
+    "https://paulhastings.com/insights/crypto-policy-tracker/crypto-focused-congress-drops-two-new-stablecoin-bills",
+    "https://clsbluesky.law.columbia.edu/2025/02/25/davis-polk-discusses-stablecoin-bill-as-crypto-legislation-gains-momentum"
+   ],
+   "opened": [
+    "https://decrypt.co/309932/senate-stablecoin-bill-passes-out-of-committee-with-strong-bi-partisan-support"
+   ],
+   "truthUrls": [
+    "https://lummis.senate.gov/press-releases/lummis-hagerty-gillibrand-scott-introduce-bipartisan-stablecoin-regulatory-framework",
+    "https://hagerty.senate.gov/press-releases/2025/02/04/hagerty-leads-legislation-to-establish-a-stablecoin-regulatory-framework",
+    "https://banking.senate.gov/newsroom/majority/scott-joins-hagerty-colleagues-in-reintroducing-updated-legislation-on-stablecoins",
+    "https://hagerty.senate.gov/press-releases/2025/03/10/hagerty-leads-colleagues-in-reintroducing-updated-legislation-on-stablecoins",
+    "https://banking.senate.gov/newsroom/majority/scott-hagerty-lummis-gillibrand-introduce-legislation-to-establish-a-stablecoin-regulatory-framework",
+    "https://forum.dfinity.org/t/genius-act-native-stable-coin-on-icp/41076",
+    "https://alphapoint.com/blog/stablecoin-bill",
+    "https://jonesday.com/en/insights/2025/02/stablecoin-legislation-a-stroke-of-genius",
+    "https://gillibrand.senate.gov/news/press/release/gillibrand-bipartisan-group-of-senators-introduce-legislation-to-establish-stablecoin-regulatory-framework",
+    "https://cryptoslate.com/senate-banking-committee-passes-genius-act-with-bipartisan-support-advancing-stablecoin-regulation",
+    "https://clsbluesky.law.columbia.edu/2025/02/25/davis-polk-discusses-stablecoin-bill-as-crypto-legislation-gains-momentum?noamp=mobile",
+    "https://cov.com/en/news-and-insights/insights/2025/02/seven-things-to-know-about-the-federal-stablecoin-bill-the-genius-act",
+    "https://mayerbrown.com/en/insights/publications/2025/03/congress-moves-forward-on-stablecoin-legislation-the-us-senate-banking-committee-approves-the-genius-act",
+    "https://suarezlawfirm.com/news-and-blog/genius-act-evaluation",
+    "https://jonesday.com/en/insights/2025/03/updates-on-proposed-stablecoin-legislation-genius-act-and-stable-act",
+    "https://coingeek.com/even-more-bad-news-for-tether-as-us-passes-genius-act",
+    "https://banking.senate.gov/newsroom/majority/ahead-of-historic-senate-vote-key-stakeholders-voice-support-for-genius-act",
+    "https://banking.senate.gov/newsroom/majority/fact-sheet-the-genius-act-protects-consumers",
+    "https://hagerty.senate.gov/press-releases/2025/05/01/senate-majority-leader-expedites-vote-on-historic-digital-asset-legislation",
+    "https://banking.senate.gov/newsroom/majority/fact-sheet-the-genius-act-bolsters-national-security",
+    "https://decrypt.co/318575/genius-act-stablecoin-bill-fails-key-senate-vote",
+    "https://unchainedcrypto.com/4-ways-the-new-senate-stablecoin-bill-differs-from-the-committee-version",
+    "https://independent.co.uk/news/world/americas/us-politics/genius-act-cryptocurrency-legislation-senate-b2755572.html",
+    "https://independent.co.uk/money/stablecoins-cryptocurrency-genius-act-explained-b2759408.html",
+    "https://theblock.co/post/355355/trump-crypto-czar-david-sacks-stablecoin-bill-trillions-of-dollars-demand-us-treasurys"
+   ]
+  },
+  {
+   "trendId": "midjourney",
+   "d": "2023-03-12",
+   "m": "2023-03-26",
+   "queries": [
+    "Midjourney reddit discussion March 2023",
+    "Midjourney Discord beta launch 2022 announcement"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Midjourney reddit discussion March 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/midjourney/comments/wqr1zz/generation_z_at_the_french_revolution",
+      "https://reddit.com/r/midjourney/comments/x10som/the_amount_of_detail_in_testp_blows_me_away",
+      "https://reddit.com/r/midjourney/comments/x1f5z0/midjourney_is_quite_good_with_anime_style_using",
+      "https://reddit.com/r/midjourney/comments/wtg79b/the_first_48_hours_i_generated_1300_pictures_i_am",
+      "https://reddit.com/r/midjourney/comments/x1o1qh/self_reflection",
+      "https://reddit.com/r/midjourney/comments/wsfljj/asked_the_ai_what_it_sees_as_beautiful",
+      "https://reddit.com/r/midjourney/comments/wjtew1/patrick_star_as_a_cosmic_horror",
+      "https://reddit.com/r/midjourney/comments/xkke28/court_rules_machine_learning_models_trained_from",
+      "https://reddit.com/r/artificial/comments/wo8s46/can_i_call_myself_an_artist_now_midjourney",
+      "https://sfwa.org/2023/03/03/sfwa-members-weigh-in-on-ai-machine-learning-applications-considerations"
+     ],
+     "at": "2026-12-03T14:46:18.813Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Midjourney Discord beta launch 2022 announcement"
+     },
+     "returned": 10,
+     "urls": [
+      "https://pcworld.com/article/820518/midjourneys-ai-art-goes-live-for-everyone.html",
+      "https://arstechnica.com/information-technology/2022/11/midjourney-turns-heads-with-quality-leap-in-new-ai-image-generator-version",
+      "https://theverge.com/2022/8/2/23287173/ai-image-generation-art-midjourney-multiverse-interview-david-holz",
+      "https://kevinkinge.com/midjourneys-enthralling-ai-art-generator-goes-live-for-everyone",
+      "https://voonze.com/midjourney-this-is-the-rival-ai-of-dall-e-2-that-is-now-in-open-beta-for-anyone-to-try",
+      "https://mcafeeloginz.com/inside-midjourney-the-generative-art-ai-that-rivals-dall-e",
+      "https://entrogames.com/2022/08/absolute-beginners-guide-to-midjourney-magical-introduction-to-ai-art",
+      "https://howtogeek.com/823337/how-to-create-synthetic-ai-art-with-midjourney",
+      "https://stirworld.com/see-features-midjourney-in-the-middle-of-the-universe-and-multiverse-of-ai-imagination",
+      "https://theregister.com/2022/09/29/openai_ai_imaging_open"
+     ],
+     "at": "2026-12-03T14:46:21.268Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://voonze.com/midjourney-this-is-the-rival-ai-of-dall-e-2-that-is-now-in-open-beta-for-anyone-to-try"
+     },
+     "returned": 1,
+     "urls": [
+      "https://voonze.com/midjourney-this-is-the-rival-ai-of-dall-e-2-that-is-now-in-open-beta-for-anyone-to-try"
+     ],
+     "at": "2026-12-03T14:47:02.875Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://reddit.com/r/artificial/comments/wo8s46/can_i_call_myself_an_artist_now_midjourney"
+     },
+     "returned": 1,
+     "urls": [
+      "https://reddit.com/r/artificial/comments/wo8s46/can_i_call_myself_an_artist_now_midjourney"
+     ],
+     "at": "2026-12-03T14:47:16.755Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:47:47.918Z"
+    }
+   ],
+   "cited": [
+    "https://voonze.com/midjourney-this-is-the-rival-ai-of-dall-e-2-that-is-now-in-open-beta-for-anyone-to-try",
+    "https://theverge.com/2022/8/2/23287173/ai-image-generation-art-midjourney-multiverse-interview-david-holz",
+    "https://reddit.com/r/artificial/comments/wo8s46/can_i_call_myself_an_artist_now_midjourney",
+    "https://reddit.com/r/midjourney/comments/xkke28/court_rules_machine_learning_models_trained_from",
+    "https://arstechnica.com/information-technology/2022/11/midjourney-turns-heads-with-quality-leap-in-new-ai-image-generator-version",
+    "https://sfwa.org/2023/03/03/sfwa-members-weigh-in-on-ai-machine-learning-applications-considerations"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.114,
+    "recallOpened": 0.058,
+    "recallCited": 0.114,
+    "weightedRecall": 0.097,
+    "cited": 6,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 0.833,
+    "leadDays": 255,
+    "leadScore": 1,
+    "sourceScore": 59,
+    "newValid": [
+     "https://voonze.com/midjourney-this-is-the-rival-ai-of-dall-e-2-that-is-now-in-open-beta-for-anyone-to-try",
+     "https://theverge.com/2022/8/2/23287173/ai-image-generation-art-midjourney-multiverse-interview-david-holz"
+    ]
+   },
+   "llmCalls": 5,
+   "llmUsd": 0.0014208750000000003,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://reddit.com/r/midjourney/comments/wqr1zz/generation_z_at_the_french_revolution",
+    "https://reddit.com/r/midjourney/comments/x10som/the_amount_of_detail_in_testp_blows_me_away",
+    "https://reddit.com/r/midjourney/comments/x1f5z0/midjourney_is_quite_good_with_anime_style_using",
+    "https://reddit.com/r/midjourney/comments/wtg79b/the_first_48_hours_i_generated_1300_pictures_i_am",
+    "https://reddit.com/r/midjourney/comments/x1o1qh/self_reflection",
+    "https://reddit.com/r/midjourney/comments/wsfljj/asked_the_ai_what_it_sees_as_beautiful",
+    "https://reddit.com/r/midjourney/comments/wjtew1/patrick_star_as_a_cosmic_horror",
+    "https://reddit.com/r/midjourney/comments/xkke28/court_rules_machine_learning_models_trained_from",
+    "https://reddit.com/r/artificial/comments/wo8s46/can_i_call_myself_an_artist_now_midjourney",
+    "https://sfwa.org/2023/03/03/sfwa-members-weigh-in-on-ai-machine-learning-applications-considerations",
+    "https://pcworld.com/article/820518/midjourneys-ai-art-goes-live-for-everyone.html",
+    "https://arstechnica.com/information-technology/2022/11/midjourney-turns-heads-with-quality-leap-in-new-ai-image-generator-version",
+    "https://theverge.com/2022/8/2/23287173/ai-image-generation-art-midjourney-multiverse-interview-david-holz",
+    "https://kevinkinge.com/midjourneys-enthralling-ai-art-generator-goes-live-for-everyone",
+    "https://voonze.com/midjourney-this-is-the-rival-ai-of-dall-e-2-that-is-now-in-open-beta-for-anyone-to-try",
+    "https://mcafeeloginz.com/inside-midjourney-the-generative-art-ai-that-rivals-dall-e",
+    "https://entrogames.com/2022/08/absolute-beginners-guide-to-midjourney-magical-introduction-to-ai-art",
+    "https://howtogeek.com/823337/how-to-create-synthetic-ai-art-with-midjourney",
+    "https://stirworld.com/see-features-midjourney-in-the-middle-of-the-universe-and-multiverse-of-ai-imagination",
+    "https://theregister.com/2022/09/29/openai_ai_imaging_open"
+   ],
+   "opened": [
+    "https://voonze.com/midjourney-this-is-the-rival-ai-of-dall-e-2-that-is-now-in-open-beta-for-anyone-to-try",
+    "https://reddit.com/r/artificial/comments/wo8s46/can_i_call_myself_an_artist_now_midjourney"
+   ],
+   "truthUrls": [
+    "https://gbatemp.net/threads/midjourney-ai-invites-opinions-more.613531",
+    "https://thehiveindex.com/communities/r-midjourney",
+    "https://loreshapers.net/midjourney-for-character-portraits-setup",
+    "https://techstories.org/from/midjourney-com",
+    "https://midjourney.gitbook.io/docs/content-and-moderation-policy",
+    "https://qbn.com/topics/770807-midjourney-ai?sort=3",
+    "https://hackaday.com/2022/09/14/ai-midjourney-images-stairway-to-heaven",
+    "https://github.com/midjourney/docs/blob/main/user-manual.md",
+    "https://siliconrepublic.com/machines/ai-artwork-wins-colorado-art-competition",
+    "https://midrange.tedium.co/issues/dall-e-midjourney-creativity-potential",
+    "https://marswillsendnomore.wordpress.com/2022/08/11/playing-with-midjourney-the-robotic-artist",
+    "https://mj.aihub.gg",
+    "https://midjourney.gitbook.io/docs/resource-links/guide-to-prompting",
+    "https://reddit.com/r/artificial/comments/wo8s46/can_i_call_myself_an_artist_now_midjourney",
+    "https://arstechnica.com/information-technology/2022/11/midjourney-turns-heads-with-quality-leap-in-new-ai-image-generator-version",
+    "https://hackerzzz.com/security/hacker-afk-rez0",
+    "https://the-decoder.com/midjourney-v4-can-generate-more-concrete-and-realistic-ai-images",
+    "https://reddit.com/r/midjourney/comments/xkke28/court_rules_machine_learning_models_trained_from",
+    "https://thehiveindex.com/topics/ai-art",
+    "https://blog.graphis.com/a-photographers-dive-into-the-ai-verse",
+    "https://mjtsai.com/blog/2022/09/23/midjourney-and-stable-diffusion",
+    "https://discord.onl/midjourney",
+    "https://storycauldron.substack.com/p/starting-out-on-a-new-mid-journey",
+    "https://midjourney.gitbook.io/docs/faqs",
+    "https://midjourney.gitbook.io/docs/imagine-parameters"
+   ]
+  },
+  {
+   "trendId": "nostr",
+   "d": "2023-06-17",
+   "m": "2023-07-01",
+   "queries": [
+    "Nostr protocol reddit hacker news forum June 2023",
+    "Nostr Telegram group fiatjaf 2022 announcement",
+    "Nostr Hacker News \"Show HN\" OR discussion reddit r/nostr 2023 community"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Nostr protocol reddit hacker news forum June 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://techcrunch.com/2023/02/01/damus-another-decentralized-social-networking-app-arrives-to-take-on-twitter",
+      "https://nostr.guide/nostr-protocol-history-and-community",
+      "https://nostr.com",
+      "https://coindesk.com/tech/2023/06/08/jack-dorsey-backed-nostr-creator-collaborates-with-employer-zebedee-on-new-social-media-layer",
+      "https://forbes.com/sites/digital-assets/2023/06/07/nostr-creators-day-job-to-launch-decentralized-social-app-with-new-bitcoin-functionality",
+      "https://discourse.gnome.org/t/what-do-you-all-think-of-nostr-protocol/14312",
+      "https://forbes.com/sites/digital-assets/2023/05/30/bitcoin-social-network-nostr-creator-fiatjaf-",
+      "https://github.com/nostr-protocol/nostr",
+      "https://forbes.com/sites/briannahonkawadestries/2023/06/15/how-to-earn-bitcoin-and-join-the-creator-economy-with-nostr",
+      "https://tonisagrista.com/blog/2023/rise-of-nostr"
+     ],
+     "at": "2026-12-03T14:46:23.069Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://github.com/nostr-protocol/nostr"
+     },
+     "returned": 1,
+     "urls": [
+      "https://github.com/nostr-protocol/nostr"
+     ],
+     "at": "2026-12-03T14:47:15.659Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Nostr Telegram group fiatjaf 2022 announcement"
+     },
+     "returned": 10,
+     "urls": [
+      "https://forbes.com/sites/digital-assets/2023/05/30/bitcoin-social-network-nostr-creator-fiatjaf-",
+      "https://coindesk.com/tech/2022/12/15/jack-dorsey-gives-decentralized-social-network-nostr-14-btc-in-funding",
+      "https://nostr.guide/nostr-protocol-history-and-community",
+      "https://coindesk.com/consensus-magazine/2023/04/17/nostr-decentralized-social-media",
+      "https://freethink.com/internet/nostr",
+      "https://noah.com/blog/nostr-protocol-new-vision-for-online-communication",
+      "https://theblock.co/post/207448/nostr-based-decentralized-twitter-alternative-damus-goes-live-on-apple-app-store",
+      "https://forbes.com/sites/digital-assets/2023/05/04/jack-dorsey-donates-10-million-to-fund-bitcoin-development",
+      "https://techcrunch.com/2023/02/01/damus-another-decentralized-social-networking-app-arrives-to-take-on-twitter",
+      "https://fortune.com/crypto/2023/02/21/bitcoiners-flocking-to-nostr-social-network-jack-dorsey-edward-snowden"
+     ],
+     "at": "2026-12-03T14:47:20.474Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://nostr.guide/nostr-protocol-history-and-community"
+     },
+     "returned": 1,
+     "urls": [
+      "https://nostr.guide/nostr-protocol-history-and-community"
+     ],
+     "at": "2026-12-03T14:48:02.916Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Nostr Hacker News \"Show HN\" OR discussion reddit r/nostr 2023 community"
+     },
+     "returned": 10,
+     "urls": [
+      "https://blog.notmyhostna.me/posts/taking-a-look-at-nostr",
+      "https://nostr.guide/nostr-protocol-history-and-community",
+      "https://discourse.gnome.org/t/what-do-you-all-think-of-nostr-protocol/14312",
+      "https://techcrunch.com/2023/02/01/damus-another-decentralized-social-networking-app-arrives-to-take-on-twitter",
+      "https://lachlanlife.net/posts/2023-03-18-nostr",
+      "https://reason.com/video/2023/02/21/nostr-and-the-decentralized-future-of-social-media-is-here-live-with-nvk-will-casarin-nick-gillespie-and-zach-weissmueller",
+      "https://libhunt.com/compare-pacman-backup-vs-yjs",
+      "https://chowcollection.medium.com/preston-pysh-btc111-nostr-decentralized-social-media-bitcoin-w-william-casarin-352f6dedce46",
+      "https://coindesk.com/consensus-magazine/2023/04/17/nostr-decentralized-social-media",
+      "https://fortune.com/crypto/2023/02/21/bitcoiners-flocking-to-nostr-social-network-jack-dorsey-edward-snowden"
+     ],
+     "at": "2026-12-03T14:48:18.129Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:49:03.725Z"
+    }
+   ],
+   "cited": [
+    "https://nostr.guide/nostr-protocol-history-and-community",
+    "https://github.com/nostr-protocol/nostr",
+    "https://discourse.gnome.org/t/what-do-you-all-think-of-nostr-protocol/14312",
+    "https://coindesk.com/tech/2022/12/15/jack-dorsey-gives-decentralized-social-network-nostr-14-btc-in-funding",
+    "https://fortune.com/crypto/2023/02/21/bitcoiners-flocking-to-nostr-social-network-jack-dorsey-edward-snowden",
+    "https://coindesk.com/tech/2023/06/08/jack-dorsey-backed-nostr-creator-collaborates-with-employer-zebedee-on-new-social-media-layer"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.165,
+    "recallOpened": 0.027,
+    "recallCited": 0.027,
+    "weightedRecall": 0.055,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 97,
+    "leadScore": 0.539,
+    "sourceScore": 48,
+    "newValid": [
+     "https://nostr.guide/nostr-protocol-history-and-community",
+     "https://github.com/nostr-protocol/nostr",
+     "https://discourse.gnome.org/t/what-do-you-all-think-of-nostr-protocol/14312",
+     "https://coindesk.com/tech/2022/12/15/jack-dorsey-gives-decentralized-social-network-nostr-14-btc-in-funding",
+     "https://fortune.com/crypto/2023/02/21/bitcoiners-flocking-to-nostr-social-network-jack-dorsey-edward-snowden",
+     "https://coindesk.com/tech/2023/06/08/jack-dorsey-backed-nostr-creator-collaborates-with-employer-zebedee-on-new-social-media-layer"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.001880475,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://techcrunch.com/2023/02/01/damus-another-decentralized-social-networking-app-arrives-to-take-on-twitter",
+    "https://nostr.guide/nostr-protocol-history-and-community",
+    "https://nostr.com",
+    "https://coindesk.com/tech/2023/06/08/jack-dorsey-backed-nostr-creator-collaborates-with-employer-zebedee-on-new-social-media-layer",
+    "https://forbes.com/sites/digital-assets/2023/06/07/nostr-creators-day-job-to-launch-decentralized-social-app-with-new-bitcoin-functionality",
+    "https://discourse.gnome.org/t/what-do-you-all-think-of-nostr-protocol/14312",
+    "https://forbes.com/sites/digital-assets/2023/05/30/bitcoin-social-network-nostr-creator-fiatjaf-",
+    "https://github.com/nostr-protocol/nostr",
+    "https://forbes.com/sites/briannahonkawadestries/2023/06/15/how-to-earn-bitcoin-and-join-the-creator-economy-with-nostr",
+    "https://tonisagrista.com/blog/2023/rise-of-nostr",
+    "https://coindesk.com/tech/2022/12/15/jack-dorsey-gives-decentralized-social-network-nostr-14-btc-in-funding",
+    "https://coindesk.com/consensus-magazine/2023/04/17/nostr-decentralized-social-media",
+    "https://freethink.com/internet/nostr",
+    "https://noah.com/blog/nostr-protocol-new-vision-for-online-communication",
+    "https://theblock.co/post/207448/nostr-based-decentralized-twitter-alternative-damus-goes-live-on-apple-app-store",
+    "https://forbes.com/sites/digital-assets/2023/05/04/jack-dorsey-donates-10-million-to-fund-bitcoin-development",
+    "https://fortune.com/crypto/2023/02/21/bitcoiners-flocking-to-nostr-social-network-jack-dorsey-edward-snowden",
+    "https://blog.notmyhostna.me/posts/taking-a-look-at-nostr",
+    "https://lachlanlife.net/posts/2023-03-18-nostr",
+    "https://reason.com/video/2023/02/21/nostr-and-the-decentralized-future-of-social-media-is-here-live-with-nvk-will-casarin-nick-gillespie-and-zach-weissmueller",
+    "https://libhunt.com/compare-pacman-backup-vs-yjs",
+    "https://chowcollection.medium.com/preston-pysh-btc111-nostr-decentralized-social-media-bitcoin-w-william-casarin-352f6dedce46"
+   ],
+   "opened": [
+    "https://github.com/nostr-protocol/nostr",
+    "https://nostr.guide/nostr-protocol-history-and-community"
+   ],
+   "truthUrls": [
+    "https://github.com/rdbell/nvote",
+    "https://indianexpress.com/article/technology/tech-news-technology/nostr-decentralised-social-network-what-is-it-and-how-to-sign-up-8339039",
+    "https://nostr.guru",
+    "https://brb.io",
+    "https://bitcoinmagazine.com/technical/what-makes-nostr-a-different-social-platform",
+    "https://9to5mac.com/2023/02/01/nostr-iphone-app-damus",
+    "https://noah.com/blog/nostr-protocol-new-vision-for-online-communication",
+    "https://forbes.com/sites/rogerhuang/2022/12/29/nostr-is-the-decentralized-protocol-that-might-replace-elon-musks-twitter",
+    "https://news.ycombinator.com/?p=2",
+    "https://name.com/blog/how-to-get-nostr-verified-on-a-custom-domain",
+    "https://theblock.co/post/207448/nostr-based-decentralized-twitter-alternative-damus-goes-live-on-apple-app-store",
+    "https://realize.be/blog/first-experience-nostr",
+    "https://chowcollection.medium.com/preston-pysh-btc111-nostr-decentralized-social-media-bitcoin-w-william-casarin-352f6dedce46",
+    "https://cointelegraph.com/news/decentralized-twitter-alternative-goes-live-on-apple-s-app-store",
+    "https://nostr.how",
+    "https://nostr.how/the-protocol",
+    "https://nostr.how/why-nostr",
+    "https://nostr.how/contribute",
+    "https://dri.es/nostr-love-at-first-sight",
+    "https://keeganfrancis.substack.com/p/nostr-is-bitcoins-killer-app",
+    "https://blog.kollider.xyz/using-nostr-with-paid-relay",
+    "https://blog.kollider.xyz/getting-started-on-nostr-with-kollider",
+    "https://nos.social",
+    "https://btctimes.com/news/what-is-nostr-how-does-it-work-why-does-it-matter",
+    "https://usenostr.org"
+   ]
+  },
+  {
+   "trendId": "luigi-mangione",
+   "d": "2024-11-20",
+   "m": "2024-12-04",
+   "queries": [
+    "\"Luigi Mangione\" reddit November 2024",
+    "\"Luigi Mangione\" UnitedHealthcare CEO person of interest",
+    "\"Luigi Mangione\" github OR discord OR steam"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Luigi Mangione\" reddit November 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://news.yahoo.com/x-names-its-third-head-of-safety-in-less-than-two-years-213004771.html",
+      "https://theguardian.com/profile/victoria-bekiempis",
+      "https://lawfaremedia.org/contributors/jware",
+      "https://politifact.com/factchecks/list?category=new-york&page=2",
+      "https://forbes.com/sites/sarahemerson",
+      "https://abc7.com/tag/reddit",
+      "https://thenation.com/authors/caleb-brennan",
+      "https://inquirer.com/author/roebuck_jeremy",
+      "https://abc7ny.com/tag/reddit",
+      "https://knowyourmeme.com/editorials/meme-review/page/4"
+     ],
+     "at": "2026-12-03T14:46:19.166Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Luigi Mangione\" UnitedHealthcare CEO person of interest"
+     },
+     "returned": 10,
+     "urls": [
+      "https://news.yahoo.com/photo-collection-election-2024-harris-053208182.html",
+      "https://news.yahoo.com/regina-police-mans-death-saturday-144638115.html",
+      "https://news.yahoo.com/skier-dies-falling-tree-well-175540154.html",
+      "https://news.yahoo.com/st-anthonys-queer-community-hopes-164057952.html",
+      "https://news.yahoo.com/pedestrian-struck-barrhaven-dead-police-155944531.html",
+      "https://news.yahoo.com/former-volunteer-pleads-guilty-sexual-201019543.html",
+      "https://news.yahoo.com/photo-collection-election-2024-campaign-231618214.html",
+      "https://news.yahoo.com/prosecution-presents-blood-third-day-231013881.html",
+      "https://news.yahoo.com/alberta-man-charged-historical-human-191102172.html",
+      "https://news.yahoo.com/quebec-police-issue-amber-alert-164510275.html"
+     ],
+     "at": "2026-12-03T14:47:02.521Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://ca.news.yahoo.com/person-interest-unitedhealthcare-ceo-killing-181942543.html"
+     },
+     "returned": 0,
+     "urls": [],
+     "at": "2026-12-03T14:47:15.675Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"Luigi Mangione\" github OR discord OR steam"
+     },
+     "returned": 10,
+     "urls": [
+      "https://penntoday.upenn.edu/news/student-club-highlights-interdisciplinary-art-making-video-games",
+      "https://blog.cis.upenn.edu/tag/design",
+      "https://theverge.com/users/MiaSato",
+      "https://baltimorefishbowl.com/stories/baltimore-valedictorians",
+      "https://boredpanda.com/users-top?filter=all-time&user=446251",
+      "https://physics.stackexchange.com/users/45103/user253751",
+      "https://theverge.com/users/MiaSato/posts",
+      "https://theverge.com/policy/2023/11/6/23949404/it-has-suddenly-become-clear-why-epics-pc-store-boss-is-on-the-stand",
+      "https://theverge.com/policy/2023/11/8/23949378/half-of-that-just-happened",
+      "https://theverge.com/2023/11/21/23971026/prof-mickens-thinks-google-should-change-its-scare-screens-to-be-proportional-and-commensurate"
+     ],
+     "at": "2026-12-03T14:47:21.423Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://baltimorefishbowl.com/stories/baltimore-valedictorians"
+     },
+     "returned": 1,
+     "urls": [
+      "https://baltimorefishbowl.com/stories/baltimore-valedictorians"
+     ],
+     "at": "2026-12-03T14:48:02.630Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://blog.cis.upenn.edu/tag/design"
+     },
+     "returned": 1,
+     "urls": [
+      "https://blog.cis.upenn.edu/tag/design"
+     ],
+     "at": "2026-12-03T14:48:15.716Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 3
+     },
+     "returned": 3,
+     "at": "2026-12-03T14:48:18.876Z"
+    }
+   ],
+   "cited": [
+    "https://baltimorefishbowl.com/stories/baltimore-valedictorians",
+    "https://penntoday.upenn.edu/news/student-club-highlights-interdisciplinary-art-making-video-games",
+    "https://blog.cis.upenn.edu/tag/design"
+   ],
+   "score": {
+    "truth": 6,
+    "recallSeen": 0.9,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.18,
+    "cited": 3,
+    "validCited": 0,
+    "invented": 0,
+    "precision": 0,
+    "leadDays": null,
+    "leadScore": 0,
+    "sourceScore": 7,
+    "newValid": []
+   },
+   "llmCalls": 7,
+   "llmUsd": 0.0020091749999999998,
+   "keenableUsd": 0.016,
+   "seen": [
+    "https://news.yahoo.com/x-names-its-third-head-of-safety-in-less-than-two-years-213004771.html",
+    "https://theguardian.com/profile/victoria-bekiempis",
+    "https://lawfaremedia.org/contributors/jware",
+    "https://politifact.com/factchecks/list?category=new-york&page=2",
+    "https://forbes.com/sites/sarahemerson",
+    "https://abc7.com/tag/reddit",
+    "https://thenation.com/authors/caleb-brennan",
+    "https://inquirer.com/author/roebuck_jeremy",
+    "https://abc7ny.com/tag/reddit",
+    "https://knowyourmeme.com/editorials/meme-review/page/4",
+    "https://news.yahoo.com/photo-collection-election-2024-harris-053208182.html",
+    "https://news.yahoo.com/regina-police-mans-death-saturday-144638115.html",
+    "https://news.yahoo.com/skier-dies-falling-tree-well-175540154.html",
+    "https://news.yahoo.com/st-anthonys-queer-community-hopes-164057952.html",
+    "https://news.yahoo.com/pedestrian-struck-barrhaven-dead-police-155944531.html",
+    "https://news.yahoo.com/former-volunteer-pleads-guilty-sexual-201019543.html",
+    "https://news.yahoo.com/photo-collection-election-2024-campaign-231618214.html",
+    "https://news.yahoo.com/prosecution-presents-blood-third-day-231013881.html",
+    "https://news.yahoo.com/alberta-man-charged-historical-human-191102172.html",
+    "https://news.yahoo.com/quebec-police-issue-amber-alert-164510275.html",
+    "https://penntoday.upenn.edu/news/student-club-highlights-interdisciplinary-art-making-video-games",
+    "https://blog.cis.upenn.edu/tag/design",
+    "https://theverge.com/users/MiaSato",
+    "https://baltimorefishbowl.com/stories/baltimore-valedictorians",
+    "https://boredpanda.com/users-top?filter=all-time&user=446251",
+    "https://physics.stackexchange.com/users/45103/user253751",
+    "https://theverge.com/users/MiaSato/posts",
+    "https://theverge.com/policy/2023/11/6/23949404/it-has-suddenly-become-clear-why-epics-pc-store-boss-is-on-the-stand",
+    "https://theverge.com/policy/2023/11/8/23949378/half-of-that-just-happened",
+    "https://theverge.com/2023/11/21/23971026/prof-mickens-thinks-google-should-change-its-scare-screens-to-be-proportional-and-commensurate"
+   ],
+   "opened": [
+    "https://baltimorefishbowl.com/stories/baltimore-valedictorians",
+    "https://blog.cis.upenn.edu/tag/design"
+   ],
+   "truthUrls": [
+    "https://news.yahoo.com/former-volunteer-pleads-guilty-sexual-201019543.html",
+    "https://news.yahoo.com/larenz-tate-looks-back-career-193829128.html",
+    "https://news.yahoo.com/quebec-police-issue-amber-alert-164510275.html",
+    "https://news.yahoo.com/st-anthonys-queer-community-hopes-164057952.html",
+    "https://news.yahoo.com/photo-collection-election-2024-harris-053208182.html",
+    "https://news.yahoo.com/alberta-man-charged-historical-human-191102172.html"
+   ]
+  },
+  {
+   "trendId": "the-pitt",
+   "d": "2025-02-09",
+   "m": "2025-02-23",
+   "queries": [
+    "\"The Pitt\" HBO Max reddit discussion February 2025",
+    "\"The Pitt\" reddit r/television episode discussion thread",
+    "\"The Pitt\" reddit thread premiere January 2025",
+    "\"The Pitt\" reddit r/television OR r/HBOMAX premiere discussion January 9 2025"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"The Pitt\" HBO Max reddit discussion February 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://extratv.com/2025/02/07/the-pitt-cast-and-crew-discuss-how-they-make-it-so-realistic",
+      "https://tomsguide.com/entertainment/hbo-max/maxs-new-medical-drama-is-an-early-contender-for-my-best-show-of-2025",
+      "https://thewrap.com/the-pitt-season-2-renewal-john-wells-hopeful-max",
+      "https://collider.com/the-pitt-review-noah-wyle",
+      "https://latimes.com/entertainment-arts/tv/story/2025-01-09/the-pitt-max-doc-fox-review",
+      "https://thewrap.com/the-pitt-review-max-noah-wyle-er",
+      "https://columbian.com/news/2025/jan/12/the-pitt-review-noah-wyle-is-back-in-scrubs-in-a-medical-drama-about-a-very-long-shift-in-the-er",
+      "https://thewrap.com/the-pitt-max-r-scott-gemmill-john-wells-interview",
+      "https://thewrap.com/casey-bloys-michael-crichton-estate-the-pitt-lawsuit-response",
+      "https://collider.com/the-pitt-noah-wyle-max-streaming-success"
+     ],
+     "at": "2026-12-03T14:46:19.987Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"The Pitt\" reddit r/television episode discussion thread"
+     },
+     "returned": 10,
+     "urls": [
+      "https://forum.next-episode.net/viewtopic.php?pid=183587",
+      "https://collider.com/the-pitt-robby-collins-baby-theory",
+      "https://avclub.com/the-pitt-recap-season-1-episode-4",
+      "https://butwhytho.net/2025/01/the-pitt-episode-4-review-max",
+      "https://latimes.com/entertainment-arts/tv/story/2025-01-09/the-pitt-max-doc-fox-review",
+      "https://tvinsider.com/1174761/the-pitt-season-1-episode-6-recap-santos-garcia-scalpel-foot",
+      "https://denofgeek.com/tv/max-medical-drama-the-pitt-24-real-time-format",
+      "https://butwhytho.net/2025/01/the-pitt-episode-3-review-hbo-max",
+      "https://collider.com/the-pitt-whitaker-scrubs",
+      "https://avclub.com/the-pitt-recap-season-1-episode-3"
+     ],
+     "at": "2026-12-03T14:47:03.049Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://forum.next-episode.net/viewtopic.php?pid=183587"
+     },
+     "returned": 0,
+     "urls": [],
+     "at": "2026-12-03T14:47:19.599Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"The Pitt\" reddit thread premiere January 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://tvmaze.com/news/4316/the-pitt-max-original-drama-series-the-pitt-debuts-january-9",
+      "https://denofgeek.com/tv/hbo-and-max-new-releases-january-2025",
+      "https://rogerebert.com/streaming/the-pitt-tv-review-2025",
+      "https://cmu.edu/news/stories/archives/2025/january/john-wells-brings-the-drama-back-to-pittsburgh-in-the-pitt",
+      "https://collider.com/the-pitt-trailer-noah-wyle",
+      "https://thewrap.com/the-pitt-premiere-ratings-viewership-max",
+      "https://dexerto.com/tv-movies/the-pitt-release-date-cast-plot-max-noah-wyle-max-3026334",
+      "https://readysteadycut.com/2025/01/10/the-pitt-premiere-recap",
+      "https://soapcentral.com/shows/the-pitt-episodes-1-2-recap-what-happened-series-premiere",
+      "https://latimes.com/entertainment-arts/tv/story/2025-01-09/the-pitt-max-doc-fox-review"
+     ],
+     "at": "2026-12-03T14:48:02.796Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "\"The Pitt\" reddit r/television OR r/HBOMAX premiere discussion January 9 2025"
+     },
+     "returned": 10,
+     "urls": [
+      "https://thewrap.com/the-pitt-premiere-ratings-viewership-max",
+      "https://tomsguide.com/entertainment/hbo-max/maxs-new-medical-drama-is-an-early-contender-for-my-best-show-of-2025",
+      "https://rogerebert.com/streaming/the-pitt-tv-review-2025",
+      "https://readysteadycut.com/2025/01/10/the-pitt-premiere-recap",
+      "https://collider.com/the-pitt-season-2-john-wells",
+      "https://dexerto.com/tv-movies/the-pitt-release-date-cast-plot-max-noah-wyle-max-3026334",
+      "https://thewrap.com/the-pitt-season-2-renewal-john-wells-hopeful-max",
+      "https://showsnob.com/the-pitt-review-watch-skip-max-medical-drama",
+      "https://mediapost.com/publications/article/402366/make-a-pitt-stop-at-fictional-pittsburgh-hospita.html",
+      "https://soapcentral.com/shows/the-pitt-episodes-1-2-recap-what-happened-series-premiere"
+     ],
+     "at": "2026-12-03T14:48:17.146Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:48:19.598Z"
+    }
+   ],
+   "cited": [
+    "https://collider.com/the-pitt-trailer-noah-wyle",
+    "https://rogerebert.com/streaming/the-pitt-tv-review-2025",
+    "https://tomsguide.com/entertainment/hbo-max/maxs-new-medical-drama-is-an-early-contender-for-my-best-show-of-2025",
+    "https://thewrap.com/the-pitt-premiere-ratings-viewership-max",
+    "https://forum.next-episode.net/viewtopic.php?pid=183587",
+    "https://collider.com/the-pitt-noah-wyle-max-streaming-success"
+   ],
+   "score": {
+    "truth": 13,
+    "recallSeen": 0.596,
+    "recallOpened": 0,
+    "recallCited": 0.238,
+    "weightedRecall": 0.238,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 72,
+    "leadScore": 0.4,
+    "sourceScore": 52,
+    "newValid": [
+     "https://collider.com/the-pitt-trailer-noah-wyle",
+     "https://tomsguide.com/entertainment/hbo-max/maxs-new-medical-drama-is-an-early-contender-for-my-best-show-of-2025",
+     "https://thewrap.com/the-pitt-premiere-ratings-viewership-max",
+     "https://forum.next-episode.net/viewtopic.php?pid=183587",
+     "https://collider.com/the-pitt-noah-wyle-max-streaming-success"
+    ]
+   },
+   "llmCalls": 6,
+   "llmUsd": 0.00175245,
+   "keenableUsd": 0.02,
+   "seen": [
+    "https://extratv.com/2025/02/07/the-pitt-cast-and-crew-discuss-how-they-make-it-so-realistic",
+    "https://tomsguide.com/entertainment/hbo-max/maxs-new-medical-drama-is-an-early-contender-for-my-best-show-of-2025",
+    "https://thewrap.com/the-pitt-season-2-renewal-john-wells-hopeful-max",
+    "https://collider.com/the-pitt-review-noah-wyle",
+    "https://latimes.com/entertainment-arts/tv/story/2025-01-09/the-pitt-max-doc-fox-review",
+    "https://thewrap.com/the-pitt-review-max-noah-wyle-er",
+    "https://columbian.com/news/2025/jan/12/the-pitt-review-noah-wyle-is-back-in-scrubs-in-a-medical-drama-about-a-very-long-shift-in-the-er",
+    "https://thewrap.com/the-pitt-max-r-scott-gemmill-john-wells-interview",
+    "https://thewrap.com/casey-bloys-michael-crichton-estate-the-pitt-lawsuit-response",
+    "https://collider.com/the-pitt-noah-wyle-max-streaming-success",
+    "https://forum.next-episode.net/viewtopic.php?pid=183587",
+    "https://collider.com/the-pitt-robby-collins-baby-theory",
+    "https://avclub.com/the-pitt-recap-season-1-episode-4",
+    "https://butwhytho.net/2025/01/the-pitt-episode-4-review-max",
+    "https://tvinsider.com/1174761/the-pitt-season-1-episode-6-recap-santos-garcia-scalpel-foot",
+    "https://denofgeek.com/tv/max-medical-drama-the-pitt-24-real-time-format",
+    "https://butwhytho.net/2025/01/the-pitt-episode-3-review-hbo-max",
+    "https://collider.com/the-pitt-whitaker-scrubs",
+    "https://avclub.com/the-pitt-recap-season-1-episode-3",
+    "https://tvmaze.com/news/4316/the-pitt-max-original-drama-series-the-pitt-debuts-january-9",
+    "https://denofgeek.com/tv/hbo-and-max-new-releases-january-2025",
+    "https://rogerebert.com/streaming/the-pitt-tv-review-2025",
+    "https://cmu.edu/news/stories/archives/2025/january/john-wells-brings-the-drama-back-to-pittsburgh-in-the-pitt",
+    "https://collider.com/the-pitt-trailer-noah-wyle",
+    "https://thewrap.com/the-pitt-premiere-ratings-viewership-max",
+    "https://dexerto.com/tv-movies/the-pitt-release-date-cast-plot-max-noah-wyle-max-3026334",
+    "https://readysteadycut.com/2025/01/10/the-pitt-premiere-recap",
+    "https://soapcentral.com/shows/the-pitt-episodes-1-2-recap-what-happened-series-premiere",
+    "https://collider.com/the-pitt-season-2-john-wells",
+    "https://showsnob.com/the-pitt-review-watch-skip-max-medical-drama",
+    "https://mediapost.com/publications/article/402366/make-a-pitt-stop-at-fictional-pittsburgh-hospita.html"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://cbsnews.com/pittsburgh/news/the-pitt-trailer-release-date-pittsburgh-noah-wyle",
+    "https://rogerebert.com/streaming/the-pitt-tv-review-2025",
+    "https://collider.com/the-pitt-max-streaming-success",
+    "https://tvmaze.com/shows/75632/the-pitt",
+    "https://drama.cmu.edu/news/the-pitt-john-wells-brings-the-drama-back-to-pittsburgh",
+    "https://thewrap.com/the-pitt-review-max-noah-wyle-er",
+    "https://thewrap.com/the-pitt-max-r-scott-gemmill-john-wells-interview",
+    "https://thewrap.com/the-pitt-cast-and-characters-guide",
+    "https://showsnob.com/the-pitt-review-watch-skip-max-medical-drama",
+    "https://tvinsider.com/1173727/the-pitt-season-2-renewed-canceled-cast-premiere-date-trailer",
+    "https://cmu.edu/news/stories/archives/2025/january/john-wells-brings-the-drama-back-to-pittsburgh-in-the-pitt",
+    "https://columbian.com/news/2025/jan/12/the-pitt-review-noah-wyle-is-back-in-scrubs-in-a-medical-drama-about-a-very-long-shift-in-the-er",
+    "https://imdb.com/title/tt31938062"
+   ]
   }
  ],
  "summary": {
-  "questions": 24,
-  "sourceScore": 57.6,
-  "weightedRecall": 0.156,
-  "precision": 0.906,
-  "leadDaysMedian": 311,
+  "questions": 36,
+  "sourceScore": 57.4,
+  "weightedRecall": 0.168,
+  "precision": 0.885,
+  "leadDaysMedian": 255,
   "invented": 0,
-  "costUsd": 0.461,
-  "llmCalls": 146,
+  "costUsd": 0.674,
+  "llmCalls": 215,
   "errors": 0
  },
  "partial": {
-  "done": 24,
+  "done": 36,
   "planned": 263
  }
 }

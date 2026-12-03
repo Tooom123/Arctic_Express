@@ -6,7 +6,7 @@
  "model": "deepseek-4-1-flash-1017",
  "temperature": 0,
  "startedAt": "2026-12-03T14:28:41.974Z",
- "wallMs": 965092,
+ "wallMs": 1176137,
  "questions": [
   {
    "trendId": "minecraft-movie",
@@ -6781,21 +6781,1573 @@
     "https://news.ubisoft.com/en-us/article/7dWPCtVQU7udC0KkPFOyXh/assassins-creed-shadows-an-update-for-the-japanese-community",
     "https://ign.com/assassins-creed-shadows/211757/news/assassins-creed-reddit-says-ubisoft-statement-exacerbated-the-tedious-discussion-about-shadows-warns"
    ]
+  },
+  {
+   "trendId": "grow-a-garden",
+   "d": "2025-05-28",
+   "m": "2025-06-11",
+   "queries": [
+    "Grow a Garden Roblox discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Grow a Garden Roblox discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://pcgamer.com/games/survival-crafting/a-roblox-farming-game-made-by-a-teenager-in-like-three-days-had-8-9-million-players-online-at-the-same-time-steam-peaked-at-11-5-million-across-all-games-on-the-same-day",
+      "https://aftermath.site/aftermath-hours-podcast-roblox-grow-a-garden-geoguessr",
+      "https://kotaku.com/grow-a-garden-roblox-5-million-active-users-record-pc-1851781824",
+      "https://freetoplayer.com/grow-a-garden/fisch-owner-buys-grow-a-garden-but-fans-arent-happy",
+      "https://thenerdstash.com/roblox-grow-a-garden-be-best-gardener-with-these-tips",
+      "https://beebom.com/grow-a-garden-secret-seeds",
+      "https://gamertweak.com/get-snail-pet-in-grow-a-garden-roblox",
+      "https://techwiser.com/how-to-make-money-fast-in-grow-a-garden-roblox",
+      "https://progameguides.com/roblox/all-weather-types-in-grow-a-garden-roblox",
+      "https://noluckgaming.com/roblox/grow-a-garden-mutations"
+     ],
+     "at": "2026-12-03T14:44:49.460Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://kotaku.com/grow-a-garden-roblox-5-million-active-users-record-pc-1851781824"
+     },
+     "returned": 1,
+     "urls": [
+      "https://kotaku.com/grow-a-garden-roblox-5-million-active-users-record-pc-1851781824"
+     ],
+     "at": "2026-12-03T14:45:16.806Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:46:02.895Z"
+    }
+   ],
+   "cited": [
+    "https://kotaku.com/grow-a-garden-roblox-5-million-active-users-record-pc-1851781824",
+    "https://aftermath.site/aftermath-hours-podcast-roblox-grow-a-garden-geoguessr",
+    "https://pcgamer.com/games/survival-crafting/a-roblox-farming-game-made-by-a-teenager-in-like-three-days-had-8-9-million-players-online-at-the-same-time-steam-peaked-at-11-5-million-across-all-games-on-the-same-day",
+    "https://freetoplayer.com/grow-a-garden/fisch-owner-buys-grow-a-garden-but-fans-arent-happy"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.15,
+    "recallOpened": 0,
+    "recallCited": 0,
+    "weightedRecall": 0.03,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 23,
+    "leadScore": 0.128,
+    "sourceScore": 35,
+    "newValid": [
+     "https://kotaku.com/grow-a-garden-roblox-5-million-active-users-record-pc-1851781824",
+     "https://aftermath.site/aftermath-hours-podcast-roblox-grow-a-garden-geoguessr",
+     "https://pcgamer.com/games/survival-crafting/a-roblox-farming-game-made-by-a-teenager-in-like-three-days-had-8-9-million-players-online-at-the-same-time-steam-peaked-at-11-5-million-across-all-games-on-the-same-day",
+     "https://freetoplayer.com/grow-a-garden/fisch-owner-buys-grow-a-garden-but-fans-arent-happy"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000555975,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://pcgamer.com/games/survival-crafting/a-roblox-farming-game-made-by-a-teenager-in-like-three-days-had-8-9-million-players-online-at-the-same-time-steam-peaked-at-11-5-million-across-all-games-on-the-same-day",
+    "https://aftermath.site/aftermath-hours-podcast-roblox-grow-a-garden-geoguessr",
+    "https://kotaku.com/grow-a-garden-roblox-5-million-active-users-record-pc-1851781824",
+    "https://freetoplayer.com/grow-a-garden/fisch-owner-buys-grow-a-garden-but-fans-arent-happy",
+    "https://thenerdstash.com/roblox-grow-a-garden-be-best-gardener-with-these-tips",
+    "https://beebom.com/grow-a-garden-secret-seeds",
+    "https://gamertweak.com/get-snail-pet-in-grow-a-garden-roblox",
+    "https://techwiser.com/how-to-make-money-fast-in-grow-a-garden-roblox",
+    "https://progameguides.com/roblox/all-weather-types-in-grow-a-garden-roblox",
+    "https://noluckgaming.com/roblox/grow-a-garden-mutations"
+   ],
+   "opened": [
+    "https://kotaku.com/grow-a-garden-roblox-5-million-active-users-record-pc-1851781824"
+   ],
+   "truthUrls": [
+    "https://sportskeeda.com/roblox-news/how-join-official-grow-garden-discord",
+    "https://sportskeeda.com/roblox-news/grow-garden-a-beginner-s-guide",
+    "https://roonby.com/2025/04/15/all-grow-a-garden-guide-seeds-weather-mutation-more",
+    "https://thebackdash.com/gaming/roblox-grow-a-garden-beginner-guide",
+    "https://grindnstrat.com/roblox-grow-a-garden-guide",
+    "https://progameguides.com/roblox/roblox-grow-a-garden-trello-and-discord-links",
+    "https://deltiasgaming.com/grow-a-garden-roblox-guide-how-to-make-money-fast",
+    "https://deltiasgaming.com/complete-seeds-guide-for-grow-a-garden-roblox",
+    "https://deltiasgaming.com/complete-guide-to-weather-events-in-grow-a-garden-roblox",
+    "https://gamestouse.com/roblox/grow-a-garden-script",
+    "https://sportskeeda.com/roblox-news/where-gear-shop-grow-garden-bug-fix",
+    "https://progameguides.com/roblox/complete-grow-a-garden-beginners-guide-seeds-weather-events-gears",
+    "https://sportskeeda.com/roblox-news/grow-garden-lunar-glow-update-patch-notes",
+    "https://techwiser.com/roblox-grow-a-garden-lunar-glow-event-all-rewards-and-complete-guide",
+    "https://deltiasgaming.com/grow-a-garden-roblox-guide-all-daily-quests-and-rewards-explored",
+    "https://arceusx.com/grow-a-garden-script",
+    "https://arceusx.net/grow-a-garden-script",
+    "https://progameguides.com/roblox/complete-grow-a-garden-lunar-glow-update-raccoon-moon-blossom-more",
+    "https://thebackdash.com/gaming/grow-a-garden-weather-types-explained",
+    "https://beebom.com/how-to-make-money-fast-in-grow-a-garden",
+    "https://beebom.com/roblox-grow-a-garden-lunar-event-guide",
+    "https://beebom.com/roblox-grow-a-garden-tips-and-tricks",
+    "https://beebom.com/all-grow-a-garden-glitches",
+    "https://grindnstrat.com/grow-a-garden-tier-list",
+    "https://cheater.fun/hacks_roblox/10886-grow-a-garden-script.html"
+   ]
+  },
+  {
+   "trendId": "schedule-1",
+   "d": "2025-04-26",
+   "m": "2025-05-10",
+   "queries": [
+    "Schedule I game"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Schedule I game"
+     },
+     "returned": 10,
+     "urls": [
+      "https://store.steampowered.com/app/3164500/Schedule_I",
+      "https://pcgamer.com/games/sim/you-may-act-like-walter-white-and-look-like-rick-and-morty-but-this-drug-dealer-sim-blowing-up-on-steam-isnt-just-a-goofy-meme-game",
+      "https://kotaku.com/schedule-1-drug-dealing-sim-steam-big-hit-400k-indie-1851773695",
+      "https://pcgamer.com/games/life-sim/forget-repo-monster-hunter-wilds-and-assassins-creed-shadows-steams-current-global-top-seller-is-an-early-access-game-about-managing-a-drug-empire",
+      "https://comicbook.com/gaming/news/steam-charts-schedule-i-game-free-demo",
+      "https://megagames.com/games/schedule-i",
+      "https://gamesradar.com/games/open-world/schedule-1-is-steams-latest-viral-hit-an-open-world-drug-dealing-simulator-with-98-percent-positive-reviews-co-op-and-a-free-sample-to-get-you-started",
+      "https://naguide.com/schedule-1-wiki",
+      "https://pcgamer.com/games/life-sim/schedule-i-gets-bleuballs-in-its-first-proper-patch-now-live-in-steam-beta",
+      "https://store.steampowered.com/app/3205720/Schedule_I_Free_Sample"
+     ],
+     "at": "2026-12-03T14:44:48.238Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://pcgamer.com/games/life-sim/forget-repo-monster-hunter-wilds-and-assassins-creed-shadows-steams-current-global-top-seller-is-an-early-access-game-about-managing-a-drug-empire"
+     },
+     "returned": 1,
+     "urls": [
+      "https://pcgamer.com/games/life-sim/forget-repo-monster-hunter-wilds-and-assassins-creed-shadows-steams-current-global-top-seller-is-an-early-access-game-about-managing-a-drug-empire"
+     ],
+     "at": "2026-12-03T14:45:16.738Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:45:20.966Z"
+    }
+   ],
+   "cited": [
+    "https://pcgamer.com/games/life-sim/forget-repo-monster-hunter-wilds-and-assassins-creed-shadows-steams-current-global-top-seller-is-an-early-access-game-about-managing-a-drug-empire",
+    "https://store.steampowered.com/app/3164500/Schedule_I",
+    "https://gamesradar.com/games/open-world/schedule-1-is-steams-latest-viral-hit-an-open-world-drug-dealing-simulator-with-98-percent-positive-reviews-co-op-and-a-free-sample-to-get-you-started",
+    "https://kotaku.com/schedule-1-drug-dealing-sim-steam-big-hit-400k-indie-1851773695",
+    "https://store.steampowered.com/app/3205720/Schedule_I_Free_Sample"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.426,
+    "recallOpened": 0.056,
+    "recallCited": 0.202,
+    "weightedRecall": 0.203,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 45,
+    "leadScore": 0.25,
+    "sourceScore": 46,
+    "newValid": [
+     "https://pcgamer.com/games/life-sim/forget-repo-monster-hunter-wilds-and-assassins-creed-shadows-steams-current-global-top-seller-is-an-early-access-game-about-managing-a-drug-empire",
+     "https://store.steampowered.com/app/3164500/Schedule_I"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0006008249999999999,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://store.steampowered.com/app/3164500/Schedule_I",
+    "https://pcgamer.com/games/sim/you-may-act-like-walter-white-and-look-like-rick-and-morty-but-this-drug-dealer-sim-blowing-up-on-steam-isnt-just-a-goofy-meme-game",
+    "https://kotaku.com/schedule-1-drug-dealing-sim-steam-big-hit-400k-indie-1851773695",
+    "https://pcgamer.com/games/life-sim/forget-repo-monster-hunter-wilds-and-assassins-creed-shadows-steams-current-global-top-seller-is-an-early-access-game-about-managing-a-drug-empire",
+    "https://comicbook.com/gaming/news/steam-charts-schedule-i-game-free-demo",
+    "https://megagames.com/games/schedule-i",
+    "https://gamesradar.com/games/open-world/schedule-1-is-steams-latest-viral-hit-an-open-world-drug-dealing-simulator-with-98-percent-positive-reviews-co-op-and-a-free-sample-to-get-you-started",
+    "https://naguide.com/schedule-1-wiki",
+    "https://pcgamer.com/games/life-sim/schedule-i-gets-bleuballs-in-its-first-proper-patch-now-live-in-steam-beta",
+    "https://store.steampowered.com/app/3205720/Schedule_I_Free_Sample"
+   ],
+   "opened": [
+    "https://pcgamer.com/games/life-sim/forget-repo-monster-hunter-wilds-and-assassins-creed-shadows-steams-current-global-top-seller-is-an-early-access-game-about-managing-a-drug-empire"
+   ],
+   "truthUrls": [
+    "https://gamesradar.com/games/open-world/schedule-1-is-steams-latest-viral-hit-an-open-world-drug-dealing-simulator-with-98-percent-positive-reviews-co-op-and-a-free-sample-to-get-you-started",
+    "https://comicbook.com/gaming/news/steam-game-schedule-1-ac-shadows",
+    "https://timesofindia.indiatimes.com/sports/esports/news/schedule-i-beats-ac-shadows-as-steams-no-1/articleshow/119848439.cms",
+    "https://comicbook.com/gaming/news/schedule-i-1-game-update-6-patch-notes",
+    "https://hardforum.com/threads/schedule-1-early-access-simulator-game-blowing-up-on-steam.2040623",
+    "https://comicbook.com/gaming/news/schedule-i-steam-deck-support",
+    "https://gamesradar.com/games/open-world/schedule-1-dev-says-phony-playstation-listings-are-not-affiliated-with-me-in-any-way-but-would-love-to-port-the-open-world-crime-game-to-console-when-its-at-the-right-stage",
+    "https://comicbook.com/gaming/news/schedule-i-game-steam-pc-upgrade",
+    "https://comicbook.com/gaming/news/schedule-1-i-ps5-xbox-switch-release-comments",
+    "https://progameguides.com/schedule-i/schedule-i-beginners-guide-money-escaping-cops-recipes-and-more",
+    "https://windowscentral.com/gaming/there-is-no-lawsuit-drug-dealer-simulator-is-now-on-xbox-game-pass-and-no-they-are-not-suing-schedule-i",
+    "https://megagames.com/games/schedule-i",
+    "https://store.steampowered.com/app/3205720/Schedule_I_Free_Sample",
+    "https://cheatermad.com/schedule-i-cheat-engine-hack",
+    "https://naguide.com/schedule-1-wiki",
+    "https://pcgamer.com/games/sim/the-turf-wars-begin-schedule-i-is-being-investigated-for-possible-copyright-infringement-by-the-publisher-of-drug-dealer-simulator",
+    "https://pcgamer.com/games/sim/schedule-1-player-follows-npcs-around-for-a-week-to-reveal-their-surprisingly-thoughtful-dynamic-lives",
+    "https://comicbook.com/gaming/news/steam-charts-schedule-i-game-free-demo",
+    "https://newsletter.gamediscover.co/p/schedule-is-solo-smash-hit-and-the",
+    "https://pcgamer.com/games/sim/months-before-schedule-1-was-a-steam-top-seller-its-solo-dev-was-worried-he-was-kneecapping-himself-by-not-putting-drug-in-the-title",
+    "https://tweaktown.com/news/104474/schedule-hits-459k-peak-players-the-most-by-solo-developer-in-steam-history",
+    "https://digistatement.com/schedule-i-employees-stuck-not-working-issue-is-there-any-fix-yet",
+    "https://windowscentral.com/gaming/if-we-had-a-choice-in-this-we-would-not-pursue-any-legal-actions-against-schedule-i-drug-dealer-simulator-developers-speak-out-on-controversy-involving-their-publisher",
+    "https://kotaku.com/schedule-1-drug-dealing-sim-steam-big-hit-400k-indie-1851773695",
+    "https://dotesports.com/indies/news/want-to-be-the-one-who-knocks-this-crime-sim-is-basically-breaking-bad-the-game"
+   ]
+  },
+  {
+   "trendId": "black-myth-wukong",
+   "d": "2024-05-20",
+   "m": "2024-06-03",
+   "queries": [
+    "Black Myth Wukong discussion 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Black Myth Wukong discussion 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+      "https://ign.com/articles/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+      "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+      "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+      "https://ign.com/articles/black-myth-wukong-has-a-release-date-but-still-no-reply-to-reports-of-sexism-the-game-awards-2023",
+      "https://studiocgames.com/news/black-myth-wukong-targeting-summer-2024-launch-window",
+      "https://ign.com/black-myth-wukong/197729/news/black-myth-wukong-launches-summer-2024",
+      "https://rockpapershotgun.com/black-myth-wukong-release-date-details-everything-we-know",
+      "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered",
+      "https://gamesradar.com/anticipated-chinese-soulslike-black-myth-wukong-is-coming-next-summer"
+     ],
+     "at": "2026-12-03T14:44:49.267Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered"
+     },
+     "returned": 1,
+     "urls": [
+      "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered"
+     ],
+     "at": "2026-12-03T14:45:16.072Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:45:17.590Z"
+    }
+   ],
+   "cited": [
+    "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered",
+    "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+    "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+    "https://ign.com/articles/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.286,
+    "recallOpened": 0,
+    "recallCited": 0.248,
+    "weightedRecall": 0.181,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 94,
+    "leadScore": 0.522,
+    "sourceScore": 53,
+    "newValid": [
+     "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered",
+     "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+     "https://ign.com/articles/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005922,
+   "keenableUsd": 0,
+   "seen": [
+    "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+    "https://ign.com/articles/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+    "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+    "https://ign.com/black-myth-wukong/204904/news/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+    "https://ign.com/articles/black-myth-wukong-has-a-release-date-but-still-no-reply-to-reports-of-sexism-the-game-awards-2023",
+    "https://studiocgames.com/news/black-myth-wukong-targeting-summer-2024-launch-window",
+    "https://ign.com/black-myth-wukong/197729/news/black-myth-wukong-launches-summer-2024",
+    "https://rockpapershotgun.com/black-myth-wukong-release-date-details-everything-we-know",
+    "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered",
+    "https://gamesradar.com/anticipated-chinese-soulslike-black-myth-wukong-is-coming-next-summer"
+   ],
+   "opened": [
+    "https://windowscentral.com/gaming/black-myth-wukong-faq-release-date-price-and-other-questions-answered"
+   ],
+   "truthUrls": [
+    "https://reddit.com/r/Sino/comments/15vz2ij/black_myth_wukong_the_first_handson_preview",
+    "https://reddit.com/r/Sino/comments/15zbrmx/black_myth_wukong_new_gameplay_trailer_gamescom",
+    "https://eurogamer.net/black-myth-wukongs-combat-could-surpass-the-souls-games",
+    "https://reddit.com/r/Sino/comments/16hzmo5/chinese_game_black_myth_wukong_wins_best_visuals",
+    "https://ign.com/articles/black-myth-wukong-making-of-behind-the-scenes-exclusive",
+    "https://ign.com/articles/black-myth-wukong-developer-response-popularity",
+    "https://ign.com/black-myth-wukong/198040/news/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+    "https://gamepressure.com/newsroom/black-myth-wukong-devs-accused-of-sexism-and-toxic-work-culture/zf640e",
+    "https://ign.com/articles/black-myth-wukong-length-series-sequel-19-new-details",
+    "https://pcgamingwiki.com/wiki/Black_Myth:_Wukong",
+    "https://nbp-info.org/2023/11/20/how-black-myth-wukong-developers-history-of-sexism-is-complicating-its-journey-to-the-west",
+    "https://ign.com/black-myth-wukong/150016/news/gorgeous-action-rpg-black-myth-wukong-revealed-with-extended-gameplay-trailer",
+    "https://forums.thefpsreview.com/threads/black-myth-wukong.3205",
+    "https://ign.com/articles/black-myth-wukong-announced-consoles-next-gen-pc-gameplay",
+    "https://gamespot.com/articles/black-myth-wukong-continues-to-impress-in-latest-gamescom-trailer/1100-6516993",
+    "https://ign.com/articles/check-out-19-minutes-of-boss-battles-and-gameplay-from-black-myth-wukong",
+    "https://ign.com/en/pc/176500/feature/everything-we-know-about-black-myth-wukong",
+    "https://polygon.com/22893265/china-aaa-indie-video-games-genshin-impact-dyson-sphere-program",
+    "https://eurogamer.net/new-black-myth-wukong-trailer-resurfaces-misogynistic-comments-from-developer",
+    "https://cloudbase.gg/g/black-myth-wukong",
+    "https://videogameschronicle.com/features/2024-preview-black-myth-wukong-is-chinas-most-important-premium-game",
+    "https://ign.com/articles/black-myth-wukong-unreal-engine-5-4k-60fps-ray-tracing",
+    "https://ign.com/black-myth-wukong/192889/preview/black-myth-wukongs-combat-feels-as-good-as-it-looks-gamescom-2023",
+    "https://ign.com/articles/black-myth-wukongs-combat-feels-as-good-as-it-looks-gamescom-2023",
+    "https://rockpapershotgun.com/this-black-myth-wukong-art-has-me-obssesed-with-a-family-of-rats"
+   ]
+  },
+  {
+   "trendId": "try-small-town",
+   "d": "2023-07-01",
+   "m": "2023-07-15",
+   "queries": [
+    "Jason Aldean \"Try That in a Small Town\" controversy",
+    "Jason Aldean \"Try That in a Small Town\" video July 2023 CMT pulled"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Jason Aldean \"Try That in a Small Town\" controversy"
+     },
+     "returned": 10,
+     "urls": [
+      "https://tasteofcountry.com/jason-aldean-try-that-in-a-small-town-lyrics",
+      "https://whiskeyriff.com/2023/05/19/jason-aldean-takes-a-shot-at-big-city-lawlessness-with-new-single-try-that-in-a-small-town",
+      "https://countrychord.com/jason-aldean-releases-new-song-try-that-in-a-small-town",
+      "https://973thedawg.com/jason-aldean-try-that-in-a-small-town-lyrics",
+      "https://countryswag.com/jason-aldean-new-song-try-that-in-a-small-town",
+      "https://countrynow.com/listen-jason-aldean-voices-his-opinion-on-the-state-of-the-world-in-new-single-try-that-in-a-small-town",
+      "https://keanradio.com/heres-my-favorite-new-song-i-think-small-town-texans-will-love",
+      "https://tasteofcountry.com/jason-aldean-try-that-in-a-small-town",
+      "https://people.com/celebrity/jason-aldean-family-okay-after-photo-scandal",
+      "https://apnews.com/hub/jason-aldean"
+     ],
+     "at": "2026-12-03T14:44:49.370Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Jason Aldean \"Try That in a Small Town\" video July 2023 CMT pulled"
+     },
+     "returned": 10,
+     "urls": [
+      "https://hollywoodreporter.com/t/jason-aldean",
+      "https://katm.com/news/jason-aldean-releases-new-single-try-that-in-a-small-town",
+      "https://countrychord.com/jason-aldean-releases-new-song-try-that-in-a-small-town",
+      "https://apnews.com/hub/jason-aldean",
+      "https://tmz.com/people/jason-aldean?page=2",
+      "https://countrymusicnation.com/artists/jason-aldean",
+      "https://tasteofcountry.com/jason-aldean-new-album-update-2023",
+      "https://people.com/celebrity/jason-aldean-family-okay-after-photo-scandal",
+      "https://en.wikipedia.org/wiki/Jason_Aldean",
+      "https://tasteofcountry.com/jason-aldean-try-that-in-a-small-town-lyrics"
+     ],
+     "at": "2026-12-03T14:45:17.121Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://en.wikipedia.org/wiki/Try_That_in_a_Small_Town"
+     },
+     "returned": 0,
+     "urls": [],
+     "at": "2026-12-03T14:46:02.822Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:46:15.993Z"
+    }
+   ],
+   "cited": [
+    "https://whiskeyriff.com/2023/05/19/jason-aldean-takes-a-shot-at-big-city-lawlessness-with-new-single-try-that-in-a-small-town",
+    "https://tasteofcountry.com/jason-aldean-try-that-in-a-small-town-lyrics",
+    "https://countryswag.com/jason-aldean-new-song-try-that-in-a-small-town",
+    "https://countrynow.com/listen-jason-aldean-voices-his-opinion-on-the-state-of-the-world-in-new-single-try-that-in-a-small-town"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.276,
+    "recallOpened": 0,
+    "recallCited": 0.139,
+    "weightedRecall": 0.125,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 46,
+    "leadScore": 0.256,
+    "sourceScore": 43,
+    "newValid": [
+     "https://countrynow.com/listen-jason-aldean-voices-his-opinion-on-the-state-of-the-world-in-new-single-try-that-in-a-small-town"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.0008420999999999999,
+   "keenableUsd": 0.008,
+   "seen": [
+    "https://tasteofcountry.com/jason-aldean-try-that-in-a-small-town-lyrics",
+    "https://whiskeyriff.com/2023/05/19/jason-aldean-takes-a-shot-at-big-city-lawlessness-with-new-single-try-that-in-a-small-town",
+    "https://countrychord.com/jason-aldean-releases-new-song-try-that-in-a-small-town",
+    "https://973thedawg.com/jason-aldean-try-that-in-a-small-town-lyrics",
+    "https://countryswag.com/jason-aldean-new-song-try-that-in-a-small-town",
+    "https://countrynow.com/listen-jason-aldean-voices-his-opinion-on-the-state-of-the-world-in-new-single-try-that-in-a-small-town",
+    "https://keanradio.com/heres-my-favorite-new-song-i-think-small-town-texans-will-love",
+    "https://tasteofcountry.com/jason-aldean-try-that-in-a-small-town",
+    "https://people.com/celebrity/jason-aldean-family-okay-after-photo-scandal",
+    "https://apnews.com/hub/jason-aldean",
+    "https://hollywoodreporter.com/t/jason-aldean",
+    "https://katm.com/news/jason-aldean-releases-new-single-try-that-in-a-small-town",
+    "https://tmz.com/people/jason-aldean?page=2",
+    "https://countrymusicnation.com/artists/jason-aldean",
+    "https://tasteofcountry.com/jason-aldean-new-album-update-2023",
+    "https://en.wikipedia.org/wiki/Jason_Aldean"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://923wil.com/country-news/jason-aldean-makes-a-statement-in-new-single-try-that-in-a-small-town",
+    "https://jambroadcasting.com/2023/05/jason-aldean-makes-a-statement-in-new-single-try-that-in-a-small-town",
+    "https://wccq.com/jason-aldean-makes-a-statement-in-new-single-try-that-in-a-small-town",
+    "https://klll.com/jason-aldean-makes-a-statement-in-new-single-try-that-in-a-small-town",
+    "https://newcountry1031.com/jason-aldean-makes-a-statement-in-new-single-try-that-in-a-small-town",
+    "https://wccq.com/ason-aldean-releases-debut-single-off-upcoming-album",
+    "https://superstationk106.com/jason-aldean-makes-a-statement-in-new-single-try-that-in-a-small-town",
+    "https://whiskeyriff.com/2023/05/19/jason-aldean-takes-a-shot-at-big-city-lawlessness-with-new-single-try-that-in-a-small-town",
+    "https://tasteofcountry.com/jason-aldean-try-that-in-a-small-town-lyrics",
+    "https://countrychord.com/jason-aldean-releases-new-song-try-that-in-a-small-town",
+    "https://kbaycountry.com/jason-aldean-shares-details-about-new-song-try-that-in-a-small-town",
+    "https://kikvradio.com/jason-aldean-makes-a-statement-in-new-single-try-that-in-a-small-town",
+    "https://kayd.com/news/jason-aldean-releases-new-single-try-that-in-a-small-town",
+    "https://keanradio.com/heres-my-favorite-new-song-i-think-small-town-texans-will-love",
+    "https://tasteofcountry.com/jason-aldean-try-that-in-a-small-town",
+    "https://countryswag.com/jason-aldean-new-song-try-that-in-a-small-town",
+    "https://nashvilleinsider.tv/multi-platinum-entertainer-jason-aldean-releases-new-single-try-that-in-a-small-town",
+    "https://thehitkicker.com/news/jason-aldean-releases-new-single-try-that-in-a-small-town",
+    "https://musicmayhemmagazine.com/jason-aldean-immediately-resonated-with-the-message-behind-his-new-single-try-that-in-a-small-town",
+    "https://katm.com/news/jason-aldean-releases-new-single-try-that-in-a-small-town",
+    "https://catcountry.com/news/jason-aldean-releases-new-single-try-that-in-a-small-town",
+    "https://97okk.com/music-news/2023-05-19-jason-aldean-makes-a-statement-in-new-single-try-that-in-a-small-town",
+    "https://nashville.com/listen-jason-aldeans-try-that-in-a-small-town",
+    "https://todaysbestcountry.com/jason-aldean-makes-a-statement-in-new-single-try-that-in-a-small-town",
+    "https://wkxa.com/country-music-news/jason-aldean-releases-debut-single-off-upcoming-album"
+   ]
+  },
+  {
+   "trendId": "zenless-zone-zero",
+   "d": "2024-06-14",
+   "m": "2024-06-28",
+   "queries": [
+    "Zenless Zone Zero discussion community"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Zenless Zone Zero discussion community"
+     },
+     "returned": 10,
+     "urls": [
+      "https://reddit.com/r/Genshin_Impact/comments/uv41gd/genshin_impact_zenless_zone_zero",
+      "https://zenless.hoyoverse.com/en-us/news/102137",
+      "https://zenless.gg",
+      "https://gamesradar.com/zenless-zone-zeros-second-beta-tones-down-jiggle-physics-to-the-dismay-of-players",
+      "https://dexerto.com/gaming/zenless-zone-zero-players-demand-hoyoversee-revert-nicole-censorship-2399569",
+      "https://dotesports.com/zzz/news/zenless-zone-zero-fans-begging-hoyoverse-for-uncensored-version-in-the-west",
+      "https://zenless-zone-zero.fandom.com/wiki/Zenless_Zone_Zero_Wiki",
+      "https://pockettactics.com/zenless-zone-zero/censorship",
+      "https://zenless.gg/author/dotgg",
+      "https://reddit.com/r/Sino/comments/uokt9e/new_game_from_hoyoverse_%E7%BB%9D%E5%8C%BA%E9%9B%B6_zenless_zone_zero"
+     ],
+     "at": "2026-12-03T14:45:14.933Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://zenless.gg"
+     },
+     "returned": 1,
+     "urls": [
+      "https://zenless.gg"
+     ],
+     "at": "2026-12-03T14:45:17.347Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:46:03.082Z"
+    }
+   ],
+   "cited": [
+    "https://zenless.hoyoverse.com/en-us/news/102137",
+    "https://zenless.gg",
+    "https://zenless-zone-zero.fandom.com/wiki/Zenless_Zone_Zero_Wiki",
+    "https://reddit.com/r/Genshin_Impact/comments/uv41gd/genshin_impact_zenless_zone_zero",
+    "https://dotesports.com/zzz/news/zenless-zone-zero-fans-begging-hoyoverse-for-uncensored-version-in-the-west"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.284,
+    "recallOpened": 0.043,
+    "recallCited": 0.122,
+    "weightedRecall": 0.131,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 768,
+    "leadScore": 1,
+    "sourceScore": 65,
+    "newValid": [
+     "https://zenless.hoyoverse.com/en-us/news/102137",
+     "https://zenless.gg",
+     "https://zenless-zone-zero.fandom.com/wiki/Zenless_Zone_Zero_Wiki",
+     "https://reddit.com/r/Genshin_Impact/comments/uv41gd/genshin_impact_zenless_zone_zero"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005334000000000001,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://reddit.com/r/Genshin_Impact/comments/uv41gd/genshin_impact_zenless_zone_zero",
+    "https://zenless.hoyoverse.com/en-us/news/102137",
+    "https://zenless.gg",
+    "https://gamesradar.com/zenless-zone-zeros-second-beta-tones-down-jiggle-physics-to-the-dismay-of-players",
+    "https://dexerto.com/gaming/zenless-zone-zero-players-demand-hoyoversee-revert-nicole-censorship-2399569",
+    "https://dotesports.com/zzz/news/zenless-zone-zero-fans-begging-hoyoverse-for-uncensored-version-in-the-west",
+    "https://zenless-zone-zero.fandom.com/wiki/Zenless_Zone_Zero_Wiki",
+    "https://pockettactics.com/zenless-zone-zero/censorship",
+    "https://zenless.gg/author/dotgg",
+    "https://reddit.com/r/Sino/comments/uokt9e/new_game_from_hoyoverse_%E7%BB%9D%E5%8C%BA%E9%9B%B6_zenless_zone_zero"
+   ],
+   "opened": [
+    "https://zenless.gg"
+   ],
+   "truthUrls": [
+    "https://ign.com/zenless-zone-zero/194752/news/zenless-zone-zero-hopes-to-pull-in-players-who-find-action-games-difficult",
+    "https://dexerto.com/gaming/zenless-zone-zero-players-demand-hoyoversee-revert-nicole-censorship-2399569",
+    "https://gamesradar.com/zenless-zone-zeros-second-beta-tones-down-jiggle-physics-to-the-dismay-of-players",
+    "https://dotesports.com/zzz/news/zenless-zone-zero-fans-begging-hoyoverse-for-uncensored-version-in-the-west",
+    "https://dexerto.com/gaming/zenless-zone-zero-all-confirmed-characters-2265464",
+    "https://escapistmagazine.com/why-zenless-zone-zero-fans-are-upset-by-censorship",
+    "https://zenless.gg/guides",
+    "https://zenless.gg/creative-commission-equalizing-test-fan-art-contest-is-now-live",
+    "https://ign.com/games/zenless-zone-zero",
+    "https://pcgamespotlight.com/anime/this-anime-game-is-so-cute-youll-want-to-spend-all-your-money",
+    "https://zenless.hoyoverse.com/en-us/main",
+    "https://hoyoverse.com/en-us/news/113522",
+    "https://polygon.com/23882190/zenless-zone-zero-beta-mihoyo-games-hoyoverse-preview",
+    "https://eurogamer.net/zenless-zone-zero-would-be-brilliant-if-it-didnt-keep-wasting-your-time",
+    "https://ign.com/zenless-zone-zero/199829/preview/zenless-zone-zero-needs-a-lot-more-than-pretty-visuals-to-keep-it-engaging",
+    "https://pcgamer.com/zenless-zone-zero-could-be-my-next-genshin-impact-if-it-would-just-let-me-skip-straight-to-the-action",
+    "https://blog.prydwen.gg/2023/11/23/zenless-zone-zero-support-added-to-the-website",
+    "https://pockettactics.com/zenless-zone-zero/censorship",
+    "https://blog.playstation.com/2024/01/31/hoyoverses-action-rpg-zenless-zone-zero-is-coming-to-ps5",
+    "https://zenless.hoyoverse.com/en-us/main?lang=en-us",
+    "https://estnn.com/zenless-zone-zero-beta-impressions",
+    "https://gamesradar.com/i-play-genshin-impact-every-day-but-hoyoverses-zenless-zone-zero-is-an-action-roguelike-with-no-action-so-its-dead-on-arrival-for-me",
+    "https://rpgsite.net/news/15428-zenless-zone-zero-confirmed-for-playstation-5",
+    "https://pcgamesn.com/zenless-zone-zero/release-date",
+    "https://hoyoverse.com/en-us/news/122250"
+   ]
+  },
+  {
+   "trendId": "split-fiction",
+   "d": "2025-02-13",
+   "m": "2025-02-27",
+   "queries": [
+    "Split Fiction Hazelight game discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Split Fiction Hazelight game discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ign.com/en/split-fiction/226951/preview/split-fiction-first-preview-we-played-josef-faress-new-co-op-game",
+      "https://dexerto.com/gaming/split-fiction-mixes-sci-fi-fantasy-in-such-a-cool-way-i-cant-believe-it-hasnt-been-done-before-3012469",
+      "https://in.mashable.com/games/86678/split-fiction-hands-on-a-co-op-adventure-through-sci-fi-and-fantasy-worlds",
+      "https://pcgamer.com/games/action/ive-played-the-new-co-op-game-josef-fares-revealed-at-the-game-awards-and-the-level-of-variety-is-unreal",
+      "https://inverse.com/gaming/it-takes-two-split-fiction-josef-fares-hazelight",
+      "https://digitaltrends.com/gaming/split-fiction-game-awards-2024-announcement",
+      "https://pcgamer.com/games/action/split-fictions-latest-trailer-shows-off-its-side-stories-which-let-you-fly-through-space-and-ride-giant-desert-fish-in-worlds-completely-different-from-the-main-adventure",
+      "https://shacknews.com/article/142508/split-fiction-the-game-awards-2024-preview",
+      "https://videogameschronicle.com/features/2025-split-fiction",
+      "https://eurogamer.net/split-fiction-shines-light-on-side-stories-optional-adventures-where-you-can-water-ski-behind-a-train-and-more"
+     ],
+     "at": "2026-12-03T14:45:15.524Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://shacknews.com/article/142508/split-fiction-the-game-awards-2024-preview"
+     },
+     "returned": 1,
+     "urls": [
+      "https://shacknews.com/article/142508/split-fiction-the-game-awards-2024-preview"
+     ],
+     "at": "2026-12-03T14:45:17.515Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:46:02.937Z"
+    }
+   ],
+   "cited": [
+    "https://shacknews.com/article/142508/split-fiction-the-game-awards-2024-preview",
+    "https://dexerto.com/gaming/split-fiction-mixes-sci-fi-fantasy-in-such-a-cool-way-i-cant-believe-it-hasnt-been-done-before-3012469",
+    "https://videogameschronicle.com/features/2025-split-fiction",
+    "https://ign.com/en/split-fiction/226951/preview/split-fiction-first-preview-we-played-josef-faress-new-co-op-game",
+    "https://pcgamer.com/games/action/split-fictions-latest-trailer-shows-off-its-side-stories-which-let-you-fly-through-space-and-ride-giant-desert-fish-in-worlds-completely-different-from-the-main-adventure"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.285,
+    "recallOpened": 0,
+    "recallCited": 0.133,
+    "weightedRecall": 0.124,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 76,
+    "leadScore": 0.422,
+    "sourceScore": 48,
+    "newValid": [
+     "https://shacknews.com/article/142508/split-fiction-the-game-awards-2024-preview",
+     "https://dexerto.com/gaming/split-fiction-mixes-sci-fi-fantasy-in-such-a-cool-way-i-cant-believe-it-hasnt-been-done-before-3012469",
+     "https://pcgamer.com/games/action/split-fictions-latest-trailer-shows-off-its-side-stories-which-let-you-fly-through-space-and-ride-giant-desert-fish-in-worlds-completely-different-from-the-main-adventure"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000584925,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://ign.com/en/split-fiction/226951/preview/split-fiction-first-preview-we-played-josef-faress-new-co-op-game",
+    "https://dexerto.com/gaming/split-fiction-mixes-sci-fi-fantasy-in-such-a-cool-way-i-cant-believe-it-hasnt-been-done-before-3012469",
+    "https://in.mashable.com/games/86678/split-fiction-hands-on-a-co-op-adventure-through-sci-fi-and-fantasy-worlds",
+    "https://pcgamer.com/games/action/ive-played-the-new-co-op-game-josef-fares-revealed-at-the-game-awards-and-the-level-of-variety-is-unreal",
+    "https://inverse.com/gaming/it-takes-two-split-fiction-josef-fares-hazelight",
+    "https://digitaltrends.com/gaming/split-fiction-game-awards-2024-announcement",
+    "https://pcgamer.com/games/action/split-fictions-latest-trailer-shows-off-its-side-stories-which-let-you-fly-through-space-and-ride-giant-desert-fish-in-worlds-completely-different-from-the-main-adventure",
+    "https://shacknews.com/article/142508/split-fiction-the-game-awards-2024-preview",
+    "https://videogameschronicle.com/features/2025-split-fiction",
+    "https://eurogamer.net/split-fiction-shines-light-on-side-stories-optional-adventures-where-you-can-water-ski-behind-a-train-and-more"
+   ],
+   "opened": [
+    "https://shacknews.com/article/142508/split-fiction-the-game-awards-2024-preview"
+   ],
+   "truthUrls": [
+    "https://videogameschronicle.com/news/the-name-of-it-takes-two-studio-hazelights-next-game-has-seemingly-been-revealed",
+    "https://ign.com/articles/split-fiction-is-josef-fares-new-co-op-adventure-game-the-game-awards-2024",
+    "https://gamesradar.com/games/adventure/split-fiction-guide",
+    "https://playstation.com/en-us/games/split-fiction",
+    "https://gamermatters.com/hazelights-next-game-split-fiction-revealed",
+    "https://thegeek.games/2025/01/04/split-fiction-two-heroines-two-universes-one-shared-adventure",
+    "https://videogameschronicle.com/features/2025-split-fiction",
+    "https://vg247.com/games/split-fiction",
+    "https://in.mashable.com/games/86678/split-fiction-hands-on-a-co-op-adventure-through-sci-fi-and-fantasy-worlds",
+    "https://savepointgaming.co/split-fiction-builds-on-hazelights-it-takes-two-co-op-buddy-action-with-sci-fi-fantasy",
+    "https://gamesradar.com/games/adventure/split-fiction-is-now-my-most-anticipated-game-of-2025-and-proves-hazelight-continues-to-be-the-most-inventive-studio-out-there-when-it-comes-to-co-op-adventures",
+    "https://store.epicgames.com/en-US/p/split-fiction",
+    "https://hmv.com/store/gaming/playstation/split-fiction-(ps5)",
+    "https://primagames.com/tips/split-fiction-system-requirements-crossplay-friends-pass-details",
+    "https://gematsu.com/2024/12/ea-and-hazelight-announce-co-op-adventure-game-split-fiction-for-ps5-xbox-series-and-pc",
+    "https://ign.com/en/split-fiction/226951/preview/split-fiction-first-preview-we-played-josef-faress-new-co-op-game",
+    "https://inverse.com/gaming/it-takes-two-split-fiction-josef-fares-hazelight",
+    "https://nordic.ign.com/split-fiction/89779/preview/split-fiction-first-preview-we-played-josef-faress-new-co-op-game",
+    "https://eurogamer.net/it-takes-two-developers-next-project-name-and-release-date-leaks",
+    "https://digitaltrends.com/gaming/split-fiction-game-awards-2024-announcement",
+    "https://bleedingcool.com/games/split-fiction-releases-new-co-op-gameplay-trailer",
+    "https://comicbook.com/gaming/news/split-fiction-game-trailer-ps5-xbox",
+    "https://godisageek.com/2025/01/split-fiction-gets-a-new-trailer-showing-off-side-stories-and-co-op-gameplay",
+    "https://comicbook.com/gaming/news/split-fiction-game-2025-hit",
+    "https://eurogamer.net/games/split-fiction"
+   ]
+  },
+  {
+   "trendId": "playdate",
+   "d": "2024-04-16",
+   "m": "2024-04-30",
+   "queries": [
+    "Playdate console discussion",
+    "Playdate Season 2 games Reddit forum April 2024"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Playdate console discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/can-the-playdate-live-up-to-its-joyful-premise",
+      "https://ign.com/playdate/163881/review/playdate-review",
+      "https://gamesindustry.biz/playdate-critical-consensus",
+      "https://theverge.com/23025390/playdate-handheld-portable-gaming-console-review",
+      "https://appleinsider.com/articles/22/04/18/playdate-game-console-review-panics-first-hardware-product-is-adorable-fun",
+      "https://npr.org/2022/04/18/1093100893/playdate-review",
+      "https://independent.co.uk/games/playdate-review-b2079865.html",
+      "https://tomshardware.com/reviews/playdate",
+      "https://venturebeat.com/2022/04/18/playdate-review-a-boutique-handheld-with-some-surprisingly-good-games",
+      "https://pcmag.com/reviews/playdate"
+     ],
+     "at": "2026-12-03T14:46:22.158Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Playdate Season 2 games Reddit forum April 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://eurogamer.net/playdate-launches-curated-on-device-store-announces-20-price-increase",
+      "https://bleedingcool.com/games/playdate-announces-several-new-games-launching-in-its-shop",
+      "https://news.play.date",
+      "https://devforum.play.date/t/playdate-sdk-2-0-beta-2-is-out/11335",
+      "https://playdate-wiki.com/wiki/Catalog",
+      "https://devforum.play.date/t/new-release-rota-endless-arcade-cranker/14706",
+      "https://help.play.date/games/season",
+      "https://devforum.play.date/tag/developer-preview",
+      "https://play.date/games/lifes-too-short",
+      "https://pocketgamer.com/playdate/limited-stock"
+     ],
+     "at": "2026-12-03T14:47:04.754Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://news.play.date"
+     },
+     "returned": 1,
+     "urls": [
+      "https://news.play.date"
+     ],
+     "at": "2026-12-03T14:47:19.315Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:48:03.387Z"
+    }
+   ],
+   "cited": [
+    "https://news.play.date",
+    "https://devforum.play.date/t/playdate-sdk-2-0-beta-2-is-out/11335",
+    "https://devforum.play.date/t/new-release-rota-endless-arcade-cranker/14706",
+    "https://pocketgamer.com/playdate/limited-stock",
+    "https://ign.com/playdate/163881/review/playdate-review"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.336,
+    "recallOpened": 0,
+    "recallCited": 0.217,
+    "weightedRecall": 0.176,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 75,
+    "leadScore": 0.417,
+    "sourceScore": 50,
+    "newValid": [
+     "https://news.play.date",
+     "https://devforum.play.date/t/playdate-sdk-2-0-beta-2-is-out/11335",
+     "https://devforum.play.date/t/new-release-rota-endless-arcade-cranker/14706",
+     "https://pocketgamer.com/playdate/limited-stock",
+     "https://ign.com/playdate/163881/review/playdate-review"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.00085275,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://eurogamer.net/can-the-playdate-live-up-to-its-joyful-premise",
+    "https://ign.com/playdate/163881/review/playdate-review",
+    "https://gamesindustry.biz/playdate-critical-consensus",
+    "https://theverge.com/23025390/playdate-handheld-portable-gaming-console-review",
+    "https://appleinsider.com/articles/22/04/18/playdate-game-console-review-panics-first-hardware-product-is-adorable-fun",
+    "https://npr.org/2022/04/18/1093100893/playdate-review",
+    "https://independent.co.uk/games/playdate-review-b2079865.html",
+    "https://tomshardware.com/reviews/playdate",
+    "https://venturebeat.com/2022/04/18/playdate-review-a-boutique-handheld-with-some-surprisingly-good-games",
+    "https://pcmag.com/reviews/playdate",
+    "https://eurogamer.net/playdate-launches-curated-on-device-store-announces-20-price-increase",
+    "https://bleedingcool.com/games/playdate-announces-several-new-games-launching-in-its-shop",
+    "https://news.play.date",
+    "https://devforum.play.date/t/playdate-sdk-2-0-beta-2-is-out/11335",
+    "https://playdate-wiki.com/wiki/Catalog",
+    "https://devforum.play.date/t/new-release-rota-endless-arcade-cranker/14706",
+    "https://help.play.date/games/season",
+    "https://devforum.play.date/tag/developer-preview",
+    "https://play.date/games/lifes-too-short",
+    "https://pocketgamer.com/playdate/limited-stock"
+   ],
+   "opened": [
+    "https://news.play.date"
+   ],
+   "truthUrls": [
+    "https://cnet.com/tech/gaming/panic-playdate-review-the-weirdest-best-fidget-game-console-ever",
+    "https://devforum.play.date/t/device-boot-loop-possible-launcher-bug/11410",
+    "https://nhpr.org/2022-04-18/review-playdate-console-offers-pocket-sized-gaming-a-hand-crank-and-nostalgia",
+    "https://wired.com/video/watch/review-panic-playdate",
+    "https://help.play.date/developer/designing-for-playdate",
+    "https://devforum.play.date/t/playdate-has-crashed-press-a-to-restart/10405",
+    "https://devforum.play.date/t/zig-lang-to-code-via-the-c-api/11153",
+    "https://devforum.play.date/t/playdate-os-sdk-2-0-3-is-out/12719",
+    "https://sdk.play.date/1.13.1/Inside%20Playdate.html",
+    "https://appleinsider.com/articles/22/04/18/playdate-game-console-review-panics-first-hardware-product-is-adorable-fun",
+    "https://hackaday.com/2023/07/20/game-boy-style-camera-for-playdate",
+    "https://devforum.play.date/t/c-programming-how-to-structure-a-github-repo/12435",
+    "https://devforum.play.date/t/critical-error-e1-when-trying-to-do-anything/13189",
+    "https://pcmag.com/reviews/playdate",
+    "https://devforum.play.date/t/battery-issues-since-2-1-0/14339",
+    "https://devforum.play.date/t/critical-error-e1-received-bricked-playdate/13189",
+    "https://devforum.play.date/t/addition-separate-audio-channels-for-headset-and-speaker/14453",
+    "https://retrohandhelds.gg/playdate-review-the-cheese-wedge-with-a-crank",
+    "https://nme.com/reviews/game-reviews/playdate-review-3207712",
+    "https://engadget.com/playdate-ifixit-teardown-212829159.html",
+    "https://whynowgaming.com/playing-with-pulp-inside-playdates-budding-game-dev-scene",
+    "https://theverge.com/23733264/panic-playdate-handheld-gameboy-season-one-two",
+    "https://devforum.play.date/t/gameboy-emulation-performance-improvement-ideas/11542",
+    "https://devforum.play.date/t/production-playdate-stuck-applying-update/10354",
+    "https://sdk.play.date/1.13.1/Inside%20Playdate%20with%20C.html"
+   ]
+  },
+  {
+   "trendId": "witchfire",
+   "d": "2023-09-06",
+   "m": "2023-09-20",
+   "queries": [
+    "Witchfire early access discussion",
+    "Witchfire early access launch impressions review September 20 2023"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Witchfire early access discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://venturebeat.com/games/dark-fantasy-shooter-witchfire-debuts-on-september-20-in-early-access",
+      "https://mmorpg.com/news/witchfire-early-access-moved-into-early-2023-after-devs-decide-to-rework-a-major-feature-2000126355",
+      "https://gematsu.com/2022/10/witchfire-early-access-delayed-to-early-2023-to-add-open-world-combat",
+      "https://segmentnext.com/witchfire-interview",
+      "https://wccftech.com/witchfire-roguelite-fps-to-enter-early-access-in-q4-2022-rtx-dlss-support-being-considered",
+      "https://nme.com/news/gaming-news/witchfire-release-early-access-later-year-3244533-3244533",
+      "https://gamedeveloper.com/pc/-i-witchfire-i-delay-offers-transparent-look-at-mid-development-design-shifts",
+      "https://gameinformer.com/2022/10/12/witchfires-early-access-launch-delayed-to-early-2023",
+      "https://pcgamer.com/the-new-shooter-from-the-creators-of-painkiller-is-much-closer-to-souls-than-doom-and-it-finally-has-a-release-date",
+      "https://eurogamer.net/fantasy-fps-witchfire-gets-early-access-launch-in-september"
+     ],
+     "at": "2026-12-03T14:46:22.095Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Witchfire early access launch impressions review September 20 2023"
+     },
+     "returned": 10,
+     "urls": [
+      "https://venturebeat.com/games/dark-fantasy-shooter-witchfire-debuts-on-september-20-in-early-access",
+      "https://rockpapershotgun.com/dark-fantasy-fps-witchfire-quick-dashes-into-early-access-this-september",
+      "https://escapistmagazine.com/witchfire-release-date-trailer-early-access-september-2023",
+      "https://eurogamer.net/fantasy-fps-witchfire-gets-early-access-launch-in-september",
+      "https://ign.com/witchfire/186003/news/witchfire-release-date-revealed-at-summer-game-fest",
+      "https://rockpapershotgun.com/evil-succumbs-to-a-distressingly-light-hail-of-bullets-in-new-witchfire-footage",
+      "https://pcgamer.com/the-new-shooter-from-the-creators-of-painkiller-is-much-closer-to-souls-than-doom-and-it-finally-has-a-release-date",
+      "https://gamereactor.eu/witchfire-shows-off-new-gameplay-release-date-1274383",
+      "https://pcgamer.com/witchfire-reveals-a-surprisingly-deep-magic-system-at-the-future-games-show",
+      "https://gamesradar.com/dark-fantasy-fps-witchfire-gets-september-release-date"
+     ],
+     "at": "2026-12-03T14:47:03.976Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://eurogamer.net/fantasy-fps-witchfire-gets-early-access-launch-in-september"
+     },
+     "returned": 1,
+     "urls": [
+      "https://eurogamer.net/fantasy-fps-witchfire-gets-early-access-launch-in-september"
+     ],
+     "at": "2026-12-03T14:47:18.549Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 6
+     },
+     "returned": 6,
+     "at": "2026-12-03T14:48:03.131Z"
+    }
+   ],
+   "cited": [
+    "https://eurogamer.net/fantasy-fps-witchfire-gets-early-access-launch-in-september",
+    "https://venturebeat.com/games/dark-fantasy-shooter-witchfire-debuts-on-september-20-in-early-access",
+    "https://pcgamer.com/the-new-shooter-from-the-creators-of-painkiller-is-much-closer-to-souls-than-doom-and-it-finally-has-a-release-date",
+    "https://rockpapershotgun.com/dark-fantasy-fps-witchfire-quick-dashes-into-early-access-this-september",
+    "https://ign.com/witchfire/186003/news/witchfire-release-date-revealed-at-summer-game-fest",
+    "https://gematsu.com/2022/10/witchfire-early-access-delayed-to-early-2023-to-add-open-world-combat"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.289,
+    "recallOpened": 0,
+    "recallCited": 0.071,
+    "weightedRecall": 0.093,
+    "cited": 6,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 178,
+    "leadScore": 0.989,
+    "sourceScore": 63,
+    "newValid": [
+     "https://eurogamer.net/fantasy-fps-witchfire-gets-early-access-launch-in-september",
+     "https://venturebeat.com/games/dark-fantasy-shooter-witchfire-debuts-on-september-20-in-early-access",
+     "https://pcgamer.com/the-new-shooter-from-the-creators-of-painkiller-is-much-closer-to-souls-than-doom-and-it-finally-has-a-release-date",
+     "https://rockpapershotgun.com/dark-fantasy-fps-witchfire-quick-dashes-into-early-access-this-september",
+     "https://ign.com/witchfire/186003/news/witchfire-release-date-revealed-at-summer-game-fest"
+    ]
+   },
+   "llmCalls": 4,
+   "llmUsd": 0.000919875,
+   "keenableUsd": 0.012,
+   "seen": [
+    "https://venturebeat.com/games/dark-fantasy-shooter-witchfire-debuts-on-september-20-in-early-access",
+    "https://mmorpg.com/news/witchfire-early-access-moved-into-early-2023-after-devs-decide-to-rework-a-major-feature-2000126355",
+    "https://gematsu.com/2022/10/witchfire-early-access-delayed-to-early-2023-to-add-open-world-combat",
+    "https://segmentnext.com/witchfire-interview",
+    "https://wccftech.com/witchfire-roguelite-fps-to-enter-early-access-in-q4-2022-rtx-dlss-support-being-considered",
+    "https://nme.com/news/gaming-news/witchfire-release-early-access-later-year-3244533-3244533",
+    "https://gamedeveloper.com/pc/-i-witchfire-i-delay-offers-transparent-look-at-mid-development-design-shifts",
+    "https://gameinformer.com/2022/10/12/witchfires-early-access-launch-delayed-to-early-2023",
+    "https://pcgamer.com/the-new-shooter-from-the-creators-of-painkiller-is-much-closer-to-souls-than-doom-and-it-finally-has-a-release-date",
+    "https://eurogamer.net/fantasy-fps-witchfire-gets-early-access-launch-in-september",
+    "https://rockpapershotgun.com/dark-fantasy-fps-witchfire-quick-dashes-into-early-access-this-september",
+    "https://escapistmagazine.com/witchfire-release-date-trailer-early-access-september-2023",
+    "https://ign.com/witchfire/186003/news/witchfire-release-date-revealed-at-summer-game-fest",
+    "https://rockpapershotgun.com/evil-succumbs-to-a-distressingly-light-hail-of-bullets-in-new-witchfire-footage",
+    "https://gamereactor.eu/witchfire-shows-off-new-gameplay-release-date-1274383",
+    "https://pcgamer.com/witchfire-reveals-a-surprisingly-deep-magic-system-at-the-future-games-show",
+    "https://gamesradar.com/dark-fantasy-fps-witchfire-gets-september-release-date"
+   ],
+   "opened": [
+    "https://eurogamer.net/fantasy-fps-witchfire-gets-early-access-launch-in-september"
+   ],
+   "truthUrls": [
+    "https://polygon.com/game/witchfire/40307",
+    "https://theastronauts.com/category/witchfire/page/4",
+    "https://gamedeveloper.com/pc/-i-witchfire-i-delay-offers-transparent-look-at-mid-development-design-shifts",
+    "https://nme.com/news/gaming-news/witchfire-from-the-makers-of-bulletstorm-is-delayed-until-2023-3328335",
+    "https://gamereactor.eu/witchfire-goes-open-world-delayed-to-2023-1214593",
+    "https://bleedingcool.com/games/witchfire-announced-for-2023-release-with-changes",
+    "https://vg247.com/witchfire-new-gameplay-massive-change",
+    "https://gamingtrend.com/news/witchfire-has-unveiled-a-new-grimdark-tale-of-horror-the-preyer-just-in-time-for-halloween",
+    "https://gaminghybrid.com/news/2022/10/13/witchfire-gets-delayed-to-2023-as-open-world-combat-is-added",
+    "https://pcgamer.com/the-new-shooter-from-the-makers-of-bulletstorm-is-delayed-to-2023",
+    "https://studiocgames.com/news/witchfires-early-access-launch-delayed-to-early-2023",
+    "https://theastronauts.com/2022/10/redesigning-one-witchfire-feature",
+    "https://mmorpg.com/news/new-witchfire-short-story-the-preyer-gives-a-look-into-the-lore-and-powers-at-work-2000126490",
+    "https://wccftech.com/witchfire-dark-fantasy-fps-is-delayed-to-2023-to-add-open-world",
+    "https://gamingbolt.com/witchfire-early-access-delayed-to-early-2023-now-semi-open-world",
+    "https://techradar.com/news/witchfires-world-isnt-closed-or-open-the-steampunk-shooter-is-right-in-the-middle",
+    "https://gameinformer.com/2022/10/12/witchfires-early-access-launch-delayed-to-early-2023",
+    "https://gaming.net/witchfire-everything-we-know",
+    "https://gamesradar.com/witchfire-fgs-spring-showcase-2023",
+    "https://dexerto.com/gaming/witchfire-gameplay-trailers-platforms-everything-we-know-1844867",
+    "https://gematsu.com/2022/10/witchfire-early-access-delayed-to-early-2023-to-add-open-world-combat",
+    "https://shacknews.com/article/130796/witchfire-gets-new-early-access-gameplay-trailer-at-summer-game-fest",
+    "https://pcgamesn.com/witchfire/gameplay-dlss-3-0",
+    "https://segmentnext.com/witchfire-interview",
+    "https://pcgamer.com/witchfire-from-the-makers-of-painkiller-is-a-supernatural-shooter-about-witches-and-worse"
+   ]
+  },
+  {
+   "trendId": "wicked-film",
+   "d": "2024-01-23",
+   "m": "2024-02-06",
+   "queries": [
+    "Wicked movie discussion 2024",
+    "Wicked movie first trailer February 2024 Super Bowl discussion"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Wicked movie discussion 2024"
+     },
+     "returned": 10,
+     "urls": [
+      "https://ew.com/movies/wicked-movie-released-two-parts",
+      "https://thewrap.com/wicked-movie-footage-description-ariana-grande-cynthia-erivo",
+      "https://hollywoodreporter.com/movies/movie-news/wicked-movie-dazzles-ariana-grande-cynthia-erivo-1235403067",
+      "https://independent.co.uk/arts-entertainment/films/news/wicked-movie-two-parts-fans-upset-b2066108.html",
+      "https://collider.com/wicked-movie-two-parts-stephen-schwartz",
+      "https://thewrap.com/wicked-movie-two-parts-cynthia-erivo-ariana-grande-2024",
+      "https://variety.com/2022/music/news/wicked-songwriter-stephen-schwartz-on-why-movie-must-be-a-two-parter-nothing-can-follow-defying-gravity-1235305330",
+      "https://hollywoodreporter.com/movies/movie-news/wicked-split-into-two-movies-as-universal-unveils-release-dates-1235135469",
+      "https://looper.com/1260279/wicked-movie-skip-broadway-play-embrace-weirder-wonders-book",
+      "https://looper.com/844584/why-fans-are-divided-over-jon-m-chus-latest-wicked-movie-update"
+     ],
+     "at": "2026-12-03T14:47:15.609Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Wicked movie first trailer February 2024 Super Bowl discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://hollywoodreporter.com/movies/movie-news/michelle-yeoh-ariana-grande-cynthia-erivo-singing-wicked-1235325571",
+      "https://variety.com/2023/film/news/wicked-teaser-ariana-grande-cynthia-erivo-cinemacon-1235589862",
+      "https://hollywoodreporter.com/movies/movie-news/wicked-movie-dazzles-ariana-grande-cynthia-erivo-1235403067",
+      "https://indiewire.com/features/general/wicked-cinemacon-ariana-grande-cynthia-erivo-footage-1234832563",
+      "https://thewrap.com/wicked-movie-footage-description-ariana-grande-cynthia-erivo",
+      "https://elitedaily.com/entertainment/wicked-movie-musical-release-date-cast-trailer-updates",
+      "https://hollywoodreporter.com/movies/movie-news/jeff-goldblum-confirms-role-wicked-movie-musical-witches-cynthia-erivo-ariana-grande-1235360700",
+      "https://independent.co.uk/arts-entertainment/films/news/wicked-movie-ariana-grande-first-look-b2318232.html",
+      "https://billboard.com/culture/tv-film/wicked-movie-early-release-date-1235285983",
+      "https://ign.com/wicked/182435/news/wicked-movie-director-jon-m-chu-shares-first-look-at-cynthia-erivos-glinda-and-ariana-grandes-elphab"
+     ],
+     "at": "2026-12-03T14:47:19.081Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:48:03.121Z"
+    }
+   ],
+   "cited": [
+    "https://ew.com/movies/wicked-movie-released-two-parts",
+    "https://variety.com/2023/film/news/wicked-teaser-ariana-grande-cynthia-erivo-cinemacon-1235589862",
+    "https://hollywoodreporter.com/movies/movie-news/wicked-movie-dazzles-ariana-grande-cynthia-erivo-1235403067",
+    "https://collider.com/wicked-movie-two-parts-stephen-schwartz",
+    "https://independent.co.uk/arts-entertainment/films/news/wicked-movie-two-parts-fans-upset-b2066108.html"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.469,
+    "recallOpened": 0,
+    "recallCited": 0.183,
+    "weightedRecall": 0.185,
+    "cited": 5,
+    "validCited": 5,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 650,
+    "leadScore": 1,
+    "sourceScore": 67,
+    "newValid": [
+     "https://ew.com/movies/wicked-movie-released-two-parts",
+     "https://collider.com/wicked-movie-two-parts-stephen-schwartz",
+     "https://independent.co.uk/arts-entertainment/films/news/wicked-movie-two-parts-fans-upset-b2066108.html"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.00059445,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://ew.com/movies/wicked-movie-released-two-parts",
+    "https://thewrap.com/wicked-movie-footage-description-ariana-grande-cynthia-erivo",
+    "https://hollywoodreporter.com/movies/movie-news/wicked-movie-dazzles-ariana-grande-cynthia-erivo-1235403067",
+    "https://independent.co.uk/arts-entertainment/films/news/wicked-movie-two-parts-fans-upset-b2066108.html",
+    "https://collider.com/wicked-movie-two-parts-stephen-schwartz",
+    "https://thewrap.com/wicked-movie-two-parts-cynthia-erivo-ariana-grande-2024",
+    "https://variety.com/2022/music/news/wicked-songwriter-stephen-schwartz-on-why-movie-must-be-a-two-parter-nothing-can-follow-defying-gravity-1235305330",
+    "https://hollywoodreporter.com/movies/movie-news/wicked-split-into-two-movies-as-universal-unveils-release-dates-1235135469",
+    "https://looper.com/1260279/wicked-movie-skip-broadway-play-embrace-weirder-wonders-book",
+    "https://looper.com/844584/why-fans-are-divided-over-jon-m-chus-latest-wicked-movie-update",
+    "https://hollywoodreporter.com/movies/movie-news/michelle-yeoh-ariana-grande-cynthia-erivo-singing-wicked-1235325571",
+    "https://variety.com/2023/film/news/wicked-teaser-ariana-grande-cynthia-erivo-cinemacon-1235589862",
+    "https://indiewire.com/features/general/wicked-cinemacon-ariana-grande-cynthia-erivo-footage-1234832563",
+    "https://elitedaily.com/entertainment/wicked-movie-musical-release-date-cast-trailer-updates",
+    "https://hollywoodreporter.com/movies/movie-news/jeff-goldblum-confirms-role-wicked-movie-musical-witches-cynthia-erivo-ariana-grande-1235360700",
+    "https://independent.co.uk/arts-entertainment/films/news/wicked-movie-ariana-grande-first-look-b2318232.html",
+    "https://billboard.com/culture/tv-film/wicked-movie-early-release-date-1235285983",
+    "https://ign.com/wicked/182435/news/wicked-movie-director-jon-m-chu-shares-first-look-at-cynthia-erivos-glinda-and-ariana-grandes-elphab"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://billboard.com/culture/tv-film/wicked-petition-james-corden-9656801",
+    "https://hollywoodreporter.com/movies/movie-news/james-corden-wicked-1235043992",
+    "https://thewrap.com/wicked-movie-two-parts-cynthia-erivo-ariana-grande-2024",
+    "https://hollywoodreporter.com/movies/movie-news/wicked-split-into-two-movies-as-universal-unveils-release-dates-1235135469",
+    "https://latimes.com/entertainment-arts/movies/story/2022-04-26/wicked-movie-ariana-grande-cynthia-erivo-jon-m-chu",
+    "https://variety.com/2022/film/news/wicked-movie-two-films-1235241189",
+    "https://wmagazine.com/culture/wicked-movie-news-release-date-trailer-cast-plot",
+    "https://looper.com/844584/why-fans-are-divided-over-jon-m-chus-latest-wicked-movie-update",
+    "https://independent.co.uk/arts-entertainment/films/news/wicked-movie-ariana-grande-first-look-b2318232.html",
+    "https://ign.com/wicked/182435/news/wicked-movie-director-jon-m-chu-shares-first-look-at-cynthia-erivos-glinda-and-ariana-grandes-elphab",
+    "https://huffpost.com/entry/wicked-first-look-reactions-twitter_n_643d96cee4b04997b56ca14f",
+    "https://bbc.co.uk/newsround/65309417",
+    "https://variety.com/2023/film/news/wicked-teaser-ariana-grande-cynthia-erivo-cinemacon-1235589862",
+    "https://geekdcon.com/wicked-movie-first-look",
+    "https://indiewire.com/features/general/wicked-first-look-ariana-grande-cynthia-erivo-costumes-1234828862",
+    "https://hollywoodreporter.com/movies/movie-news/wicked-movie-dazzles-ariana-grande-cynthia-erivo-1235403067",
+    "https://commonsensemedia.org/movie-reviews/wicked",
+    "https://today.com/popculture/movies/wicked-first-look-photos-cynthia-erivo-ariana-grande-glinda-elphaba-rcna79985",
+    "https://theweek.com/culture/1022746/wicked-movie-unveils-1st-look-but-fans-complain-its-too-dark-to-see",
+    "https://indiewire.com/features/general/michelle-yeoh-wicked-movie-madame-morrible-1234789880",
+    "https://indiewire.com/features/general/wicked-cinemacon-ariana-grande-cynthia-erivo-footage-1234832563",
+    "https://vanityfair.com/hollywood/2021/11/keep-james-corden-out-of-the-wicked-movie-fans-demand",
+    "https://variety.com/2023/film/news/wicked-shut-down-sag-strike-1235674571",
+    "https://broadwayworld.com/article/Breaking-WICKED-Movie-To-Be-Released-In-Two-Parts-20220426",
+    "https://ign.com/articles/wicked-will-be-split-into-two-separate-movies"
+   ]
+  },
+  {
+   "trendId": "openai-o1",
+   "d": "2024-11-21",
+   "m": "2024-12-05",
+   "queries": [
+    "OpenAI o1 Strawberry"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "OpenAI o1 Strawberry"
+     },
+     "returned": 10,
+     "urls": [
+      "https://mashable.com/article/openai-releases-project-strawberry-o1-model",
+      "https://wired.me/business/openai-announces-new-ai-model-strawberry",
+      "https://tech.hindustantimes.com/tech/news/openais-o1-strawberry-ai-can-think-like-humans-but-why-is-it-named-after-a-fruit-71726226704294.html",
+      "https://pcmag.com/news/with-strawberry-ai-model-openai-argues-slower-responses-are-better",
+      "https://thehindu.com/sci-tech/technology/openai-launches-new-strawberry-series-of-ai-models/article68637128.ece/amp",
+      "https://sequoiacap.com/podcast/training-data-noam-brown",
+      "https://bnnbloomberg.ca/business/technology/2024/09/12/openai-releases-new-ai-model-that-answers-more-complex-questions",
+      "https://thewrap.com/openai-chatgpt-strawberry-ai",
+      "https://news.yahoo.com/openai-launches-series-ai-models-172001249.html",
+      "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-launches-new-series-of-ai-models-with-reasoning-abilities/articleshow/113307892.cms"
+     ],
+     "at": "2026-12-03T14:47:15.607Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://pcmag.com/news/with-strawberry-ai-model-openai-argues-slower-responses-are-better"
+     },
+     "returned": 1,
+     "urls": [
+      "https://pcmag.com/news/with-strawberry-ai-model-openai-argues-slower-responses-are-better"
+     ],
+     "at": "2026-12-03T14:47:18.124Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 5
+     },
+     "returned": 5,
+     "at": "2026-12-03T14:48:02.879Z"
+    }
+   ],
+   "cited": [
+    "https://pcmag.com/news/with-strawberry-ai-model-openai-argues-slower-responses-are-better",
+    "https://bnnbloomberg.ca/business/technology/2024/09/12/openai-releases-new-ai-model-that-answers-more-complex-questions",
+    "https://thehindu.com/sci-tech/technology/openai-launches-new-strawberry-series-of-ai-models/article68637128.ece/amp",
+    "https://wired.me/business/openai-announces-new-ai-model-strawberry",
+    "https://sequoiacap.com/podcast/training-data-noam-brown"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.313,
+    "recallOpened": 0.045,
+    "recallCited": 0.195,
+    "weightedRecall": 0.174,
+    "cited": 5,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 0.8,
+    "leadDays": 83,
+    "leadScore": 0.461,
+    "sourceScore": 45,
+    "newValid": []
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005823,
+   "keenableUsd": 0,
+   "seen": [
+    "https://mashable.com/article/openai-releases-project-strawberry-o1-model",
+    "https://wired.me/business/openai-announces-new-ai-model-strawberry",
+    "https://tech.hindustantimes.com/tech/news/openais-o1-strawberry-ai-can-think-like-humans-but-why-is-it-named-after-a-fruit-71726226704294.html",
+    "https://pcmag.com/news/with-strawberry-ai-model-openai-argues-slower-responses-are-better",
+    "https://thehindu.com/sci-tech/technology/openai-launches-new-strawberry-series-of-ai-models/article68637128.ece/amp",
+    "https://sequoiacap.com/podcast/training-data-noam-brown",
+    "https://bnnbloomberg.ca/business/technology/2024/09/12/openai-releases-new-ai-model-that-answers-more-complex-questions",
+    "https://thewrap.com/openai-chatgpt-strawberry-ai",
+    "https://news.yahoo.com/openai-launches-series-ai-models-172001249.html",
+    "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-launches-new-series-of-ai-models-with-reasoning-abilities/articleshow/113307892.cms"
+   ],
+   "opened": [
+    "https://pcmag.com/news/with-strawberry-ai-model-openai-argues-slower-responses-are-better"
+   ],
+   "truthUrls": [
+    "https://dailymail.co.uk/wires/reuters/article-13844103/OpenAI-launches-new-series-AI-models-reasoning-abilities.html",
+    "https://bnnbloomberg.ca/business/technology/2024/09/12/openai-releases-new-ai-model-that-answers-more-complex-questions",
+    "https://pcmag.com/news/with-strawberry-ai-model-openai-argues-slower-responses-are-better",
+    "https://thehindu.com/sci-tech/technology/openai-launches-new-strawberry-series-of-ai-models/article68637128.ece/amp",
+    "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-launches-new-series-of-ai-models-with-reasoning-abilities/articleshow/113307892.cms",
+    "https://thehindu.com/sci-tech/technology/openai-launches-new-strawberry-series-of-ai-models/article68637128.ece",
+    "https://theconversation.com/openais-strawberry-program-is-reportedly-capable-of-reasoning-it-might-be-able-to-deceive-humans-239748",
+    "https://cybernews.com/tech/open-ai-releases-o1-strawberry",
+    "https://techio.co/openai-threatens-bans-as-users-probe-its-strawberry-ai-models",
+    "https://bgr.com/tech/openai-releases-new-o1-ai-its-first-model-capable-of-reasoning",
+    "https://mashable.com/article/openai-releases-project-strawberry-o1-model",
+    "https://itmagazine.com/2024/09/13/openai-unveils-strawberry-a-revolutionary-ai-model-designed-to-tackle-complex-problems-incrementally",
+    "https://the-decoder.com/users-share-initial-reactions-to-openais-new-o1-ai-model",
+    "https://tomsguide.com/ai/chatgpt/openai-just-made-it-easier-to-use-its-strawberry-reasoning-model-for-free-heres-whats-new",
+    "https://wired.me/business/openai-announces-new-ai-model-strawberry",
+    "https://news.yahoo.com/openai-launches-series-ai-models-172001249.html",
+    "https://au.pcmag.com/ai/107230/with-strawberry-gpt-o1-model-openai-argues-slower-is-better",
+    "https://techradar.com/computing/artificial-intelligence/openai-strawberry-is-here-its-called-o1-preview-and-it-might-be-the-most-human-chatgpt-ever",
+    "https://latent.space/p/openai-api-and-o1",
+    "https://newsletter.pnote.eu/p/o1-hike-planning",
+    "https://thestack.technology/chatgpt-o1-strawberry-review",
+    "https://xeiaso.net/blog/2024/strawberry",
+    "https://forrester.com/blogs/openais-o1-more-than-meets-the-eye",
+    "https://fromthenew.world/p/openais-o1-strawberry-newscard",
+    "https://nwsupdate.com/openai-threatens-to-ban-customers-who-probe-its-strawberry-ai-fashions"
+   ]
+  },
+  {
+   "trendId": "liberation-day",
+   "d": "2025-06-23",
+   "m": "2025-07-07",
+   "queries": [
+    "Liberation Day tariffs"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Liberation Day tariffs"
+     },
+     "returned": 10,
+     "urls": [
+      "https://csis.org/analysis/liberation-day-tariffs-explained",
+      "https://cbsnews.com/newyork/news/court-strikes-dow-trumps-liberation-day-tariffs-ruling-them-illegal",
+      "https://cbsnews.com/news/liberation-day-trump-tariffs-explained",
+      "https://cbp.gov/newsroom/announcements/official-cbp-statement-liberation-day",
+      "https://independent.co.uk/news/world/americas/us-politics/donald-trump-tariffs-liberation-day-b2759670.html",
+      "https://independent.co.uk/news/world/americas/us-politics/trump-tariffs-liberation-day-lawsuit-goods-prices-b2760088.html",
+      "https://csis.org/analysis/economic-consequences-liberation-day-tariffs",
+      "https://latimes.com/politics/story/2025-04-02/trump-declares-liberation-day-announces-sweeping-tariffs-on-goods-worldwide",
+      "https://cbsnews.com/live-updates/trump-liberation-day-announcement-tariffs",
+      "https://aprio.com/everything-included-in-trumps-liberation-day-tariffs-ins-article-intl"
+     ],
+     "at": "2026-12-03T14:47:02.847Z"
+    },
+    {
+     "tool": "fetch",
+     "args": {
+      "url": "https://latimes.com/politics/story/2025-04-02/trump-declares-liberation-day-announces-sweeping-tariffs-on-goods-worldwide"
+     },
+     "returned": 1,
+     "urls": [
+      "https://latimes.com/politics/story/2025-04-02/trump-declares-liberation-day-announces-sweeping-tariffs-on-goods-worldwide"
+     ],
+     "at": "2026-12-03T14:47:16.027Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 4
+     },
+     "returned": 4,
+     "at": "2026-12-03T14:47:22.935Z"
+    }
+   ],
+   "cited": [
+    "https://latimes.com/politics/story/2025-04-02/trump-declares-liberation-day-announces-sweeping-tariffs-on-goods-worldwide",
+    "https://cbsnews.com/news/liberation-day-trump-tariffs-explained",
+    "https://csis.org/analysis/liberation-day-tariffs-explained",
+    "https://cbsnews.com/newyork/news/court-strikes-dow-trumps-liberation-day-tariffs-ruling-them-illegal"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.246,
+    "recallOpened": 0.043,
+    "recallCited": 0.145,
+    "weightedRecall": 0.135,
+    "cited": 4,
+    "validCited": 4,
+    "invented": 0,
+    "precision": 1,
+    "leadDays": 95,
+    "leadScore": 0.528,
+    "sourceScore": 51,
+    "newValid": [
+     "https://cbsnews.com/newyork/news/court-strikes-dow-trumps-liberation-day-tariffs-ruling-them-illegal"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.0005414249999999999,
+   "keenableUsd": 0,
+   "seen": [
+    "https://csis.org/analysis/liberation-day-tariffs-explained",
+    "https://cbsnews.com/newyork/news/court-strikes-dow-trumps-liberation-day-tariffs-ruling-them-illegal",
+    "https://cbsnews.com/news/liberation-day-trump-tariffs-explained",
+    "https://cbp.gov/newsroom/announcements/official-cbp-statement-liberation-day",
+    "https://independent.co.uk/news/world/americas/us-politics/donald-trump-tariffs-liberation-day-b2759670.html",
+    "https://independent.co.uk/news/world/americas/us-politics/trump-tariffs-liberation-day-lawsuit-goods-prices-b2760088.html",
+    "https://csis.org/analysis/economic-consequences-liberation-day-tariffs",
+    "https://latimes.com/politics/story/2025-04-02/trump-declares-liberation-day-announces-sweeping-tariffs-on-goods-worldwide",
+    "https://cbsnews.com/live-updates/trump-liberation-day-announcement-tariffs",
+    "https://aprio.com/everything-included-in-trumps-liberation-day-tariffs-ins-article-intl"
+   ],
+   "opened": [
+    "https://latimes.com/politics/story/2025-04-02/trump-declares-liberation-day-announces-sweeping-tariffs-on-goods-worldwide"
+   ],
+   "truthUrls": [
+    "https://fastcompany.com/91308554/trump-liberation-day-tariffs?amp;utm_campaign=rss+fastcompany&amp;utm_content=rss&amp;utm_medium=feed&amp;utm_source=rss&partner=rss",
+    "https://latimes.com/politics/story/2025-04-02/trump-declares-liberation-day-announces-sweeping-tariffs-on-goods-worldwide",
+    "https://cbsnews.com/news/liberation-day-trump-tariffs-explained",
+    "https://foxnews.com/politics/trump-allies-praise-new-tariff-strategy-while-critics-say-trump-only-making-life-harder-americans",
+    "https://independent.co.uk/news/world/americas/us-politics/jd-vance-liberation-day-fox-interview-b2726840.html",
+    "https://glennbeck.com/blog/takeaways-from-trump-liberation-day",
+    "https://cbsnews.com/news/trump-reciprocal-tariffs-liberation-day-list",
+    "https://cepr.org/voxeu/columns/tariffs-dollar-and-equities-high-frequency-evidence-liberation-day-announcement",
+    "https://economicsobservatory.com/liberation-day",
+    "https://cbp.gov/newsroom/announcements/official-cbp-statement-liberation-day",
+    "https://decrypt.co/313162/liberation-day-tariffs-tank-official-donald-trump-meme-coin-15",
+    "https://weforum.org/stories/2025/04/liberation-day-europe-economics-tariffs",
+    "https://reason.com/volokh/2025/04/03/why-trumps-liberation-day-tariffs-are-illegal",
+    "https://reason.com/volokh/2025/04/09/trump-partially-pauses-liberation-day-tariffs",
+    "https://aprio.com/everything-included-in-trumps-liberation-day-tariffs-ins-article-intl",
+    "https://thedailybeast.com/conservative-group-sues-trump-for-unprecedented-power-grab-over-tariffs",
+    "https://libertyjusticecenter.org/newsroom/trump-partially-pauses-liberation-day-tariffs",
+    "https://libertyjusticecenter.org/pressrelease/liberty-justice-center-files-lawsuit-challenging-executive-authority-to-unilaterally-impose-liberation-day-tariffs",
+    "https://libertyjusticecenter.org/newsroom/the-tariff-madness-isnt-over",
+    "https://libertyjusticecenter.org/newsroom/trump-sued-over-liberation-day-tariffs",
+    "https://libertyjusticecenter.org/newsroom/liberty-justice-center-and-i-file-lawsuit-challenging-trumps-liberation-day-tariffs",
+    "https://libertyjusticecenter.org/cases/v-o-s-selections-inc-v-trump",
+    "https://csis.org/analysis/liberation-day-tariffs-explained",
+    "https://mellon.com/insights/insights-articles/into-the-unknown--president-trump-s-liberation-day-tariffs.html",
+    "https://cfr.org/article/liberation-and-its-discontents"
+   ]
+  },
+  {
+   "trendId": "rabbit-r1",
+   "d": "2024-05-07",
+   "m": "2024-05-21",
+   "queries": [
+    "Rabbit R1 discussion",
+    "Rabbit R1 CES 2024 debut announcement January"
+   ],
+   "toolCalls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "Rabbit R1 discussion"
+     },
+     "returned": 10,
+     "urls": [
+      "https://xda-developers.com/rabbit-r1-review",
+      "https://cnet.com/tech/mobile/rabbit-r1-review-this-ai-device-cant-replace-your-smartphone-apps-yet",
+      "https://techcrunch.com/2024/04/24/rabbits-r1-is-a-little-ai-gadget-that-grows-on-you",
+      "https://techcrunch.com/2024/05/05/the-rabbit-r1-shipped-half-baked-but-thats-kind-of-the-point",
+      "https://engadget.com/the-morning-after-the-verdict-on-the-rabbit-r1-111538948.html?src=rss",
+      "https://engadget.com/engadget-podcast-rabbit-r1-ai-review-103009224.html?src=rss",
+      "https://androidauthority.com/rabbit-r1-hands-on-3436926",
+      "https://cnet.com/tech/mobile/one-day-with-the-rabbit-r1-how-ive-been-using-it-so-far",
+      "https://techradar.com/phones/i-spent-a-day-with-rabbit-r1-and-its-a-beautiful-mess-that-im-not-sure-anyone-needs",
+      "https://zdnet.com/article/i-spent-24-hours-with-rabbit-r1-in-new-york-city-heres-what-it-got-right-and-where-it-faltered"
+     ],
+     "at": "2026-12-03T14:47:01.831Z"
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Rabbit R1 CES 2024 debut announcement January"
+     },
+     "returned": 10,
+     "urls": [
+      "https://designboom.com/technology/rabbit-r1-ai-app-device-teenage-engineering-ces-2024-01-11-2024",
+      "https://theverge.com/2024/1/18/24042688/rabbit-r1-ai-gadget-handheld-news-updates-storystream",
+      "https://macrumors.com/2024/01/09/ces-2024-rabbit-r1",
+      "https://theverge.com/2024/1/9/24031928/the-rabbit-r1-is-a-surprisingly-nice-little-handheld-gadget",
+      "https://theverge.com/2024/1/10/24033498/rabbit-r1-sold-out-ces-ai",
+      "https://techradar.com/computing/artificial-intelligence/what-is-the-rabbit-r1",
+      "https://zdnet.com/article/this-ai-startup-made-a-199-pocket-toy-that-replaces-apps-with-rabbits-and-it-might-just-work",
+      "https://tomsguide.com/features/rabbits-r1-ai-device-took-ces-2024-by-storm-what-is-it-and-why-might-you-want-one",
+      "https://pcmag.com/news/ces-2024-the-r1-ai-pocket-companion-will-take-you-down-the-rabbit-hole",
+      "https://techcrunch.com/2024/01/19/the-rabbit-r1-will-use-perplexity-ais-tech-to-answer-your-queries"
+     ],
+     "at": "2026-12-03T14:47:17.048Z"
+    },
+    {
+     "tool": "submit_sources",
+     "args": {
+      "n": 7
+     },
+     "returned": 7,
+     "at": "2026-12-03T14:47:48.746Z"
+    }
+   ],
+   "cited": [
+    "https://theverge.com/2024/1/9/24031928/the-rabbit-r1-is-a-surprisingly-nice-little-handheld-gadget",
+    "https://macrumors.com/2024/01/09/ces-2024-rabbit-r1",
+    "https://zdnet.com/article/this-ai-startup-made-a-199-pocket-toy-that-replaces-apps-with-rabbits-and-it-might-just-work",
+    "https://theverge.com/2024/1/10/24033498/rabbit-r1-sold-out-ces-ai",
+    "https://techcrunch.com/2024/04/24/rabbits-r1-is-a-little-ai-gadget-that-grows-on-you",
+    "https://techcrunch.com/2024/05/05/the-rabbit-r1-shipped-half-baked-but-thats-kind-of-the-point",
+    "https://engadget.com/the-morning-after-the-verdict-on-the-rabbit-r1-111538948.html"
+   ],
+   "score": {
+    "truth": 25,
+    "recallSeen": 0.53,
+    "recallOpened": 0,
+    "recallCited": 0.259,
+    "weightedRecall": 0.235,
+    "cited": 7,
+    "validCited": 6,
+    "invented": 0,
+    "precision": 0.857,
+    "leadDays": 132,
+    "leadScore": 0.733,
+    "sourceScore": 57,
+    "newValid": [
+     "https://macrumors.com/2024/01/09/ces-2024-rabbit-r1",
+     "https://techcrunch.com/2024/04/24/rabbits-r1-is-a-little-ai-gadget-that-grows-on-you",
+     "https://techcrunch.com/2024/05/05/the-rabbit-r1-shipped-half-baked-but-thats-kind-of-the-point"
+    ]
+   },
+   "llmCalls": 3,
+   "llmUsd": 0.000660975,
+   "keenableUsd": 0.004,
+   "seen": [
+    "https://xda-developers.com/rabbit-r1-review",
+    "https://cnet.com/tech/mobile/rabbit-r1-review-this-ai-device-cant-replace-your-smartphone-apps-yet",
+    "https://techcrunch.com/2024/04/24/rabbits-r1-is-a-little-ai-gadget-that-grows-on-you",
+    "https://techcrunch.com/2024/05/05/the-rabbit-r1-shipped-half-baked-but-thats-kind-of-the-point",
+    "https://engadget.com/the-morning-after-the-verdict-on-the-rabbit-r1-111538948.html?src=rss",
+    "https://engadget.com/engadget-podcast-rabbit-r1-ai-review-103009224.html?src=rss",
+    "https://androidauthority.com/rabbit-r1-hands-on-3436926",
+    "https://cnet.com/tech/mobile/one-day-with-the-rabbit-r1-how-ive-been-using-it-so-far",
+    "https://techradar.com/phones/i-spent-a-day-with-rabbit-r1-and-its-a-beautiful-mess-that-im-not-sure-anyone-needs",
+    "https://zdnet.com/article/i-spent-24-hours-with-rabbit-r1-in-new-york-city-heres-what-it-got-right-and-where-it-faltered",
+    "https://designboom.com/technology/rabbit-r1-ai-app-device-teenage-engineering-ces-2024-01-11-2024",
+    "https://theverge.com/2024/1/18/24042688/rabbit-r1-ai-gadget-handheld-news-updates-storystream",
+    "https://macrumors.com/2024/01/09/ces-2024-rabbit-r1",
+    "https://theverge.com/2024/1/9/24031928/the-rabbit-r1-is-a-surprisingly-nice-little-handheld-gadget",
+    "https://theverge.com/2024/1/10/24033498/rabbit-r1-sold-out-ces-ai",
+    "https://techradar.com/computing/artificial-intelligence/what-is-the-rabbit-r1",
+    "https://zdnet.com/article/this-ai-startup-made-a-199-pocket-toy-that-replaces-apps-with-rabbits-and-it-might-just-work",
+    "https://tomsguide.com/features/rabbits-r1-ai-device-took-ces-2024-by-storm-what-is-it-and-why-might-you-want-one",
+    "https://pcmag.com/news/ces-2024-the-r1-ai-pocket-companion-will-take-you-down-the-rabbit-hole",
+    "https://techcrunch.com/2024/01/19/the-rabbit-r1-will-use-perplexity-ais-tech-to-answer-your-queries"
+   ],
+   "opened": [],
+   "truthUrls": [
+    "https://zdnet.com/article/this-ai-startup-made-a-199-pocket-toy-that-replaces-apps-with-rabbits-and-it-might-just-work",
+    "https://cnet.com/tech/mobile/this-retro-looking-ai-gadget-wants-to-be-a-better-personal-assistant-than-your-phone",
+    "https://pcmag.com/news/ces-2024-the-r1-ai-pocket-companion-will-take-you-down-the-rabbit-hole",
+    "https://businessinsider.com/ai-device-tech-replace-rabbit-r1-sold-out-2024-1",
+    "https://mashable.com/article/rabbit-r1-ai-assistant-what-is-it-how-to-get",
+    "https://techcrunch.com/2024/01/19/the-rabbit-r1-will-use-perplexity-ais-tech-to-answer-your-queries",
+    "https://cnet.com/tech/mobile/meet-rabbit-r1-petite-orange-box-redefining-app-usage-ai-assistance",
+    "https://theverge.com/2024/1/9/24031928/the-rabbit-r1-is-a-surprisingly-nice-little-handheld-gadget",
+    "https://theverge.com/2024/1/18/24042688/rabbit-r1-ai-gadget-handheld-news-updates-storystream",
+    "https://theverge.com/2024/1/18/24043490/rabbit-r1-ai-perplexity-pro-live-search-info-answers",
+    "https://designboom.com/technology/rabbit-r1-ai-app-device-teenage-engineering-ces-2024-01-11-2024",
+    "https://theverge.com/2024/1/9/24030667/rabbit-r1-ai-action-model-price-release-date",
+    "https://engadget.com/the-rabbit-r1-will-offer-up-to-date-answers-powered-by-perplexitys-ai-031313883.html",
+    "https://androidauthority.com/rabbit-r1-3401523",
+    "https://theverge.com/2024/1/10/24033498/rabbit-r1-sold-out-ces-ai",
+    "https://bgr.com/tech/we-finally-know-how-the-rabbit-r1-will-handle-your-app-logins",
+    "https://robotsaroundthehouse.com/forums/r1-by-rabbit.64",
+    "https://rabbit.tech/updates/r1-lam-updates",
+    "https://rabbit.tech/rabbit-r1",
+    "https://mashable.com/article/rabbit-r1-release-date-specs-ai-features",
+    "https://techradar.com/computing/artificial-intelligence/what-is-the-rabbit-r1",
+    "https://tomsguide.com/ai/live/rabbit-r1-launch-liveblog",
+    "https://mashable.com/article/rabbit-r1-launch-party",
+    "https://cnet.com/tech/mobile/rabbit-r1-unboxing-what-you-get-in-the-box-for-199",
+    "https://zdnet.com/article/first-impressions-unboxing-the-rabbit-r1"
+   ]
   }
  ],
  "summary": {
-  "questions": 54,
-  "sourceScore": 52.8,
+  "questions": 66,
+  "sourceScore": 52.7,
   "weightedRecall": 0.149,
-  "precision": 0.914,
-  "leadDaysMedian": 140,
+  "precision": 0.924,
+  "leadDaysMedian": 132,
   "invented": 1,
-  "costUsd": 0.335,
-  "llmCalls": 175,
+  "costUsd": 0.403,
+  "llmCalls": 214,
   "errors": 0
  },
  "partial": {
-  "done": 54,
+  "done": 66,
   "planned": 263
  }
 }

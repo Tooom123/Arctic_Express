@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T14:45:54.189Z",
+ "generatedAt": "2026-12-03T14:50:14.651Z",
  "benchmark": "trend-sources: does a research agent find the right places to spot a trend early?",
  "method": "Targeted questions: \"As of D, where is <trend> being discussed? Cite the best, earliest sources\", D = mainstream date − 14 days, web as of D only (Keenable Time Machine). Source score = 100 × (0.4 × earliness-weighted recall [0.2 seen + 0.3 opened + 0.5 cited] + 0.3 × precision + 0.3 × lead-time score). Each version: 1 run (lineage sources) + reruns (lineage sources-noise) on the design trends, live, temperature 0, deepseek-4-1-flash-1017; then the same configs on held-out trends never used to design the fixes (1 run + reruns each). The best version is picked on dev, then tested on held-out. A question that fails on the platform side (network, timeout, 429/5xx) is replayed up to 2 times: from v4 dev on and in every held-out run (v1–v3 dev runs predate it; their failed questions score near 0).",
  "dataset": {
@@ -268,148 +268,148 @@
     "change": "naive research agent",
     "runId": "src_20261203_a015e039",
     "model": "deepseek-4-1-flash-1017",
-    "trends": 24,
-    "sourceScoreMean": 52.5,
-    "sourceScoreCi95": 5.13,
-    "recallSeen": 0.21,
+    "trends": 36,
+    "sourceScoreMean": 52.86,
+    "sourceScoreCi95": 4.48,
+    "recallSeen": 0.27,
     "recallOpened": 0.03,
-    "recallCited": 0.13,
-    "weightedRecall": 0.12,
-    "precision": 0.93,
-    "leadDaysMedian": 152,
-    "questionsWithAValidEarlySource": 24,
-    "invented": 0,
+    "recallCited": 0.14,
+    "weightedRecall": 0.13,
+    "precision": 0.91,
+    "leadDaysMedian": 145,
+    "questionsWithAValidEarlySource": 35,
+    "invented": 1,
     "failedQuestions": 0,
-    "costUsd": 0.122,
-    "llmCalls": 75,
-    "wallMin": 16.08,
-    "partial": "stopped at the hard end after 54 of 263 trends (fixed shuffled order: an unbiased sample)"
+    "costUsd": 0.195,
+    "llmCalls": 115,
+    "wallMin": 19.6,
+    "partial": "stopped at the hard end after 66 of 263 trends (fixed shuffled order: an unbiased sample)"
    },
    {
     "version": 4,
     "change": "+ grounded citations (agent drops any URL it never saw)",
     "runId": "src_20261203_896c414e",
     "model": "deepseek-4-1-flash-1017",
-    "trends": 24,
-    "sourceScoreMean": 57.63,
-    "sourceScoreCi95": 4.48,
-    "recallSeen": 0.32,
+    "trends": 36,
+    "sourceScoreMean": 57.36,
+    "sourceScoreCi95": 4.2,
+    "recallSeen": 0.36,
     "recallOpened": 0.06,
-    "recallCited": 0.15,
-    "weightedRecall": 0.16,
-    "precision": 0.91,
-    "leadDaysMedian": 311,
-    "questionsWithAValidEarlySource": 24,
+    "recallCited": 0.16,
+    "weightedRecall": 0.17,
+    "precision": 0.89,
+    "leadDaysMedian": 255,
+    "questionsWithAValidEarlySource": 35,
     "invented": 0,
     "failedQuestions": 0,
-    "costUsd": 0.461,
-    "llmCalls": 146,
-    "wallMin": 13.08,
-    "partial": "stopped at the hard end after 24 of 263 trends (fixed shuffled order: an unbiased sample)"
+    "costUsd": 0.674,
+    "llmCalls": 215,
+    "wallMin": 20.6,
+    "partial": "stopped at the hard end after 36 of 263 trends (fixed shuffled order: an unbiased sample)"
    }
   ],
   "paired": [
    {
     "version": 4,
     "vs": 1,
-    "trends": 24,
-    "deltaMean": 5.13,
-    "deltaCi95": 5.28,
-    "better": 13,
-    "worse": 10,
-    "pSignFlip": 0.0595,
+    "trends": 36,
+    "deltaMean": 4.5,
+    "deltaCi95": 3.59,
+    "better": 20,
+    "worse": 14,
+    "pSignFlip": 0.0202,
     "secondary": [
      {
       "metric": "leadDays (earliest valid citation; pairs where both found one)",
-      "trends": 24,
-      "v1Mean": 194.792,
-      "mean": 338.042,
-      "deltaMean": 143.25,
-      "deltaCi95": 101.961,
-      "better": 14,
-      "worse": 2,
-      "pSignFlip": 0.0009
+      "trends": 35,
+      "v1Mean": 214.829,
+      "mean": 336.086,
+      "deltaMean": 121.257,
+      "deltaCi95": 72.418,
+      "better": 20,
+      "worse": 4,
+      "pSignFlip": 0
      },
      {
       "metric": "recallSeen",
-      "trends": 24,
-      "v1Mean": 0.208,
-      "mean": 0.323,
-      "deltaMean": 0.114,
-      "deltaCi95": 0.062,
-      "better": 20,
-      "worse": 3,
-      "pSignFlip": 0.0015
+      "trends": 36,
+      "v1Mean": 0.269,
+      "mean": 0.36,
+      "deltaMean": 0.091,
+      "deltaCi95": 0.045,
+      "better": 29,
+      "worse": 5,
+      "pSignFlip": 0.0001
      },
      {
       "metric": "recallOpened",
-      "trends": 24,
-      "v1Mean": 0.028,
-      "mean": 0.061,
-      "deltaMean": 0.033,
-      "deltaCi95": 0.04,
-      "better": 12,
-      "worse": 6,
-      "pSignFlip": 0.0618
+      "trends": 36,
+      "v1Mean": 0.033,
+      "mean": 0.062,
+      "deltaMean": 0.03,
+      "deltaCi95": 0.03,
+      "better": 17,
+      "worse": 8,
+      "pSignFlip": 0.0411
      },
      {
       "metric": "recallCited",
-      "trends": 24,
-      "v1Mean": 0.135,
-      "mean": 0.147,
-      "deltaMean": 0.012,
-      "deltaCi95": 0.062,
-      "better": 12,
-      "worse": 11,
-      "pSignFlip": 0.6945
+      "trends": 36,
+      "v1Mean": 0.141,
+      "mean": 0.155,
+      "deltaMean": 0.014,
+      "deltaCi95": 0.041,
+      "better": 20,
+      "worse": 14,
+      "pSignFlip": 0.5161
      },
      {
       "metric": "precision",
-      "trends": 24,
-      "v1Mean": 0.929,
-      "mean": 0.906,
-      "deltaMean": -0.024,
-      "deltaCi95": 0.089,
-      "better": 3,
-      "worse": 9,
-      "pSignFlip": 0.5978
+      "trends": 36,
+      "v1Mean": 0.915,
+      "mean": 0.885,
+      "deltaMean": -0.03,
+      "deltaCi95": 0.06,
+      "better": 5,
+      "worse": 13,
+      "pSignFlip": 0.3312
      }
     ],
     "secondaryNote": "secondary metrics: same pairs, same paired sign-flip test; no multiple-comparison correction claimed",
-    "significantAt05": false,
+    "significantAt05": true,
     "test": "paired sign-flip on per-trend score differences, 20,000 seeded Monte Carlo flips, two-sided",
     "bySubset": {
      "coreSet2024": {
-      "trends": 5,
-      "deltaMean": 6.6,
-      "deltaCi95": 18.11,
-      "better": 3,
+      "trends": 6,
+      "deltaMean": 6.17,
+      "deltaCi95": 13.72,
+      "better": 4,
       "worse": 2,
-      "pSignFlip": 0.441
+      "pSignFlip": 0.3456
      },
      "shards": {
-      "trends": 19,
-      "deltaMean": 4.74,
-      "deltaCi95": 5.86,
-      "better": 10,
-      "worse": 8,
-      "pSignFlip": 0.1201
+      "trends": 30,
+      "deltaMean": 4.17,
+      "deltaCi95": 4.02,
+      "better": 16,
+      "worse": 12,
+      "pSignFlip": 0.0435
      },
      "exploded": {
-      "trends": 13,
-      "deltaMean": 5.77,
-      "deltaCi95": 6.98,
-      "better": 7,
-      "worse": 5,
-      "pSignFlip": 0.1197
+      "trends": 21,
+      "deltaMean": 5.24,
+      "deltaCi95": 4.61,
+      "better": 12,
+      "worse": 7,
+      "pSignFlip": 0.0284
      },
      "faded": {
-      "trends": 11,
-      "deltaMean": 4.36,
-      "deltaCi95": 9.09,
-      "better": 6,
-      "worse": 5,
-      "pSignFlip": 0.3081
+      "trends": 15,
+      "deltaMean": 3.47,
+      "deltaCi95": 6.44,
+      "better": 8,
+      "worse": 7,
+      "pSignFlip": 0.2898
      }
     }
    }
@@ -492,29 +492,29 @@
  "headline": {
   "note": "Every value is computed by `npm run sources -- --phase report` from the run files in data/demo/sources/runs; scale numbers are paired on the unseen trends both versions answered.",
   "lead": {
-   "text": "143 days earlier on 24 unseen trends (1.7× the lead time of v1)",
-   "trends": 24,
-   "v1MeanDays": 195,
-   "v4MeanDays": 338,
-   "deltaDays": 143,
-   "deltaCi95Days": 102,
-   "ratio": 1.7,
-   "pSignFlip": 0.0009
+   "text": "121 days earlier on 35 unseen trends (1.6× the lead time of v1)",
+   "trends": 35,
+   "v1MeanDays": 215,
+   "v4MeanDays": 336,
+   "deltaDays": 121,
+   "deltaCi95Days": 72,
+   "ratio": 1.6,
+   "pSignFlip": 0
   },
   "recallSeen": {
-   "text": "55% more of the right places found on 24 unseen trends",
-   "trends": 24,
-   "v1": 0.208,
-   "v4": 0.323,
-   "relativePct": 55,
-   "pSignFlip": 0.0015
+   "text": "34% more of the right places found on 36 unseen trends",
+   "trends": 36,
+   "v1": 0.269,
+   "v4": 0.36,
+   "relativePct": 34,
+   "pSignFlip": 0.0001
   },
   "sourceScoreUnseen": {
-   "trends": 24,
-   "deltaPoints": 5.13,
-   "deltaCi95": 5.28,
-   "pSignFlip": 0.0595,
-   "significantAt05": false
+   "trends": 36,
+   "deltaPoints": 4.5,
+   "deltaCi95": 3.59,
+   "pSignFlip": 0.0202,
+   "significantAt05": true
   },
   "design": {
    "text": "+10 points on the design trends (v1 vs v4, 4 vs 4 live runs on the design trends), exact permutation p = 0.03",
@@ -526,13 +526,13 @@
   },
   "totals": {
    "runs": 21,
-   "questionsAnswered": 332,
-   "keenableTimeMachineCalls": 1200,
-   "searches": 829,
-   "pagesOpened": 371,
-   "pagesChecked": 8696,
-   "llmCalls": 1535,
-   "costUsd": 3.22
+   "questionsAnswered": 356,
+   "keenableTimeMachineCalls": 1284,
+   "searches": 884,
+   "pagesOpened": 400,
+   "pagesChecked": 9173,
+   "llmCalls": 1643,
+   "costUsd": 3.5
   }
  }
 }
