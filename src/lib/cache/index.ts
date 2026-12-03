@@ -1,4 +1,4 @@
-﻿import Database from "better-sqlite3";
+import Database from "better-sqlite3";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { config } from "../config";
@@ -26,6 +26,9 @@ export function database() {
   );
   db.exec(
     "CREATE UNIQUE INDEX IF NOT EXISTS one_decision ON decisions(json_extract(payload,'$.runId'),json_extract(payload,'$.simDate'),json_extract(payload,'$.itemId'))",
+  );
+  db.exec(
+    "CREATE INDEX IF NOT EXISTS tool_calls_run ON tool_calls(json_extract(payload,'$.runId'))",
   );
   connection = db;
   return db;

@@ -1,107 +1,121 @@
-import { beforeEach, expect, it, vi } from "vitest";
-vi.mock("./catalog",()=>({getBenchmarkSync:()=>({id:"mini",kind:"markets",stepDays:7}),getPrices:()=>new Map([["2025-03-01",new Map([["NVDA",100]])],["2025-03-08",new Map([["NVDA",80]])]])}));
-vi.mock("../lib/config", () => ({
-  config: { LLM_MODEL_FAST: "deepseek-4-1-flash-1017" },
+import { beforeEach, describe, expect, it, vi } from "vitest";
+vi.mock("./catalog", () => ({
+  getBenchmarkSync: () => ({ id: "mini", kind: "markets", stepDays: 7, universe: [{ id: "NVDA", label: "Nvidia" }, { id: "AMD", label: "AMD" }] }),
+  getPrices: () =>
+    new Map([
+      ["2025-03-01", new Map([["NVDA", 100], ["AMD", 100]])],
+      ["2025-03-08", new Map([["NVDA", 80], ["AMD", 95]])],
+    ]),
 }));
+vi.mock("../lib/config", () => ({ config: { LLM_MODEL_FAST: "deepseek-4-1-flash-1017" } }));
 vi.mock("../lib/llm/client", () => ({ chat: vi.fn() }));
+vi.mock("../lib/cache/cost", () => ({ recordCost: vi.fn() }));
 vi.mock("../lib/keenable/client", () => ({ timeMachineSearch: vi.fn() }));
 vi.mock("../sandbox/store", async () => {
   const actual = await vi.importActual<object>("../sandbox/store");
-  return { ...actual, records: vi.fn() };
+  return { ...actual, runRecords: vi.fn(), checksOf: vi.fn() };
 });
-import { diagnose } from "./diagnose";
-import { records } from "../sandbox/store";
+import { diagnose, diagnoseRun, exposure } from "./diagnose";
+import { checksOf, runRecords } from "../sandbox/store";
 import { chat } from "../lib/llm/client";
 import { timeMachineSearch } from "../lib/keenable/client";
-import type { Run } from "../contracts/types";
-const run = {
-  id: "run",
-  request: { kind: "dev", benchmarkId: "mini" },
-  steps: ["2025-03-01", "2025-03-08"],
-} as Run;
-const decision = {
+import type { Decision, ProofCheck, Run, ToolCall } from "../contracts/types";
+
+const run = { id: "run", request: { kind: "dev", benchmarkId: "mini" }, steps: ["2025-03-01"] } as Run;
+const dec = (over: Partial<Decision>): Decision => ({
   id: "d",
   runId: "run",
   simDate: "2025-03-01",
   itemId: "NVDA",
   side: "long",
   confidence: 1,
-};
-const url = "https://example.com/earnings";
+  proofs: [{ url: "https://agent.com/a", quote: "q" }],
+  rationale: "Blackwell demand",
+  at: "",
+  ...over,
+});
+const ok = (decisionId: string): ProofCheck => ({ decisionId, url: "https://agent.com/a", status: "ok" });
+const url = "https://www.example.com/earnings/";
+const reply = (content: string) => ({ message: { role: "assistant", content }, usd: 0 });
+
+function setup(decisions: Decision[], checks: ProofCheck[], calls: Partial<ToolCall>[] = []) {
+  vi.mocked(runRecords).mockImplementation(((table: string) => (table === "decisions" ? decisions : calls)) as typeof runRecords);
+  vi.mocked(checksOf).mockReturnValue(checks as never);
+}
+
 beforeEach(() => {
   vi.resetAllMocks();
   vi.mocked(timeMachineSearch).mockResolvedValue({
     results: [
-      {
-        url,
-        title: "warning",
-        snippet: "falling revenue",
-        capturedAt: "2025-02-28T00:00:00Z",
-        publishedAt: null,
-      },
+      { url, title: "Nvidia warns on supply", snippet: "falling revenue", capturedAt: "2025-02-28T00:00:00Z", publishedAt: null },
+      { url: "https://future.com/x", title: "later", snippet: "", capturedAt: "2025-03-05T00:00:00Z", publishedAt: null },
     ],
     usage: { usd: 0, credits: 0 },
+  } as never);
+  vi.mocked(chat).mockImplementation((async (p: { messages: { content: string }[] }) =>
+    p.messages[0]!.content.includes("research coach")
+      ? reply('{"queries":["Nvidia supply warning March 2025","Nvidia revenue outlook March 2025"]}')
+      : reply('{"index":0,"why":"warned on supply"}')) as never);
+});
+
+describe("diagnose", () => {
+  it.each([
+    ["never_searched", []],
+    ["seen_not_opened", [{ simDate: "2025-03-01", tool: "search", returnedUrls: ["https://example.com/earnings"] }]],
+    ["read_and_ignored", [{ simDate: "2025-02-22", tool: "fetch", returnedUrls: ["http://example.com/earnings"] }]],
+  ])("%s from the hindsight page and the run's own log", async (kind, calls) => {
+    setup([dec({})], [ok("d")], calls as Partial<ToolCall>[]);
+    const [entry] = await diagnose(run);
+    expect(entry).toMatchObject({ decisionId: "d", kind, evidenceUrl: url, evidenceNote: "warned on supply" });
   });
-  vi.mocked(chat)
-    .mockResolvedValueOnce({
-      message: {
-        role: "assistant",
-        content: '{"queries":["earnings warning","revenue decline"]}',
-      },
-      usd: 0,
-    })
-    .mockResolvedValue({
-      message: { role: "assistant", content: '{"index":0}' },
-      usd: 0,
-    });
+
+  it("memory_not_evidence without any LLM call when no proof holds", async () => {
+    setup([dec({})], [{ decisionId: "d", url: "https://agent.com/a", status: "not_in_index" }]);
+    expect((await diagnose(run))[0]!.kind).toBe("memory_not_evidence");
+    expect(chat).not.toHaveBeenCalled();
+  });
+
+  it("the hindsight LLM is told the real outcome; pages captured after D never reach the judge", async () => {
+    setup([dec({})], [ok("d")]);
+    await diagnose(run);
+    const first = JSON.parse(vi.mocked(chat).mock.calls[0]![0].messages[1]!.content as string);
+    expect(first).toMatchObject({ rightCall: "short", whatHappened: expect.stringContaining("-20.0%") });
+    const judged = JSON.parse(vi.mocked(chat).mock.calls[1]![0].messages[1]!.content as string);
+    expect(judged.pages.map((p: { title: string }) => p.title)).toEqual(["Nvidia warns on supply"]);
+  });
+
+  it("only wrong calls, most costly first; winners and flats are ignored", async () => {
+    setup(
+      [dec({ id: "small", itemId: "AMD" }), dec({ id: "big" }), dec({ id: "win", itemId: "AMD", side: "short", simDate: "2025-03-01" })],
+      [],
+    );
+    // effective decision per (date,item) is the last one: AMD → "win" (short, right) — so only "big" loses
+    const r = await diagnoseRun(run);
+    expect(r.examined).toBe(1);
+    expect(r.entries.map((e) => e.decisionId)).toEqual(["big"]);
+  });
+
+  it("no supporting page → unexplained, counted but not diagnosed", async () => {
+    setup([dec({})], [ok("d")]);
+    vi.mocked(chat).mockImplementation((async (p: { messages: { content: string }[] }) =>
+      p.messages[0]!.content.includes("research coach") ? reply('{"queries":["a b c"]}') : reply('{"index":null}')) as never);
+    const r = await diagnoseRun(run);
+    expect(r).toMatchObject({ entries: [], unexplained: 1, examined: 1 });
+  });
+
+  it("a broken LLM reply is retried once, then the loss is reported failed", async () => {
+    setup([dec({})], [ok("d")]);
+    vi.mocked(chat).mockResolvedValue(reply("not json") as never);
+    await expect(diagnoseRun(run)).rejects.toThrow(/diagnosis failed/);
+    expect(chat).toHaveBeenCalledTimes(2);
+  });
+
+  it("holdout runs are never diagnosed", async () => {
+    expect(await diagnose({ ...run, request: { ...run.request, kind: "holdout" } } as Run)).toEqual([]);
+  });
 });
-it.each([
-  "memory_not_evidence",
-  "never_searched",
-  "seen_not_opened",
-  "read_and_ignored",
-])("diagnoses %s from measured loss and recorded evidence", async (kind) => {
-  const calls =
-    kind === "seen_not_opened"
-      ? [
-          {
-            runId: "run",
-            simDate: "2025-03-01",
-            tool: "search",
-            returnedUrls: [url],
-          },
-        ]
-      : kind === "read_and_ignored"
-        ? [
-            {
-              runId: "run",
-              simDate: "2025-03-01",
-              tool: "fetch",
-              returnedUrls: [url],
-            },
-          ]
-        : [];
-  vi.mocked(records).mockImplementation(
-    (table) =>
-      (({
-        decisions: [decision],
-        proof_checks:
-          kind === "memory_not_evidence"
-            ? []
-            : [{ decisionId: "d", url, status: "ok" }],
-        tool_calls: calls,
-        runs: [],
-        reports: [],
-      })[table] ?? []) as never,
-  );
-  expect((await diagnose(run))[0].kind).toBe(kind);
-  if (kind === "memory_not_evidence")
-    expect(timeMachineSearch).not.toHaveBeenCalled();
-});
-it("keeps holdout outcomes out of diagnosis", async () => {
-  expect(
-    await diagnose({ ...run, request: { ...run.request, kind: "holdout" } }),
-  ).toEqual([]);
-  expect(records).not.toHaveBeenCalled();
-  expect(chat).not.toHaveBeenCalled();
+
+it("exposure ignores pages seen after D", () => {
+  const calls = [{ simDate: "2025-03-08", tool: "fetch", returnedUrls: [url] }] as ToolCall[];
+  expect(exposure(calls, "2025-03-01", url)).toBe("never_searched");
 });

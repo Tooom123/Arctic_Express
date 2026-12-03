@@ -186,6 +186,7 @@ export interface DiagnosisEntry {
   kind: DiagnosisKind;
   evidenceUrl?: string; // page from before simDate that pointed to the right side
   evidenceCapturedAt?: string;
+  evidenceNote?: string; // TIME: one sentence, why that page pointed to the right side (hindsight judge)
 }
 
 export interface Recommendation {
