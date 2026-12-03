@@ -70,6 +70,17 @@ curl -X POST $APP_URL/api/v1/runs -H "Authorization: Bearer $HINDSIGHT_KEY" -H "
 | **Mini** | Markets on 5 assets over one month | 20 credits |
 | **Trends** | Will a topic blow up in the next two weeks? | 96 credits |
 
+## Coming next
+
+- **Prediction Markets benchmark** — resolved yes/no questions, scored with Brier and the market price of the day.
+- **Startups benchmark** — will this startup raise, be acquired or shut down within 12 months, from the web of that day.
+- **Markets Pro** — 50 assets over 12 months, for funds backtesting research-driven strategies.
+- **RL training on the environment** — the same time-locked environment, reward and replayable episodes used to train research agents, not only to evaluate them.
+- **Private benchmarks for funds** — ground truth built on a fund's own universe and themes, runs kept private.
+- **Ground truth at scale** — every year from 2019 to today, human-verified samples, and every valid early page an agent finds added back to the dataset.
+- **Memory curves per model** — when each model stops knowing the future, measured month by month.
+- **Agents selling to agents** — HINDSIGHT listed where AI agents buy services, so an agent that made money can spend part of it to find out what it did wrong and get better.
+
 ## Run it
 
 ```bash
