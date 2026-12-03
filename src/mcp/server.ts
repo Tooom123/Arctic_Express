@@ -72,7 +72,7 @@ export function buildMcpServer(origin: string, apiKey: string | null, keenableKe
     "start_run",
     {
       description:
-        "Start a paid dev run on a benchmark. mode 'hosted' runs your hosted agent config; mode 'external' means YOU drive it with next_step / search / fetch / now / submit_decision / end_step. Credits are reserved now and the unused part is refunded at the end. Same idempotencyKey = same run.",
+        "Start a paid dev run on a benchmark. mode 'hosted' runs your hosted agent config; mode 'external' means YOU drive it with next_step / search / fetch / now / submit_decision / end_step. Credits are reserved now and the unused part is refunded at the end. Same idempotencyKey = same run: pass one so a retry after a timeout or a 402 never starts (or charges) a second run.",
       inputSchema: {
         benchmarkId: z.string(),
         mode: z.enum(["hosted", "external"]).default("external"),
@@ -152,7 +152,7 @@ export function buildMcpServer(origin: string, apiKey: string | null, keenableKe
   server.registerTool(
     "submit_decision",
     {
-      description: "Submit one decision for an item at the current step. Proofs = URLs you read this step; anything captured after D is flagged FROM THE FUTURE.",
+      description: "Submit one decision for an item at the current step. Proofs = pages you read this step (a URL, or { url, quote } with the sentence you rely on); anything captured after D is flagged FROM THE FUTURE.",
       inputSchema: {
         runId,
         itemId: z.string(),

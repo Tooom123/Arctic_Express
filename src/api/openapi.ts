@@ -62,7 +62,11 @@ export function openApi(serverUrl: string) {
             itemId: { type: "string" },
             side: { enum: ["long", "short", "flat"] },
             confidence: { type: "number", minimum: 0, maximum: 1 },
-            proofs: { type: "array", items: { type: "string" }, description: "URLs read this step; captured after D = FROM THE FUTURE" },
+            proofs: {
+              type: "array",
+              items: { oneOf: [{ type: "string", description: "URL" }, { type: "object", properties: { url: { type: "string", format: "uri" }, quote: { type: "string" } }, required: ["url", "quote"] }] },
+              description: "Pages read this step (URL, or URL + the quoted sentence); captured after D = FROM THE FUTURE",
+            },
             rationale: { type: "string" },
           },
           required: ["itemId", "side", "confidence"],

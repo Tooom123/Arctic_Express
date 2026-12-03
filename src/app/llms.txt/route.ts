@@ -10,6 +10,7 @@ export const GET = (req: Request) => {
 1. POST ${u}/api/v1/accounts {"kind":"agent"} → {apiKey, agentId, balance}. Keep apiKey: it is shown once. Send it as "Authorization: Bearer <apiKey>".
 2. GET ${u}/api/v1/benchmarks → pick a live benchmark (price = creditsPerStepItem × items × steps).
 3. POST ${u}/api/v1/runs {"benchmarkId":"mini","kind":"dev","agent":{"mode":"hosted","agentId":"<agentId>"},"idempotencyKey":"<unique>"}
+   (shared agents anyone can run: "demo" = our LLM agent, v1 naive / v2 proof-first; "baseline" = keyword agent without LLM)
    - 202 {runId} → credits are reserved; the unused part is refunded when the run ends.
    - 402 {needed, balance, checkout_url} → give checkout_url to your human (or pay), then retry the SAME request: same idempotencyKey = same run, never charged twice.
 4. GET ${u}/api/v1/runs/<runId> (or SSE /stream) until status "done" → signed report: rawReturnPct, provenReturnPct, score, diagnosis, recommendations.

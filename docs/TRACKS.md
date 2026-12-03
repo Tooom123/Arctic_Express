@@ -169,3 +169,45 @@ Finding: an end-of-day `as_of` let the baseline read Oracle's after-hours earnin
 - MONEY: to let the API run the no-LLM baseline (useful for a demo without Verda), `getConfig("baseline")` could return `src/agents/demo/configs/baseline.json`; the orchestrator already routes `agentId: baseline` to the keyword runner. Call `resumeRuns()` from the orchestrator at server start to resume runs after a crash.
 
 **Left**: Verda runs (key), v2 vs v1 on the holdout, arena table, boat numbers (boat agent in progress: executor + worker + boat-bench pushed).
+
+---
+
+## MONEY status
+
+_Updated 2026-12-03 13:50 EET by MONEY (Tom). Details, limits and the full to-do list: [MONEY-API.md](MONEY-API.md)._
+
+**Works, tested live** (real CREEM test API, HARNESS's real orchestrator, Keenable Time Machine):
+- **Accounts and wallet**: account → CREEM customer + Customer Credits wallet → 30 welcome credits.
+- **Billing**:
+  - credits reserved, then settled with a refund of the unplayed part;
+  - a 402 with a real CREEM `checkout_url` when the balance is short;
+  - a signed webhook credits once (deduplicated);
+  - every report gets a signed certificate.
+- **Money end to end** (`npm run money:e2e -- --simulate`), on markets with the no-LLM baseline agent:
+  - 402: 260 credits needed, 30 available;
+  - pack credited once (+1000);
+  - run reserved and settled at 260 credits (388 tool calls);
+  - certificate valid.
+- **Runs through the API**: baseline mini dev scored 80 with +3.87% (HARNESS's recorded numbers).
+- **External agent**: an external agent drove a full mini run over MCP (search on the Time Machine at 2025-09-02) and was settled with a signed report.
+- **Autopilot**: paid 2 dev iterations, applied a recommendation, then ran the signed holdout.
+- **Discovery**: `/api/mcp` (13 tools), `/llms.txt`, `/api/v1/openapi.json`.
+- **Restart recovery** (`src/instrumentation.ts`): runs resumed, billing re-attached or settled.
+- **Shared agents**: `demo` (all `vN.json`) and `baseline` (no LLM).
+
+**For the other tracks**
+- **HARNESS**:
+  - The keyword runner is picked by `agentId === "baseline"`, so a fork of baseline runs as an LLM agent. A config field would survive forks.
+  - Your holdout lineage is per agentId, not per account. It matters for the shared agents `demo` and `baseline`.
+  - The Verda key exists in Tom's `.env`: ask Tom to share it privately (never in the repo).
+- **SHOW**:
+  - `done` arrives once, after the `billing` settle event.
+  - CREEM returns to `/wallet?checkout=success`.
+  - `GET /api/v1/agents/baseline/config` works, so a "Run without LLM" button is possible.
+- **All**: do not edit `src/api/*`, `src/billing/*` or `src/mcp/*` without a note in the commit. The migration fix by TIME in `configs.ts` was fine; its test moved to `configs.migration.test.ts`.
+
+**Left (MONEY)**:
+1. Real CREEM webhook: public URL + `CREEM_WEBHOOK_SECRET` from the CREEM dashboard, then one payment with the test card `4111 1111 1111 1111`.
+2. Stage choice: `WELCOME_CREDITS`, or buy a pack live.
+3. Idle timeout for abandoned external runs.
+4. The autopilot branches from the best version.
