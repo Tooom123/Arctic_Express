@@ -1,0 +1,71 @@
+{
+  "id": "trend-sources-quick",
+  "name": "Trend sources (quick)",
+  "kind": "sources",
+  "status": "live",
+  "tier": "free",
+  "description": "Ten 2024 trends (AI products, games). For each one, two weeks before it went mainstream: where was it already being discussed? The agent sees only the web of that day and must cite the right early places (Reddit threads, forums, GitHub, blogs). Scored on how many right places it finds, how early they are, and whether its citations are real. 2 credits per question, 20 per run; the hidden run asks 10 other trends.",
+  "universe": [
+    {
+      "id": "suno",
+      "label": "Suno AI music",
+      "theme": "ai"
+    },
+    {
+      "id": "perplexity",
+      "label": "Perplexity AI",
+      "theme": "ai"
+    },
+    {
+      "id": "humane-pin",
+      "label": "Humane AI Pin",
+      "theme": "hardware"
+    },
+    {
+      "id": "palworld",
+      "label": "Palworld",
+      "theme": "games"
+    },
+    {
+      "id": "helldivers-2",
+      "label": "Helldivers 2",
+      "theme": "games"
+    },
+    {
+      "id": "astro-bot",
+      "label": "Astro Bot",
+      "theme": "games"
+    },
+    {
+      "id": "concord",
+      "label": "Concord game",
+      "theme": "games"
+    },
+    {
+      "id": "skull-and-bones",
+      "label": "Skull and Bones",
+      "theme": "games"
+    },
+    {
+      "id": "suicide-squad-ktjl",
+      "label": "Suicide Squad Kill the Justice League",
+      "theme": "games"
+    },
+    {
+      "id": "xdefiant",
+      "label": "XDefiant",
+      "theme": "games"
+    }
+  ],
+  "dev": {
+    "from": "2024-01-01",
+    "to": "2024-12-31"
+  },
+  "holdout": {
+    "from": "2025-01-01",
+    "to": "2025-12-31"
+  },
+  "stepDays": 364,
+  "creditsPerStepItem": 2,
+  "startingCapitalUsd": 0
+}

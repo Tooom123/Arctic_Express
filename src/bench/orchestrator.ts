@@ -37,7 +37,7 @@ import type {
 import { config } from "@/lib/config";
 import { costFromError, measureCost } from "@/lib/cache/cost";
 import { getBenchmarkSync, getPrices } from "./catalog";
-import { stepDates } from "./dates";
+import { addDays, stepDates } from "./dates";
 import { emit as emitLocal, history, type EmittedEvent, type RunEventInput } from "./events";
 import { scoreRun, type ScoreResult } from "./score";
 import { runItem, normalizeDecision, type ItemRunResult } from "@/agents/demo/agent";
@@ -73,6 +73,7 @@ export interface RunState {
   stats: RunStats;
   report?: Report;
   external?: { openStep: number | null; remaining: Record<string, number>; openedAt?: number };
+  sources?: import("./sources-agent").QuestionRun[]; // kind "sources": one answered question per trend
 }
 
 const RUNS_DIR = () => config.HARNESS_RUNS_DIR;
@@ -225,7 +226,7 @@ export async function createRun(accountId: string, req: RunRequest, opts: Create
   const b = getBenchmarkSync(req.benchmarkId);
   if (!b) throw new RunError("unknown_benchmark");
   if (b.status !== "live") throw new RunError("benchmark_not_live");
-  if (b.kind === "sources") throw new RunError("benchmark_not_live", "trend-sources runs are recorded with `npm run sources` (scripts/sources-bench.ts), not by the orchestrator");
+  if (b.kind === "sources" && req.agent.mode === "external") throw new RunError("bad_request", "trend-sources runs are hosted only (the agent's config drives the research method)");
 
   let cfg: AgentConfig | undefined;
   if (req.agent.mode === "hosted") {
@@ -455,6 +456,12 @@ async function executeRunInner(runId: string, opts: ExecuteOptions): Promise<Rep
     const cfg = s.config ?? (await defaultConfigResolver(s.run.request.agent.agentId, cfgVersion(s.run)));
     if (!cfg) throw new RunError("unknown_agent_config");
     s.config = cfg;
+    if (b.kind === "sources") {
+      setStatus(s, "running");
+      await runSourcesQuestions(s, b, cfg);
+      s.stats.wallMs += Date.now() - t0;
+      return await finishSources(s, b, opts);
+    }
     const sandbox = opts.sandbox ?? (await resolveSandbox());
     s.stats.sandbox = sandbox.name;
     s.stats.model = cfg.model;
@@ -601,6 +608,11 @@ async function finish(s: RunState, b: Benchmark, opts: ExecuteOptions): Promise<
   }
   body.recommendations = recommendations.slice(0, 3);
   body.cost = { keenableUsd: round6(s.stats.keenableUsd), llmUsd: round6(s.stats.llmUsd), totalUsd: round6(s.stats.keenableUsd + s.stats.llmUsd) };
+  return publishReport(s, body, opts);
+}
+
+/** Certificate hash (unsigned: MONEY settles and signs on the report event), report event, done, optional recording. */
+function publishReport(s: RunState, body: Omit<Report, "certificate">, opts: ExecuteOptions): Report {
   const summary = {
     runId: body.runId,
     benchmarkId: body.benchmarkId,
@@ -625,6 +637,133 @@ async function finish(s: RunState, b: Benchmark, opts: ExecuteOptions): Promise<
 }
 
 const emptyCert = (runId: string) => ({ runId, summaryHash: "", signature: "", issuedAt: "" });
+
+// ---------- benchmarks of kind "sources" (trend-sources): hosted research agent, one question per trend ----------
+
+/** Hidden questions of a sources benchmark: data/benchmarks/<id>/holdout.json (trend ids), never listed publicly. */
+function sourcesHoldoutIds(b: Benchmark): string[] {
+  const f = join(process.cwd(), "data/benchmarks", b.id, "holdout.json");
+  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as string[]) : [];
+}
+
+async function runSourcesQuestions(s: RunState, b: Benchmark, cfg: AgentConfig) {
+  const sa = await import("./sources-agent");
+  const { loadTrendSources } = await import("./trend-sources-data");
+  const { trends, places } = loadTrendSources();
+  const byId = new Map(trends.map((t) => [t.id, t]));
+  const ids = s.run.request.kind === "holdout" ? sourcesHoldoutIds(b) : b.universe.map((i) => i.id);
+  const qs = ids.map((id) => byId.get(id)).filter((t): t is NonNullable<typeof t> => !!t);
+  if (!qs.length) throw new RunError("bad_request", `no ${s.run.request.kind} questions for ${b.id}`);
+  const v = sa.versionFromConfig(cfg);
+  const simDate = s.run.steps[0] ?? s.run.period.from;
+  const out: import("./sources-agent").QuestionRun[] = [];
+  await mapLimit(qs, 5, async (t) => {
+    const m = t.mainstreamDate ?? t.referenceDate;
+    const q = await sa.askQuestion(v, t as unknown as import("./sources-agent").Trend, places, { m, d: addDays(m, -sa.LEAD_DAYS) }, (c) =>
+      recordToolCall(s, { id: `tc_${randomBytes(5).toString("hex")}`, runId: s.run.id, simDate: c.d, tool: c.tool as ToolName, args: { ...c.args, trendId: c.trendId }, returnedUrls: c.urls, blockedFuture: 0, cost: mkCost(0, 0), at: new Date().toISOString() }),
+    );
+    s.stats.llmCalls += q.llmCalls;
+    s.stats.llmUsd += q.llmUsd;
+    s.stats.keenableUsd += q.keenableUsd;
+    if (q.error) stepError(s, simDate, `question ${t.id}: ${q.error}`, t.id);
+    out.push(q);
+    emit(s.run.id, { type: "status", data: { status: "running", currentStep: 0, simDate } });
+  });
+  s.sources = ids.map((id) => out.find((q) => q.trendId === id)).filter((q): q is NonNullable<typeof q> => !!q);
+  persist(s);
+  const infra = s.sources.filter((q) => q.error && sa.INFRA.test(q.error)).length;
+  if (infra / s.sources.length >= INFRA_FAILURE_THRESHOLD) throw new RunError("infrastructure_failure", `infrastructure_failure: ${infra} of ${s.sources.length} questions failed on the platform side`);
+}
+
+async function finishSources(s: RunState, b: Benchmark, opts: ExecuteOptions): Promise<Report> {
+  setStatus(s, "scoring");
+  const sa = await import("./sources-agent");
+  const { loadTrendSources } = await import("./trend-sources-data");
+  const { trends, places } = loadTrendSources();
+  const label = new Map(trends.map((t) => [t.id, t.label]));
+  const qs = s.sources ?? [];
+  const mean = (xs: number[]) => xs.reduce((x, y) => x + y, 0) / Math.max(1, xs.length);
+  const dev = s.run.request.kind === "dev";
+  const penalty = dev ? 0 : Math.min(20, 2 * Math.max(0, s.run.attempt - 1));
+  const raw = Math.round(mean(qs.map((q) => q.score.sourceScore)));
+  const diagnosis = dev ? sa.sourcesDiagnosis(s.run.id, qs, places) : [];
+  const recommendations = dev && s.config ? sa.sourcesRecommendations(s.config, qs, diagnosis) : [];
+  const byDomain = new Map<string, { n: number; ok: number }>();
+  for (const q of qs) {
+    const truthDomains = new Set(places.filter((p) => p.trendId === q.trendId).map((p) => new URL(p.url).hostname.replace(/^www\./, "")));
+    for (const u of q.cited) {
+      let d = "";
+      try {
+        d = new URL(u).hostname.replace(/^www\./, "");
+      } catch {
+        continue;
+      }
+      const e = byDomain.get(d) ?? { n: 0, ok: 0 };
+      e.n++;
+      if (truthDomains.has(d)) e.ok++;
+      byDomain.set(d, e);
+    }
+  }
+  const body: Omit<Report, "certificate"> = {
+    runId: s.run.id,
+    benchmarkId: b.id,
+    kind: s.run.request.kind,
+    agentId: s.run.request.agent.agentId,
+    ...(cfgVersion(s.run) != null ? { configVersion: cfgVersion(s.run) } : {}),
+    period: s.run.period,
+    equity: [],
+    rawReturnPct: 0,
+    provenReturnPct: 0,
+    score: Math.max(0, raw - penalty),
+    attemptPenalty: penalty,
+    counters: {
+      decisions: qs.length,
+      hits: qs.filter((q) => q.score.validCited > 0).length,
+      provenDecisions: qs.filter((q) => q.score.leadDays != null).length,
+      lookedIntoFuture: 0,
+      cheated: 0,
+      memoryOnly: qs.filter((q) => q.score.validCited === 0).length,
+      invented: qs.reduce((t, q) => t + q.score.invented, 0),
+    },
+    bySource: [...byDomain].sort((x, y) => y[1].n - x[1].n).slice(0, 15).map(([domain, e]) => ({ domain, decisions: e.n, hitRate: Math.round((e.ok / e.n) * 100) / 100 })),
+    calibration: [],
+    diagnosis: diagnosis.slice(0, 60),
+    recommendations,
+    cost: { keenableUsd: round6(s.stats.keenableUsd), llmUsd: round6(s.stats.llmUsd), totalUsd: round6(s.stats.keenableUsd + s.stats.llmUsd) },
+    creditsCharged: s.run.creditsReserved,
+    sources: {
+      method: s.config ? describeSourcesMethod(s.config) : "",
+      questions: qs.map((q) => ({
+        trendId: q.trendId,
+        label: label.get(q.trendId) ?? q.trendId,
+        asOf: q.d,
+        referenceDate: q.m,
+        sourceScore: q.score.sourceScore,
+        recallSeen: q.score.recallSeen,
+        recallOpened: q.score.recallOpened,
+        recallCited: q.score.recallCited,
+        precision: q.score.precision,
+        leadDays: q.score.leadDays,
+        invented: q.score.invented,
+        cited: q.cited,
+        opened: q.opened ?? [],
+        seen: q.seen?.length ?? 0,
+        rightPlaces: q.score.truth,
+        ...(q.error ? { error: q.error } : {}),
+      })),
+    },
+  };
+  return publishReport(s, body, opts);
+}
+
+function describeSourcesMethod(cfg: AgentConfig): string {
+  const parts = [`${cfg.model}, ${cfg.maxToolCallsPerStep} tool calls per question`];
+  if (cfg.preferDomains.some((d) => ["reddit.com", "news.ycombinator.com", "github.com"].includes(d))) parts.push("dated community queries");
+  if (cfg.maxToolCallsPerStep >= 12) parts.push("research depth (fan-out, ≥ 5 fetches, cite every early page)");
+  else if (cfg.maxToolCallsPerStep >= 8) parts.push("opens the earliest results and follows their links");
+  if (cfg.requireProof) parts.push("grounded citations");
+  return parts.join(" · ");
+}
 const round6 = (x: number) => Math.round(x * 1e6) / 1e6;
 
 /** Writes data/demo/runs/<runId>.json: run, config, stats, report and the full event list (replayable). */

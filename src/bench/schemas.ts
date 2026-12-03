@@ -118,6 +118,7 @@ export const certificateSchema = z.object({
 }) satisfies z.ZodType<Certificate>;
 
 export const reportSchema = z.object({
+  sources: z.custom<import("@/contracts/types").SourcesRunDetail>((v) => v == null || typeof v === "object").optional(),
   runId: z.string(),
   benchmarkId: z.string(),
   kind: z.enum(["dev", "holdout"]),

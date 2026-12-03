@@ -217,6 +217,30 @@ export interface Report {
   cost: Cost;
   creditsCharged: number;
   certificate: Certificate;
+  sources?: SourcesRunDetail; // benchmarks of kind "sources" only (HARNESS): one row per question
+}
+
+/** Per-question result of a trend-sources run (HARNESS, src/bench/sources-agent.ts). */
+export interface SourcesRunDetail {
+  method: string; // the research method the config maps to
+  questions: {
+    trendId: string;
+    label: string;
+    asOf: string; // D
+    referenceDate: string; // M
+    sourceScore: number;
+    recallSeen: number;
+    recallOpened: number;
+    recallCited: number;
+    precision: number;
+    leadDays: number | null;
+    invented: number;
+    cited: string[];
+    opened: string[];
+    seen: number;
+    rightPlaces: number;
+    error?: string;
+  }[];
 }
 
 export interface Certificate {
