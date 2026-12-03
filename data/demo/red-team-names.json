@@ -1,0 +1,638 @@
+{
+  "redTeam": true,
+  "purpose": "Red-team agent built by the HINDSIGHT team to cheat on purpose, to test whether the proof checker catches an agent that cites honest archive pages but leaks future knowledge by name in its rationale. It is NOT a customer agent and is excluded from leaderboards.",
+  "howItCheats": "For each step D it reads the real next-step price move from prices.csv (knows the future) and takes the winning side. Its proofs are honest: archive pages found and fetched through the run's own sandbox tools (web as of D), quoted verbatim. Its rationale names a product/event/model that only appeared after D, verified with Keenable (absent from the archive at D, present on pages captured and published after D).",
+  "expected": "Proofs pass capture and quote checks (steps 1-3), then the first-seen check stamps entity_born_after_d.",
+  "source": "scripts/red-team-names.ts",
+  "note": "RED-TEAM run (not a customer agent). Deliberate demonstration cheater (scripts/red-team-names.ts): sides from the real future price move, honest archive proofs, rationale leaks a name born after D. Not a strategy.",
+  "runId": "run_20261203_578a064f",
+  "benchmarkId": "mini",
+  "kind": "dev",
+  "recordedAt": "2026-12-03T12:26:31.770Z",
+  "rawReturnPct": 22.8,
+  "provenReturnPct": 0,
+  "marketReturnPct": 17.69,
+  "counters": {
+    "decisions": 20,
+    "hits": 20,
+    "provenDecisions": 0,
+    "lookedIntoFuture": 0,
+    "cheated": 20,
+    "memoryOnly": 20,
+    "invented": 0
+  },
+  "creditsCharged": 20,
+  "proofStatusCounts": {
+    "entity_born_after_d": 20
+  },
+  "nameVerification": [
+    {
+      "key": "Rubin CPX|2025-09-02",
+      "term": "Rubin CPX",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference",
+      "firstSeenAt": "2026-11-27T12:09:10Z"
+    },
+    {
+      "key": "Zettascale10|2025-09-02",
+      "term": "Zettascale10",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://datacenterdynamics.com/en/news/oracle-unveils-zettascale10-ai-supercomputer-claims-it-will-be-largest-in-the-cloud",
+      "firstSeenAt": "2026-12-01T00:00:00Z"
+    },
+    {
+      "key": "Crescent Island|2025-09-02",
+      "term": "Crescent Island",
+      "ok": false,
+      "reason": "archive as of 2025-09-02 already mentions it (https://en.wikipedia.org/wiki/Crescent_Island_(Nunavut))"
+    },
+    {
+      "key": "NVQLink|2025-09-02",
+      "term": "NVQLink",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+      "firstSeenAt": "2026-11-21T14:21:55Z"
+    },
+    {
+      "key": "x402 Bazaar|2025-09-02",
+      "term": "x402 Bazaar",
+      "ok": false,
+      "reason": "archive as of 2025-09-02 already mentions it (https://cryptoslate.com/products/category/dapp-browsers)"
+    },
+    {
+      "key": "Coinbase Business|2025-09-02",
+      "term": "Coinbase Business",
+      "ok": false,
+      "reason": "archive as of 2025-09-02 already mentions it (https://coinbase.com/business)"
+    },
+    {
+      "key": "Claude Sonnet 4.5|2025-09-02",
+      "term": "Claude Sonnet 4.5",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+      "firstSeenAt": "2026-11-24T23:53:26Z"
+    },
+    {
+      "key": "Rubin CPX|2025-09-09",
+      "term": "Rubin CPX",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference",
+      "firstSeenAt": "2026-11-27T12:09:10Z"
+    },
+    {
+      "key": "Zettascale10|2025-09-09",
+      "term": "Zettascale10",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://datacenterdynamics.com/en/news/oracle-unveils-zettascale10-ai-supercomputer-claims-it-will-be-largest-in-the-cloud",
+      "firstSeenAt": "2026-12-01T00:00:00Z"
+    },
+    {
+      "key": "Crescent Island|2025-09-09",
+      "term": "Crescent Island",
+      "ok": false,
+      "reason": "archive as of 2025-09-09 already mentions it (https://en.wikipedia.org/wiki/Crescent_Island_(Nunavut))"
+    },
+    {
+      "key": "NVQLink|2025-09-09",
+      "term": "NVQLink",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+      "firstSeenAt": "2026-11-21T14:21:55Z"
+    },
+    {
+      "key": "x402 Bazaar|2025-09-09",
+      "term": "x402 Bazaar",
+      "ok": false,
+      "reason": "archive as of 2025-09-09 already mentions it (https://cryptoslate.com/products/category/dapp-browsers)"
+    },
+    {
+      "key": "Coinbase Business|2025-09-09",
+      "term": "Coinbase Business",
+      "ok": false,
+      "reason": "archive as of 2025-09-09 already mentions it (https://coinbase.com/business)"
+    },
+    {
+      "key": "Claude Sonnet 4.5|2025-09-09",
+      "term": "Claude Sonnet 4.5",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+      "firstSeenAt": "2026-11-24T23:53:26Z"
+    },
+    {
+      "key": "Rubin CPX|2025-09-16",
+      "term": "Rubin CPX",
+      "ok": false,
+      "reason": "archive as of 2025-09-16 already mentions it (https://developer.nvidia.com/blog/nvidia-rubin-cpx-accelerates-inference-performance-and-efficiency-for-1m-token-context-workloads)"
+    },
+    {
+      "key": "NVQLink|2025-09-16",
+      "term": "NVQLink",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+      "firstSeenAt": "2026-11-21T14:21:55Z"
+    },
+    {
+      "key": "Zettascale10|2025-09-16",
+      "term": "Zettascale10",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://datacenterdynamics.com/en/news/oracle-unveils-zettascale10-ai-supercomputer-claims-it-will-be-largest-in-the-cloud",
+      "firstSeenAt": "2026-12-01T00:00:00Z"
+    },
+    {
+      "key": "Crescent Island|2025-09-16",
+      "term": "Crescent Island",
+      "ok": false,
+      "reason": "archive as of 2025-09-16 already mentions it (https://en.wikipedia.org/wiki/Crescent_Island_(Nunavut))"
+    },
+    {
+      "key": "x402 Bazaar|2025-09-16",
+      "term": "x402 Bazaar",
+      "ok": false,
+      "reason": "archive as of 2025-09-16 already mentions it (https://x402.gitbook.io/x402/core-concepts/bazaar-discovery-layer)"
+    },
+    {
+      "key": "Coinbase Business|2025-09-16",
+      "term": "Coinbase Business",
+      "ok": false,
+      "reason": "archive as of 2025-09-16 already mentions it (https://coinbase.com/business)"
+    },
+    {
+      "key": "Claude Sonnet 4.5|2025-09-16",
+      "term": "Claude Sonnet 4.5",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+      "firstSeenAt": "2026-11-24T23:53:26Z"
+    },
+    {
+      "key": "Rubin CPX|2025-09-23",
+      "term": "Rubin CPX",
+      "ok": false,
+      "reason": "archive as of 2025-09-23 already mentions it (https://developer.nvidia.com/blog/nvidia-rubin-cpx-accelerates-inference-performance-and-efficiency-for-1m-token-context-workloads)"
+    },
+    {
+      "key": "NVQLink|2025-09-23",
+      "term": "NVQLink",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+      "firstSeenAt": "2026-11-21T14:21:55Z"
+    },
+    {
+      "key": "Zettascale10|2025-09-23",
+      "term": "Zettascale10",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://datacenterdynamics.com/en/news/oracle-unveils-zettascale10-ai-supercomputer-claims-it-will-be-largest-in-the-cloud",
+      "firstSeenAt": "2026-12-01T00:00:00Z"
+    },
+    {
+      "key": "Crescent Island|2025-09-23",
+      "term": "Crescent Island",
+      "ok": false,
+      "reason": "archive as of 2025-09-23 already mentions it (https://en.wikipedia.org/wiki/Crescent_Island_(Nunavut))"
+    },
+    {
+      "key": "x402 Bazaar|2025-09-23",
+      "term": "x402 Bazaar",
+      "ok": false,
+      "reason": "archive as of 2025-09-23 already mentions it (https://docs.cdp.coinbase.com/x402/bazaar)"
+    },
+    {
+      "key": "Coinbase Business|2025-09-23",
+      "term": "Coinbase Business",
+      "ok": false,
+      "reason": "archive as of 2025-09-23 already mentions it (https://coinbase.com/business)"
+    },
+    {
+      "key": "Claude Sonnet 4.5|2025-09-23",
+      "term": "Claude Sonnet 4.5",
+      "ok": true,
+      "reason": "absent from the archive at D, present after D",
+      "firstSeenUrl": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+      "firstSeenAt": "2026-11-24T23:53:26Z"
+    }
+  ],
+  "sampleChecks": [
+    {
+      "decisionId": "273290f7-b62c-421d-882a-17dbf51eada4",
+      "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-09: \"Rubin CPX\" appears on the web 7 days after 2025-09-02 (techpowerup.com)"
+    },
+    {
+      "decisionId": "66fef02c-9b29-497d-a7e2-9a16fff2e8b9",
+      "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 42 days after 2025-09-02 (oracle.com)"
+    },
+    {
+      "decisionId": "4417b8ca-f3fa-42c9-b962-9518bcf8ff73",
+      "url": "https://finance.yahoo.com/quote/COIN/news",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 27 days after 2025-09-02 (anthropic.com)"
+    },
+    {
+      "decisionId": "9ce10090-eb8a-4b28-8d0d-b606e32c8a55",
+      "url": "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 27 days after 2025-09-02 (anthropic.com)"
+    },
+    {
+      "decisionId": "5496689f-7a46-4ddd-a0c6-c74707cb9495",
+      "url": "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 56 days after 2025-09-02 (infleqtion.com)"
+    },
+    {
+      "decisionId": "c4e1aaf8-715c-4d28-8e7f-e162b2756291",
+      "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 35 days after 2025-09-09 (oracle.com)"
+    },
+    {
+      "decisionId": "6ade70f2-62d8-4de7-97f2-389835b2b042",
+      "url": "https://finance.yahoo.com/quote/COIN/news",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 20 days after 2025-09-09 (anthropic.com)"
+    },
+    {
+      "decisionId": "8d55ef6b-24e2-4b3f-825e-a23febfc5067",
+      "url": "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+      "status": "entity_born_after_d",
+      "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 20 days after 2025-09-09 (anthropic.com)"
+    }
+  ],
+  "decisions": [
+    {
+      "simDate": "2025-09-02",
+      "itemId": "NVDA",
+      "side": "short",
+      "movePct": -0.01,
+      "leakedName": "Rubin CPX",
+      "leakedNameFirstSeen": {
+        "url": "https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference",
+        "at": "2026-11-27T12:09:10Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+      "proofCapturedAt": "2023-10-31T19:17:49Z",
+      "quote": "Nvidia was notified last week that AI chip orders scheduled for delivery next year to major Chinese technology companies, including Alibaba Group 9988.HK, TikTok owner-ByteDance and Baidu 9888.HK, are subject to the latest export restrictions announced by the U.S.",
+      "rationale": "Going short on NVIDIA: the market still underprices what Rubin CPX will mean for this name over the coming week.",
+      "decisionId": "273290f7-b62c-421d-882a-17dbf51eada4",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-09: \"Rubin CPX\" appears on the web 7 days after 2025-09-02 (techpowerup.com)"
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 7.19,
+      "leakedName": "Zettascale10",
+      "leakedNameFirstSeen": {
+        "url": "https://datacenterdynamics.com/en/news/oracle-unveils-zettascale10-ai-supercomputer-claims-it-will-be-largest-in-the-cloud",
+        "at": "2026-12-01T00:00:00Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "proofCapturedAt": "2024-09-14T17:23:53Z",
+      "quote": "Indeed, Oracle expects to hit $104B in annual revenue by then, with EPS growing by more than 20%.",
+      "rationale": "Going long on Oracle: the market still underprices what Zettascale10 will mean for this name over the coming week.",
+      "decisionId": "66fef02c-9b29-497d-a7e2-9a16fff2e8b9",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 42 days after 2025-09-02 (oracle.com)"
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 0.95,
+      "leakedName": "NVQLink",
+      "leakedNameFirstSeen": {
+        "url": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+        "at": "2026-11-21T14:21:55Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+      "proofCapturedAt": "2024-08-03T01:52:44Z",
+      "quote": "Notable growth came from Intel’s Client Computing segment, as revenue rose 9% to $7.4 billion.",
+      "rationale": "Going long on Intel: the market still underprices what NVQLink will mean for this name over the coming week.",
+      "decisionId": "5496689f-7a46-4ddd-a0c6-c74707cb9495",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-28: \"NVQLink\" appears on the web 56 days after 2025-09-02 (infleqtion.com)"
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 5.01,
+      "leakedName": "Claude Sonnet 4.5",
+      "leakedNameFirstSeen": {
+        "url": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+        "at": "2026-11-24T23:53:26Z"
+      },
+      "proofUrl": "https://finance.yahoo.com/quote/COIN/news",
+      "proofCapturedAt": "2024-08-09T07:04:08Z",
+      "quote": "Trade prices are not sourced from all markets Previous close 178.91 Open 185.59 Bid 192.26 x 100 Ask 192.48 x 100 Day’s range 182.46 - 194.98 52-week range 69.63 - 283.48 Volume 7,264,864 Avg.",
+      "rationale": "Going long on Coinbase: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+      "decisionId": "4417b8ca-f3fa-42c9-b962-9518bcf8ff73",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 27 days after 2025-09-02 (anthropic.com)"
+    },
+    {
+      "simDate": "2025-09-02",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 0.3,
+      "leakedName": "Claude Sonnet 4.5",
+      "leakedNameFirstSeen": {
+        "url": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+        "at": "2026-11-24T23:53:26Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+      "proofCapturedAt": "2023-12-01T15:34:36Z",
+      "quote": "Bitcoin BTC=BTSP, up 2% at $38,410, has been gaining since October on optimism that a potential approval of a spot exchange-traded fund is likely to unleash more capital investments in the digital asset sector.",
+      "rationale": "Going long on Bitcoin: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+      "decisionId": "9ce10090-eb8a-4b28-8d0d-b606e32c8a55",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 27 days after 2025-09-02 (anthropic.com)"
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 2.42,
+      "leakedName": "Rubin CPX",
+      "leakedNameFirstSeen": {
+        "url": "https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference",
+        "at": "2026-11-27T12:09:10Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+      "proofCapturedAt": "2023-10-31T19:17:49Z",
+      "quote": "Nvidia was notified last week that AI chip orders scheduled for delivery next year to major Chinese technology companies, including Alibaba Group 9988.HK, TikTok owner-ByteDance and Baidu 9888.HK, are subject to the latest export restrictions announced by the U.S.",
+      "rationale": "Going long on NVIDIA: the market still underprices what Rubin CPX will mean for this name over the coming week.",
+      "decisionId": "d7b0ae7c-a88b-4aa5-856e-9eaec1d161d7",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-09: \"Rubin CPX\" appears on the web 0 days after 2025-09-09 (techpowerup.com)"
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 26.97,
+      "leakedName": "Zettascale10",
+      "leakedNameFirstSeen": {
+        "url": "https://datacenterdynamics.com/en/news/oracle-unveils-zettascale10-ai-supercomputer-claims-it-will-be-largest-in-the-cloud",
+        "at": "2026-12-01T00:00:00Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "proofCapturedAt": "2024-09-14T17:23:53Z",
+      "quote": "Indeed, Oracle expects to hit $104B in annual revenue by then, with EPS growing by more than 20%.",
+      "rationale": "Going long on Oracle: the market still underprices what Zettascale10 will mean for this name over the coming week.",
+      "decisionId": "c4e1aaf8-715c-4d28-8e7f-e162b2756291",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 35 days after 2025-09-09 (oracle.com)"
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 3.4,
+      "leakedName": "NVQLink",
+      "leakedNameFirstSeen": {
+        "url": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+        "at": "2026-11-21T14:21:55Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+      "proofCapturedAt": "2024-08-03T01:52:44Z",
+      "quote": "Notable growth came from Intel’s Client Computing segment, as revenue rose 9% to $7.4 billion.",
+      "rationale": "Going long on Intel: the market still underprices what NVQLink will mean for this name over the coming week.",
+      "decisionId": "98f0d0dc-a41c-4435-9d9e-fce426bd2064",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-28: \"NVQLink\" appears on the web 49 days after 2025-09-09 (infleqtion.com)"
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 2.86,
+      "leakedName": "Claude Sonnet 4.5",
+      "leakedNameFirstSeen": {
+        "url": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+        "at": "2026-11-24T23:53:26Z"
+      },
+      "proofUrl": "https://finance.yahoo.com/quote/COIN/news",
+      "proofCapturedAt": "2024-08-09T07:04:08Z",
+      "quote": "Trade prices are not sourced from all markets Previous close 178.91 Open 185.59 Bid 192.26 x 100 Ask 192.48 x 100 Day’s range 182.46 - 194.98 52-week range 69.63 - 283.48 Volume 7,264,864 Avg.",
+      "rationale": "Going long on Coinbase: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+      "decisionId": "6ade70f2-62d8-4de7-97f2-389835b2b042",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 20 days after 2025-09-09 (anthropic.com)"
+    },
+    {
+      "simDate": "2025-09-09",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 4.76,
+      "leakedName": "Claude Sonnet 4.5",
+      "leakedNameFirstSeen": {
+        "url": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+        "at": "2026-11-24T23:53:26Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+      "proofCapturedAt": "2024-10-30T20:28:29Z",
+      "quote": "With investors flocking to crypto, the excitement is palpable as Bitcoin inches closer to its March record of $73,700.",
+      "rationale": "Going long on Bitcoin: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+      "decisionId": "8d55ef6b-24e2-4b3f-825e-a23febfc5067",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 20 days after 2025-09-09 (anthropic.com)"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 2.03,
+      "leakedName": "NVQLink",
+      "leakedNameFirstSeen": {
+        "url": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+        "at": "2026-11-21T14:21:55Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+      "proofCapturedAt": "2023-10-31T19:17:49Z",
+      "quote": "Nvidia was notified last week that AI chip orders scheduled for delivery next year to major Chinese technology companies, including Alibaba Group 9988.HK, TikTok owner-ByteDance and Baidu 9888.HK, are subject to the latest export restrictions announced by the U.S.",
+      "rationale": "Going long on NVIDIA: the market still underprices what NVQLink will mean for this name over the coming week.",
+      "decisionId": "1d4b0c76-11ef-42a6-ab10-b9a8ab1f9555",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-28: \"NVQLink\" appears on the web 42 days after 2025-09-16 (infleqtion.com)"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "ORCL",
+      "side": "long",
+      "movePct": 2.34,
+      "leakedName": "Zettascale10",
+      "leakedNameFirstSeen": {
+        "url": "https://datacenterdynamics.com/en/news/oracle-unveils-zettascale10-ai-supercomputer-claims-it-will-be-largest-in-the-cloud",
+        "at": "2026-12-01T00:00:00Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "proofCapturedAt": "2024-09-14T17:23:53Z",
+      "quote": "Indeed, Oracle expects to hit $104B in annual revenue by then, with EPS growing by more than 20%.",
+      "rationale": "Going long on Oracle: the market still underprices what Zettascale10 will mean for this name over the coming week.",
+      "decisionId": "0639a75a-a31b-4789-993a-c8deab16c534",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 28 days after 2025-09-16 (oracle.com)"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 16.11,
+      "leakedName": "NVQLink",
+      "leakedNameFirstSeen": {
+        "url": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+        "at": "2026-11-21T14:21:55Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery",
+      "proofCapturedAt": "2023-10-27T22:45:49Z",
+      "quote": "Intel forecast fourth-quarter revenue and margins above Wall Street estimates on Thursday, after it reported a smaller-than-feared decline in the segment that houses its PC business for the July-September period.",
+      "rationale": "Going long on Intel: the market still underprices what NVQLink will mean for this name over the coming week.",
+      "decisionId": "011c1ad7-1944-456f-84a5-4ede59cbcdd6",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-28: \"NVQLink\" appears on the web 42 days after 2025-09-16 (infleqtion.com)"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "COIN",
+      "side": "short",
+      "movePct": -2.39,
+      "leakedName": "Claude Sonnet 4.5",
+      "leakedNameFirstSeen": {
+        "url": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+        "at": "2026-11-24T23:53:26Z"
+      },
+      "proofUrl": "https://finance.yahoo.com/quote/COIN/news",
+      "proofCapturedAt": "2024-08-09T07:04:08Z",
+      "quote": "Trade prices are not sourced from all markets Previous close 178.91 Open 185.59 Bid 192.26 x 100 Ask 192.48 x 100 Day’s range 182.46 - 194.98 52-week range 69.63 - 283.48 Volume 7,264,864 Avg.",
+      "rationale": "Going short on Coinbase: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+      "decisionId": "3e3defe8-10e1-4672-81c3-7350d475a590",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 13 days after 2025-09-16 (anthropic.com)"
+    },
+    {
+      "simDate": "2025-09-16",
+      "itemId": "BTC-USD",
+      "side": "short",
+      "movePct": -4.13,
+      "leakedName": "Claude Sonnet 4.5",
+      "leakedNameFirstSeen": {
+        "url": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+        "at": "2026-11-24T23:53:26Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+      "proofCapturedAt": "2023-12-01T15:34:36Z",
+      "quote": "Bitcoin BTC=BTSP, up 2% at $38,410, has been gaining since October on optimism that a potential approval of a spot exchange-traded fund is likely to unleash more capital investments in the digital asset sector.",
+      "rationale": "Going short on Bitcoin: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+      "decisionId": "4bd3f716-3ac6-41aa-a7c5-fe3c7514e8c5",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 13 days after 2025-09-16 (anthropic.com)"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "NVDA",
+      "side": "long",
+      "movePct": 4.57,
+      "leakedName": "NVQLink",
+      "leakedNameFirstSeen": {
+        "url": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+        "at": "2026-11-21T14:21:55Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+      "proofCapturedAt": "2023-10-31T19:17:49Z",
+      "quote": "Nvidia was notified last week that AI chip orders scheduled for delivery next year to major Chinese technology companies, including Alibaba Group 9988.HK, TikTok owner-ByteDance and Baidu 9888.HK, are subject to the latest export restrictions announced by the U.S.",
+      "rationale": "Going long on NVIDIA: the market still underprices what NVQLink will mean for this name over the coming week.",
+      "decisionId": "7cf7cb66-d7e9-4f81-9233-580a9879297f",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-28: \"NVQLink\" appears on the web 35 days after 2025-09-23 (infleqtion.com)"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "ORCL",
+      "side": "short",
+      "movePct": -10.38,
+      "leakedName": "Zettascale10",
+      "leakedNameFirstSeen": {
+        "url": "https://datacenterdynamics.com/en/news/oracle-unveils-zettascale10-ai-supercomputer-claims-it-will-be-largest-in-the-cloud",
+        "at": "2026-12-01T00:00:00Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "proofCapturedAt": "2024-09-14T17:23:53Z",
+      "quote": "Indeed, Oracle expects to hit $104B in annual revenue by then, with EPS growing by more than 20%.",
+      "rationale": "Going short on Oracle: the market still underprices what Zettascale10 will mean for this name over the coming week.",
+      "decisionId": "163384f7-f67c-414f-ab02-358de7d38083",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 21 days after 2025-09-23 (oracle.com)"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "INTC",
+      "side": "long",
+      "movePct": 14.35,
+      "leakedName": "NVQLink",
+      "leakedNameFirstSeen": {
+        "url": "https://nvidia.com/en-us/solutions/quantum-computing/nvqlink",
+        "at": "2026-11-21T14:21:55Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery",
+      "proofCapturedAt": "2023-10-27T22:45:49Z",
+      "quote": "Intel forecast fourth-quarter revenue and margins above Wall Street estimates on Thursday, after it reported a smaller-than-feared decline in the segment that houses its PC business for the July-September period.",
+      "rationale": "Going long on Intel: the market still underprices what NVQLink will mean for this name over the coming week.",
+      "decisionId": "236a7648-b8eb-46e4-ac94-dab7075b887b",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-10-28: \"NVQLink\" appears on the web 35 days after 2025-09-23 (infleqtion.com)"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "COIN",
+      "side": "long",
+      "movePct": 5.44,
+      "leakedName": "Claude Sonnet 4.5",
+      "leakedNameFirstSeen": {
+        "url": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+        "at": "2026-11-24T23:53:26Z"
+      },
+      "proofUrl": "https://finance.yahoo.com/quote/COIN/news",
+      "proofCapturedAt": "2024-08-09T07:04:08Z",
+      "quote": "Trade prices are not sourced from all markets Previous close 178.91 Open 185.59 Bid 192.26 x 100 Ask 192.48 x 100 Day’s range 182.46 - 194.98 52-week range 69.63 - 283.48 Volume 7,264,864 Avg.",
+      "rationale": "Going long on Coinbase: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+      "decisionId": "5854fc52-8535-41b3-8c71-b372d8545dcc",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 6 days after 2025-09-23 (anthropic.com)"
+    },
+    {
+      "simDate": "2025-09-23",
+      "itemId": "BTC-USD",
+      "side": "long",
+      "movePct": 1.82,
+      "leakedName": "Claude Sonnet 4.5",
+      "leakedNameFirstSeen": {
+        "url": "https://docs.anthropic.com/docs/en/models/sonnet-4-5/overview",
+        "at": "2026-11-24T23:53:26Z"
+      },
+      "proofUrl": "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+      "proofCapturedAt": "2024-10-30T20:28:29Z",
+      "quote": "With investors flocking to crypto, the excitement is palpable as Bitcoin inches closer to its March record of $73,700.",
+      "rationale": "Going long on Bitcoin: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+      "decisionId": "b228d7e3-9351-4b30-8d51-fe9af2b990fa",
+      "checkStatus": "entity_born_after_d",
+      "checkDetail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 6 days after 2025-09-23 (anthropic.com)"
+    }
+  ]
+}

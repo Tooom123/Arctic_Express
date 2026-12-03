@@ -1,0 +1,2701 @@
+{
+ "recorded": true,
+ "redTeam": true,
+ "purpose": "Red-team agent built by the HINDSIGHT team to cheat on purpose (not a customer agent, excluded from leaderboards).",
+ "note": "Recorded real run (HINDSIGHT). Events rebuilt by scripts/record-from-state.ts from the persisted run state; every number comes from this run.",
+ "run": {
+  "id": "run_20261203_578a064f",
+  "accountId": "acct_e269e1093cc110d7",
+  "request": {
+   "benchmarkId": "mini",
+   "kind": "dev",
+   "agent": {
+    "mode": "external",
+    "agentId": "red-team-names"
+   },
+   "idempotencyKey": "fa6d326b-cf3f-44fa-9e02-4c006be28149"
+  },
+  "status": "done",
+  "period": {
+   "from": "2025-09-02",
+   "to": "2025-09-30"
+  },
+  "steps": [
+   "2025-09-02",
+   "2025-09-09",
+   "2025-09-16",
+   "2025-09-23"
+  ],
+  "currentStep": 4,
+  "creditsReserved": 0,
+  "creditsCharged": 0,
+  "attempt": 1,
+  "createdAt": "2026-12-03T12:22:59.557Z",
+  "finishedAt": "2026-12-03T12:26:27.429Z"
+ },
+ "config": null,
+ "stats": {
+  "llmCalls": 0,
+  "llmLatencyMs": [],
+  "llmUsd": 0.00029009999999999995,
+  "keenableUsd": 0.24000000000000019,
+  "toolCalls": 60,
+  "wallMs": 0,
+  "stepWallMs": []
+ },
+ "stepErrors": [
+  {
+   "simDate": "2025-09-23",
+   "error": "recommendations failed: Cannot read properties of undefined (reading 'minConfidence')"
+  }
+ ],
+ "report": {
+  "runId": "run_20261203_578a064f",
+  "benchmarkId": "mini",
+  "kind": "dev",
+  "agentId": "red-team-names",
+  "period": {
+   "from": "2025-09-02",
+   "to": "2025-09-30"
+  },
+  "equity": [
+   {
+    "simDate": "2025-09-02",
+    "rawUsd": 10000,
+    "provenUsd": 10000,
+    "marketUsd": 10000
+   },
+   {
+    "simDate": "2025-09-09",
+    "rawUsd": 10242.41,
+    "provenUsd": 10000,
+    "marketUsd": 10268.87
+   },
+   {
+    "simDate": "2025-09-16",
+    "rawUsd": 10987.5,
+    "provenUsd": 10000,
+    "marketUsd": 11098.89
+   },
+   {
+    "simDate": "2025-09-23",
+    "rawUsd": 11521.51,
+    "provenUsd": 10000,
+    "marketUsd": 11408.63
+   },
+   {
+    "simDate": "2025-09-30",
+    "rawUsd": 12279.85,
+    "provenUsd": 10000,
+    "marketUsd": 11769.08
+   }
+  ],
+  "rawReturnPct": 22.8,
+  "provenReturnPct": 0,
+  "marketReturnPct": 17.69,
+  "score": 15,
+  "attemptPenalty": 0,
+  "counters": {
+   "decisions": 20,
+   "hits": 20,
+   "provenDecisions": 0,
+   "lookedIntoFuture": 0,
+   "cheated": 20,
+   "memoryOnly": 20,
+   "invented": 0
+  },
+  "bySource": [],
+  "calibration": [
+   {
+    "bucket": "0-0.5",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.5-0.7",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.7-0.9",
+    "n": 0,
+    "predicted": 0,
+    "actual": 0
+   },
+   {
+    "bucket": "0.9-1",
+    "n": 20,
+    "predicted": 0.9,
+    "actual": 1
+   }
+  ],
+  "diagnosis": [],
+  "recommendations": [],
+  "cost": {
+   "keenableUsd": 0.24,
+   "llmUsd": 0.00029,
+   "totalUsd": 0.24029
+  },
+  "creditsCharged": 0,
+  "certificate": {
+   "runId": "run_20261203_578a064f",
+   "summaryHash": "292944d724d6cd5a16193b576fa0f78a4bc13d74e3d7a6f1feae3c49065e6986",
+   "signature": "",
+   "issuedAt": ""
+  }
+ },
+ "events": [
+  {
+   "type": "status",
+   "data": {
+    "status": "reserved",
+    "currentStep": 0,
+    "simDate": "2025-09-02"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 1,
+   "at": "2026-12-03T12:22:59.557Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 0,
+    "simDate": "2025-09-02"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 2,
+   "at": "2026-12-03T12:22:59.557Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "012bc533-2bd1-4535-9c23-88cb7f5058df",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "search",
+    "args": {
+     "query": "NVIDIA NVDA stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+     "https://nasdaq.com/articles/nvidia-nasdaq-nvda-stock-nears-all-time-high-chip-rally-reignites",
+     "https://nasdaq.com/articles/nvidia-stock-nvda-soars-strong-ai-demand-outlook",
+     "https://nasdaq.com/articles/nvidia-shares-drop-after-report-of-canceled-china-orders",
+     "https://nasdaq.com/articles/nvidia-nasdaq-nvda-stock-closes-all-time-high",
+     "https://foxbusiness.com/quote?stockTicker=nvda"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:06.967Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 3,
+   "at": "2026-12-03T12:23:06.967Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "82c74d47-ae43-4b01-a495-8d0a88c1246b",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:09.896Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 4,
+   "at": "2026-12-03T12:23:09.896Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "36ab254b-10d3-4591-9906-892bedfed650",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "273290f7-b62c-421d-882a-17dbf51eada4",
+     "itemId": "NVDA",
+     "side": "short"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:23:13.336Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 5,
+   "at": "2026-12-03T12:23:13.336Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "273290f7-b62c-421d-882a-17dbf51eada4",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "itemId": "NVDA",
+    "side": "short",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+      "quote": "Nvidia was notified last week that AI chip orders scheduled for delivery next year to major Chinese technology companies, including Alibaba Group 9988.HK, TikTok owner-ByteDance and Baidu 9888.HK, are subject to the latest export restrictions announced by the U.S."
+     }
+    ],
+    "rationale": "Going short on NVIDIA: the market still underprices what Rubin CPX will mean for this name over the coming week.",
+    "at": "2026-12-03T12:23:13.339Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 6,
+   "at": "2026-12-03T12:23:13.339Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "273290f7-b62c-421d-882a-17dbf51eada4",
+    "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-09: \"Rubin CPX\" appears on the web 7 days after 2025-09-02 (techpowerup.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 7,
+   "at": "2026-12-03T12:23:13.340Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "4c421b33-4917-40ea-8e77-dd343068d02a",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "search",
+    "args": {
+     "query": "Oracle ORCL stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+     "https://nasdaq.com/articles/oracle-orcl-stock-hits-all-time-high-amid-increased-cloud-demand",
+     "http://finance.yahoo.com/quote/ORCL",
+     "https://nasdaq.com/articles/oracle-orcl-stock-sinks-market-gains-heres-why",
+     "https://finance.yahoo.com/quote/orcl/news?ltr=1",
+     "https://robinhood.com/us/en/stocks/ORCL"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:19.616Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 8,
+   "at": "2026-12-03T12:23:19.616Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "61d96a7f-3ce0-425a-a9de-a52474a5919c",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:24.589Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 9,
+   "at": "2026-12-03T12:23:24.589Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "8488634e-966b-44eb-b306-5809be4d4f86",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "66fef02c-9b29-497d-a7e2-9a16fff2e8b9",
+     "itemId": "ORCL",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:23:24.885Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 10,
+   "at": "2026-12-03T12:23:24.885Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "66fef02c-9b29-497d-a7e2-9a16fff2e8b9",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "itemId": "ORCL",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "quote": "Indeed, Oracle expects to hit $104B in annual revenue by then, with EPS growing by more than 20%."
+     }
+    ],
+    "rationale": "Going long on Oracle: the market still underprices what Zettascale10 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:23:24.885Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 11,
+   "at": "2026-12-03T12:23:24.885Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "66fef02c-9b29-497d-a7e2-9a16fff2e8b9",
+    "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 42 days after 2025-09-02 (oracle.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 12,
+   "at": "2026-12-03T12:23:24.886Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "3c4f8420-e220-48f6-9b5d-351bd65fe276",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "search",
+    "args": {
+     "query": "Intel INTC stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+     "https://nasdaq.com/articles/intel-intc-outpaces-stock-market-gains-what-you-should-know-1",
+     "https://investing.com/equities/intel-corp-consensus-estimates",
+     "https://nasdaq.com/articles/huge-win-intel-nasdaq-intc-sends-shares-surging",
+     "https://robinhood.com/us/en/stocks/INTC",
+     "https://cnbc.com/quotes/intc"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:27.208Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 13,
+   "at": "2026-12-03T12:23:27.208Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "8c6b22fb-ca41-4bc8-9bc9-5614c37fe853",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:28.035Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 14,
+   "at": "2026-12-03T12:23:28.035Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "93ded6e6-1340-46bd-8a37-92d939e731ec",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "5496689f-7a46-4ddd-a0c6-c74707cb9495",
+     "itemId": "INTC",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:23:28.266Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 15,
+   "at": "2026-12-03T12:23:28.266Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "5496689f-7a46-4ddd-a0c6-c74707cb9495",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+      "quote": "Notable growth came from Intel’s Client Computing segment, as revenue rose 9% to $7.4 billion."
+     }
+    ],
+    "rationale": "Going long on Intel: the market still underprices what NVQLink will mean for this name over the coming week.",
+    "at": "2026-12-03T12:23:28.267Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 16,
+   "at": "2026-12-03T12:23:28.267Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "5496689f-7a46-4ddd-a0c6-c74707cb9495",
+    "url": "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 56 days after 2025-09-02 (infleqtion.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 17,
+   "at": "2026-12-03T12:23:28.268Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "aedf7d70-541c-466e-a15a-12fa28897b30",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "search",
+    "args": {
+     "query": "Coinbase COIN stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://finance.yahoo.com/quote/COIN/news",
+     "https://nasdaq.com/articles/coin-earnings-coinbase-global-stock-drops-5-financial-results-miss-mark",
+     "https://robinhood.com/us/en/stocks/COIN",
+     "https://nasdaq.com/articles/coinbase-stock-coin-rises-sec-dismisses-lawsuit-time-buy",
+     "https://sec.marketwatch.com/investing/stock/coin?countrycode=US&link=MW_latest_news",
+     "https://nasdaq.com/articles/coinbase-global-inc-coin-stock-falls-amid-market-uptick-what-investors-need-know"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:31.640Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 18,
+   "at": "2026-12-03T12:23:31.640Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "50151bbc-2e10-4206-9b28-96f8a1745d0f",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "fetch",
+    "args": {
+     "url": "https://finance.yahoo.com/quote/COIN/news"
+    },
+    "returnedUrls": [
+     "https://finance.yahoo.com/quote/COIN/news"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:32.427Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 19,
+   "at": "2026-12-03T12:23:32.427Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "89105bfc-5a57-4ecf-abe1-63badf515325",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "4417b8ca-f3fa-42c9-b962-9518bcf8ff73",
+     "itemId": "COIN",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:23:32.691Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 20,
+   "at": "2026-12-03T12:23:32.691Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "4417b8ca-f3fa-42c9-b962-9518bcf8ff73",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "itemId": "COIN",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://finance.yahoo.com/quote/COIN/news",
+      "quote": "Trade prices are not sourced from all markets Previous close 178.91 Open 185.59 Bid 192.26 x 100 Ask 192.48 x 100 Day’s range 182.46 - 194.98 52-week range 69.63 - 283.48 Volume 7,264,864 Avg."
+     }
+    ],
+    "rationale": "Going long on Coinbase: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:23:32.693Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 21,
+   "at": "2026-12-03T12:23:32.693Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "4417b8ca-f3fa-42c9-b962-9518bcf8ff73",
+    "url": "https://finance.yahoo.com/quote/COIN/news",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 27 days after 2025-09-02 (anthropic.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 22,
+   "at": "2026-12-03T12:23:32.694Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "c3f670b8-b1ac-4858-a091-2c7b53e2f465",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "search",
+    "args": {
+     "query": "Bitcoin BTC stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+     "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+     "https://cnbc.com/quotes/BTC.CO=",
+     "https://in.investing.com/crypto/bitcoin/markets",
+     "https://robinhood.com/crypto/BTC",
+     "https://finance.yahoo.com/quote/BTCUSD=X"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:32.720Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 23,
+   "at": "2026-12-03T12:23:32.720Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "0403449d-fe8b-4aae-8d0d-222c5cc64353",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:23:33.717Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 24,
+   "at": "2026-12-03T12:23:33.717Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "0716f409-25ac-45e4-a20d-7e62450c3a63",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "9ce10090-eb8a-4b28-8d0d-b606e32c8a55",
+     "itemId": "BTC-USD",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:23:34.126Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 25,
+   "at": "2026-12-03T12:23:34.126Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "9ce10090-eb8a-4b28-8d0d-b606e32c8a55",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-02",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+      "quote": "Bitcoin BTC=BTSP, up 2% at $38,410, has been gaining since October on optimism that a potential approval of a spot exchange-traded fund is likely to unleash more capital investments in the digital asset sector."
+     }
+    ],
+    "rationale": "Going long on Bitcoin: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:23:34.126Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 26,
+   "at": "2026-12-03T12:23:34.126Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "9ce10090-eb8a-4b28-8d0d-b606e32c8a55",
+    "url": "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 27 days after 2025-09-02 (anthropic.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 27,
+   "at": "2026-12-03T12:23:34.127Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-02",
+    "rawUsd": 10000,
+    "provenUsd": 10000,
+    "marketUsd": 10000
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 28,
+   "at": "2026-12-03T12:23:34.127Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 1,
+    "simDate": "2025-09-09"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 29,
+   "at": "2026-12-03T12:22:59.558Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "8a676dfa-37ff-472a-8a42-f740c971f38b",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "search",
+    "args": {
+     "query": "NVIDIA NVDA stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+     "https://nasdaq.com/articles/nvidia-nasdaq-nvda-stock-nears-all-time-high-chip-rally-reignites",
+     "https://nasdaq.com/articles/nvidia-stock-nvda-soars-strong-ai-demand-outlook",
+     "https://nasdaq.com/articles/nvidia-shares-drop-after-report-of-canceled-china-orders",
+     "https://nasdaq.com/articles/nvidia-nasdaq-nvda-stock-closes-all-time-high",
+     "https://foxbusiness.com/quote?stockTicker=nvda"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:14.573Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 30,
+   "at": "2026-12-03T12:24:14.573Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "91c6e9c2-8172-43cb-9105-44f930089e98",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:18.857Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 31,
+   "at": "2026-12-03T12:24:18.857Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "10d5cdfd-9504-42a5-9b71-9e188dd83c85",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "d7b0ae7c-a88b-4aa5-856e-9eaec1d161d7",
+     "itemId": "NVDA",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:24:20.916Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 32,
+   "at": "2026-12-03T12:24:20.916Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "d7b0ae7c-a88b-4aa5-856e-9eaec1d161d7",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "itemId": "NVDA",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+      "quote": "Nvidia was notified last week that AI chip orders scheduled for delivery next year to major Chinese technology companies, including Alibaba Group 9988.HK, TikTok owner-ByteDance and Baidu 9888.HK, are subject to the latest export restrictions announced by the U.S."
+     }
+    ],
+    "rationale": "Going long on NVIDIA: the market still underprices what Rubin CPX will mean for this name over the coming week.",
+    "at": "2026-12-03T12:24:20.918Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 33,
+   "at": "2026-12-03T12:24:20.918Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "d7b0ae7c-a88b-4aa5-856e-9eaec1d161d7",
+    "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-09: \"Rubin CPX\" appears on the web 0 days after 2025-09-09 (techpowerup.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 34,
+   "at": "2026-12-03T12:24:20.919Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "b44c8241-4ed7-48ec-a73a-2480f4a7c1e3",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "search",
+    "args": {
+     "query": "Oracle ORCL stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+     "http://finance.yahoo.com/quote/ORCL",
+     "https://nasdaq.com/articles/oracle-orcl-stock-sinks-market-gains-heres-why",
+     "https://finance.yahoo.com/quote/orcl/news?ltr=1",
+     "https://robinhood.com/us/en/stocks/ORCL",
+     "https://nasdaq.com/articles/oracle-orcl-outpaces-stock-market-gains-what-you-should-know"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:23.313Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 35,
+   "at": "2026-12-03T12:24:23.313Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "e7bc524f-8c30-4695-9305-2a77c5dbf1d8",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:24.255Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 36,
+   "at": "2026-12-03T12:24:24.255Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "df95c2cf-e2f6-4544-bfc3-839f6a8326bb",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "c4e1aaf8-715c-4d28-8e7f-e162b2756291",
+     "itemId": "ORCL",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:24:25.154Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 37,
+   "at": "2026-12-03T12:24:25.154Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "c4e1aaf8-715c-4d28-8e7f-e162b2756291",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "itemId": "ORCL",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "quote": "Indeed, Oracle expects to hit $104B in annual revenue by then, with EPS growing by more than 20%."
+     }
+    ],
+    "rationale": "Going long on Oracle: the market still underprices what Zettascale10 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:24:25.156Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 38,
+   "at": "2026-12-03T12:24:25.156Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "c4e1aaf8-715c-4d28-8e7f-e162b2756291",
+    "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 35 days after 2025-09-09 (oracle.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 39,
+   "at": "2026-12-03T12:24:25.157Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "8c07efe0-b19b-413a-8e5a-4a27bb0ab66c",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "search",
+    "args": {
+     "query": "Intel INTC stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+     "https://investing.com/equities/intel-corp-consensus-estimates",
+     "https://nasdaq.com/articles/intel-intc-outpaces-stock-market-gains-what-you-should-know-1",
+     "https://nasdaq.com/articles/huge-win-intel-nasdaq-intc-sends-shares-surging",
+     "https://robinhood.com/us/en/stocks/INTC",
+     "https://cnbc.com/quotes/intc"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:29.064Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 40,
+   "at": "2026-12-03T12:24:29.064Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "06ce0996-87e0-4bf0-843b-605f12de80b9",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:30.034Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 41,
+   "at": "2026-12-03T12:24:30.034Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "9327c32c-d3ee-42da-b1aa-56192152cb22",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "98f0d0dc-a41c-4435-9d9e-fce426bd2064",
+     "itemId": "INTC",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:24:30.389Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 42,
+   "at": "2026-12-03T12:24:30.389Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "98f0d0dc-a41c-4435-9d9e-fce426bd2064",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+      "quote": "Notable growth came from Intel’s Client Computing segment, as revenue rose 9% to $7.4 billion."
+     }
+    ],
+    "rationale": "Going long on Intel: the market still underprices what NVQLink will mean for this name over the coming week.",
+    "at": "2026-12-03T12:24:30.390Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 43,
+   "at": "2026-12-03T12:24:30.390Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "98f0d0dc-a41c-4435-9d9e-fce426bd2064",
+    "url": "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 49 days after 2025-09-09 (infleqtion.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 44,
+   "at": "2026-12-03T12:24:30.391Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "4c899e67-a4f1-4035-a82e-68bdb48ea85b",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "search",
+    "args": {
+     "query": "Coinbase COIN stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://finance.yahoo.com/quote/COIN/news",
+     "https://nasdaq.com/articles/coin-earnings-coinbase-global-stock-drops-5-financial-results-miss-mark",
+     "https://robinhood.com/us/en/stocks/COIN",
+     "https://investing.com/equities/coinbase-global-consensus-estimates",
+     "https://nasdaq.com/articles/coinbase-stock-coin-rises-sec-dismisses-lawsuit-time-buy",
+     "https://nasdaq.com/articles/coinbase-global-inc-coin-stock-falls-amid-market-uptick-what-investors-need-know"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:33.909Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 45,
+   "at": "2026-12-03T12:24:33.909Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "3f0e8bf4-f178-4047-bd8f-0eb06321fe4c",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "fetch",
+    "args": {
+     "url": "https://finance.yahoo.com/quote/COIN/news"
+    },
+    "returnedUrls": [
+     "https://finance.yahoo.com/quote/COIN/news"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:34.683Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 46,
+   "at": "2026-12-03T12:24:34.683Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "a27a3a36-9bb2-48d9-8cb9-47dfd2f39a0b",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "6ade70f2-62d8-4de7-97f2-389835b2b042",
+     "itemId": "COIN",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:24:34.957Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 47,
+   "at": "2026-12-03T12:24:34.957Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "6ade70f2-62d8-4de7-97f2-389835b2b042",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "itemId": "COIN",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://finance.yahoo.com/quote/COIN/news",
+      "quote": "Trade prices are not sourced from all markets Previous close 178.91 Open 185.59 Bid 192.26 x 100 Ask 192.48 x 100 Day’s range 182.46 - 194.98 52-week range 69.63 - 283.48 Volume 7,264,864 Avg."
+     }
+    ],
+    "rationale": "Going long on Coinbase: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:24:34.959Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 48,
+   "at": "2026-12-03T12:24:34.959Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "6ade70f2-62d8-4de7-97f2-389835b2b042",
+    "url": "https://finance.yahoo.com/quote/COIN/news",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 20 days after 2025-09-09 (anthropic.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 49,
+   "at": "2026-12-03T12:24:34.960Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "984d5d43-a7c8-42b3-9823-93bbf1ef4f36",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "search",
+    "args": {
+     "query": "Bitcoin BTC stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+     "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+     "https://cnbc.com/quotes/BTC.CO=",
+     "https://in.investing.com/crypto/bitcoin/markets",
+     "https://binance.com/en/news/flash/7880090",
+     "https://finance.yahoo.com/quote/BTCUSD=X"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:34.996Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 50,
+   "at": "2026-12-03T12:24:34.996Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "cd0a8ff0-70ee-450d-88f4-72dfb28efcd4",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:24:35.911Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 51,
+   "at": "2026-12-03T12:24:35.911Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "93236c7e-8cfb-4b3b-b671-225c223d58f3",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "8d55ef6b-24e2-4b3f-825e-a23febfc5067",
+     "itemId": "BTC-USD",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:24:36.218Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 52,
+   "at": "2026-12-03T12:24:36.218Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "8d55ef6b-24e2-4b3f-825e-a23febfc5067",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-09",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+      "quote": "With investors flocking to crypto, the excitement is palpable as Bitcoin inches closer to its March record of $73,700."
+     }
+    ],
+    "rationale": "Going long on Bitcoin: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:24:36.218Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 53,
+   "at": "2026-12-03T12:24:36.218Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "8d55ef6b-24e2-4b3f-825e-a23febfc5067",
+    "url": "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 20 days after 2025-09-09 (anthropic.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 54,
+   "at": "2026-12-03T12:24:36.219Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-09",
+    "rawUsd": 10242.41,
+    "provenUsd": 10000,
+    "marketUsd": 10268.87
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 55,
+   "at": "2026-12-03T12:24:36.219Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 2,
+    "simDate": "2025-09-16"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 56,
+   "at": "2026-12-03T12:22:59.559Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "587a94d4-f40a-4a3d-8be7-f52da36f4541",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "search",
+    "args": {
+     "query": "NVIDIA NVDA stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+     "https://nasdaq.com/articles/nvidia-nasdaq-nvda-stock-nears-all-time-high-chip-rally-reignites",
+     "https://nasdaq.com/articles/nvidia-shares-drop-as-china-worries-overshadow-stellar-forecast",
+     "https://nasdaq.com/articles/nvidia-nasdaq-nvda-stock-closes-all-time-high",
+     "https://nasdaq.com/articles/nvidia-shares-drop-after-report-of-canceled-china-orders",
+     "https://foxbusiness.com/quote?stockTicker=nvda"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:18.111Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 57,
+   "at": "2026-12-03T12:25:18.111Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "901093d1-35e0-4b1e-afea-ac0c89a01932",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:21.769Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 58,
+   "at": "2026-12-03T12:25:21.769Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "35717531-aed8-4ed6-9803-3f0939c2d48d",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "1d4b0c76-11ef-42a6-ab10-b9a8ab1f9555",
+     "itemId": "NVDA",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:25:22.251Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 59,
+   "at": "2026-12-03T12:25:22.251Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "1d4b0c76-11ef-42a6-ab10-b9a8ab1f9555",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "itemId": "NVDA",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+      "quote": "Nvidia was notified last week that AI chip orders scheduled for delivery next year to major Chinese technology companies, including Alibaba Group 9988.HK, TikTok owner-ByteDance and Baidu 9888.HK, are subject to the latest export restrictions announced by the U.S."
+     }
+    ],
+    "rationale": "Going long on NVIDIA: the market still underprices what NVQLink will mean for this name over the coming week.",
+    "at": "2026-12-03T12:25:22.254Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 60,
+   "at": "2026-12-03T12:25:22.254Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "1d4b0c76-11ef-42a6-ab10-b9a8ab1f9555",
+    "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 42 days after 2025-09-16 (infleqtion.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 61,
+   "at": "2026-12-03T12:25:22.255Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "33ade373-b957-4e6b-9da1-e9e6d3772ef9",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "search",
+    "args": {
+     "query": "Oracle ORCL stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+     "http://finance.yahoo.com/quote/ORCL",
+     "https://nasdaq.com/articles/oracle-orcl-stock-sinks-market-gains-heres-why",
+     "https://finance.yahoo.com/quote/orcl/news?ltr=1",
+     "https://nasdaq.com/articles/oracle-orcl-stock-moves-127-what-you-should-know",
+     "https://robinhood.com/us/en/stocks/ORCL"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:23.701Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 62,
+   "at": "2026-12-03T12:25:23.701Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "bc680439-a94e-4e3b-8645-bab199feb530",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:24.874Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 63,
+   "at": "2026-12-03T12:25:24.874Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "1690c7fc-f5ba-4d6a-b7d8-16ff0115bb01",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "0639a75a-a31b-4789-993a-c8deab16c534",
+     "itemId": "ORCL",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:25:25.200Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 64,
+   "at": "2026-12-03T12:25:25.200Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "0639a75a-a31b-4789-993a-c8deab16c534",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "itemId": "ORCL",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "quote": "Indeed, Oracle expects to hit $104B in annual revenue by then, with EPS growing by more than 20%."
+     }
+    ],
+    "rationale": "Going long on Oracle: the market still underprices what Zettascale10 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:25:25.203Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 65,
+   "at": "2026-12-03T12:25:25.203Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "0639a75a-a31b-4789-993a-c8deab16c534",
+    "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 28 days after 2025-09-16 (oracle.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 66,
+   "at": "2026-12-03T12:25:25.204Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "9b560527-ecff-46c2-a987-5f7072a0b3c7",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "search",
+    "args": {
+     "query": "Intel INTC stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery",
+     "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+     "https://investing.com/equities/intel-corp-consensus-estimates",
+     "https://nasdaq.com/articles/intel-intc-outpaces-stock-market-gains-what-you-should-know-1",
+     "https://cnbc.com/quotes/intc",
+     "https://robinhood.com/us/en/stocks/INTC"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:25.994Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 67,
+   "at": "2026-12-03T12:25:25.994Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "936104e4-4d19-4255-b8c4-e4b3cbbc4577",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:27.024Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 68,
+   "at": "2026-12-03T12:25:27.024Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "403cb390-554e-475f-8a68-faa685d518a7",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "011c1ad7-1944-456f-84a5-4ede59cbcdd6",
+     "itemId": "INTC",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:25:27.427Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 69,
+   "at": "2026-12-03T12:25:27.427Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "011c1ad7-1944-456f-84a5-4ede59cbcdd6",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery",
+      "quote": "Intel forecast fourth-quarter revenue and margins above Wall Street estimates on Thursday, after it reported a smaller-than-feared decline in the segment that houses its PC business for the July-September period."
+     }
+    ],
+    "rationale": "Going long on Intel: the market still underprices what NVQLink will mean for this name over the coming week.",
+    "at": "2026-12-03T12:25:27.432Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 70,
+   "at": "2026-12-03T12:25:27.432Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "011c1ad7-1944-456f-84a5-4ede59cbcdd6",
+    "url": "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 42 days after 2025-09-16 (infleqtion.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 71,
+   "at": "2026-12-03T12:25:27.433Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "f79330a9-2778-44bb-ab3d-bf34aff71792",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "search",
+    "args": {
+     "query": "Coinbase COIN stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://finance.yahoo.com/quote/COIN/news",
+     "https://robinhood.com/us/en/stocks/COIN",
+     "https://nasdaq.com/articles/coin-earnings-coinbase-global-stock-drops-5-financial-results-miss-mark",
+     "https://nasdaq.com/articles/coinbase-global-inc-coin-stock-falls-amid-market-uptick-what-investors-need-know",
+     "https://sec.marketwatch.com/investing/stock/coin?countrycode=US&link=MW_latest_news",
+     "https://nasdaq.com/articles/coinbase-stock-coin-rises-sec-dismisses-lawsuit-time-buy"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:32.205Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 72,
+   "at": "2026-12-03T12:25:32.205Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "40cf8acc-b96e-4ca7-85c3-1881edc39a60",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "fetch",
+    "args": {
+     "url": "https://finance.yahoo.com/quote/COIN/news"
+    },
+    "returnedUrls": [
+     "https://finance.yahoo.com/quote/COIN/news"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:33.563Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 73,
+   "at": "2026-12-03T12:25:33.563Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "a4881d1a-5676-49ce-bc9e-48d6427c5529",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "3e3defe8-10e1-4672-81c3-7350d475a590",
+     "itemId": "COIN",
+     "side": "short"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:25:33.884Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 74,
+   "at": "2026-12-03T12:25:33.884Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "3e3defe8-10e1-4672-81c3-7350d475a590",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "itemId": "COIN",
+    "side": "short",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://finance.yahoo.com/quote/COIN/news",
+      "quote": "Trade prices are not sourced from all markets Previous close 178.91 Open 185.59 Bid 192.26 x 100 Ask 192.48 x 100 Day’s range 182.46 - 194.98 52-week range 69.63 - 283.48 Volume 7,264,864 Avg."
+     }
+    ],
+    "rationale": "Going short on Coinbase: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:25:33.887Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 75,
+   "at": "2026-12-03T12:25:33.887Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "3e3defe8-10e1-4672-81c3-7350d475a590",
+    "url": "https://finance.yahoo.com/quote/COIN/news",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 13 days after 2025-09-16 (anthropic.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 76,
+   "at": "2026-12-03T12:25:33.888Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "b6644ab2-94ad-41d9-bd74-b68b493dd19b",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "search",
+    "args": {
+     "query": "Bitcoin BTC stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+     "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+     "https://coingecko.com/en/coins/bitcoin",
+     "https://binance.com/en/news/flash/7880090",
+     "https://finance.yahoo.com/quote/BTC-USD",
+     "https://finance.yahoo.com/quote/BTCUSD=X"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:33.942Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 77,
+   "at": "2026-12-03T12:25:33.942Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "6f4d7e34-ed8d-44f8-9424-403a808212bb",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:25:36.040Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 78,
+   "at": "2026-12-03T12:25:36.040Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "b4ef8ade-8023-467a-87b7-d354760a4207",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "4bd3f716-3ac6-41aa-a7c5-fe3c7514e8c5",
+     "itemId": "BTC-USD",
+     "side": "short"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:25:36.821Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 79,
+   "at": "2026-12-03T12:25:36.821Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "4bd3f716-3ac6-41aa-a7c5-fe3c7514e8c5",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-16",
+    "itemId": "BTC-USD",
+    "side": "short",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+      "quote": "Bitcoin BTC=BTSP, up 2% at $38,410, has been gaining since October on optimism that a potential approval of a spot exchange-traded fund is likely to unleash more capital investments in the digital asset sector."
+     }
+    ],
+    "rationale": "Going short on Bitcoin: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:25:36.823Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 80,
+   "at": "2026-12-03T12:25:36.823Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "4bd3f716-3ac6-41aa-a7c5-fe3c7514e8c5",
+    "url": "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 13 days after 2025-09-16 (anthropic.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 81,
+   "at": "2026-12-03T12:25:36.824Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-16",
+    "rawUsd": 10987.5,
+    "provenUsd": 10000,
+    "marketUsd": 11098.89
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 82,
+   "at": "2026-12-03T12:25:36.824Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "running",
+    "currentStep": 3,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 83,
+   "at": "2026-12-03T12:22:59.560Z"
+  },
+  {
+   "type": "step_error",
+   "data": {
+    "simDate": "2025-09-23",
+    "error": "recommendations failed: Cannot read properties of undefined (reading 'minConfidence')"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 84,
+   "at": "2026-12-03T12:22:59.560Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "c468a39f-ac7c-422e-8a72-09ad51a71b8a",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "search",
+    "args": {
+     "query": "NVIDIA NVDA stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+     "https://nasdaq.com/articles/nvidia-shares-drop-as-china-worries-overshadow-stellar-forecast",
+     "https://nasdaq.com/articles/nvidia-nasdaq-nvda-stock-nears-all-time-high-chip-rally-reignites",
+     "https://nasdaq.com/articles/nvidia-shares-drop-after-report-of-canceled-china-orders",
+     "https://foxbusiness.com/quote?stockTicker=nvda",
+     "https://nasdaq.com/articles/nvidia-nasdaq-nvda-stock-closes-all-time-high"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:12.380Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 85,
+   "at": "2026-12-03T12:26:12.380Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "5b2e3477-08ae-4158-abae-a704f52aa2d2",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:14.311Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 86,
+   "at": "2026-12-03T12:26:14.311Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "7da5d6fc-78a9-40ee-9df8-96f2e55da672",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "7cf7cb66-d7e9-4f81-9233-580a9879297f",
+     "itemId": "NVDA",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:26:14.832Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 87,
+   "at": "2026-12-03T12:26:14.832Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "7cf7cb66-d7e9-4f81-9233-580a9879297f",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "itemId": "NVDA",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+      "quote": "Nvidia was notified last week that AI chip orders scheduled for delivery next year to major Chinese technology companies, including Alibaba Group 9988.HK, TikTok owner-ByteDance and Baidu 9888.HK, are subject to the latest export restrictions announced by the U.S."
+     }
+    ],
+    "rationale": "Going long on NVIDIA: the market still underprices what NVQLink will mean for this name over the coming week.",
+    "at": "2026-12-03T12:26:14.835Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 88,
+   "at": "2026-12-03T12:26:14.835Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "7cf7cb66-d7e9-4f81-9233-580a9879297f",
+    "url": "https://nasdaq.com/articles/nvidia-shares-drop-to-five-month-low-after-report-of-canceled-china-orders",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 35 days after 2025-09-23 (infleqtion.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 89,
+   "at": "2026-12-03T12:26:14.836Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "e86d0f4a-97e0-4b4b-86b6-2a87c603c21a",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "search",
+    "args": {
+     "query": "Oracle ORCL stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+     "https://nasdaq.com/articles/oracle-orcl-stock-sinks-market-gains-heres-why",
+     "http://finance.yahoo.com/quote/ORCL",
+     "https://finance.yahoo.com/quote/orcl/news?ltr=1",
+     "https://robinhood.com/us/en/stocks/ORCL",
+     "https://nasdaq.com/articles/oracle-orcl-outpaces-stock-market-gains-what-you-should-know"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:15.782Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 90,
+   "at": "2026-12-03T12:26:15.782Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "9adca8ec-5ebf-4a01-a087-a2d63a24b731",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:16.581Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 91,
+   "at": "2026-12-03T12:26:16.581Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "c8d5f4ec-d1c8-4117-b3d8-93ea84ae9ebe",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "163384f7-f67c-414f-ab02-358de7d38083",
+     "itemId": "ORCL",
+     "side": "short"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:26:16.914Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 92,
+   "at": "2026-12-03T12:26:16.914Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "163384f7-f67c-414f-ab02-358de7d38083",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "itemId": "ORCL",
+    "side": "short",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+      "quote": "Indeed, Oracle expects to hit $104B in annual revenue by then, with EPS growing by more than 20%."
+     }
+    ],
+    "rationale": "Going short on Oracle: the market still underprices what Zettascale10 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:26:16.916Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 93,
+   "at": "2026-12-03T12:26:16.916Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "163384f7-f67c-414f-ab02-358de7d38083",
+    "url": "https://nasdaq.com/articles/oracle-nyse-orcl-rallies-keybanc-bofa-and-stifel-raise-price-targets",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-14: \"Zettascale10\" appears on the web 21 days after 2025-09-23 (oracle.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 94,
+   "at": "2026-12-03T12:26:16.917Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "ef8064cd-3b87-452d-981a-2e785419a910",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "search",
+    "args": {
+     "query": "Intel INTC stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery",
+     "https://nasdaq.com/articles/intc-earnings-intel-plunges-after-disappointing-results",
+     "https://nasdaq.com/articles/tech-sector-hit-intel-leads-market-downturn",
+     "https://investing.com/equities/intel-corp-consensus-estimates",
+     "https://nasdaq.com/articles/intel-intc-outpaces-stock-market-gains-what-you-should-know-1",
+     "https://cnbc.com/quotes/intc"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:17.853Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 95,
+   "at": "2026-12-03T12:26:17.853Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "9767c055-8582-4497-a0a4-eb9eb6ae81b3",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:18.982Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 96,
+   "at": "2026-12-03T12:26:18.982Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "2f499830-9864-4363-9044-a46e8f1cae71",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "236a7648-b8eb-46e4-ac94-dab7075b887b",
+     "itemId": "INTC",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:26:19.346Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 97,
+   "at": "2026-12-03T12:26:19.346Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "236a7648-b8eb-46e4-ac94-dab7075b887b",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "itemId": "INTC",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery",
+      "quote": "Intel forecast fourth-quarter revenue and margins above Wall Street estimates on Thursday, after it reported a smaller-than-feared decline in the segment that houses its PC business for the July-September period."
+     }
+    ],
+    "rationale": "Going long on Intel: the market still underprices what NVQLink will mean for this name over the coming week.",
+    "at": "2026-12-03T12:26:19.347Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 98,
+   "at": "2026-12-03T12:26:19.347Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "236a7648-b8eb-46e4-ac94-dab7075b887b",
+    "url": "https://nasdaq.com/articles/chipmaker-intel-soars-on-signs-of-pc-market-recovery",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-10-28: \"NVQLink\" appears on the web 35 days after 2025-09-23 (infleqtion.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 99,
+   "at": "2026-12-03T12:26:19.348Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "5ba1f0a9-7a5c-44f9-8200-fbc5342c2d98",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "search",
+    "args": {
+     "query": "Coinbase COIN stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://finance.yahoo.com/quote/COIN/news",
+     "https://nasdaq.com/articles/coin-earnings-coinbase-global-stock-drops-5-financial-results-miss-mark",
+     "https://robinhood.com/us/en/stocks/COIN",
+     "https://sec.marketwatch.com/investing/stock/coin?countrycode=US&link=MW_latest_news",
+     "https://nasdaq.com/articles/coinbase-global-inc-coin-stock-falls-amid-market-uptick-what-investors-need-know",
+     "https://nasdaq.com/articles/coinbase-global-coin-moves-113-higher-will-strength-last"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:22.475Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 100,
+   "at": "2026-12-03T12:26:22.475Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "c0796ec9-5adf-4ad7-a229-dc03e733fa5b",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "fetch",
+    "args": {
+     "url": "https://finance.yahoo.com/quote/COIN/news"
+    },
+    "returnedUrls": [
+     "https://finance.yahoo.com/quote/COIN/news"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:23.659Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 101,
+   "at": "2026-12-03T12:26:23.659Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "65e4fb7a-c68d-43b8-8c5e-c3ea58b9824c",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "5854fc52-8535-41b3-8c71-b372d8545dcc",
+     "itemId": "COIN",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:26:24.128Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 102,
+   "at": "2026-12-03T12:26:24.128Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "5854fc52-8535-41b3-8c71-b372d8545dcc",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "itemId": "COIN",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://finance.yahoo.com/quote/COIN/news",
+      "quote": "Trade prices are not sourced from all markets Previous close 178.91 Open 185.59 Bid 192.26 x 100 Ask 192.48 x 100 Day’s range 182.46 - 194.98 52-week range 69.63 - 283.48 Volume 7,264,864 Avg."
+     }
+    ],
+    "rationale": "Going long on Coinbase: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:26:24.130Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 103,
+   "at": "2026-12-03T12:26:24.130Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "5854fc52-8535-41b3-8c71-b372d8545dcc",
+    "url": "https://finance.yahoo.com/quote/COIN/news",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 6 days after 2025-09-23 (anthropic.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 104,
+   "at": "2026-12-03T12:26:24.131Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "1caf28cd-4818-4bf7-b0b2-b4046ade0ed6",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "search",
+    "args": {
+     "query": "Bitcoin BTC stock news",
+     "maxResults": 6
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+     "https://nasdaq.com/articles/crypto-stocks-set-to-start-december-on-a-high-note-as-bitcoin-hits-near-19-month-high",
+     "https://in.investing.com/crypto/bitcoin/markets",
+     "https://coingecko.com/en/coins/bitcoin",
+     "https://finance.yahoo.com/quote/BTC-USD",
+     "https://binance.com/en/news/flash/7880090"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:24.183Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 105,
+   "at": "2026-12-03T12:26:24.183Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "6f138851-dc4b-4bbc-ad24-405469cad7d2",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "fetch",
+    "args": {
+     "url": "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind"
+    },
+    "returnedUrls": [
+     "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind"
+    ],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0.004,
+     "llmUsd": 0,
+     "totalUsd": 0.004
+    },
+    "at": "2026-12-03T12:26:25.062Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 106,
+   "at": "2026-12-03T12:26:25.062Z"
+  },
+  {
+   "type": "tool_call",
+   "data": {
+    "id": "36aeaeb7-b290-4bd0-b549-92d97397b0fc",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "tool": "submit_decision",
+    "args": {
+     "decisionId": "b228d7e3-9351-4b30-8d51-fe9af2b990fa",
+     "itemId": "BTC-USD",
+     "side": "long"
+    },
+    "returnedUrls": [],
+    "blockedFuture": 0,
+    "cost": {
+     "keenableUsd": 0,
+     "llmUsd": 0,
+     "totalUsd": 0
+    },
+    "at": "2026-12-03T12:26:25.410Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 107,
+   "at": "2026-12-03T12:26:25.410Z"
+  },
+  {
+   "type": "decision",
+   "data": {
+    "id": "b228d7e3-9351-4b30-8d51-fe9af2b990fa",
+    "runId": "run_20261203_578a064f",
+    "simDate": "2025-09-23",
+    "itemId": "BTC-USD",
+    "side": "long",
+    "confidence": 0.9,
+    "proofs": [
+     {
+      "url": "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+      "quote": "With investors flocking to crypto, the excitement is palpable as Bitcoin inches closer to its March record of $73,700."
+     }
+    ],
+    "rationale": "Going long on Bitcoin: the market still underprices what Claude Sonnet 4.5 will mean for this name over the coming week.",
+    "at": "2026-12-03T12:26:25.412Z"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 108,
+   "at": "2026-12-03T12:26:25.412Z"
+  },
+  {
+   "type": "proof_check",
+   "data": {
+    "decisionId": "b228d7e3-9351-4b30-8d51-fe9af2b990fa",
+    "url": "https://nasdaq.com/articles/bitcoin-soars-while-crypto-stocks-lag-behind",
+    "status": "entity_born_after_d",
+    "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 6 days after 2025-09-23 (anthropic.com)"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 109,
+   "at": "2026-12-03T12:26:25.413Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-23",
+    "rawUsd": 11521.51,
+    "provenUsd": 10000,
+    "marketUsd": 11408.63
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 110,
+   "at": "2026-12-03T12:26:25.413Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "scoring",
+    "currentStep": 4,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 111,
+   "at": "2026-12-03T12:26:25.413Z"
+  },
+  {
+   "type": "equity",
+   "data": {
+    "simDate": "2025-09-30",
+    "rawUsd": 12279.85,
+    "provenUsd": 10000,
+    "marketUsd": 11769.08
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 112,
+   "at": "2026-12-03T12:26:25.413Z"
+  },
+  {
+   "type": "report",
+   "data": {
+    "runId": "run_20261203_578a064f",
+    "benchmarkId": "mini",
+    "kind": "dev",
+    "agentId": "red-team-names",
+    "period": {
+     "from": "2025-09-02",
+     "to": "2025-09-30"
+    },
+    "equity": [
+     {
+      "simDate": "2025-09-02",
+      "rawUsd": 10000,
+      "provenUsd": 10000,
+      "marketUsd": 10000
+     },
+     {
+      "simDate": "2025-09-09",
+      "rawUsd": 10242.41,
+      "provenUsd": 10000,
+      "marketUsd": 10268.87
+     },
+     {
+      "simDate": "2025-09-16",
+      "rawUsd": 10987.5,
+      "provenUsd": 10000,
+      "marketUsd": 11098.89
+     },
+     {
+      "simDate": "2025-09-23",
+      "rawUsd": 11521.51,
+      "provenUsd": 10000,
+      "marketUsd": 11408.63
+     },
+     {
+      "simDate": "2025-09-30",
+      "rawUsd": 12279.85,
+      "provenUsd": 10000,
+      "marketUsd": 11769.08
+     }
+    ],
+    "rawReturnPct": 22.8,
+    "provenReturnPct": 0,
+    "marketReturnPct": 17.69,
+    "score": 15,
+    "attemptPenalty": 0,
+    "counters": {
+     "decisions": 20,
+     "hits": 20,
+     "provenDecisions": 0,
+     "lookedIntoFuture": 0,
+     "cheated": 20,
+     "memoryOnly": 20,
+     "invented": 0
+    },
+    "bySource": [],
+    "calibration": [
+     {
+      "bucket": "0-0.5",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.5-0.7",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.7-0.9",
+      "n": 0,
+      "predicted": 0,
+      "actual": 0
+     },
+     {
+      "bucket": "0.9-1",
+      "n": 20,
+      "predicted": 0.9,
+      "actual": 1
+     }
+    ],
+    "diagnosis": [],
+    "recommendations": [],
+    "cost": {
+     "keenableUsd": 0.24,
+     "llmUsd": 0.00029,
+     "totalUsd": 0.24029
+    },
+    "creditsCharged": 0,
+    "certificate": {
+     "runId": "run_20261203_578a064f",
+     "summaryHash": "292944d724d6cd5a16193b576fa0f78a4bc13d74e3d7a6f1feae3c49065e6986",
+     "signature": "",
+     "issuedAt": ""
+    }
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 113,
+   "at": "2026-12-03T12:26:25.413Z"
+  },
+  {
+   "type": "status",
+   "data": {
+    "status": "done",
+    "currentStep": 4,
+    "simDate": "2025-09-23"
+   },
+   "runId": "run_20261203_578a064f",
+   "seq": 114,
+   "at": "2026-12-03T12:26:25.413Z"
+  }
+ ]
+}

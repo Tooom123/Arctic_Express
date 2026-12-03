@@ -31,6 +31,7 @@
     "creem:smoke": "tsx --env-file-if-exists=.env scripts/creem-smoke.ts",
     "time:eval": "tsx --env-file-if-exists=.env scripts/time-eval.ts",
     "time-traveller": "tsx --env-file-if-exists=.env scripts/time-traveller.ts",
+    "red-team:names": "tsx --env-file-if-exists=.env scripts/red-team-names.ts",
     "memory:probe": "tsx --env-file-if-exists=.env scripts/memory-probe.ts"
   },
   "dependencies": {
