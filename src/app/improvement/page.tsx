@@ -38,7 +38,7 @@ export default function ImprovementPage() {
   // The headline: the scale evaluation (unseen trends) when it exists, else the design-set result.
   // Rule (lead): a partial, non-significant scale result never takes the headline; it shows as a secondary line.
   const scaleLeads = !!scale && scale.delta > 0 && scale.significant;
-  const hero: { delta: number; best: number; base: number; line: string; significant: boolean; p: number } | null = scale && (scaleLeads || !headline)
+  let hero: { delta: number; best: number; base: number; line: string; significant: boolean; p: number } | null = scale && (scaleLeads || !headline)
     ? { delta: scale.delta, best: scale.version, base: 1, line: `v1 → v${scale.version}, on ${scale.trends.toLocaleString("en-US")} trends it had never seen`, significant: scale.delta > 0 && scale.significant, p: scale.p }
     : headline
       ? {
@@ -53,6 +53,14 @@ export default function ImprovementPage() {
           p: headline.p,
         }
       : null;
+
+  // The report's own headline block wins over anything recomputed from rows (rows can hold partial held-out runs).
+  const rep = data.unseen;
+  if (rep.scoreUnseen?.significant && rep.scoreUnseen.delta > 0) {
+    hero = { delta: rep.scoreUnseen.delta, best: hero?.best ?? 4, base: 1, line: `v1 → v${hero?.best ?? 4}, on ${rep.scoreUnseen.trends} trends it had never seen`, significant: true, p: rep.scoreUnseen.p ?? 0 };
+  } else if (rep.design) {
+    hero = { delta: rep.design.delta, best: headline?.best ?? hero?.best ?? 4, base: 1, line: `Source score, v1 → v${headline?.best ?? hero?.best ?? 4}, on the design trends`, significant: rep.design.p < 0.05, p: rep.design.p };
+  }
 
   // Second huge figure: lead days. Unseen trends if HARNESS recorded a significant paired lead test, else the design set.
   const designBest = versions.find((v) => v.v === hero?.best);
@@ -99,7 +107,12 @@ export default function ImprovementPage() {
             <span className={css.sub}>
               {hero.line}
               <span className={hero.significant ? css.pillYes : css.pillNo}>{hero.significant ? "significant" : "not significant"}</span>
-              {scale && !scaleLeads ? (
+              {data.unseen.scoreUnseen && !data.unseen.scoreUnseen.significant ? (
+                <span className={css.partial}>
+                  On {data.unseen.scoreUnseen.trends} unseen trends: {signed(data.unseen.scoreUnseen.delta)} points, not significant yet
+                  {data.unseen.scoreUnseen.p != null ? ` (p = ${data.unseen.scoreUnseen.p.toFixed(2)})` : ""}.
+                </span>
+              ) : scale && !scaleLeads ? (
                 <span className={css.partial}>
                   On {scale.trends.toLocaleString("en-US")} unseen trends so far: {signed(scale.delta)}, not yet significant.
                 </span>

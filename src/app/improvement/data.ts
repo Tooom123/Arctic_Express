@@ -163,6 +163,10 @@ function leadOf(runs: Run[]): number | null {
 
 /** The report's `headline` block (written by HARNESS): paired gains on unseen trends, kept only when p < 0.05. */
 export interface UnseenGains {
+  /** headline.design: the design-set result the report states (v1 vs v4, repeated live runs). */
+  design: { delta: number; p: number } | null;
+  /** headline.sourceScoreUnseen: source score on unseen trends (shown as a secondary line unless significant). */
+  scoreUnseen: { trends: number; delta: number; p: number | null; significant: boolean } | null;
   lead: { trends: number; base: number; best: number; delta: number; ratio: number; p: number } | null;
   recall: { trends: number; base: number; best: number; pct: number; p: number } | null;
 }
@@ -179,7 +183,14 @@ function unseenOf(raw: Obj): UnseenGains {
     num(r.trends) && num(r.v1) != null && num(r.v4) != null && num(r.relativePct) != null && ok(num(r.pSignFlip))
       ? { trends: num(r.trends)!, base: num(r.v1)!, best: num(r.v4)!, pct: num(r.relativePct)!, p: num(r.pSignFlip)! }
       : null;
-  return { lead, recall };
+  const d = obj(h.design);
+  const design = num(d.deltaPoints) != null && num(d.pExactPermutation) != null ? { delta: num(d.deltaPoints)!, p: num(d.pExactPermutation)! } : null;
+  const su = obj(h.sourceScoreUnseen);
+  const scoreUnseen =
+    num(su.trends) && num(su.deltaPoints) != null
+      ? { trends: num(su.trends)!, delta: num(su.deltaPoints)!, p: num(su.pSignFlip), significant: su.significantAt05 === true }
+      : null;
+  return { design, scoreUnseen, lead, recall };
 }
 
 function scaleOf(raw: Obj, prefer: number | null): ScaleHeadline | null {
