@@ -10,7 +10,7 @@ const LINKS = [
   { href: "/sources/demo", label: "Run", match: (p: string) => p.startsWith("/sources") || p.startsWith("/runs") },
   { href: "/improvement", label: "Improvement", match: (p: string) => p.startsWith("/improvement") || p.startsWith("/autopilot") },
   { href: "/guardrail", label: "Guardrail", match: (p: string) => p.startsWith("/guardrail") },
-  { href: "/pricing", label: "Pricing", match: (p: string) => p.startsWith("/pricing") || p.startsWith("/wallet") },
+  { href: "/pricing", label: "Pricing", match: (p: string) => p.startsWith("/pricing") },
 ];
 
 export function Nav() {
