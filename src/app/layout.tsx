@@ -5,8 +5,8 @@ import { Nav } from "./_components/Nav";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Hindsight — Backtesting for research agents.",
-  description: "We send your agent back to the web as it was, and score whether it found the places where trends started, before everyone else.",
+  title: "Hindsight — Backtesting for AI agents.",
+  description: "We send your research agent back to the web as it was, and score whether it found where trends started, before everyone else.",
 };
 
 // Saved theme, then ?theme=, then the OS preference. Runs before paint: no flash.

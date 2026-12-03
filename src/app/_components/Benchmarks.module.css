@@ -16,22 +16,9 @@
 
 .flagship {
   padding: 36px 40px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  column-gap: 56px;
-  row-gap: 20px;
   border-color: var(--color-text-primary);
 }
 
-.flagship .head,
-.flagship .question {
-  grid-column: 1;
-}
-
-.flagship .dl {
-  grid-column: 2;
-  grid-row: 1 / span 3;
-}
 
 .head {
   display: flex;
@@ -93,4 +80,15 @@
     display: flex;
     padding: 28px;
   }
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  color: var(--color-text-secondary);
+  font-size: 14px;
 }

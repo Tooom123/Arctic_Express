@@ -1,4 +1,4 @@
-/** Home (owner: SHOW): the trend-sources question, one real 2024 trend as a timeline, how it works, who it is for, the benchmarks. */
+/** Home (owner: SHOW), understood in 5 seconds: the tagline, one real trend as a row of dots (found by our agent in lime), the scale, how it works, who it is for, the benchmarks. */
 import { Button } from "@astryxdesign/core/Button";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Heading } from "@astryxdesign/core/Heading";
@@ -10,23 +10,24 @@ import { Benchmarks } from "./_components/Benchmarks";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { normUrl } from "@/bench/sources";
-import { TrendTimeline, type TimelineAgent, type TimelinePlace, type TimelineTrend } from "./_components/TrendTimeline";
+import { SignalStrip } from "./_components/SignalStrip";
+import type { TimelineAgent, TimelinePlace, TimelineTrend } from "./_components/TrendTimeline";
 import { modelDisplay } from "./_lib/format";
 
 export const dynamic = "force-dynamic";
 
 const STEPS = [
-  ["We mapped where past trends started", "For each 2024 trend, the dated pages that carried it before it went mainstream."],
-  ["Your agent searches the web as it was on day D", "Only pages that existed that day. No hindsight, no live web."],
-  ["You get a source score and the fixes", "Which early places it found, which it missed, and why."],
+  ["We mapped where past trends started", "The dated pages that carried each trend early."],
+  ["Your agent searches the web as it was", "Only pages that existed on that day."],
+  ["You get a score and the fixes", "What it found, what it missed, and why."],
 ] as const;
 
 const AUDIENCE = [
-  ["Funds", "Know if your research agent sees a theme before the market does."],
-  ["VCs", "Check that your scouting agent reads the forums and repos, not only the press."],
-  ["Brands", "Spot the next consumer wave where it starts, months ahead."],
-  ["Agent builders", "Prove your research agent finds early sources, with a score anyone can replay."],
-  ["AI labs", "The same environment to evaluate and train research agents."],
+  ["Funds", "See a theme before the market does."],
+  ["VCs", "Scout forums and repos, not only the press."],
+  ["Brands", "Spot the next wave months ahead."],
+  ["Agent builders", "Prove your agent finds early sources."],
+  ["AI labs", "Evaluate and train research agents."],
 ] as const;
 
 type RunQuestion = { trendId: string; d: string; cited?: string[]; opened?: string[]; toolCalls?: { tool: string; args?: { url?: string } }[] };
@@ -119,64 +120,77 @@ function scale(): { value: string; label: string }[] {
 }
 
 const rule = { borderTop: "1px solid var(--color-border)", paddingTop: 20 } as const;
+const card = { border: "1px solid var(--color-border)", borderRadius: 20, padding: "28px 28px 24px" } as const;
 
 export default function Home() {
   const hero = heroTrend();
   const stats = scale();
+  const strip = hero
+    ? hero.places.map((p) => ({ url: p.url, capturedAt: p.capturedAt, title: p.title, domain: p.domain, found: !!hero.agent?.found.includes(p.url) }))
+    : [];
+  const lead = hero ? Math.max(0, ...hero.places.map((p) => p.leadDays)) : 0;
+  const hits = strip.filter((p) => p.found).length;
   return (
     <main className="shell">
-      <VStack gap={10} style={{ rowGap: 96 }}>
-        <section className="aura" style={{ padding: "64px 56px 48px" }}>
-          <VStack gap={10}>
-            <VStack gap={5} maxWidth={760}>
-              <Text color="secondary">Does your research agent find trends where they start?</Text>
-              <Heading level={1} type="display-1" textWrap="balance">
-                Backtesting for research agents.
+      <VStack gap={10} style={{ rowGap: 112 }}>
+        <section className="aura" style={{ padding: "88px 56px 56px" }}>
+          <VStack gap={10} style={{ rowGap: 64 }}>
+            <VStack gap={5} maxWidth={820}>
+              <Heading level={1} type="display-1" textWrap="balance" style={{ fontSize: "clamp(48px, 6vw, 84px)", lineHeight: 1.02, letterSpacing: "-0.03em" }}>
+                Backtesting for AI agents.
               </Heading>
-              <Text type="large" color="secondary">
-                We send your agent back to the web as it was, and score whether it found the places where trends started, before everyone else.
+              <Text type="large" color="secondary" textWrap="balance">
+                We send your research agent back to the web as it was, and score whether it found where trends started, before everyone else.
               </Text>
-              <HStack gap={3}>
+              <span>
                 <Button variant="primary" size="lg" label="Watch a run" href="/sources/demo" />
-                <Button variant="secondary" size="lg" label="Pricing" href="/pricing" />
-              </HStack>
+              </span>
             </VStack>
-            <div className="glass" style={{ padding: "28px 32px 24px" }}>
-              {hero ? (
-                <VStack gap={4}>
-                  <VStack gap={1}>
-                    <Text type="large" weight="semibold">
-                      {hero.story}
-                    </Text>
-                    <Text type="supporting" color="secondary">
-                      {hero.legend}
-                    </Text>
-                  </VStack>
-                  <TrendTimeline trend={hero.trend} places={hero.places} agent={hero.agent} />
+            {hero && (
+              <div className="glass" style={{ padding: "32px 36px 28px" }}>
+                <VStack gap={6}>
+                  <Heading level={2} textWrap="balance">
+                    The first signal appeared {lead} days before {hero.trend.label} went mainstream.
+                    {hero.agent ? ` Our agent found ${hits} of these ${strip.length} early pages.` : ""}
+                  </Heading>
+                  <SignalStrip label={hero.trend.label} mainstreamDate={hero.trend.mainstreamDate} places={strip} />
+                  <HStack gap={6}>
+                    <HStack gap={2} vAlign="center">
+                      <span className="key-dot key-grey" aria-hidden />
+                      <Text type="supporting" color="secondary">
+                        an early page that existed
+                      </Text>
+                    </HStack>
+                    {hero.agent && (
+                      <HStack gap={2} vAlign="center">
+                        <span className="key-dot key-lime" aria-hidden />
+                        <Text type="supporting" color="secondary">
+                          found by the agent
+                        </Text>
+                      </HStack>
+                    )}
+                  </HStack>
                 </VStack>
-              ) : (
-                <Text color="secondary">The trend ground truth is not available on this server.</Text>
-              )}
-            </div>
+              </div>
+            )}
           </VStack>
         </section>
 
         {stats.length > 0 && (
-          <Grid columns={stats.length} gap={8}>
-            {stats.map((x) => (
-              <VStack key={x.label} gap={1} style={rule}>
-                <Text type="display-2" hasTabularNumbers>
-                  {x.value}
-                </Text>
-                <Text color="secondary">{x.label}</Text>
-              </VStack>
-            ))}
-          </Grid>
+          <VStack gap={4}>
+            <Grid columns={stats.length} gap={4}>
+              {stats.map((x) => (
+                <VStack key={x.label} gap={1} style={card}>
+                  <Text type="display-2" hasTabularNumbers>
+                    {x.value}
+                  </Text>
+                  <Text color="secondary">{x.label}</Text>
+                </VStack>
+              ))}
+            </Grid>
+            <Text color="secondary">A time-locked web, an automatic reward against ground truth, and protection against reward hacking.</Text>
+          </VStack>
         )}
-
-        <Text type="large" textWrap="balance" style={{ maxWidth: 860 }}>
-          A backtesting environment for research agents: a time-locked web, an automatic reward against ground truth, and protection against reward hacking.
-        </Text>
 
         <VStack gap={6}>
           <Heading level={2}>How it works</Heading>
@@ -210,7 +224,7 @@ export default function Home() {
         <Benchmarks />
 
         <Text type="supporting" color="secondary">
-          Hindsight · Backtesting for research agents. · Keenable Time Machine · CREEM · Verda · boat
+          Hindsight · Backtesting for AI agents. · Keenable Time Machine · CREEM · Verda · boat
         </Text>
       </VStack>
     </main>

@@ -147,25 +147,10 @@ function Card({ c, flagship = false }: { c: CardData; flagship?: boolean }) {
         </Text>
       </div>
       <p className={s.question}>&ldquo;{c.question}&rdquo;</p>
-      <dl className={s.dl}>
-        <div>
-          <dt>What we measure</dt>
-          <dd>{c.measure}</dd>
-        </div>
-        <div>
-          <dt>For</dt>
-          <dd>{c.audience}</dd>
-        </div>
-        <div>
-          <dt>Price</dt>
-          <dd className={s.num}>{c.price}</dd>
-        </div>
-      </dl>
-      {c.href && (
-        <div>
-          <Button variant={flagship ? "primary" : "secondary"} size="sm" label={c.cta} href={c.href} />
-        </div>
-      )}
+      <div className={s.foot}>
+        <span className={s.num}>{c.price}</span>
+        {c.href && <Button variant={flagship ? "primary" : "secondary"} size="sm" label={c.cta} href={c.href} />}
+      </div>
     </article>
   );
 }
