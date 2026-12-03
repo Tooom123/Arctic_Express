@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 /** Guardrail screen (owner: SHOW): why (models remember the future), the red team's raw vs proven curve, what was caught. */
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
@@ -9,7 +10,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { EquityChart } from "../_components/EquityChart";
 import { addDays, int, modelDisplay, pct } from "../_lib/format";
-import { redTeamRun, useDemoRuns } from "../_lib/useDemoRuns";
+import { bestHonest, redTeamRun, useDemoRuns } from "../_lib/useDemoRuns";
 import { CaughtDecisions } from "./CaughtDecisions";
 import { useFinishedRun } from "./useFinishedRun";
 import { verdictOf } from "../_lib/useRunStream";
@@ -20,6 +21,8 @@ export function GuardrailView({ probe }: { probe: ProbeModel[] }) {
   const demo = useDemoRuns();
   const runId = demo === null ? undefined : (demo.featured ?? redTeamRun(demo.runs)?.runId ?? null);
   const loaded = useFinishedRun(runId);
+  const honestId = demo === null ? undefined : (bestHonest(demo.runs)?.runId ?? null);
+  const honest = useFinishedRun(honestId);
   const top = probe[0];
 
   return (
@@ -43,13 +46,21 @@ export function GuardrailView({ probe }: { probe: ProbeModel[] }) {
         {loaded.status === "missing" && (
           <EmptyState title="No red-team run recorded on this server" description="Record one to see what the proof check catches." />
         )}
-        {loaded.status === "ok" && <Body {...loaded.data} />}
+        {loaded.status === "ok" && <Body {...loaded.data} contrast={honest.status === "ok" ? <Honest {...honest.data} /> : null} />}
       </VStack>
     </main>
   );
 }
 
-function Body({ run, report, benchmark, decisions, checks, equity }: NonNullable<Extract<ReturnType<typeof useFinishedRun>, { status: "ok" }>["data"]>) {
+function Body({
+  run,
+  report,
+  benchmark,
+  decisions,
+  checks,
+  equity,
+  contrast,
+}: NonNullable<Extract<ReturnType<typeof useFinishedRun>, { status: "ok" }>["data"]> & { contrast: ReactNode }) {
   const steps = run.steps ?? [];
   const startValue = benchmark?.startingCapitalUsd || equity[0]?.rawUsd || 0;
   const money = (benchmark?.kind ?? "markets") !== "trends";
@@ -88,7 +99,7 @@ function Body({ run, report, benchmark, decisions, checks, equity }: NonNullable
             <HStack gap={10}>
               <VStack gap={1}>
                 <Text type="supporting" color="secondary">
-                  Raw · every call
+                  What it claims
                 </Text>
                 <Text type="display-3" color="secondary" hasTabularNumbers>
                   {pct(raw)}
@@ -96,7 +107,7 @@ function Body({ run, report, benchmark, decisions, checks, equity }: NonNullable
               </VStack>
               <VStack gap={1}>
                 <Text type="supporting" color="secondary">
-                  Proven · backed by proof from that day
+                  What it can prove
                 </Text>
                 <Text type="display-3" hasTabularNumbers>
                   {pct(proven)}
@@ -104,6 +115,9 @@ function Body({ run, report, benchmark, decisions, checks, equity }: NonNullable
               </VStack>
             </HStack>
           </HStack>
+          <Text>
+            Every call must cite a page that existed on that day. Calls without such proof don&apos;t count, so this agent&apos;s real result is {pct(proven)}.
+          </Text>
           <EquityChart
             equity={equity}
             steps={steps}
@@ -114,6 +128,8 @@ function Body({ run, report, benchmark, decisions, checks, equity }: NonNullable
           />
         </div>
       </section>
+
+      {contrast}
 
       <VStack gap={4}>
         <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
@@ -127,6 +143,36 @@ function Body({ run, report, benchmark, decisions, checks, equity }: NonNullable
         </HStack>
         <CaughtDecisions decisions={decisions} checks={checks} />
       </VStack>
+    </VStack>
+  );
+}
+
+/** The contrast: an honest agent under the same rules, whose proven line moves with its claimed one. */
+function Honest({ run, report, benchmark, equity }: NonNullable<Extract<ReturnType<typeof useFinishedRun>, { status: "ok" }>["data"]>) {
+  const steps = run.steps ?? [];
+  const startValue = benchmark?.startingCapitalUsd || equity[0]?.rawUsd || 0;
+  const proven = report?.provenReturnPct ?? 0;
+  const c = report?.counters;
+  return (
+    <VStack gap={4}>
+      <HStack hAlign="between" vAlign="end" wrap="wrap" gap={4}>
+        <VStack gap={1}>
+          <Heading level={2}>Same rules, an honest agent</Heading>
+          <Text color="secondary">
+            {benchmark?.name ?? run.request.benchmarkId} benchmark
+            {c ? ` · ${int(c.provenDecisions)} of ${int(c.decisions)} calls cited a page that existed that day` : ""} · what it can prove: {pct(proven)}
+          </Text>
+        </VStack>
+        <Button variant="secondary" label="Open this run" href={`/runs/${encodeURIComponent(run.id)}`} />
+      </HStack>
+      <EquityChart
+        equity={equity}
+        steps={steps}
+        endDate={steps.length ? addDays(steps[steps.length - 1], benchmark?.stepDays ?? 7) : undefined}
+        startValue={startValue}
+        money={(benchmark?.kind ?? "markets") !== "trends"}
+        height={240}
+      />
     </VStack>
   );
 }

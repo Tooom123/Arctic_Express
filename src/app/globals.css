@@ -183,6 +183,13 @@ body {
   stroke-linecap: round;
 }
 
+.chart .baseline {
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: 0.7;
+}
+
 .chart .end-label {
   font-size: 13px;
   font-weight: 600;

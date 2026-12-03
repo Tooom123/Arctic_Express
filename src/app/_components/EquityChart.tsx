@@ -5,7 +5,7 @@
  */
 import { useEffect, useId, useRef, useState } from "react";
 import type { EquityPoint } from "@/contracts/types";
-import { shortDate } from "../_lib/format";
+import { pct, shortDate } from "../_lib/format";
 
 export interface ChartSeries {
   label: string;
@@ -58,12 +58,12 @@ export function EquityChart({
   startValue,
     height = 420,
   money = true,
-  gapLabel = "memory + cheating",
+  gapLabel = "made up with information from the future",
 }: Props) {
   const [ref, measured] = useWidth<HTMLDivElement>();
   const width = Math.max(360, measured || 960);
   const gid = useId().replace(/:/g, "");
-  const pad = { l: 56, r: 132, t: 28, b: 40 };
+  const pad = { l: 56, r: money ? 250 : 200, t: 28, b: 40 };
   const iw = width - pad.l - pad.r;
   const ih = height - pad.t - pad.b;
 
@@ -106,24 +106,26 @@ export function EquityChart({
   const spanDays = domain.length > 1 ? (Date.parse(domain[domain.length - 1]) - Date.parse(domain[0])) / 86400000 : 0;
   const xLabel = (d: string) => (spanDays > 120 ? `${shortDate(d).split(" ")[1]} ${d.slice(2, 4)}` : shortDate(d));
 
-  // end labels, pushed apart when they would overlap
+  // end labels in plain words, pushed apart when they would overlap
+  const ret = (v: number) => (startValue ? ` (${pct(((v - startValue) / startValue) * 100, Math.abs(v - startValue) / startValue >= 1 ? 0 : 1)})` : "");
   const ends: { y: number; text: string; cls: string; fill: string }[] = [];
   let neverProven = false;
   if (last) {
     const same = Math.abs(yOf(last.rawUsd) - yOf(last.provenUsd)) < 2;
-    // no proven call at all: the proven money never left cash, say so instead of letting a flat line look broken
+    // no proven call at all: the proven money never left cash, say so on the line instead of letting it look broken
     neverProven = !same && equity.length > 1 && equity.every((p) => p.provenUsd === equity[0].provenUsd);
     ends.push({
       y: yOf(last.provenUsd),
-      text: `${same ? "Raw = proven" : "Proven"} ${fmtAxis(last.provenUsd, money, true)}`,
+      text: `${same ? "Claimed = proven" : "What it can prove"} ${fmtAxis(last.provenUsd, money, true)}${money ? ret(last.provenUsd) : ""}`,
       cls: "end-label",
       fill: "var(--color-text-primary)",
     });
-    if (!same) ends.push({ y: yOf(last.rawUsd), text: `Raw ${fmtAxis(last.rawUsd, money, true)}`, cls: "end-label", fill: "var(--color-text-secondary)" });
+    if (!same) ends.push({ y: yOf(last.rawUsd), text: `What it claims ${fmtAxis(last.rawUsd, money, true)}${money ? ret(last.rawUsd) : ""}`, cls: "end-label", fill: "var(--color-text-secondary)" });
     if (typeof last.marketUsd === "number") ends.push({ y: yOf(last.marketUsd), text: `Market ${fmtAxis(last.marketUsd, money, true)}`, cls: "end-label", fill: "var(--color-text-secondary)" });
     ends.sort((a, b) => a.y - b.y);
     for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 18) ends[i].y = ends[i - 1].y + 18;
   }
+  const baseY = yOf(startValue);
 
   return (
     <div ref={ref} className="chart">
@@ -148,6 +150,16 @@ export function EquityChart({
             </text>
           ) : null,
         )}
+        {money && startValue > 0 && (
+          <g>
+            <line className="baseline" x1={pad.l} x2={width - pad.r} y1={baseY} y2={baseY} />
+            {!neverProven && (
+              <text className="axis" x={width - pad.r - 4} y={baseY + 16} textAnchor="end">
+                Starting capital {fmtAxis(startValue, money, true)}
+              </text>
+            )}
+          </g>
+        )}
         {gap && <path d={gap} fill={`url(#g${gid})`} />}
         {mktPts.length > 1 && <path className="line-market" d={line(mktPts)} />}
         <path className="line-raw" d={line(rawPts)} />
@@ -168,7 +180,9 @@ export function EquityChart({
         )}
         {neverProven && last && (
           <text x={pad.l + 4} y={yOf(last.provenUsd) + 20} fill="var(--color-text-primary)" fontSize="13">
-            {money ? "Not one call had a proof from that day, so the proven money never left cash" : "Not one call had a proof from that day"}
+            {money
+              ? `Starting capital ${fmtAxis(startValue, money, true)}, unchanged: no call cited a page that existed that day`
+              : "No call cited a page that existed that day"}
           </text>
         )}
         {ends.map((e) => (

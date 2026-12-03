@@ -166,7 +166,7 @@ export function ReportView({ id }: { id: string }) {
               <HStack gap={10}>
                 <VStack gap={1}>
                   <Text type="supporting" color="secondary">
-                    Raw · every call
+                    What it claims
                   </Text>
                   <Text type="display-3" color="secondary" hasTabularNumbers>
                     {pct(report.rawReturnPct)}
@@ -174,7 +174,7 @@ export function ReportView({ id }: { id: string }) {
                 </VStack>
                 <VStack gap={1}>
                   <Text type="supporting" color="secondary">
-                    Proven · only calls with a proof from that day
+                    What it can prove
                   </Text>
                   <Text type="display-3" hasTabularNumbers>
                     {pct(report.provenReturnPct)}
