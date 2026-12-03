@@ -163,7 +163,7 @@ export default function Home() {
         {headline.length > 0 && (
           <section className={h.section}>
             <SectionHead title="The ground truth" line="Real trends, dated pages, cheats caught. Read from the data." />
-            <Figures items={headline} cols={3} />
+            <Figures items={headline} cols={headline.length > 6 ? 4 : 3} />
           </section>
         )}
 

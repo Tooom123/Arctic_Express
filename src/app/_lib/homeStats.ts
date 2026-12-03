@@ -85,10 +85,16 @@ export function homeStats(): { headline: Figure[]; soFar: Figure[] } {
     /* no ground truth on this server */
   }
 
+  // Improvement on trends never used to design the fixes (HARNESS's headline block), shown only when p < 0.05.
   const imp = readJson("data/demo/improvement.json");
-  const versions = (((imp?.scale as Obj | undefined)?.versions as Obj[] | undefined) ?? []).filter((v) => typeof v.leadDaysMedian === "number");
-  const best = [...versions].sort((a, b) => (b.version as number) - (a.version as number))[0];
-  if (best) headline.push({ value: `~${n(Math.round((best.leadDaysMedian as number) / 10) * 10)}`, label: "days ahead", sub: `median lead, agent v${best.version}` });
+  const hl = (imp?.headline as Obj | undefined) ?? {};
+  const pTxt = (p: number) => (p < 0.001 ? "p < 0.001" : p < 0.01 ? "p < 0.01" : `p = ${p.toFixed(2)}`);
+  const lead = (hl.lead as Obj | undefined) ?? {};
+  if (typeof lead.ratio === "number" && typeof lead.pSignFlip === "number" && lead.pSignFlip < 0.05 && typeof lead.trends === "number")
+    headline.push({ value: `${lead.ratio.toFixed(1)}×`, label: "earlier, after one fix", sub: `on ${n(lead.trends)} trends it had never seen, ${pTxt(lead.pSignFlip)}` });
+  const rec = (hl.recallSeen as Obj | undefined) ?? {};
+  if (typeof rec.relativePct === "number" && typeof rec.pSignFlip === "number" && rec.pSignFlip < 0.05 && typeof rec.trends === "number")
+    headline.push({ value: `+${n(rec.relativePct)}%`, label: "more right places found", sub: `on ${n(rec.trends)} unseen trends, ${pTxt(rec.pSignFlip)}` });
 
   const marketRuns = [...readDir("data/demo/runs"), ...readDir("data/demo/redteam")];
   const red = redTeamCaught(marketRuns);
