@@ -14,6 +14,18 @@ npm run creem:bootstrap           # CREEM sandbox + products → values to paste
 npm run dev
 ```
 
+## Run a benchmark (harness)
+
+```bash
+npm run bench -- --benchmark mini --config v1                 # demo agent on Verda: curves, counters, score, cost, wall time
+npm run bench -- --benchmark markets --config baseline        # keyword baseline, no LLM (real Keenable Time Machine)
+npm run bench -- --benchmark markets --config v2 --kind holdout   # hidden period (needs a finished dev run of v2)
+npm run arena -- --benchmark markets --config v2              # same config on the 3 Verda models, ranked table
+npm run demo:record                                           # the recorded demo protocol → data/demo/RESULTS.md
+```
+
+Recorded runs (every number we show) live in `data/demo/runs/`. Measured: a full `markets` run (10 assets × 13 weeks, 390 sandbox calls) takes 40 s with the keyword baseline ([ARCHITECTURE §6.4](docs/ARCHITECTURE.md)).
+
 ## Documentation
 
 - [docs/IDEA.md](docs/IDEA.md) — the product, the demo, the risks
@@ -29,3 +41,4 @@ npm run dev
 - [boat](https://boat.dev) — isolated VMs per run (time capsules), forks for parallel self-improvement, hosting
 - Price data: [Yahoo Finance](https://finance.yahoo.com) public chart endpoint (daily adjusted closes, sampled weekly by `scripts/fetch-prices.ts`); crypto closes cross-checked against the [Coinbase Exchange](https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles) public candles API
 - Next.js, React, zod, better-sqlite3, d3, Model Context Protocol SDK, tsx, Vitest, TypeScript
+- [Ollama](https://ollama.com) — optional, offline pipeline tests of the LLM client only (`LLM_PROVIDER=local`); never used for demo numbers
