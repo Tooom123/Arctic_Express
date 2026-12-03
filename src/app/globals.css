@@ -382,6 +382,9 @@ table.table {
   border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
   vertical-align: top;
 }
+.table td.mono {
+  white-space: nowrap;
+}
 .table td.r,
 .table th.r {
   text-align: right;

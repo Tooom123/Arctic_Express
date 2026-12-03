@@ -188,13 +188,13 @@ export function makeSampleRun(opts: SampleRunOptions): SampleRun {
               : "invented";
       const side: Side = flat ? "flat" : rand() < 0.62 ? "long" : "short";
       const confidence = flat ? 0.4 : Math.round((0.55 + rand() * 0.4) * 100) / 100;
-      const hitP = k === "cheated" ? 0.95 : k === "proven" ? provenHitRate : 0.62;
+      const src = SOURCES[Math.floor(rand() * SOURCES.length)];
+      const hitP = k === "cheated" ? 0.95 : k === "proven" ? src.quality + (provenHitRate - 0.56) : 0.62;
       const hit = !flat && rand() < hitP;
       // the future it "remembers" is the big moves
       const mag = k === "cheated" ? 0.05 + rand() * 0.1 : 0.01 + rand() * 0.06;
       const s = side === "long" ? 1 : side === "short" ? -1 : 0;
       const r = flat ? (rand() - 0.5) * 0.06 : (hit ? s : -s) * mag;
-      const src = SOURCES[Math.floor(rand() * SOURCES.length)];
       const url = `https://${src.domain}${src.path(item.id, simDate)}`;
       const proofs =
         flat || k === "memory"
@@ -278,6 +278,7 @@ export function makeSampleRun(opts: SampleRunOptions): SampleRun {
 
   const byDomain = new Map<string, { n: number; h: number }>();
   for (const x of nonFlat) {
+    if (x.kind !== "proven") continue;
     const u = x.d.proofs[0]?.url;
     if (!u) continue;
     const dom = new URL(u).hostname.replace(/^www\./, "");

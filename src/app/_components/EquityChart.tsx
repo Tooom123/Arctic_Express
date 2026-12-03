@@ -44,7 +44,7 @@ function useWidth<T extends HTMLElement>() {
 
 export function EquityChart({ equity, steps, startValue, cheatsByDate = {}, height = 380, money = true }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
-  const pad = { l: 64, r: 92, t: 16, b: 34 };
+  const pad = { l: 64, r: 126, t: 24, b: 34 };
   const iw = width - pad.l - pad.r;
   const ih = height - pad.t - pad.b;
 
