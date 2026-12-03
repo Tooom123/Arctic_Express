@@ -21,7 +21,8 @@ import { signReport } from "@/billing/certificate";
 import { estimateCredits, existingRun, getBalance, reserve, settle, type ReserveResult } from "@/billing/credits";
 import { billingDb, nowIso } from "@/billing/store";
 import { getConfig } from "@/agents/autopilot/configs";
-import { endRunStream, publishRunEvent, subscribeRun, type RunEvent } from "./events";
+import { endRunStream, publishRunEvent, runHistory, subscribeRun, type RunEvent } from "./events";
+import { getRecorded } from "./recorded";
 
 const isTodo = (e: unknown) => e instanceof Error && /^TODO/.test(e.message);
 
@@ -364,6 +365,7 @@ async function finalize(runId: string, b: Benchmark, report: Report | undefined)
     console.error("[runs] finalize failed", runId, e);
   } finally {
     endRunStream(runId);
+    saveEvents(runId);
   }
 }
 
@@ -443,4 +445,33 @@ export async function bootRuns(): Promise<{ resumed: string[]; reattached: strin
     }
   }
   return out;
+}
+
+// ---------- Full event list of a finished run (replay in the UI) ----------
+
+function eventsTable() {
+  const db = billingDb();
+  db.exec(`CREATE TABLE IF NOT EXISTS api_run_events (run_id TEXT PRIMARY KEY, events TEXT NOT NULL, saved_at TEXT NOT NULL)`);
+  return db;
+}
+
+/** Called once the stream ends: keeps the whole event list (tool calls, decisions, checks, equity, billing, report). */
+function saveEvents(runId: string) {
+  const events = runHistory(runId);
+  if (!events.length) return;
+  eventsTable()
+    .prepare(`INSERT INTO api_run_events (run_id, events, saved_at) VALUES (?, ?, ?) ON CONFLICT(run_id) DO UPDATE SET events=excluded.events, saved_at=excluded.saved_at`)
+    .run(runId, JSON.stringify(events), nowIso());
+}
+
+/** Events of a run, in order: live history, else saved at the end of an API run, else a recorded file. */
+export function runEvents(runId: string): { type: string; data: unknown }[] | null {
+  const live = runHistory(runId);
+  const rec = getRunRecord(runId);
+  if (rec && rec.run.status !== "done" && rec.run.status !== "failed") return live.length ? live : null;
+  const row = eventsTable().prepare(`SELECT events FROM api_run_events WHERE run_id = ?`).get(runId) as { events: string } | undefined;
+  if (row) return JSON.parse(row.events);
+  if (live.length) return live;
+  const file = getRecorded(runId);
+  return file ? file.events.map((e) => ({ type: e.type, data: e.data })) : null;
 }

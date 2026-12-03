@@ -2,7 +2,7 @@
 
 **Owner:** MONEY.
 
-**Updated:** 2026-12-03, 13:50 EET.
+**Updated:** 2026-12-03, 15:20 EET.
 
 **Specs online:**
 - every endpoint and schema: `/api/v1/openapi.json`
@@ -24,6 +24,7 @@ Every row was tested against the real CREEM test API and HARNESS's real orchestr
 | **Pull mode (external agents)** over HTTP and MCP: `next-step`, `tools/now|search|fetch|submit_decision`, `end-step`. After the end, `next-step` returns the signed report. | `src/api/pull.ts` | Live MCP run on mini: Time Machine search, settled 20 credits, signed |
 | **MCP server**: streamable HTTP, stateless, 13 tools. Without credits a tool returns `isError` with the 402 body (`checkout_url`). | `POST /api/mcp`, `src/mcp/server.ts` | Live, `server.test.ts` |
 | **Autopilot**: pays through the public API like any customer. Each iteration applies the first untried recommendation (parallel branches are forks). It stops on budget, on a 402, on no gain twice, or when no recommendation is left. Then it runs holdout v1 vs best. Streamed over SSE. | `src/agents/autopilot/index.ts`, `/api/v1/autopilot`, `npm run autopilot` | Live: 2 iterations + signed holdout, balance consistent |
+| **Real runs in the UI**: recorded runs (`data/demo/runs/*.json`) are served like any run. Every finished API run saves its event log, so the UI replays it event by event. `/runs/demo` opens the dev run with the widest raw − proven gap; `/autopilot/demo` opens the latest finished real autopilot session. | `src/api/recorded.ts`, `GET /api/v1/demo/runs`, `GET /api/v1/runs/:id/events` | Browser walk-through (playwright): home → "Start a dev run" on mini (demo v1, Verda) → live SSE → report (VALID signature, $0.02, 20 credits) → autopilot → wallet |
 | **Restart recovery**: at server start, `resumeRuns()` resumes interrupted runs. Billing is re-attached to runs still reserved; runs finished or lost meanwhile are settled; autopilot sessions orphaned by the restart are closed. | `src/instrumentation.ts`, `bootRuns()` | Restart settled one stuck run |
 
 ## 2. For HARNESS
@@ -56,6 +57,9 @@ Two things to look at:
 | `GET /api/v1/balance` | Wallet balance |
 | `GET /api/v1/wallet/entries` | CREEM order, oldest first |
 | `GET|POST /api/v1/checkout` | Packs; returns to `/wallet?checkout=success` |
+| `GET /api/v1/runs/:id/events` | Every event of a finished run, for replay. Order: saved log of an API run, then the recorded file. 409 `run_in_progress` while running. |
+| `GET /api/v1/demo/runs` | `{featured, runs}`: summaries of recorded runs (only real numbers) |
+| `GET /api/v1/runs/:id` | Falls back to `data/demo/runs/<id>.json` with `recorded: true`. These reports are unsigned (recorded by the CLI), and the UI says so. |
 
 The UI reads the API key from localStorage `hindsight_api_key`.
 

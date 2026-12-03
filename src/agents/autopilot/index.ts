@@ -59,6 +59,16 @@ export function getSession(id: string): { session: AutopilotSession; accountId: 
 }
 
 /** Creates the session and runs the loop in the background. Returns immediately. */
+/** The most recent finished session with a holdout result (what /autopilot/demo opens), or null. */
+export function latestFinishedSession(): string | null {
+  const rows = ensureTable().prepare(`SELECT id, session FROM autopilot_sessions ORDER BY updated_at DESC LIMIT 50`).all() as { id: string; session: string }[];
+  for (const r of rows) {
+    const s = JSON.parse(r.session) as AutopilotSession;
+    if (s.status === "done" && s.finalHoldout) return r.id;
+  }
+  return null;
+}
+
 export async function startAutopilot(o: AutopilotOptions): Promise<AutopilotSession> {
   const s: AutopilotSession = {
     id: `ap_${crypto.randomBytes(6).toString("hex")}`,
