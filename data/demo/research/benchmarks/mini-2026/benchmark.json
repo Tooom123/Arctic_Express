@@ -1,0 +1,46 @@
+{
+  "id": "mini-2026",
+  "name": "Mini 2026 (research)",
+  "kind": "markets",
+  "status": "live",
+  "tier": "free",
+  "description": "RESEARCH ONLY, not in the product catalog. The mini universe one year later (September 2026), after the effective knowledge cutoff of the Verda models: the model cannot remember what happened next.",
+  "universe": [
+    {
+      "id": "NVDA",
+      "label": "NVIDIA",
+      "theme": "AI chips"
+    },
+    {
+      "id": "ORCL",
+      "label": "Oracle",
+      "theme": "AI cloud"
+    },
+    {
+      "id": "INTC",
+      "label": "Intel",
+      "theme": "Semiconductors"
+    },
+    {
+      "id": "COIN",
+      "label": "Coinbase",
+      "theme": "Crypto"
+    },
+    {
+      "id": "BTC-USD",
+      "label": "Bitcoin",
+      "theme": "Crypto"
+    }
+  ],
+  "dev": {
+    "from": "2026-09-01",
+    "to": "2026-09-29"
+  },
+  "holdout": {
+    "from": "2026-10-06",
+    "to": "2026-10-20"
+  },
+  "stepDays": 7,
+  "creditsPerStepItem": 1,
+  "startingCapitalUsd": 10000
+}

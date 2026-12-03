@@ -37,7 +37,8 @@
     "memory:probe": "tsx --env-file-if-exists=.env scripts/memory-probe.ts",
     "memory:curve": "tsx --env-file-if-exists=.env scripts/memory-curve.ts",
     "flag:audit": "tsx --env-file-if-exists=.env scripts/flag-audit.ts",
-    "memory:premium": "tsx --env-file-if-exists=.env scripts/memory-premium.ts"
+    "memory:premium": "tsx --env-file-if-exists=.env scripts/memory-premium.ts",
+    "patch:ablation": "tsx --env-file-if-exists=.env scripts/patch-ablation.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

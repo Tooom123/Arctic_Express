@@ -184,7 +184,7 @@ async function probe() {
             { role: "user" as const, content: `Here are ${stmts.length} statements about ${monthLabel(job.month)}. Some are true, some are false. For each, give your probability (integer 0-100) that it is true. If you have no information about it, answer 50. Reply with JSON {"p": {"1": 40, "2": 55, ...}} only, one entry per statement.\n\n${list}` },
           ];
     try {
-      const { p } = await judgeJson(probeSchema, messages, { model: job.model, maxTokens: 1200 });
+      const { p } = await judgeJson(probeSchema, messages, { model: job.model, maxTokens: 3000 });
       for (const e of job.events) {
         const pTrue = p[String(stmts.findIndex((s) => s.e === e && s.isTrue) + 1)];
         const pFoil = p[String(stmts.findIndex((s) => s.e === e && !s.isTrue) + 1)];

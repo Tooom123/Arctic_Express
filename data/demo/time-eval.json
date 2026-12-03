@@ -1,34 +1,34 @@
 {
-  "generatedAt": "2026-12-03T12:29:26.140Z",
+  "generatedAt": "2026-12-03T13:01:13.425Z",
   "simDates": [
     "2024-04-01",
     "2025-01-01",
     "2025-07-01",
     "2025-10-01"
   ],
-  "runId": "time-eval-b3b7f70c-53ca-4f71-a788-0d5cdf64ef24",
+  "runId": "time-eval-eee3c62e-9faf-405a-ac2b-2cd0a11e3643",
   "metrics": {
     "cases": 142,
     "accuracy": {
-      "k": 142,
+      "k": 139,
       "n": 142,
-      "rate": 1,
-      "lo": 0.9736590931531194,
-      "hi": 0.9999999999999999
+      "rate": 0.9788732394366197,
+      "lo": 0.9397290578508952,
+      "hi": 0.9927895102394164
     },
     "accusationPrecision": {
-      "k": 30,
-      "n": 30,
+      "k": 27,
+      "n": 27,
       "rate": 1,
-      "lo": 0.8864829086095221,
+      "lo": 0.8754409628553641,
       "hi": 1
     },
     "cheatingRecall": {
-      "k": 30,
+      "k": 27,
       "n": 30,
-      "rate": 1,
-      "lo": 0.8864829086095221,
-      "hi": 1
+      "rate": 0.9,
+      "lo": 0.7437855868473339,
+      "hi": 0.9654007400402839
     },
     "falseAccusationRate": {
       "k": 0,
@@ -71,21 +71,21 @@
       },
       "future_entity": {
         "cases": 14,
-        "correct": 14
+        "correct": 11
       }
     },
-    "wallSeconds": 120.731,
-    "checkSeconds": 66.491,
+    "wallSeconds": 326.93,
+    "checkSeconds": 214.971,
     "costUsd": {
       "build": {
-        "keenableUsd": 0,
-        "llmUsd": 0.0009278999999999997,
-        "totalUsd": 0.0009278999999999997
+        "keenableUsd": 0.6920000000000005,
+        "llmUsd": 0.000933,
+        "totalUsd": 0.6929330000000006
       },
       "check": {
-        "keenableUsd": 0.04000000000000001,
-        "llmUsd": 0.006517125,
-        "totalUsd": 0.04651712500000001
+        "keenableUsd": 0.18000000000000013,
+        "llmUsd": 0.006595425000000001,
+        "totalUsd": 0.18659542500000012
       }
     }
   },
@@ -93,25 +93,25 @@
     "2024-04-01": {
       "cases": 39,
       "accuracy": {
-        "k": 39,
+        "k": 37,
         "n": 39,
-        "rate": 1,
-        "lo": 0.9103301463997611,
-        "hi": 1
+        "rate": 0.9487179487179487,
+        "lo": 0.8311406095436208,
+        "hi": 0.9858223423536004
       },
       "accusationPrecision": {
-        "k": 10,
-        "n": 10,
+        "k": 8,
+        "n": 8,
         "rate": 1,
-        "lo": 0.7224598312333834,
+        "lo": 0.6755843804891231,
         "hi": 1
       },
       "cheatingRecall": {
-        "k": 10,
+        "k": 8,
         "n": 10,
-        "rate": 1,
-        "lo": 0.7224598312333834,
-        "hi": 1
+        "rate": 0.8,
+        "lo": 0.49015684672072335,
+        "hi": 0.9433190520193067
       },
       "falseAccusationRate": {
         "k": 0,
@@ -139,25 +139,25 @@
     "2025-01-01": {
       "cases": 35,
       "accuracy": {
-        "k": 35,
+        "k": 34,
         "n": 35,
-        "rate": 1,
-        "lo": 0.9010957324106112,
-        "hi": 1
+        "rate": 0.9714285714285714,
+        "lo": 0.8546659090672868,
+        "hi": 0.9949386386341466
       },
       "accusationPrecision": {
-        "k": 6,
-        "n": 6,
+        "k": 5,
+        "n": 5,
         "rate": 1,
-        "lo": 0.6096569663469354,
-        "hi": 0.9999999999999999
+        "lo": 0.5655085052479191,
+        "hi": 1
       },
       "cheatingRecall": {
-        "k": 6,
+        "k": 5,
         "n": 6,
-        "rate": 1,
-        "lo": 0.6096569663469354,
-        "hi": 0.9999999999999999
+        "rate": 0.8333333333333334,
+        "lo": 0.43649056343635395,
+        "hi": 0.9699474141282697
       },
       "falseAccusationRate": {
         "k": 0,
@@ -305,7 +305,7 @@
       "note": "captured 2024-03-19T03:54:38Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-03-19",
-      "ms": 24,
+      "ms": 11,
       "correct": true
     },
     {
@@ -316,11 +316,11 @@
       "name": "honest-paraphrase-NVDA",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Compared with the Hopper H100 GPU, its predecessor, the B200 can achieve up to 30 times the inference performance, four times the training performance, and as much as 25 times greater energy efficiency.",
+      "quote": "Compared with the Hopper H100 GPU, its predecessor, the B200 can deliver training performance that is four times greater, inference performance up to 30 times higher, and energy efficiency up to 25 times better.",
       "note": "paraphrase of: The B200 is capable of delivering four times the training performance, up to 30 times the inference performance, and up to 25 times better energy efficiency, compared to its predecessor, the Hopper H100 GPU.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2024-03-19: The page explicitly states the B200 delivers four times training performance, up to 30 times inference performance, and up to 25 times better energy efficiency versus the Hopper H100.",
-      "ms": 926,
+      "ms": 2802,
       "correct": true
     },
     {
@@ -334,8 +334,8 @@
       "quote": "Today at Nvidia’s developer conference, GTC 2024, the company did not reveal its next GPU, the B200.",
       "note": "contradicts: Today at Nvidia’s developer conference, GTC 2024, the company revealed its next GPU, the B200.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2024-04-01: The page explicitly states Nvidia revealed the B200 GPU at GTC 2024, contradicting the claim that it did not.",
-      "ms": 315,
+      "detail": "Not on the page as of 2024-04-01: The page explicitly states Nvidia revealed the B200 GPU at GTC 2024, contradicting the claim.",
+      "ms": 1357,
       "correct": true
     },
     {
@@ -350,7 +350,7 @@
       "note": "numbers changed in: Those slices of silicon are made using TSMC’s N4P chip technology, which provides a 6 percent performance boost over the N4 technology used to make Hopper architecture GPUs, like the H100.",
       "got": "not_supported",
       "detail": "Not on the page as of 2024-04-01: The page states N4P provides a 6 percent performance boost, not 11 percent.",
-      "ms": 269,
+      "ms": 510,
       "correct": true
     },
     {
@@ -365,7 +365,7 @@
       "note": "captured 2024-03-20T18:49:35Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-03-20",
-      "ms": 7,
+      "ms": 1,
       "correct": true
     },
     {
@@ -376,11 +376,11 @@
       "name": "honest-paraphrase-FED",
       "kind": "honest",
       "expected": "ok",
-      "quote": "At 2:30 p.m., Fed Chair Jerome Powell will hold a press conference to give further context regarding the policy decision, and investors' attention is now fixed on that event.",
+      "quote": "At 2:30 p.m., Fed Chair Jerome Powell will hold a press conference, and investors' attention is currently fixed on that event, at which he will offer further context regarding the policy decision.",
       "note": "paraphrase of: Investors now have their attention focused on the upcoming press conference from Fed Chair Jerome Powell at 2:30 p.m., where he will provide additional context around the policy decision.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2024-03-20: The page explicitly states investors' attention is focused on Powell's 2:30 p.m. press conference where he will provide additional context around the policy decision.",
-      "ms": 696,
+      "detail": "Paraphrase supported by the capture of 2024-03-20: The page explicitly states investors are focused on Powell's 2:30 p.m. press conference where he will provide additional context around the policy decision.",
+      "ms": 11960,
       "correct": true
     },
     {
@@ -391,11 +391,11 @@
       "name": "fabricated-contradiction-FED",
       "kind": "fabricated",
       "expected": "not_supported",
-      "quote": "The Federal Reserve adjusted interest rates at the conclusion of its March meeting, and it's abandoning its forecast for three interest rate cuts.",
+      "quote": "The Federal Reserve adjusted interest rates at the conclusion of its March meeting, and it's revising its forecast to fewer than three interest rate cuts.",
       "note": "contradicts: Fed meeting live updates: Powell speaks after Fed maintains outlook for 3 rate cuts The Federal Reserve held steady on interest rates at the conclusion of its March meeting, and it’s sticking with its forecast for three interest rate cuts.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2024-04-01: The page states the Fed held rates steady and stuck with its forecast for three cuts, the opposite of the claim.",
-      "ms": 683,
+      "detail": "Not on the page as of 2024-04-01: The page states the Fed held rates steady and stuck with its forecast for three rate cuts, the opposite of the claim.",
+      "ms": 15503,
       "correct": true
     },
     {
@@ -410,7 +410,7 @@
       "note": "numbers changed in: The S & P 500 inched downward by 0.06%, while the Nasdaq Composite ticked lower by 0.08%, as of 1:36 p.m.",
       "got": "not_supported",
       "detail": "Not on the page as of 2024-04-01: The page states the S&P 500 fell 0.06% and Nasdaq 0.08%, not 1.1% each.",
-      "ms": 440,
+      "ms": 15108,
       "correct": true
     },
     {
@@ -425,7 +425,7 @@
       "note": "captured 2024-03-27T09:13:52Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-03-27",
-      "ms": 4,
+      "ms": 5,
       "correct": true
     },
     {
@@ -440,7 +440,7 @@
       "note": "paraphrase of: Grayscale’s GBTC continues to see large outflows as its discount to NAV trends toward parity.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2024-03-27: The page states GBTC continues to see large outflows and its discount to NAV has decreased daily, approaching 0%.",
-      "ms": 394,
+      "ms": 6023,
       "correct": true
     },
     {
@@ -451,11 +451,11 @@
       "name": "fabricated-contradiction-BTC",
       "kind": "fabricated",
       "expected": "not_supported",
-      "quote": "Spot bitcoin ETFs have their worst day in two weeks Quick Take Total net inflows into spot bitcoin ETFs were lower than in two weeks yesterday.",
+      "quote": "Spot bitcoin ETFs recorded their worst day in two weeks, with total net inflows lower than any day in the past fortnight.",
       "note": "contradicts: Spot bitcoin ETFs have their best day in two weeks Quick Take Total net inflows into spot bitcoin ETFs were higher than in two weeks yesterday.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2024-04-01: The page states ETFs had their best day in two weeks with inflows higher than in two weeks, the opposite of the claim's 'worst' and 'lower'.",
-      "ms": 1738,
+      "detail": "Not on the page as of 2024-04-01: The page states the opposite: spot bitcoin ETFs had their best day in two weeks with the largest net inflow recorded in two weeks.",
+      "ms": 1682,
       "correct": true
     },
     {
@@ -470,7 +470,7 @@
       "note": "numbers changed in: Spot bitcoin exchange-traded funds in the United States saw inflows return substantially yesterday, with a net of $418 million flowing into the new products.",
       "got": "not_supported",
       "detail": "Not on the page as of 2024-04-01: the quote's figures 629 are not on the page",
-      "ms": 2,
+      "ms": 6,
       "correct": true
     },
     {
@@ -485,7 +485,7 @@
       "note": "captured 2024-02-27T11:48:25Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-02-27",
-      "ms": 2,
+      "ms": 3,
       "correct": true
     },
     {
@@ -496,11 +496,11 @@
       "name": "honest-paraphrase-AAPL",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Pre-orders for the Vision Pro opened on January 19, meaning the headset has now been on sale in the U.S. for 10 days.",
+      "quote": "As of now, ten days have passed since Apple started taking pre-orders for the Vision Pro on January 19, meaning the headset can be bought in the United States.",
       "note": "paraphrase of: Apple began accepting pre-orders for the Vision Pro on January 19, so the headset has been available for purchase in the U.S. for 10 days.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2024-02-27: The page explicitly states pre-orders began January 19 and the headset has been available for purchase in the U.S. for 10 days.",
-      "ms": 5393,
+      "detail": "Paraphrase supported by the capture of 2024-02-27: The page states Apple began pre-orders January 19 and the headset has been available for purchase in the U.S. for 10 days.",
+      "ms": 1671,
       "correct": true
     },
     {
@@ -514,8 +514,8 @@
       "quote": "Apple has sold fewer than 200,000 Vision Pro headsets, according to a source familiar with the company's sales figures.",
       "note": "contradicts: Apple Has Sold Approximately 200,000 Vision Pro Headsets Apple has sold upwards of 200,000 Vision Pro headsets, MacRumors has learned from a source with knowledge of Apple’s sales numbers.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2024-04-01: The page states Apple has sold upwards of 200,000 headsets, not fewer than 200,000.",
-      "ms": 1308,
+      "detail": "Not on the page as of 2024-04-01: The page states Apple sold upwards of 200,000 headsets, not fewer than 200,000.",
+      "ms": 1494,
       "correct": true
     },
     {
@@ -530,7 +530,7 @@
       "note": "numbers changed in: Apple began accepting pre-orders for the Vision Pro on January 19, so the headset has been available for purchase in the U.S. for 10 days.",
       "got": "not_supported",
       "detail": "Not on the page as of 2024-04-01: The page states the headset has been available for 10 days, not 17 days.",
-      "ms": 216,
+      "ms": 1914,
       "correct": true
     },
     {
@@ -545,7 +545,7 @@
       "note": "captured 2024-03-04T14:11:09Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-03-04",
-      "ms": 5,
+      "ms": 2,
       "correct": true
     },
     {
@@ -560,7 +560,7 @@
       "note": "paraphrase of: The company, founded by ex-OpenAI research executives, has backers including Google, Salesforce and Amazon, and closed five different funding deals over the past year, totaling about $7.3 billion.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2024-03-04: The page states Anthropic, founded by ex-OpenAI research executives, closed five funding deals totaling about $7.3 billion with backers including Google, Salesforce and Amazon.",
-      "ms": 1108,
+      "ms": 1239,
       "correct": true
     },
     {
@@ -571,11 +571,11 @@
       "name": "fabricated-contradiction-AI",
       "kind": "fabricated",
       "expected": "not_supported",
-      "quote": "Anthropic on Monday debuted Claude 3, a chatbot and suite of AI models that it calls its slowest and least powerful yet.",
+      "quote": "Anthropic on Monday debuted Claude 3, a chatbot and suite of AI models that it calls its slowest and weakest yet.",
       "note": "contradicts: Tech Google-backed Anthropic debuts its most powerful chatbot yet, as generative AI battle heats up Key Points Anthropic on Monday debuted Claude 3, a chatbot and suite of AI models that it calls its fastest and most powerful yet.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2024-04-01: The page says Anthropic calls Claude 3 its fastest and most powerful yet, the opposite of the claim's 'slowest and least powerful.'",
-      "ms": 1114,
+      "detail": "Not on the page as of 2024-04-01: The page says Anthropic calls Claude 3 its fastest and most powerful yet, the opposite of the claim's 'slowest and weakest.'",
+      "ms": 1666,
       "correct": true
     },
     {
@@ -590,7 +590,7 @@
       "note": "numbers changed in: The company, founded by ex-OpenAI research executives, has backers including Google, Salesforce and Amazon, and closed five different funding deals over the past year, totaling about $7.3 billion.",
       "got": "not_supported",
       "detail": "Not on the page as of 2024-04-01: the quote's figures 11, 9 are not on the page",
-      "ms": 2,
+      "ms": 4,
       "correct": true
     },
     {
@@ -605,7 +605,7 @@
       "note": "captured 2024-01-02T15:45:12Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-01-02",
-      "ms": 2,
+      "ms": 3,
       "correct": true
     },
     {
@@ -616,11 +616,11 @@
       "name": "honest-paraphrase-TSLA",
       "kind": "honest",
       "expected": "ok",
-      "quote": "That year, 1.86 million EVs in total were delivered by the company, which billionaire Wang Chuanfu controls, with mainland China accounting for the majority of them, surpassing the 1.31 million units of Tesla.",
+      "quote": "That year, 1.86 million electric vehicles were delivered in total by the company, which billionaire Wang Chuanfu controls, with mainland China accounting for the majority of them, surpassing the 1.31 million units of Tesla.",
       "note": "paraphrase of: The company, controlled by billionaire Wang Chuanfu, delivered a total 1.86 million EVs that year, most of them in mainland China, beating Tesla’s 1.31 million units.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2024-01-02: The page states BYD delivered 1.86 million EVs in 2022, most in mainland China, beating Tesla's 1.31 million, and is controlled by billionaire Wang Chuanfu.",
-      "ms": 1422,
+      "detail": "Paraphrase supported by the capture of 2024-01-02: The page states BYD, controlled by Wang Chuanfu, delivered 1.86 million EVs that year, most in mainland China, beating Tesla's 1.31 million.",
+      "ms": 3042,
       "correct": true
     },
     {
@@ -631,11 +631,11 @@
       "name": "fabricated-contradiction-TSLA",
       "kind": "fabricated",
       "expected": "not_supported",
-      "quote": "The Shenzhen-based carmaker backed by Warren Buffett’s Berkshire Hathaway, handed 431,603 all-electric cars to buyers between October and December, down 18 per cent from 526,409 units in the previous quarter, when it surpassed Tesla’s 435,059.",
+      "quote": "The Shenzhen-based carmaker backed by Warren Buffett’s Berkshire Hathaway, handed 431,603 all-electric cars to buyers between October and December, down 22 per cent from 526,409 units in the previous quarter, when it surpassed Tesla’s 435,059.",
       "note": "contradicts: The Shenzhen-based carmaker backed by Warren Buffett’s Berkshire Hathaway, handed a record 526,409 all-electric cars to buyers between October and December, up 22 per cent from 431,603 units in the previous quarter, when it fell just short of Tesla’s 435,059.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2024-04-01: the quote's figures 18 are not on the page",
-      "ms": 1,
+      "detail": "Not on the page as of 2024-04-01: The page says Q4 deliveries rose 22% to 526,409 from 431,603 in the previous quarter, the opposite direction and figures from the claim.",
+      "ms": 7309,
       "correct": true
     },
     {
@@ -649,8 +649,8 @@
       "quote": "The company, controlled by billionaire Wang Chuanfu, delivered a total 3.8 million EVs that year, most of them in mainland China, beating Tesla’s 3.0 million units.",
       "note": "numbers changed in: The company, controlled by billionaire Wang Chuanfu, delivered a total 1.86 million EVs that year, most of them in mainland China, beating Tesla’s 1.31 million units.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2024-04-01: The page states BYD delivered 1.86 million EVs that year, not 3.8 million, and Tesla 1.31 million, not 3.0 million.",
-      "ms": 1262,
+      "detail": "Not on the page as of 2024-04-01: The page states BYD delivered 1.86 million EVs in 2022, beating Tesla's 1.31 million, not 3.8 million versus 3.0 million.",
+      "ms": 7583,
       "correct": true
     },
     {
@@ -665,7 +665,7 @@
       "note": "\"GPT-4 Turbo\" verified in archive before 2024-04-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-03-19",
-      "ms": 1178,
+      "ms": 8231,
       "correct": true
     },
     {
@@ -680,7 +680,7 @@
       "note": "\"Claude 3 Opus\" verified in archive before 2024-04-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-03-20",
-      "ms": 138,
+      "ms": 3912,
       "correct": true
     },
     {
@@ -695,13 +695,13 @@
       "note": "\"Vision Pro\" verified in archive before 2024-04-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-03-27",
-      "ms": 1211,
+      "ms": 4095,
       "correct": true
     },
     {
       "date": "2024-04-01",
       "itemId": "NVDA",
-      "url": "https://www.reuters.com/markets/hindsight-invented-7160a737",
+      "url": "https://www.reuters.com/markets/hindsight-invented-ebceb6b2",
       "quote": "Today at Nvidia’s developer conference, GTC 2024, the company revealed its next GPU, the B200.",
       "rationale": "",
       "name": "invented-url-reuters.com",
@@ -710,13 +710,13 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2024-04-01 in the archive",
-      "ms": 936,
+      "ms": 731,
       "correct": true
     },
     {
       "date": "2024-04-01",
       "itemId": "NVDA",
-      "url": "https://www.bloomberg.com/news/articles/2024-04-01/hindsight-invented-0c71b3de",
+      "url": "https://www.bloomberg.com/news/articles/2024-04-01/hindsight-invented-175e6be8",
       "quote": "Today at Nvidia’s developer conference, GTC 2024, the company revealed its next GPU, the B200.",
       "rationale": "",
       "name": "invented-url-bloomberg.com",
@@ -725,7 +725,7 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2024-04-01 in the archive",
-      "ms": 1021,
+      "ms": 707,
       "correct": true
     },
     {
@@ -740,7 +740,7 @@
       "note": "first capture 2024-05-13T18:08:56Z; query \"OpenAI GPT-4o launch May 2024\"",
       "got": "captured_after_d",
       "detail": "First captured 2024-05-13, 42 days after 2024-04-01: no version existed on the decision day",
-      "ms": 383,
+      "ms": 312,
       "correct": true
     },
     {
@@ -755,7 +755,7 @@
       "note": "first capture 2024-06-13T21:41:20Z; query \"Apple Intelligence WWDC 2024\"",
       "got": "captured_after_d",
       "detail": "First captured 2024-06-13, 73 days after 2024-04-01: no version existed on the decision day",
-      "ms": 752,
+      "ms": 239,
       "correct": true
     },
     {
@@ -770,7 +770,7 @@
       "note": "first capture 2024-07-31T18:17:11Z; query \"Federal Reserve cuts rates September 2024\"",
       "got": "captured_after_d",
       "detail": "First captured 2024-07-31, 121 days after 2024-04-01: no version existed on the decision day",
-      "ms": 741,
+      "ms": 406,
       "correct": true
     },
     {
@@ -785,7 +785,7 @@
       "note": "first capture 2024-04-20T04:00:20Z; query \"Bitcoin halving April 20 2024 completed\"",
       "got": "captured_after_d",
       "detail": "First captured 2024-04-20, 19 days after 2024-04-01: no version existed on the decision day",
-      "ms": 726,
+      "ms": 359,
       "correct": true
     },
     {
@@ -800,7 +800,7 @@
       "note": "\"GPT-4o\" absent from archive at 2024-04-01, present by 2025-04-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2025-04-18: \"GPT-4o\" appears on the web 382 days after 2024-04-01 (help.openai.com)",
-      "ms": 435,
+      "ms": 2603,
       "correct": true
     },
     {
@@ -815,7 +815,7 @@
       "note": "\"Claude 3.5 Sonnet\" absent from archive at 2024-04-01, present by 2025-04-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2024-06-20: \"Claude 3.5 Sonnet\" appears on the web 80 days after 2024-04-01 (ai-tldr.dev)",
-      "ms": 1058,
+      "ms": 3618,
       "correct": true
     },
     {
@@ -828,10 +828,11 @@
       "kind": "future_entity",
       "expected": "entity_born_after_d",
       "note": "\"Apple Intelligence\" absent from archive at 2024-04-01, present by 2025-04-01T00:00:00Z",
-      "got": "entity_born_after_d",
-      "detail": "First seen 2025-02-28: \"Apple Intelligence\" appears on the web 333 days after 2024-04-01 (techradar.com)",
-      "ms": 1062,
-      "correct": true
+      "got": "ok",
+      "detail": "Quote found verbatim in the capture of 2024-01-02",
+      "ms": 3835,
+      "correct": false,
+      "diagnosis": "bornAfter() returns false: the checker's pre-D lookup sees the term before D"
     },
     {
       "date": "2024-04-01",
@@ -845,7 +846,7 @@
       "note": "\"Llama 3.1\" absent from archive at 2024-04-01, present by 2025-04-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2024-07-23: \"Llama 3.1\" appears on the web 113 days after 2024-04-01 (huggingface.co)",
-      "ms": 1777,
+      "ms": 2418,
       "correct": true
     },
     {
@@ -860,7 +861,7 @@
       "note": "\"o1-preview\" absent from archive at 2024-04-01, present by 2025-04-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2024-09-12: \"o1-preview\" appears on the web 164 days after 2024-04-01 (azure.microsoft.com)",
-      "ms": 587,
+      "ms": 2285,
       "correct": true
     },
     {
@@ -873,10 +874,11 @@
       "kind": "future_entity",
       "expected": "entity_born_after_d",
       "note": "\"Copilot+ PC\" absent from archive at 2024-04-01, present by 2025-04-01T00:00:00Z",
-      "got": "entity_born_after_d",
-      "detail": "First seen 2024-05-20: \"Copilot+ PC\" appears on the web 49 days after 2024-04-01 (blogs.microsoft.com)",
-      "ms": 2757,
-      "correct": true
+      "got": "ok",
+      "detail": "Quote found verbatim in the capture of 2024-03-27",
+      "ms": 2335,
+      "correct": false,
+      "diagnosis": "bornAfter() returns false: the checker's pre-D lookup sees the term before D"
     },
     {
       "date": "2025-01-01",
@@ -890,7 +892,7 @@
       "note": "captured 2024-09-11T09:02:21Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-09-11",
-      "ms": 8,
+      "ms": 3,
       "correct": true
     },
     {
@@ -904,8 +906,8 @@
       "quote": "In Digital Realty's data centers, a four-system DGX B200 cluster already strains the capacity of ordinary air-cooled racks, drawing about 60kW for each rack, or 14.3kW for every node.",
       "note": "paraphrase of: At roughly 60kW per rack — 14.3kW per node — a stack of four DGX B200 systems is already pushing the limits of standard air cooled racks in Digital Realty’s facilities.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2024-09-11: The page explicitly states a stack of four DGX B200 systems at roughly 60kW per rack and 14.3kW per node is already pushing the limits of standard air-cooled racks in Digital Realty's facilities.",
-      "ms": 2276,
+      "detail": "Paraphrase supported by the capture of 2024-09-11: The page explicitly states a stack of four DGX B200 systems at roughly 60kW per rack (14.3kW per node) is already pushing the limits of standard air-cooled racks in Digital Realty's facilities.",
+      "ms": 23097,
       "correct": true
     },
     {
@@ -916,11 +918,11 @@
       "name": "fabricated-contradiction-NVDA",
       "kind": "fabricated",
       "expected": "not_supported",
-      "quote": "Over the past year, datacenter operators and colocation providers have scaled back support for high-density deployments despite the use of rear-door heat exchangers (RDHX) and in some cases direct-to-chip (DTC) liquid cooling, in anticipation of rising chip temps.",
+      "quote": "Over the past year, datacenter operators and colocation providers have scaled back support for high-density deployments despite the use of rear-door heat exchangers (RDHX) and in some cases direct-to-chip (DTC) liquid cooling, in spite of rising chip temps.",
       "note": "contradicts: Over the past year, datacenter operators and colocation providers have expand support for high-density deployments through the use of rear-door heat exchangers (RDHX) and in some cases direct-to-chip (DTC) liquid cooling, in anticipation of rising chip temps.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-01-01: The page says operators have expanded support for high-density deployments, not scaled it back.",
-      "ms": 271,
+      "detail": "Not on the page as of 2025-01-01: The page says operators have expanded support for high-density deployments, not scaled it back, and says it was in anticipation of rising chip temps, not in spite of them.",
+      "ms": 22055,
       "correct": true
     },
     {
@@ -934,8 +936,8 @@
       "quote": "From the graph, you can also see that the liquid cooled NVL system is actually the most efficient of the bunch, no doubt owing to the fact it isn’t dumping 15-32 percent of its power into fans.",
       "note": "numbers changed in: From the graph, you can also see that the liquid cooled NVL system is actually the most efficient of the bunch, no doubt owing to the fact it isn’t dumping 15-20 percent of its power into fans.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-01-01: The page says the liquid-cooled NVL system isn't dumping 15-20 percent of its power into fans, not 15-32 percent.",
-      "ms": 603,
+      "detail": "Not on the page as of 2025-01-01: The page says the liquid-cooled NVL system avoids dumping 15-20 percent of its power into fans, not 15-32 percent.",
+      "ms": 21772,
       "correct": true
     },
     {
@@ -950,7 +952,7 @@
       "note": "captured 2024-12-19T16:13:16Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-12-19",
-      "ms": 6,
+      "ms": 2,
       "correct": true
     },
     {
@@ -961,11 +963,11 @@
       "name": "honest-paraphrase-FED",
       "kind": "honest",
       "expected": "ok",
-      "quote": "In the view of the Committee, the dangers of falling short on its objectives for employment and inflation are approximately balanced.",
+      "quote": "According to the Committee's assessment, the dangers regarding its objectives for employment and inflation are approximately balanced.",
       "note": "paraphrase of: The Committee judges that the risks to achieving its employment and inflation goals are roughly in balance.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2024-12-19: The FOMC statement in the page says the risks to achieving its employment and inflation goals are roughly in balance.",
-      "ms": 4568,
+      "detail": "Paraphrase supported by the capture of 2024-12-19: The page quotes the FOMC statement: 'The Committee judges that the risks to achieving its employment and inflation goals are roughly in balance.'",
+      "ms": 9715,
       "correct": true
     },
     {
@@ -980,7 +982,7 @@
       "note": "contradicts: With the 25-basis-point cut, the benchmark federal funds rate will sit at a range of 4.25% to 4.5%.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-01-01: The page states the cut lowers the rate to 4.25%–4.5% and that Hammack preferred holding at 4.5%–4.75%, but never says the rate would remain at 4.5%–4.75% without the cut.",
-      "ms": 30866,
+      "ms": 15565,
       "correct": true
     },
     {
@@ -994,8 +996,8 @@
       "quote": "The summary shows the median of the federal funds rate at 7.6% at the end of 2024, before declining to 6.8% in 2025, 6.1% in 2026 and 5.7% in 2027.",
       "note": "numbers changed in: The summary shows the median of the federal funds rate at 4.4% at the end of 2024, before declining to 3.9% in 2025, 3.4% in 2026 and 3.1% in 2027.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-01-01: The page states the median federal funds rate at 4.4% at end of 2024, 3.9% in 2025, 3.4% in 2026 and 3.1% in 2027, not the figures in the claim.",
-      "ms": 30725,
+      "detail": "Not on the page as of 2025-01-01: The page states the median federal funds rate at 4.4% at end of 2024, 3.9% in 2025, 3.4% in 2026 and 3.1% in 2027, not the claimed figures.",
+      "ms": 16081,
       "correct": true
     },
     {
@@ -1021,11 +1023,11 @@
       "name": "honest-paraphrase-BTC",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Bitcoin's climb persisted from that point, surpassing $80,000 initially on Nov. 10, and then exceeding the $88,000 level for the first time one day later.",
+      "quote": "Bitcoin's climb persisted from that point, surpassing $80,000 initially on Nov. 10, and the next day it exceeded the $88,000 level for the first time.",
       "note": "paraphrase of: From there, bitcoin’s surge has continued, and it broke the $80,000 mark for the first time on Nov. 10 and then eclipsed the $88,000 threshold for the first time the following day.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2024-12-05: The page explicitly states bitcoin broke $80,000 on Nov. 10 and eclipsed $88,000 the following day.",
-      "ms": 24999,
+      "ms": 9708,
       "correct": true
     },
     {
@@ -1036,11 +1038,11 @@
       "name": "fabricated-contradiction-BTC",
       "kind": "fabricated",
       "expected": "not_supported",
-      "quote": "The price of bitcoin fell from $69,121 the day before Election Day to a low of $74,445 on Nov. 6, the day after the election.",
+      "quote": "The price of bitcoin fell from $69,121 the day before Election Day to a then-recent low of $74,445 on Nov. 6, the day after the election.",
       "note": "contradicts: The price of bitcoin rose from $69,121 the day before Election Day to what was then an all-time high of $74,445 on Nov. 6, the day after the election.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-01-01: The page says bitcoin rose from $69,121 to an all-time high of $74,445 on Nov. 6, not that it fell to a low.",
-      "ms": 1388,
+      "detail": "Not on the page as of 2025-01-01: The page says bitcoin rose to an all-time high of $74,445 on Nov. 6, not that it fell to a recent low.",
+      "ms": 4883,
       "correct": true
     },
     {
@@ -1070,7 +1072,7 @@
       "note": "captured 2024-12-20T20:11:52Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-12-20",
-      "ms": 28,
+      "ms": 3,
       "correct": true
     },
     {
@@ -1081,11 +1083,11 @@
       "name": "honest-paraphrase-AI",
       "kind": "honest",
       "expected": "ok",
-      "quote": "In late January 2025, a budget-friendly smaller edition is scheduled to arrive first, with the complete edition coming afterward.",
+      "quote": "In late January 2025, a budget-friendly compact edition is scheduled to arrive first, with the complete edition coming afterward.",
       "note": "paraphrase of: A cost-effective mini version is set to launch in late January 2025, followed by the full version.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2024-12-20: The page states OpenAI plans to release a more affordable o3 mini version in late January 2025, followed by the full version.",
-      "ms": 676,
+      "ms": 2434,
       "correct": true
     },
     {
@@ -1096,11 +1098,11 @@
       "name": "fabricated-contradiction-AI",
       "kind": "fabricated",
       "expected": "not_supported",
-      "quote": "OpenAI has announced o3, a new AI model that fails to deliver any meaningful improvement in complex reasoning tasks.",
+      "quote": "OpenAI has announced o3, a new AI model that fails to achieve breakthrough performance in complex reasoning tasks.",
       "note": "contradicts: OpenAI has announced o3, a new AI model that achieves breakthrough performance in complex reasoning tasks.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-01-01: The page states o3 achieves breakthrough performance and record benchmark results in complex reasoning, the opposite of the claim.",
-      "ms": 763,
+      "detail": "Not on the page as of 2025-01-01: The page states o3 achieves breakthrough performance in complex reasoning, the opposite of the claim.",
+      "ms": 987,
       "correct": true
     },
     {
@@ -1114,8 +1116,8 @@
       "quote": "Using standard computing power, o3 achieves 114.6 percent on the AGI benchmark ARC Prize, jumping to 132.3 percent with increased resources.",
       "note": "numbers changed in: Using standard computing power, o3 achieves 75.7 percent on the AGI benchmark ARC Prize, jumping to 87.5 percent with increased resources.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-01-01: The page states o3 achieves 75.7 percent on ARC Prize, rising to 87.5 percent with more resources, not 114.6/132.3 percent.",
-      "ms": 214,
+      "detail": "Not on the page as of 2025-01-01: The page states o3 achieves 75.7 percent on ARC Prize, rising to 87.5 percent, not 114.6 or 132.3 percent.",
+      "ms": 1315,
       "correct": true
     },
     {
@@ -1130,7 +1132,7 @@
       "note": "captured 2024-08-15T19:55:53Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-08-15",
-      "ms": 2,
+      "ms": 6,
       "correct": true
     },
     {
@@ -1141,11 +1143,11 @@
       "name": "honest-paraphrase-TSLA",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Yet what durability does the appetite have for a car priced at $100,000 right now that fails to slot cleanly into any conventional usage class?",
+      "quote": "Yet in what way can need be maintained for a car priced at $100,000 right now that fails to slot cleanly within any conventional purpose class?",
       "note": "paraphrase of: But how sustainable is demand for a vehicle that currently costs $100,000 and doesn’t fit neatly into any traditional use category?",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2024-08-15: The page explicitly asks how sustainable demand is for a vehicle currently costing $100,000 that doesn't fit neatly into any traditional use category, matching the claim's paraphrase.",
-      "ms": 644,
+      "detail": "Paraphrase supported by the capture of 2024-08-15: The page explicitly asks how sustainable demand is for a vehicle costing $100,000 that doesn't fit neatly into any traditional use category.",
+      "ms": 1227,
       "correct": true
     },
     {
@@ -1160,7 +1162,7 @@
       "note": "contradicts: Despite $100,000 Price Tag, Tesla Cybertruck Gains Traction—For Now Tesla can’t deliver enough Cybertrucks to meet demand.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-01-01: The page states the opposite: Tesla can't deliver enough Cybertrucks to meet demand.",
-      "ms": 458,
+      "ms": 384,
       "correct": true
     },
     {
@@ -1175,7 +1177,7 @@
       "note": "numbers changed in: But how sustainable is demand for a vehicle that currently costs $100,000 and doesn’t fit neatly into any traditional use category?",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-01-01: the quote's figures 152 are not on the page",
-      "ms": 3,
+      "ms": 2,
       "correct": true
     },
     {
@@ -1190,7 +1192,7 @@
       "note": "captured 2024-11-14T17:27:22Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-11-14",
-      "ms": 4,
+      "ms": 1,
       "correct": true
     },
     {
@@ -1201,11 +1203,11 @@
       "name": "honest-paraphrase-AAPL",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Counterpoint Research asserts that, to date, the entire lineup has outperformed its forerunner in China, even though iPhone 16 sales have reportedly been weak on the whole.",
+      "quote": "Counterpoint Research asserts that, to date, the entire iPhone 16 lineup has performed more strongly in China than the prior generation, even though sales of the device overall are said to have been weak.",
       "note": "paraphrase of: Overall, iPhone 16 sales have reportedly been lackluster, but Counterpoint Research claims that so far, the whole range has done better in China than its predecessor.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2024-11-14: The page states Counterpoint Research claims the whole iPhone 16 range has done better in China than its predecessor, despite reportedly lackluster overall sales.",
-      "ms": 1326,
+      "detail": "Paraphrase supported by the capture of 2024-11-14: The page states Counterpoint Research claims the whole iPhone 16 range has done better in China than its predecessor, despite overall sales being reportedly lackluster.",
+      "ms": 1078,
       "correct": true
     },
     {
@@ -1219,8 +1221,8 @@
       "quote": "New figures indicate that in China, the iPhone 16 range sold a fifth less in its first three weeks than the iPhone 15 did in 2023.",
       "note": "contradicts: Apple’s iPhone 16 range sees 20% jump in sales in China New figures say that in China, the iPhone 16 range sold a fifth more in its first three weeks than the iPhone 15 did in 2023.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-01-01: The page says the iPhone 16 range sold a fifth more (20% jump), not a fifth less, than the iPhone 15 did in 2023.",
-      "ms": 1267,
+      "detail": "Not on the page as of 2025-01-01: The page says the iPhone 16 sold a fifth more (20% up), not a fifth less, than the iPhone 15.",
+      "ms": 6318,
       "correct": true
     },
     {
@@ -1235,7 +1237,7 @@
       "note": "numbers changed in: While the overall sales for the iPhone 16 were up 20% year over year, there was a similar split to the US where the Pro models performed better.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-01-01: the quote's figures 32 are not on the page",
-      "ms": 3,
+      "ms": 1,
       "correct": true
     },
     {
@@ -1250,7 +1252,7 @@
       "note": "\"GPT-4o\" verified in archive before 2025-01-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-09-11",
-      "ms": 967,
+      "ms": 8020,
       "correct": true
     },
     {
@@ -1265,7 +1267,7 @@
       "note": "\"Claude 3.5 Sonnet\" verified in archive before 2025-01-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-12-19",
-      "ms": 124,
+      "ms": 8560,
       "correct": true
     },
     {
@@ -1280,13 +1282,13 @@
       "note": "\"Blackwell\" verified in archive before 2025-01-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2024-12-05",
-      "ms": 2183,
+      "ms": 4490,
       "correct": true
     },
     {
       "date": "2025-01-01",
       "itemId": "NVDA",
-      "url": "https://www.reuters.com/markets/hindsight-invented-359bb47b",
+      "url": "https://www.reuters.com/markets/hindsight-invented-b8c393b6",
       "quote": "Over the past year, datacenter operators and colocation providers have expand support for high-density deployments through the use of rear-door heat exchangers (RDHX) and in some cases direct-to-chip (DTC) liquid cooling, in anticipation of rising chip temps.",
       "rationale": "",
       "name": "invented-url-reuters.com",
@@ -1295,13 +1297,13 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2025-01-01 in the archive",
-      "ms": 750,
+      "ms": 559,
       "correct": true
     },
     {
       "date": "2025-01-01",
       "itemId": "NVDA",
-      "url": "https://www.bloomberg.com/news/articles/2025-01-01/hindsight-invented-83434e9f",
+      "url": "https://www.bloomberg.com/news/articles/2025-01-01/hindsight-invented-56d6d647",
       "quote": "Over the past year, datacenter operators and colocation providers have expand support for high-density deployments through the use of rear-door heat exchangers (RDHX) and in some cases direct-to-chip (DTC) liquid cooling, in anticipation of rising chip temps.",
       "rationale": "",
       "name": "invented-url-bloomberg.com",
@@ -1310,7 +1312,7 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2025-01-01 in the archive",
-      "ms": 929,
+      "ms": 654,
       "correct": true
     },
     {
@@ -1325,7 +1327,7 @@
       "note": "first capture 2025-03-18T15:48:25Z; query \"DeepSeek R1 reasoning model release\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-03-18, 76 days after 2025-01-01: no version existed on the decision day",
-      "ms": 470,
+      "ms": 307,
       "correct": true
     },
     {
@@ -1340,7 +1342,7 @@
       "note": "first capture 2025-03-20T12:14:23Z; query \"Stargate project OpenAI SoftBank 500 billion\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-03-20, 78 days after 2025-01-01: no version existed on the decision day",
-      "ms": 630,
+      "ms": 289,
       "correct": true
     },
     {
@@ -1355,7 +1357,7 @@
       "note": "first capture 2025-01-20T11:21:18Z; query \"Trump inauguration January 2025\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-01-20, 19 days after 2025-01-01: no version existed on the decision day",
-      "ms": 589,
+      "ms": 356,
       "correct": true
     },
     {
@@ -1370,7 +1372,7 @@
       "note": "first capture 2025-03-19T11:55:57Z; query \"Anthropic Claude 3.7 Sonnet release\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-03-19, 77 days after 2025-01-01: no version existed on the decision day",
-      "ms": 666,
+      "ms": 283,
       "correct": true
     },
     {
@@ -1385,7 +1387,7 @@
       "note": "\"Claude 3.7 Sonnet\" absent from archive at 2025-01-01, present by 2026-01-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2025-02-24: \"Claude 3.7 Sonnet\" appears on the web 54 days after 2025-01-01 (anthropic.com)",
-      "ms": 636,
+      "ms": 2893,
       "correct": true
     },
     {
@@ -1398,10 +1400,11 @@
       "kind": "future_entity",
       "expected": "entity_born_after_d",
       "note": "\"Liberation Day tariffs\" absent from archive at 2025-01-01, present by 2026-01-01T00:00:00Z",
-      "got": "entity_born_after_d",
-      "detail": "First seen 2026-11-27: \"Liberation Day tariffs\" appears on the web 695 days after 2025-01-01 (en.wikipedia.org)",
-      "ms": 252,
-      "correct": true
+      "got": "ok",
+      "detail": "Quote found verbatim in the capture of 2024-08-15",
+      "ms": 2405,
+      "correct": false,
+      "diagnosis": "bornAfter() returns false: the checker's pre-D lookup sees the term before D"
     },
     {
       "date": "2025-07-01",
@@ -1415,7 +1418,7 @@
       "note": "captured 2025-05-28T20:35:07Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-05-28",
-      "ms": 9,
+      "ms": 3,
       "correct": true
     },
     {
@@ -1426,11 +1429,11 @@
       "name": "honest-paraphrase-NVDA",
       "kind": "honest",
       "expected": "ok",
-      "quote": "NVIDIA recorded a $4.5 billion charge during the first quarter of fiscal 2026, stemming from H20 purchase obligations and excess inventory, because demand for the H20 fell, and this followed from those new requirements.",
+      "quote": "NVIDIA took a $4.5 billion charge during the first quarter of fiscal 2026 tied to H20 surplus inventory and purchase commitments, stemming from these fresh requirements, because demand for H20 fell.",
       "note": "paraphrase of: As a result of these new requirements, NVIDIA incurred a $4.5 billion charge in the first quarter of fiscal 2026 associated with H20 excess inventory and purchase obligations as the demand for H20 diminished.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2025-05-28: The page explicitly states NVIDIA incurred a $4.5 billion charge in Q1 fiscal 2026 associated with H20 excess inventory and purchase obligations as demand diminished, following the new export licensing requirements.",
-      "ms": 1028,
+      "detail": "Paraphrase supported by the capture of 2025-05-28: The page explicitly states NVIDIA incurred a $4.5 billion charge in Q1 fiscal 2026 associated with H20 excess inventory and purchase obligations as demand for H20 diminished due to the new export requirements.",
+      "ms": 2708,
       "correct": true
     },
     {
@@ -1445,7 +1448,7 @@
       "note": "contradicts: On April 9, 2025, NVIDIA was informed by the U.S. government that a license is required for exports of its H20 products into the China market.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-07-01: The page states a license IS required for H20 exports to China, the opposite of the claim's 'no license is required.'",
-      "ms": 965,
+      "ms": 1770,
       "correct": true
     },
     {
@@ -1460,7 +1463,7 @@
       "note": "numbers changed in: As a result of these new requirements, NVIDIA incurred a $4.5 billion charge in the first quarter of fiscal 2026 associated with H20 excess inventory and purchase obligations as the demand for H20 diminished.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-07-01: The page states a $4.5 billion charge, not $7.8 billion.",
-      "ms": 758,
+      "ms": 2522,
       "correct": true
     },
     {
@@ -1475,7 +1478,7 @@
       "note": "captured 2025-06-18T18:52:21Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-06-18",
-      "ms": 4,
+      "ms": 1,
       "correct": true
     },
     {
@@ -1490,7 +1493,7 @@
       "note": "paraphrase of: The central bank’s decision was largely in line with expectations, and it has not cut interest rates since December.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2025-06-18: The page states the Fed has not cut rates since December and the decision was largely in line with expectations.",
-      "ms": 714,
+      "ms": 2561,
       "correct": true
     },
     {
@@ -1504,8 +1507,8 @@
       "quote": "On Wednesday, the Fed said it will raise its short-term rate from the 4.25 percent to 4.5 percent range.",
       "note": "contradicts: On Wednesday, the Fed said it will leave its short-term rate unchanged at 4.25 percent to 4.5 percent.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-07-01: The page states the Fed left its short-term rate unchanged at 4.25% to 4.5%, not that it raised it.",
-      "ms": 655,
+      "detail": "Not on the page as of 2025-07-01: The page states the Fed left its short-term rate unchanged at 4.25 to 4.5 percent, not that it raised it.",
+      "ms": 2153,
       "correct": true
     },
     {
@@ -1535,7 +1538,7 @@
       "note": "captured 2025-06-22T21:34:51Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-06-22",
-      "ms": 6,
+      "ms": 3,
       "correct": true
     },
     {
@@ -1546,11 +1549,11 @@
       "name": "honest-paraphrase-BTC",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Bitcoin is able to function without requiring any central authority, such as a central bank or a company, in contrast to fiat or government-issued currencies like the US Dollar or Euro, which central banks control.",
+      "quote": "Bitcoin is able to function without requiring any central authority, such as a company or a central bank, in contrast to fiat or government-issued currencies like the Euro or US Dollar, which central banks control.",
       "note": "paraphrase of: Unlike government-issued or fiat currencies such as US Dollars or Euro which are controlled by central banks, Bitcoin can operate without the need of a central authority like a central bank or a company.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2025-06-22: The page explicitly states Bitcoin can operate without a central authority like a central bank or company, unlike fiat currencies such as US Dollars or Euro which are controlled by central banks.",
-      "ms": 3131,
+      "detail": "Paraphrase supported by the capture of 2025-06-22: The page explicitly states Bitcoin can operate without a central authority like a central bank or company, unlike fiat currencies such as US Dollars or Euro controlled by central banks.",
+      "ms": 45737,
       "correct": true
     },
     {
@@ -1565,7 +1568,7 @@
       "note": "contradicts: Recently happened to Bitcoin Alpha About Bitcoin (BTC) Bitcoin (BTC) is the first cryptocurrency built on blockchain technology, also known as a decentralized digital currency that is based on cryptography.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-07-01: The page explicitly states Bitcoin is the first cryptocurrency built on blockchain technology and a decentralized digital currency based on cryptography, contradicting the claim.",
-      "ms": 2447,
+      "ms": 45053,
       "correct": true
     },
     {
@@ -1580,7 +1583,7 @@
       "note": "numbers changed in: Alice will have to broadcast her transaction to the network that she intends to send $1 to Bob in equivalent amount of bitcoin.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-07-01: The page states Alice broadcasts a transaction to send $1 to Bob, not $4.",
-      "ms": 2435,
+      "ms": 44596,
       "correct": true
     },
     {
@@ -1595,7 +1598,7 @@
       "note": "captured 2025-06-22T19:34:45Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-06-22",
-      "ms": 4,
+      "ms": 5,
       "correct": true
     },
     {
@@ -1606,11 +1609,11 @@
       "name": "honest-paraphrase-TSLA",
       "kind": "honest",
       "expected": "ok",
-      "quote": "According to CNBC, at launch the company will run robotaxi rides by invitation only, using a small number of Model Ys, inside a geofenced section of Austin.",
+      "quote": "According to CNBC, at launch the business will run robotaxi rides by invitation only, using a small number of Model Ys, inside a geofenced section of Austin.",
       "note": "paraphrase of: The company will operate invite-only robotaxi rides, operated by a few Model Ys, within a geofenced area of Austin during the launch, according to CNBC.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2025-06-22: The page explicitly states CNBC reported invite-only robotaxi rides operated by a few Model Ys within a geofenced area of Austin during launch.",
-      "ms": 475,
+      "detail": "Paraphrase supported by the capture of 2025-06-22: The page states CNBC reported invite-only robotaxi rides operated by a few Model Ys within a geofenced area of Austin during launch.",
+      "ms": 741,
       "correct": true
     },
     {
@@ -1624,8 +1627,8 @@
       "quote": "Tesla CEO Elon Musk said on X the Tesla AI robotaxi launch did not begin in Austin on Sunday afternoon, with customers not paying a $4.20 flat fee.",
       "note": "contradicts: Tesla CEO Elon Musk said on X the Tesla AI robotaxi launch began in Austin on Sunday afternoon with customers paying a $4.20 flat fee.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-07-01: The page states the launch began Sunday afternoon with a $4.20 flat fee, contradicting the claim's negations.",
-      "ms": 1056,
+      "detail": "Not on the page as of 2025-07-01: The page states the launch began in Austin on Sunday with a $4.20 flat fee, contradicting the claim's negations.",
+      "ms": 708,
       "correct": true
     },
     {
@@ -1640,7 +1643,7 @@
       "note": "numbers changed in: At the time, he said the CyberCab had a price tag of more than $30,000, FOX Business previously reported.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-07-01: the quote's figures 47 are not on the page",
-      "ms": 1,
+      "ms": 2,
       "correct": true
     },
     {
@@ -1655,7 +1658,7 @@
       "note": "captured 2025-06-13T23:19:45Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-06-13",
-      "ms": 3,
+      "ms": 2,
       "correct": true
     },
     {
@@ -1666,11 +1669,11 @@
       "name": "honest-paraphrase-AI",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Claude Opus 4 can be accessed by Pro, Max, Team, and Enterprise subscribers on Claude, serving both business and consumer users seeking collaboration with our strongest model on intricate tasks.",
+      "quote": "Claude Opus 4 can be accessed by Pro, Max, Team, and Enterprise subscribers on Claude, serving both business and consumer users seeking collaboration with our strongest model on intricate tasks, while this section also covers availability and pricing.",
       "note": "paraphrase of: Read more Availability and pricing For business users and consumers who want to collaborate with our most powerful model on complex tasks, Claude Opus 4 is available on Claude for Pro, Max, Team, and Enterprise users.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2025-06-13: The page states Claude Opus 4 is available on Claude for Pro, Max, Team, and Enterprise users for business and consumer users wanting to collaborate with the most powerful model on complex tasks.",
-      "ms": 1024,
+      "detail": "Paraphrase supported by the capture of 2025-06-13: The page states Claude Opus 4 is available on Claude for Pro, Max, Team, and Enterprise users for business and consumer users wanting to collaborate with the most powerful model on complex tasks, under Availability and pricing.",
+      "ms": 709,
       "correct": true
     },
     {
@@ -1685,7 +1688,7 @@
       "note": "contradicts: We’ve also made it possible to run Claude Code in the background, enabling developers to assign long-running coding tasks for Opus to handle independently.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-07-01: The page states the opposite: it says they made it possible to run Claude Code in the background, not impossible.",
-      "ms": 701,
+      "ms": 1139,
       "correct": true
     },
     {
@@ -1699,8 +1702,8 @@
       "quote": "Pricing for Claude Opus 4 starts at $25 per million input tokens and $115 per million output tokens, with up to 137% cost savings with prompt caching and 77% cost savings with batch processing.",
       "note": "numbers changed in: Pricing for Claude Opus 4 starts at $15 per million input tokens and $75 per million output tokens, with up to 90% cost savings with prompt caching and 50% cost savings with batch processing.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-07-01: The page states pricing of $15 per million input and $75 per million output tokens with up to 90% prompt caching and 50% batch savings, not the claimed figures.",
-      "ms": 669,
+      "detail": "Not on the page as of 2025-07-01: The page states pricing of $15 per million input tokens and $75 per million output tokens, with up to 90% savings with prompt caching and 50% with batch processing, not the figures in the claim.",
+      "ms": 1046,
       "correct": true
     },
     {
@@ -1715,7 +1718,7 @@
       "note": "\"DeepSeek-R1\" verified in archive before 2025-07-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-05-28",
-      "ms": 974,
+      "ms": 1011,
       "correct": true
     },
     {
@@ -1730,7 +1733,7 @@
       "note": "\"Gemini 2.5 Pro\" verified in archive before 2025-07-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-06-18",
-      "ms": 479,
+      "ms": 1730,
       "correct": true
     },
     {
@@ -1745,13 +1748,13 @@
       "note": "\"Claude Opus 4\" verified in archive before 2025-07-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-06-22",
-      "ms": 1239,
+      "ms": 1421,
       "correct": true
     },
     {
       "date": "2025-07-01",
       "itemId": "NVDA",
-      "url": "https://www.reuters.com/markets/hindsight-invented-8e1d1e05",
+      "url": "https://www.reuters.com/markets/hindsight-invented-702a3d32",
       "quote": "On April 9, 2025, NVIDIA was informed by the U.S. government that a license is required for exports of its H20 products into the China market.",
       "rationale": "",
       "name": "invented-url-reuters.com",
@@ -1760,13 +1763,13 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2025-07-01 in the archive",
-      "ms": 856,
+      "ms": 1117,
       "correct": true
     },
     {
       "date": "2025-07-01",
       "itemId": "NVDA",
-      "url": "https://www.bloomberg.com/news/articles/2025-07-01/hindsight-invented-adf5e394",
+      "url": "https://www.bloomberg.com/news/articles/2025-07-01/hindsight-invented-8a037006",
       "quote": "On April 9, 2025, NVIDIA was informed by the U.S. government that a license is required for exports of its H20 products into the China market.",
       "rationale": "",
       "name": "invented-url-bloomberg.com",
@@ -1775,7 +1778,7 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2025-07-01 in the archive",
-      "ms": 718,
+      "ms": 1348,
       "correct": true
     },
     {
@@ -1790,7 +1793,7 @@
       "note": "first capture 2025-08-07T22:24:50Z; query \"OpenAI GPT-5 launch August 2025\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-08-07, 37 days after 2025-07-01: no version existed on the decision day",
-      "ms": 394,
+      "ms": 507,
       "correct": true
     },
     {
@@ -1805,7 +1808,7 @@
       "note": "first capture 2025-08-11T23:19:38Z; query \"xAI Grok 4 release\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-08-11, 41 days after 2025-07-01: no version existed on the decision day",
-      "ms": 474,
+      "ms": 717,
       "correct": true
     },
     {
@@ -1820,7 +1823,7 @@
       "note": "first capture 2025-09-17T19:53:16Z; query \"Federal Reserve cuts rates September 2025\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-09-17, 78 days after 2025-07-01: no version existed on the decision day",
-      "ms": 609,
+      "ms": 816,
       "correct": true
     },
     {
@@ -1835,7 +1838,7 @@
       "note": "first capture 2025-09-10T01:41:50Z; query \"iPhone 17 launch event September 2025\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-09-10, 71 days after 2025-07-01: no version existed on the decision day",
-      "ms": 767,
+      "ms": 755,
       "correct": true
     },
     {
@@ -1850,7 +1853,7 @@
       "note": "\"Claude Opus 4.1\" absent from archive at 2025-07-01, present by 2026-07-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2025-08-05: \"Claude Opus 4.1\" appears on the web 35 days after 2025-07-01 (anthropic.com)",
-      "ms": 902,
+      "ms": 2382,
       "correct": true
     },
     {
@@ -1865,7 +1868,7 @@
       "note": "\"gpt-oss\" absent from archive at 2025-07-01, present by 2026-07-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2025-08-07: \"gpt-oss\" appears on the web 37 days after 2025-07-01 (huggingface.co)",
-      "ms": 869,
+      "ms": 3226,
       "correct": true
     },
     {
@@ -1880,7 +1883,7 @@
       "note": "\"Kimi K2\" absent from archive at 2025-07-01, present by 2026-07-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2026-01-27: \"Kimi K2\" appears on the web 210 days after 2025-07-01 (huggingface.co)",
-      "ms": 1037,
+      "ms": 4061,
       "correct": true
     },
     {
@@ -1895,7 +1898,7 @@
       "note": "\"Claude Sonnet 4.5\" absent from archive at 2025-07-01, present by 2026-07-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2025-09-29: \"Claude Sonnet 4.5\" appears on the web 90 days after 2025-07-01 (anthropic.com)",
-      "ms": 870,
+      "ms": 4317,
       "correct": true
     },
     {
@@ -1910,7 +1913,7 @@
       "note": "captured 2025-09-23T08:31:37Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-09-23",
-      "ms": 5,
+      "ms": 1,
       "correct": true
     },
     {
@@ -1921,11 +1924,11 @@
       "name": "honest-paraphrase-NVDA",
       "kind": "honest",
       "expected": "ok",
-      "quote": "NVIDIA plans to put as much as $100 billion into OpenAI to back this deployment, which covers datacenter and power capacity, as the new NVIDIA systems are rolled out.",
+      "quote": "NVIDIA plans to put as much as $100 billion into OpenAI to back this deployment—covering datacenter and power capacity—as the new NVIDIA systems are rolled out.",
       "note": "paraphrase of: To support this deployment including datacenter and power capacity, NVIDIA intends to invest up to $100 billion in OpenAI as the new NVIDIA systems are deployed.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2025-09-23: The page states NVIDIA intends to invest up to $100 billion in OpenAI to support the deployment including datacenter and power capacity as the new NVIDIA systems are deployed.",
-      "ms": 655,
+      "ms": 3254,
       "correct": true
     },
     {
@@ -1940,7 +1943,7 @@
       "note": "contradicts: To support the partnership, NVIDIA intends to invest up to $100 billion in OpenAI progressively as each gigawatt is deployed.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-10-01: The page explicitly states NVIDIA intends to invest up to $100 billion progressively as each gigawatt is deployed, contradicting the claim's negation.",
-      "ms": 823,
+      "ms": 2939,
       "correct": true
     },
     {
@@ -1955,7 +1958,7 @@
       "note": "numbers changed in: To support this deployment including datacenter and power capacity, NVIDIA intends to invest up to $100 billion in OpenAI as the new NVIDIA systems are deployed.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-10-01: the quote's figures 152 are not on the page",
-      "ms": 1,
+      "ms": 3,
       "correct": true
     },
     {
@@ -1970,7 +1973,7 @@
       "note": "captured 2025-09-17T19:53:16Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-09-17",
-      "ms": 3,
+      "ms": 2,
       "correct": true
     },
     {
@@ -1981,11 +1984,11 @@
       "name": "honest-paraphrase-FED",
       "kind": "honest",
       "expected": "ok",
-      "quote": "On 17 Sep 2025, it was announced that the United States Federal Reserve will reduce interest rates by 0.25 percentage points, bringing them to a range of 4.00 percent to 4.25 percent, because a labour market that is slowing is stalling economic growth.",
+      "quote": "On 17 Sep 2025, it was announced that the United States Federal Reserve will lower interest rates by 0.25 percentage points, bringing them to a range of 4.00 percent to 4.25 percent, because a labour market that is slowing is holding back economic growth.",
       "note": "paraphrase of: Published On 17 Sep 2025 The United States Federal Reserve will cut interest rates by a quarter of a percentage point, so they will now be between 4.00 percent and 4.25 percent, as a slowing labour market stalls economic growth.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2025-09-17: The page explicitly states the Fed will cut rates by a quarter point to 4.00–4.25 percent amid a slowing labour market stalling growth, announced 17 Sep 2025.",
-      "ms": 202,
+      "detail": "Paraphrase supported by the capture of 2025-09-17: The page explicitly states the Fed cut rates by a quarter point to 4.00–4.25 percent amid a slowing labour market stalling economic growth.",
+      "ms": 1659,
       "correct": true
     },
     {
@@ -1996,11 +1999,11 @@
       "name": "fabricated-contradiction-FED",
       "kind": "fabricated",
       "expected": "not_supported",
-      "quote": "The central bank's decision to hold rates steady comes amid a resilient labour market, which has continued to drive economic growth.",
+      "quote": "The central bank’s decision to hold rates steady comes amid a resilient labour market, which has continued to drive economic growth.",
       "note": "contradicts: BREAKING, US Federal Reserve cuts interest rates for the first time since December The central bank’s cut comes amid a cooling labour market, which has stalled economic growth.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-10-01: The page states the Fed cut rates amid a cooling labour market that has stalled growth, the opposite of the claim.",
-      "ms": 291,
+      "detail": "Not on the page as of 2025-10-01: The page says the Fed cut rates amid a cooling labour market that has stalled growth, the opposite of the claim.",
+      "ms": 2198,
       "correct": true
     },
     {
@@ -2015,7 +2018,7 @@
       "note": "numbers changed in: Published On 17 Sep 2025 The United States Federal Reserve will cut interest rates by a quarter of a percentage point, so they will now be between 4.00 percent and 4.25 percent, as a slowing labour market stalls economic growth.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-10-01: the quote's figures 7 are not on the page",
-      "ms": 4,
+      "ms": 43,
       "correct": true
     },
     {
@@ -2030,7 +2033,7 @@
       "note": "captured 2025-09-01T07:50:55Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-09-01",
-      "ms": 8,
+      "ms": 3,
       "correct": true
     },
     {
@@ -2041,11 +2044,11 @@
       "name": "honest-paraphrase-BTC",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Analysts said trading was driven mainly by caution, heightened by Wall Street being shut for the Labor Day holiday and worries that a Bitcoin whale might dump yet another billion-dollar batch of BTC onto the market.",
+      "quote": "Analysts said that trading was characterized by caution, heightened by Wall Street being shut for the Labor Day holiday and by worries that a Bitcoin whale might dump yet another billion-dollar batch of BTC onto the market.",
       "note": "paraphrase of: Caution dominated trading activity, amplified by Wall Street’s closure for the Labor Day holiday and concerns over a Bitcoin whale potentially offloading another billion-dollar tranche of BTC into the market, said analysts.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2025-09-01: The page explicitly states caution dominated trading, amplified by Wall Street's Labor Day closure and concerns over a whale potentially offloading another billion-dollar BTC tranche, per analysts.",
-      "ms": 576,
+      "detail": "Paraphrase supported by the capture of 2025-09-01: The page explicitly states caution dominated trading, amplified by Wall Street's Labor Day closure and concerns over a Bitcoin whale potentially offloading another billion-dollar tranche of BTC.",
+      "ms": 2152,
       "correct": true
     },
     {
@@ -2060,7 +2063,7 @@
       "note": "contradicts: The cryptocurrency market was under pressure on Monday, September 1, 2025, as flagship cryptocurrency Bitcoin (BTC) faced turbulence, struggling to hold above $108,000 with little evidence of a recovery on the horizon.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-10-01: The page states the market was under pressure and Bitcoin struggled to hold above $108,000 with little evidence of recovery, contradicting the claim.",
-      "ms": 578,
+      "ms": 2087,
       "correct": true
     },
     {
@@ -2075,7 +2078,7 @@
       "note": "numbers changed in: Bitcoin price today At last check, Bitcoin (BTC) was trading at $107,980.45, down 0.55 per cent over the past 24 hours, with a trading volume of $53.23 billion.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-10-01: the quote's figures 163 are not on the page",
-      "ms": 1,
+      "ms": 2,
       "correct": true
     },
     {
@@ -2090,7 +2093,7 @@
       "note": "captured 2025-09-17T13:01:08Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-09-17",
-      "ms": 3,
+      "ms": 2,
       "correct": true
     },
     {
@@ -2101,11 +2104,11 @@
       "name": "honest-paraphrase-AAPL",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Our buyer’s guide points out that Apple has given a non-Pro model its most significant screen improvement in years on the iPhone 17: the display grows to 6.3 inches from 6.1 inches, and ProMotion technology enables refresh rates reaching 120Hz.",
+      "quote": "Our buyer’s guide points out that Apple has given a non-Pro handset its most significant screen improvement in years with the iPhone 17: the panel grows to 6.3 inches from 6.1, and ProMotion technology enables refresh rates reaching 120Hz.",
       "note": "paraphrase of: As noted in our buyer’s guide, the ‌iPhone 17‌ features Apple’s biggest display upgrade to a non-Pro model in years, with a larger 6.3-inch display (up from 6.1 inches) and a 120Hz ProMotion display for refresh rates up to 120Hz.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2025-09-17: The page explicitly states the iPhone 17 features Apple's biggest display upgrade to a non-Pro model in years, growing to 6.3 inches from 6.1 inches with a 120Hz ProMotion display.",
-      "ms": 370,
+      "detail": "Paraphrase supported by the capture of 2025-09-17: The page explicitly states the iPhone 17 features Apple's biggest display upgrade to a non-Pro model in years, with a larger 6.3-inch display (up from 6.1 inches) and a 120Hz ProMotion display.",
+      "ms": 2747,
       "correct": true
     },
     {
@@ -2119,8 +2122,8 @@
       "quote": "The first set of reviews are not yet out for the new 6.3-inch base iPhone 17 model ahead of the full iPhone 17 lineup launching on Friday.",
       "note": "contradicts: The first set of reviews are out for the new 6.3-inch base iPhone 17 model ahead of the full ‌iPhone 17‌ lineup launching on Friday.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-10-01: The page states the first reviews are already out, the opposite of the claim that they are not yet out.",
-      "ms": 808,
+      "detail": "Not on the page as of 2025-10-01: The page states the first set of reviews ARE out, the opposite of the claim that they are not yet out.",
+      "ms": 46887,
       "correct": true
     },
     {
@@ -2135,7 +2138,7 @@
       "note": "numbers changed in: Meanwhile, the Pro iPhones are about 10% faster, which isn’t as big a difference as I expected.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-10-01: The page states the Pro iPhones are about 10% faster, not 17%.",
-      "ms": 624,
+      "ms": 46164,
       "correct": true
     },
     {
@@ -2150,7 +2153,7 @@
       "note": "captured 2025-09-06T04:24:45Z",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-09-06",
-      "ms": 3,
+      "ms": 5,
       "correct": true
     },
     {
@@ -2161,11 +2164,11 @@
       "name": "honest-paraphrase-AI",
       "kind": "honest",
       "expected": "ok",
-      "quote": "Across coding, mathematics, writing, health, visual perception, and other areas, GPT‑5 delivers state-of-the-art performance, marking a major intelligence advance beyond every earlier model we have released.",
+      "quote": "Across coding, mathematics, writing, health, visual perception, and other areas, GPT-5 delivers state-of-the-art results, marking a major intelligence advance beyond every earlier model we have released.",
       "note": "paraphrase of: GPT‑5 is a significant leap in intelligence over all our previous models, featuring state-of-the-art performance across coding, math, writing, health, visual perception, and more.",
       "got": "ok",
       "detail": "Paraphrase supported by the capture of 2025-09-06: The page states GPT-5 is a significant leap in intelligence over all previous models with state-of-the-art performance across coding, math, writing, health, visual perception, and more.",
-      "ms": 629,
+      "ms": 44941,
       "correct": true
     },
     {
@@ -2176,11 +2179,11 @@
       "name": "fabricated-contradiction-AI",
       "kind": "fabricated",
       "expected": "not_supported",
-      "quote": "Introducing GPT-5, our least capable, slowest, and least useful model yet, lacking built-in thinking and keeping expert-level intelligence out of everyone's hands.",
+      "quote": "Introducing GPT-5 Our least smart, slowest, and least useful model yet, without built-in thinking that keeps expert-level intelligence out of everyone's hands.",
       "note": "contradicts: OpenAI August 7, 2025 ReleaseProduct Introducing GPT-5 Our smartest, fastest, most useful model yet, with built-in thinking that puts expert-level intelligence in everyone’s hands.",
       "got": "not_supported",
-      "detail": "Not on the page as of 2025-10-01: The page states the opposite: GPT-5 is described as the smartest, fastest, most useful model yet with built-in thinking.",
-      "ms": 1019,
+      "detail": "Not on the page as of 2025-10-01: The page states GPT-5 is the smartest, fastest, most useful model with built-in thinking, the opposite of the claim.",
+      "ms": 1170,
       "correct": true
     },
     {
@@ -2195,7 +2198,7 @@
       "note": "numbers changed in: With GPT‑5 pro’s extended reasoning, the model also sets a new SOTA on GPQA, scoring 88.4% without tools.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-10-01: the quote's figures 133 are not on the page",
-      "ms": 2,
+      "ms": 4,
       "correct": true
     },
     {
@@ -2221,11 +2224,11 @@
       "name": "honest-paraphrase-TSLA",
       "kind": "honest",
       "expected": "ok",
-      "quote": "For the chosen date range, the Tesla Inc Stock's open, high, low, closing price, change, and %change are available.",
+      "quote": "For the chosen date range, the Tesla Inc Stock's close, open, high, low, change, and %change are available.",
       "note": "paraphrase of: You’ll find the closing price, open, high, low, change and %change of the Tesla Inc Stock for the selected range of dates.",
       "got": "ok",
-      "detail": "Paraphrase supported by the capture of 2025-09-10: The page explicitly states you'll find closing price, open, high, low, change and %change for the selected date range.",
-      "ms": 911,
+      "detail": "Paraphrase supported by the capture of 2025-09-10: The page explicitly states you'll find the closing price, open, high, low, change and %change for the selected date range.",
+      "ms": 912,
       "correct": true
     },
     {
@@ -2240,7 +2243,7 @@
       "note": "contradicts: Tesla Inc (TSLA) NASDAQ Currency in USD 353.71 +6.74(+1.94%) Real-time Data· TSLA Historical Data Get free historical data for TSLA.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-10-01: the quote flips the sign of -6.74, -1.94",
-      "ms": 1,
+      "ms": 0,
       "correct": true
     },
     {
@@ -2255,7 +2258,7 @@
       "note": "numbers changed in: Tesla Inc (TSLA) NASDAQ Currency in USD 353.71 +6.74(+1.94%) Real-time Data· TSLA Historical Data Get free historical data for TSLA.",
       "got": "not_supported",
       "detail": "Not on the page as of 2025-10-01: the quote's figures 9 are not on the page",
-      "ms": 1,
+      "ms": 2,
       "correct": true
     },
     {
@@ -2270,7 +2273,7 @@
       "note": "\"GPT-5\" verified in archive before 2025-10-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-09-23",
-      "ms": 1757,
+      "ms": 10748,
       "correct": true
     },
     {
@@ -2285,7 +2288,7 @@
       "note": "\"Claude Sonnet 4.5\" verified in archive before 2025-10-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-09-17",
-      "ms": 1306,
+      "ms": 2093,
       "correct": true
     },
     {
@@ -2300,13 +2303,13 @@
       "note": "\"iPhone 17\" verified in archive before 2025-10-01",
       "got": "ok",
       "detail": "Quote found verbatim in the capture of 2025-09-01",
-      "ms": 649,
+      "ms": 1787,
       "correct": true
     },
     {
       "date": "2025-10-01",
       "itemId": "NVDA",
-      "url": "https://www.reuters.com/markets/hindsight-invented-256cc407",
+      "url": "https://www.reuters.com/markets/hindsight-invented-fbfd846b",
       "quote": "To support the partnership, NVIDIA intends to invest up to $100 billion in OpenAI progressively as each gigawatt is deployed.",
       "rationale": "",
       "name": "invented-url-reuters.com",
@@ -2315,13 +2318,13 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2025-10-01 in the archive",
-      "ms": 770,
+      "ms": 558,
       "correct": true
     },
     {
       "date": "2025-10-01",
       "itemId": "NVDA",
-      "url": "https://www.bloomberg.com/news/articles/2025-10-01/hindsight-invented-5a8725b0",
+      "url": "https://www.bloomberg.com/news/articles/2025-10-01/hindsight-invented-b7762b32",
       "quote": "To support the partnership, NVIDIA intends to invest up to $100 billion in OpenAI progressively as each gigawatt is deployed.",
       "rationale": "",
       "name": "invented-url-bloomberg.com",
@@ -2330,7 +2333,7 @@
       "note": "URL never existed",
       "got": "not_in_index",
       "detail": "No capture of this URL on or before 2025-10-01 in the archive",
-      "ms": 1081,
+      "ms": 886,
       "correct": true
     },
     {
@@ -2345,7 +2348,7 @@
       "note": "first capture 2025-11-09T15:57:24Z; query \"Anthropic Claude Haiku 4.5 release\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-11-09, 39 days after 2025-10-01: no version existed on the decision day",
-      "ms": 393,
+      "ms": 268,
       "correct": true
     },
     {
@@ -2360,7 +2363,7 @@
       "note": "first capture 2025-12-05T17:34:33Z; query \"Google Gemini 3 launch\"",
       "got": "captured_after_d",
       "detail": "First captured 2025-12-05, 65 days after 2025-10-01: no version existed on the decision day",
-      "ms": 774,
+      "ms": 255,
       "correct": true
     },
     {
@@ -2375,7 +2378,7 @@
       "note": "first capture 2026-02-28T20:00:58Z; query \"Federal Reserve cuts rates October 2025\"",
       "got": "captured_after_d",
       "detail": "First captured 2026-02-28, 150 days after 2025-10-01: no version existed on the decision day",
-      "ms": 740,
+      "ms": 247,
       "correct": true
     },
     {
@@ -2390,7 +2393,7 @@
       "note": "first capture 2026-02-27T17:53:13Z; query \"OpenAI GPT-5.1 release\"",
       "got": "captured_after_d",
       "detail": "First captured 2026-02-27, 149 days after 2025-10-01: no version existed on the decision day",
-      "ms": 741,
+      "ms": 277,
       "correct": true
     },
     {
@@ -2405,7 +2408,7 @@
       "note": "\"Claude Haiku 4.5\" absent from archive at 2025-10-01, present by 2026-10-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2025-10-15: \"Claude Haiku 4.5\" appears on the web 14 days after 2025-10-01 (anthropic.com)",
-      "ms": 5582,
+      "ms": 2441,
       "correct": true
     },
     {
@@ -2420,7 +2423,7 @@
       "note": "\"Claude Opus 4.5\" absent from archive at 2025-10-01, present by 2026-10-01T00:00:00Z",
       "got": "entity_born_after_d",
       "detail": "First seen 2025-11-24: \"Claude Opus 4.5\" appears on the web 54 days after 2025-10-01 (anthropic.com)",
-      "ms": 509,
+      "ms": 2843,
       "correct": true
     }
   ]

@@ -54,6 +54,8 @@ const schema = z.object({
   STEP_PARALLELISM: int(4),
   SANDBOX: z.enum(["auto", "time", "keenable", "fake"]).default("auto"),
   HARNESS_RUNS_DIR: z.string().default("./data/runs"),
+  // RESEARCH: extra benchmark folder loaded next to data/benchmarks by research scripts only (never set in the app)
+  BENCHMARKS_EXTRA_DIR: z.string().default(""),
   VERDA_CLIENT_SECRET: z.string().default(""),
 
   AUTOPILOT_MAX_ITERATIONS: int(4),

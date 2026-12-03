@@ -3,6 +3,7 @@
  * validates every file with zod (a broken file fails loudly), and loads prices.csv for live markets benchmarks.
  * The public listing hides holdout dates and outcomes.
  */
+import { config } from "@/lib/config";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Benchmark } from "@/contracts/types";
@@ -52,7 +53,12 @@ export function loadCatalog(dir = BENCHMARKS_DIR): Map<string, Loaded> {
 }
 
 function catalog(): Map<string, Loaded> {
-  if (!cache) cache = loadCatalog();
+  if (!cache) {
+    cache = loadCatalog();
+    // research-only benchmarks (BENCHMARKS_EXTRA_DIR, set by research scripts): never shadow a product benchmark
+    if (config.BENCHMARKS_EXTRA_DIR && existsSync(config.BENCHMARKS_EXTRA_DIR))
+      for (const [id, b] of loadCatalog(config.BENCHMARKS_EXTRA_DIR)) if (!cache.has(id)) cache.set(id, b);
+  }
   return cache;
 }
 
